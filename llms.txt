@@ -9,3 +9,26 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-numeros/temario.md)
+
+## Parte 1 · Contar: los naturales y los enteros
+
+- [01. Los naturales](https://aaramirez.github.io/mate-numeros/01-naturales.md)
+- [02. Inducción](https://aaramirez.github.io/mate-numeros/02-induccion.md)
+- [03. Los enteros](https://aaramirez.github.io/mate-numeros/03-enteros.md)
+
+## Parte 2 · Repartir: los racionales y sus huecos
+
+- [04. Los racionales](https://aaramirez.github.io/mate-numeros/04-racionales.md)
+- [05. Los irracionales](https://aaramirez.github.io/mate-numeros/05-irracionales.md)
+
+## Parte 3 · Medir: los números reales
+
+- [06. Axiomas de los reales](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.md)
+- [07. El supremo](https://aaramirez.github.io/mate-numeros/07-supremo.md)
+- [08. Construir los reales](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.md)
+- [09. Decimales y aproximación](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.md)
+
+## Parte 4 · Girar: los números complejos
+
+- [10. Los complejos](https://aaramirez.github.io/mate-numeros/10-complejos.md)
+- [11. Forma polar](https://aaramirez.github.io/mate-numeros/11-forma-polar.md)

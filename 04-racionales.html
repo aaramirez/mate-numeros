@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los racionales · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="racionales">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 11</span><h1>Los números racionales</h1><p class="lede">Tres pizzas para cuatro personas: a cada una le tocan tres cuartos. En los enteros esa respuesta no existe, porque ningún entero multiplicado por 4 da 3. Este capítulo construye las fracciones con la misma idea que los enteros, como clases de pares, y demuestra lo que las hace especiales: se puede dividir por cualquier número distinto de cero, entre dos fracciones siempre hay otra, sus decimales terminan o se repiten, y aun así caben todas en una lista, cada una una sola vez.</p><p class="descargas"><a href="04-racionales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Las fracciones como clases de equivalencia</h2><div class="prose"><p>Tres pizzas se reparten entre cuatro personas. A cada una le tocan tres cuartos de pizza, y nadie duda de que esa cantidad existe: se puede cortar, pesar y comer. Pero en los enteros del <a href="03-enteros.html">capítulo 3</a> la ecuación <span class="math">4x=3</span> no tiene solución, porque <span class="math">4\cdot0=0&lt;3&lt;4=4\cdot1</span> y no hay ningún entero entre 0 y 1. Los enteros permiten restar siempre; ahora falta poder <b>dividir</b>.</p><p>La escuela ya dio la respuesta: la fracción <span class="math">\frac34</span>. Y también dio la dificultad, que es la misma que con los enteros: la misma cantidad se escribe de muchas maneras. Tres cuartos de pizza son seis octavos, o nueve doceavos. Una fracción no es un par de números, sino lo que tienen en común todos los pares que reparten lo mismo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una receta para 4 personas que lleva 3 tazas de harina. La misma receta para 8 personas lleva 6 tazas, y para 12, 9 tazas. Son recetas distintas en tamaño, pero con la misma <b>proporción</b>: quien las prueba no nota la diferencia. Dos pares (tazas, personas) dan la misma proporción cuando, al cruzar los números, salen iguales: <span class="math">3\cdot8=4\cdot6</span>. Esa prueba cruzada es la definición de las fracciones.</p></div><div class="prose"><p>Si la división existiera, <span class="math">(a,b)</span> «sería» <span class="math">a/b</span>, y dos pares darían lo mismo cuando <span class="math">a/b=c/d</span>. Como en el capítulo 3, se pasan los términos de lado para no usar lo que todavía no existe: <span class="math">a/b=c/d</span> se escribe <span class="math">ad=bc</span>, que solo usa el producto de enteros. Las relaciones de equivalencia y los cocientes son del <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">capítulo 6 de Lógica y conjuntos</a>.</p></div><div class="enunciado enunciado-definicion" id="c04-relacion"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(misma proporción)</span></p><p>Sobre <span class="math">\mathbb{Z}\times(\mathbb{Z}\setminus\{0\})</span>, el conjunto de los pares de enteros con el segundo distinto de cero, se define</p><div class="math-display" id="eq:c04-relacion">(a,b)\sim(c,d)\quad\Longleftrightarrow\quad ad=bc.\tag{4.1}</div></div><div class="prose"><p>Ejemplo: <span class="math">(3,4)\sim(6,8)\sim(-9,-12)</span>, porque <span class="math">3\cdot8=4\cdot6</span> y <span class="math">3\cdot(-12)=4\cdot(-9)</span>. Contraejemplo: <span class="math">(1,2)\not\sim(2,1)</span>, porque <span class="math">1\cdot1\ne2\cdot2</span>.</p></div><div class="enunciado enunciado-proposicion" id="c04-equivalencia"><p class="enunciado-t"><b>Proposición 4.2</b> <span class="nombre">(misma proporción es una equivalencia)</span></p><p>La relación <span class="math">\sim</span> de <a class="ref" href="#eq:c04-relacion">(4.1)</a> es reflexiva, simétrica y transitiva.</p></div><div class="prose"><p>La idea: la transitiva se obtiene multiplicando las dos igualdades y cancelando un factor que no es cero, lo que en <span class="math">\mathbb{Z}</span> se puede hacer porque no hay divisores de cero.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-equivalencia">Proposición 4.2</a></summary><p>Reflexiva: <span class="math">ab=ba</span>. Simétrica: si <span class="math">ad=bc</span>, entonces <span class="math">cb=da</span>. Transitiva: si <span class="math">ad=bc</span> y <span class="math">cf=de</span>, multiplicando la primera por <span class="math">f</span> y usando la segunda, <span class="math">adf=bcf=bde</span>, es decir, <span class="math">d\,(af-be)=0</span>. Como <span class="math">d\ne0</span>, el <a href="03-enteros.html">corolario de integridad del capítulo 3</a> da <span class="math">af=be</span>: <span class="math">(a,b)\sim(e,f)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La hipótesis <span class="math">d\ne0</span> es imprescindible, y por eso se excluyen los pares con segundo término 0. Si se permitieran, <span class="math">(1,1)\sim(0,0)</span> y <span class="math">(0,0)\sim(2,1)</span>, pero <span class="math">(1,1)\not\sim(2,1)</span>: todo sería equivalente a <span class="math">(0,0)</span> y la transitiva se rompería. Es el ejercicio del capítulo 6 de Lógica y conjuntos, y es la razón matemática de que no se divida entre cero.</p></div><div class="enunciado enunciado-definicion" id="c04-def-racionales"><p class="enunciado-t"><b>Definición 4.3</b> <span class="nombre">(los números racionales)</span></p><p>Un <b>número racional</b> (<i>rational number</i>) es una clase de equivalencia de <span class="math">\sim</span>. El conjunto de los racionales es el cociente</p><div class="math-display">\mathbb{Q}=\big(\mathbb{Z}\times(\mathbb{Z}\setminus\{0\})\big)/{\sim},</div><p>y la clase del par <span class="math">(a,b)</span> se escribe <span class="math">\frac ab</span> o <span class="math">a/b</span>. El entero <span class="math">a</span> es el <b>numerador</b> (<i>numerator</i>) y <span class="math">b</span>, el <b>denominador</b> (<i>denominator</i>) de ese representante.</p></div><div class="prose"><p>Ejemplo: <span class="math">\frac34=\frac68=\frac{-9}{-12}</span> es un solo racional. Contraejemplo: <span class="math">\frac12\ne\frac21</span>.</p><p>Hay una forma de ver las clases que convierte la definición en geometría. Dibuja cada par <span class="math">(a,b)</span> como el punto de coordenadas <span class="math">(b,a)</span>, con el denominador en el eje horizontal y el numerador en el vertical. La condición <span class="math">ad=bc</span> dice que <span class="math">(b,a)</span> y <span class="math">(d,c)</span> están sobre la misma recta que pasa por el origen: las dos rectas tienen pendiente <span class="math">a/b=c/d</span>. Cada racional es una recta por el origen, y sus representantes son los puntos de coordenadas enteras sobre ella. La recta vertical, la del denominador 0, está prohibida.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 430" style="min-width:640px" role="img" aria-label="Cuadrícula con el denominador b en el eje horizontal, de menos 6 a 6, y el numerador a en el vertical, de menos 4 a 4. Tres rectas por el origen. La de pendiente un medio pasa por (2,1), (4,2), (6,3) y por (menos 2, menos 1), (menos 4, menos 2), (menos 6, menos 3). La de pendiente menos dos tercios pasa por (3, menos 2), (menos 3, 2), (6, menos 4) y (menos 6, 4). La de pendiente 2 pasa por (1,2), (2,4), (menos 1, menos 2) y (menos 2, menos 4). En cada recta, el punto de denominador positivo más cercano al origen lleva un círculo: es la forma irreducible. El eje vertical, el de denominador 0, está tachado y marcado como prohibido.">
+<text x="140.0" y="44.0" class="t t-s t-b t-m">a  (numerador, eje vertical)</text>
+<path d="M140.0 56.0 L140.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="140.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">−6</text>
+<path d="M180.0 56.0 L180.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="180.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">−5</text>
+<path d="M220.0 56.0 L220.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="220.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M260.0 56.0 L260.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="260.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M300.0 56.0 L300.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="300.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M340.0 56.0 L340.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="340.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M380.0 56.0 L380.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="380.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M420.0 56.0 L420.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="420.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M460.0 56.0 L460.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="460.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M500.0 56.0 L500.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="500.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M540.0 56.0 L540.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="540.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M580.0 56.0 L580.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="580.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M620.0 56.0 L620.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="620.0" y="394.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M140.0 376.0 L620.0 376.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="380.0" class="t t-s t-mono t-m" text-anchor="end">−4</text>
+<path d="M140.0 336.0 L620.0 336.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="340.0" class="t t-s t-mono t-m" text-anchor="end">−3</text>
+<path d="M140.0 296.0 L620.0 296.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="300.0" class="t t-s t-mono t-m" text-anchor="end">−2</text>
+<path d="M140.0 256.0 L620.0 256.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="260.0" class="t t-s t-mono t-m" text-anchor="end">−1</text>
+<path d="M140.0 216.0 L620.0 216.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="220.0" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<path d="M140.0 176.0 L620.0 176.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="180.0" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M140.0 136.0 L620.0 136.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="140.0" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<path d="M140.0 96.0 L620.0 96.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="100.0" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<path d="M140.0 56.0 L620.0 56.0" class="ln" style="stroke-width:.6;opacity:.35"/>
+<text x="130.0" y="60.0" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<path d="M140.0 216.0 L628.0 216.0" class="ln" style="stroke-width:1.6"/>
+<text x="380.0" y="414.0" class="t t-s t-b t-m" text-anchor="middle">b  (denominador, eje horizontal)</text>
+<path d="M380.0 56.0 L380.0 376.0" class="ln s-warm ln-d" style="stroke-width:2.4"/>
+<path d="M374.0 330.0 L386.0 342.0" class="ln s-warm" style="stroke-width:2.4"/>
+<path d="M374.0 342.0 L386.0 330.0" class="ln s-warm" style="stroke-width:2.4"/>
+<path d="M374.0 250.0 L386.0 262.0" class="ln s-warm" style="stroke-width:2.4"/>
+<path d="M374.0 262.0 L386.0 250.0" class="ln s-warm" style="stroke-width:2.4"/>
+<path d="M374.0 170.0 L386.0 182.0" class="ln s-warm" style="stroke-width:2.4"/>
+<path d="M374.0 182.0 L386.0 170.0" class="ln s-warm" style="stroke-width:2.4"/>
+<path d="M374.0 90.0 L386.0 102.0" class="ln s-warm" style="stroke-width:2.4"/>
+<path d="M374.0 102.0 L386.0 90.0" class="ln s-warm" style="stroke-width:2.4"/>
+<text x="380.0" y="46.0" class="t t-s t-b k-warm" text-anchor="middle">b = 0: prohibido</text>
+<path d="M140.0 336.0 L620.0 96.0" class="ln s-tra" style="stroke-width:2"/>
+<text x="630.0" y="99.0" class="t t-s t-b k-tra" text-anchor="start">pendiente 1/2</text>
+<circle cx="140.0" cy="336.0" r="5" class="c-tra"/>
+<circle cx="220.0" cy="296.0" r="5" class="c-tra"/>
+<circle cx="300.0" cy="256.0" r="5" class="c-tra"/>
+<circle cx="460.0" cy="176.0" r="5" class="c-tra"/>
+<circle cx="540.0" cy="136.0" r="5" class="c-tra"/>
+<circle cx="620.0" cy="96.0" r="5" class="c-tra"/>
+<path d="M140.0 56.0 L620.0 376.0" class="ln s-enl" style="stroke-width:2"/>
+<text x="630.0" y="380.0" class="t t-s t-b k-enl" text-anchor="start">pendiente −2/3</text>
+<circle cx="140.0" cy="56.0" r="5" class="c-enl"/>
+<circle cx="260.0" cy="136.0" r="5" class="c-enl"/>
+<circle cx="500.0" cy="296.0" r="5" class="c-enl"/>
+<circle cx="620.0" cy="376.0" r="5" class="c-enl"/>
+<path d="M300.0 376.0 L460.0 56.0" class="ln s-apl" style="stroke-width:2"/>
+<text x="466.0" y="50.0" class="t t-s t-b k-apl" text-anchor="start">pendiente 2</text>
+<circle cx="300.0" cy="376.0" r="5" class="c-apl"/>
+<circle cx="340.0" cy="296.0" r="5" class="c-apl"/>
+<circle cx="420.0" cy="136.0" r="5" class="c-apl"/>
+<circle cx="460.0" cy="56.0" r="5" class="c-apl"/>
+<circle cx="460.0" cy="176.0" r="11" class="ln s-tra" style="stroke-width:2.4"/>
+<text x="490.0" y="199.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<path d="M483.7 202.0 L496.3 202.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="490.0" y="213.0" class="t t-s t-mono k-tra" text-anchor="middle">2</text>
+<circle cx="500.0" cy="296.0" r="11" class="ln s-enl" style="stroke-width:2.4"/>
+<text x="468.0" y="317.0" class="t t-s t-mono k-enl" text-anchor="middle">−2</text>
+<path d="M458.4 320.0 L477.6 320.0" class="ln s-enl" style="stroke-width:1.2"/>
+<text x="468.0" y="331.0" class="t t-s t-mono k-enl" text-anchor="middle">3</text>
+<circle cx="420.0" cy="136.0" r="11" class="ln s-apl" style="stroke-width:2.4"/>
+<text x="450.0" y="129.0" class="t t-s t-mono k-apl" text-anchor="middle">2</text>
+<path d="M443.7 132.0 L456.3 132.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="450.0" y="143.0" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<circle cx="650.0" cy="410.0" r="8" class="ln s-tra" style="stroke-width:2.2"/>
+<text x="662.0" y="414.0" class="t t-s">forma irreducible</text>
+</svg></div><figcaption><b>Cada fracción es una recta por el origen.</b> Una cuadrícula con el denominador <span class="math">b</span> en el eje horizontal, de <span class="math">-6</span> a <span class="math">6</span>, y el numerador <span class="math">a</span> en el vertical, de <span class="math">-4</span> a <span class="math">4</span>. Tres rectas por el origen: la de pendiente <span class="math">\frac12</span> pasa por <span class="math">(2,1)</span>, <span class="math">(4,2)</span>, <span class="math">(6,3)</span> y, del otro lado, por <span class="math">(-2,-1)</span>, <span class="math">(-4,-2)</span> y <span class="math">(-6,-3)</span>; la de pendiente <span class="math">\frac{-2}{3}</span> pasa por <span class="math">(3,-2)</span>, <span class="math">(-3,2)</span>, <span class="math">(6,-4)</span> y <span class="math">(-6,4)</span>; la de pendiente 2 pasa por <span class="math">(1,2)</span>, <span class="math">(2,4)</span>, <span class="math">(-1,-2)</span> y <span class="math">(-2,-4)</span>. En cada recta, el punto con denominador positivo más cercano al origen va con un círculo: es la forma irreducible. El eje vertical, el de denominador 0, va tachado.</figcaption></figure><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fracciones iguales en una recta: marca (p, q) en la cuadrícula</h3></div><p class="hint">Toca un punto de la cuadrícula o usa los deslizadores para elegir el numerador <span class="math">p</span> y el denominador <span class="math">q</span>. El laboratorio dibuja la recta por el origen que pasa por ese punto y enciende todos los puntos enteros que hay sobre ella en la ventana: son las fracciones equivalentes a <span class="math">p/q</span>. La lectura las lista, dice cuál es la forma irreducible y compara con el punto marcado antes, con la prueba cruzada <span class="math">p\,q'=q\,p'</span>. Los puntos de la columna <span class="math">q=0</span> no se pueden marcar.</p><style>
+[id="04-lab-3"] .c4c-lista{font-family:var(--f-mono);word-break:break-word}
+</style>
+<div class="ctls">
+  <label class="ctl">Numerador p <output id="c4c-p-o"></output><input id="c4c-p" type="range" min="-6" max="6" step="1" value="3"></label>
+  <label class="ctl">Denominador q <output id="c4c-q-o"></output><input id="c4c-q" type="range" min="-8" max="8" step="1" value="4"></label>
+</div>
+<canvas id="c4c-cv" role="img" aria-label="Cuadrícula con el denominador q en el eje horizontal y el numerador p en el vertical; una recta por el origen pasa por el punto marcado y enciende todos los puntos enteros que hay sobre ella; el eje de q igual a 0 está tachado"></canvas>
+<p class="hint">Toca un punto de la cuadrícula o mueve los deslizadores. La columna q = 0 no se puede marcar. El punto anterior queda como un aro naranja para comparar.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el punto marcado (p, q)</span><span><i style="background:var(--c-tra)"></i>fracciones equivalentes en la ventana</span><span><i style="background:var(--warm)"></i>el punto marcado antes</span></div>
+<div class="readout texto" id="c4c-out" aria-live="polite"></div></div><div class="prose"><p>Entre todos los representantes hay uno preferido, el que la escuela llama «fracción simplificada». Que exista y sea único es la fracción análoga a la forma canónica de los enteros, y usa la aritmética de <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>: el máximo común divisor <span class="math">\gcd(a,b)</span> y el lema de Euclides (si <span class="math">q</span> divide a <span class="math">pq'</span> y <span class="math">\gcd(q,p)=1</span>, entonces <span class="math">q</span> divide a <span class="math">q'</span>).</p></div><div class="enunciado enunciado-proposicion" id="c04-irreducible"><p class="enunciado-t"><b>Proposición 4.4</b> <span class="nombre">(forma irreducible)</span></p><p>Cada racional tiene exactamente un representante <span class="math">(p,q)</span> con <span class="math">q\ge1</span> y <span class="math">\gcd(p,q)=1</span>. Se llama su <b>forma irreducible</b> o fracción en <b>términos mínimos</b> (<i>lowest terms</i>).</p></div><div class="prose"><p>La idea: se divide por el máximo común divisor; si hubiera dos formas irreducibles, cada denominador dividiría al otro.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-irreducible">Proposición 4.4</a></summary><p>Existencia. Sea <span class="math">(a,b)</span> un representante. Si <span class="math">b&lt;0</span>, cambiamos a <span class="math">(-a,-b)</span>, equivalente porque <span class="math">a(-b)=b(-a)</span>. Con <span class="math">b\ge1</span>, sea <span class="math">g=\gcd(a,b)\ge1</span> y <span class="math">p=a/g</span>, <span class="math">q=b/g</span>. Entonces <span class="math">q\ge1</span>, <span class="math">\gcd(p,q)=1</span> y <span class="math">(p,q)\sim(a,b)</span>, porque <span class="math">pb=\frac{ab}{g}=qa</span>.</p><p>Unicidad. Si <span class="math">(p,q)</span> y <span class="math">(p',q')</span> son irreducibles y equivalentes, <span class="math">pq'=qp'</span>. Entonces <span class="math">q</span> divide a <span class="math">pq'</span> y <span class="math">\gcd(q,p)=1</span>, así que, por el lema de Euclides, <span class="math">q</span> divide a <span class="math">q'</span>. Por simetría, <span class="math">q'</span> divide a <span class="math">q</span>, y como los dos son positivos, <span class="math">q=q'</span>. Cancelando <span class="math">q\ne0</span> en <span class="math">pq'=qp'</span>, queda <span class="math">p=p'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, la fracción <span class="math">\frac{84}{-126}</span> tiene la forma irreducible <span class="math">\frac{-2}{3}</span>: se cambia el signo para que el denominador sea positivo y se divide entre <span class="math">\gcd(84,126)=42</span>. Los programas que calculan con fracciones guardan siempre esa forma, como se verá al final del capítulo.</p><p>Los enteros están dentro de los racionales: el entero <span class="math">n</span> se identifica con <span class="math">\frac n1</span>. Esa función es inyectiva, porque <span class="math">\frac m1=\frac n1</span> quiere decir <span class="math">m\cdot1=1\cdot n</span>, y respeta la suma y el producto que se definen a continuación.</p></div></section>
+<section><h2>Operaciones y propiedades: el cuerpo de los racionales</h2><div class="prose"><p>Las operaciones salen, otra vez, de lo que <b>debería</b> pasar:</p></div><div class="enunciado enunciado-definicion" id="c04-def-operaciones"><p class="enunciado-t"><b>Definición 4.5</b> <span class="nombre">(suma y producto de racionales)</span></p><p>Para <span class="math">\frac ab,\frac cd\in\mathbb{Q}</span>,</p><div class="math-display" id="eq:c04-operaciones">\frac ab+\frac cd=\frac{ad+bc}{bd},\qquad\qquad \frac ab\cdot\frac cd=\frac{ac}{bd}.\tag{4.2}</div></div><div class="prose"><p>Los denominadores de los resultados no son cero, porque <span class="math">b\ne0</span> y <span class="math">d\ne0</span> implican <span class="math">bd\ne0</span>, otra vez por la ausencia de divisores de cero en <span class="math">\mathbb{Z}</span>. Como en el capítulo 3, la definición usa representantes, y hay que ver que el resultado no depende de ellos.</p></div><div class="enunciado enunciado-teorema" id="c04-bien-definidas"><p class="enunciado-t"><b>Teorema 4.6</b> <span class="nombre">(la suma y el producto están bien definidos)</span></p><p>Si <span class="math">(a,b)\sim(a',b')</span> y <span class="math">(c,d)\sim(c',d')</span>, entonces <span class="math">(ad+bc,\ bd)\sim(a'd'+b'c',\ b'd')</span> y <span class="math">(ac,\ bd)\sim(a'c',\ b'd')</span>.</p></div><div class="prose"><p>La idea: se cambia un representante a la vez y se usa <span class="math">ab'=ba'</span> para pasar de uno al otro.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-bien-definidas">Teorema 4.6</a></summary><p>Las hipótesis son <span class="math">ab'=ba'</span> y <span class="math">cd'=dc'</span>. Para el producto: <span class="math">(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')</span>. Para la suma, cambiando solo el primer racional, hay que ver <span class="math">(ad+bc)\,b'd=(a'd+b'c)\,bd</span>. El lado izquierdo es <span class="math">ab'd^2+bb'cd</span> y el derecho es <span class="math">a'bd^2+bb'cd</span>; son iguales porque <span class="math">ab'=a'b</span>. Cambiar el segundo es lo mismo con los papeles cambiados, porque la fórmula de la suma es simétrica, y la transitiva encadena los dos cambios. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c04-ej-suma"><p class="enunciado-t"><b>Ejemplo 4.7</b> <span class="nombre">(sumar con otros representantes)</span></p><p><span class="math">\frac12+\frac13=\frac{1\cdot3+2\cdot1}{2\cdot3}=\frac56</span>. Con los representantes <span class="math">(2,4)</span> y <span class="math">(-3,-9)</span>: <span class="math">\frac{2\cdot(-9)+4\cdot(-3)}{4\cdot(-9)}=\frac{-30}{-36}</span>, y <span class="math">(-30)\cdot6=-180=(-36)\cdot5</span>, así que también es <span class="math">\frac56</span>.</p></div><div class="prose"><p>La regla que muchos estudiantes prueban primero, «numerador con numerador y denominador con denominador», da la <b>mediante</b> (<i>mediant</i>) <span class="math">\frac{a+c}{b+d}</span>, y no está bien definida: <span class="math">\frac12</span> y <span class="math">\frac24</span> son el mismo racional, pero sus mediantes con <span class="math">\frac13</span> son <span class="math">\frac25</span> y <span class="math">\frac37</span>, distintas. El capítulo 6 de Lógica y conjuntos la usa como ejemplo de regla que depende de los representantes. Como operación entre racionales no sirve; como operación entre <b>pares</b> va a ser la herramienta central de la densidad y del árbol de Stern-Brocot, al final del capítulo.</p><p>Las propiedades de la suma y el producto son las del anillo de los enteros, más una que los enteros no tienen. La lista completa tiene nombre.</p></div><div class="enunciado enunciado-definicion" id="c04-def-cuerpo"><p class="enunciado-t"><b>Definición 4.8</b> <span class="nombre">(cuerpo)</span></p><p>Un <b>cuerpo</b> (<i>field</i>) es un anillo conmutativo con unidad, con <span class="math">1\ne0</span>, en el que todo elemento <span class="math">x\ne0</span> tiene un <b>inverso</b> (<i>multiplicative inverse</i>) <span class="math">x^{-1}</span>, es decir, un elemento con <span class="math">x\cdot x^{-1}=1</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">\mathbb{Q}</span>, como se demuestra enseguida. Contraejemplo: <span class="math">\mathbb{Z}</span> es un anillo pero no un cuerpo, porque el 2 no tiene inverso: <span class="math">2y=1</span> no tiene solución entera. Los enteros módulo un primo <span class="math">p</span> sí son un cuerpo, como se ve en el <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">capítulo de congruencias de Matemáticas discretas</a>; los cuerpos en abstracto son del curso de <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra</a>.</p></div><div class="enunciado enunciado-teorema" id="c04-cuerpo"><p class="enunciado-t"><b>Teorema 4.9</b> <span class="nombre">(los racionales forman un cuerpo)</span></p><p><span class="math">\mathbb{Q}</span>, con las operaciones de <a class="ref" href="#eq:c04-operaciones">(4.2)</a>, el cero <span class="math">\frac01</span>, la unidad <span class="math">\frac11</span> y el opuesto <span class="math">-\frac ab=\frac{-a}{b}</span>, es un cuerpo. El inverso de <span class="math">\frac ab\ne0</span> es <span class="math">\frac ba</span>.</p></div><div class="prose"><p>La idea: los axiomas de anillo se reducen, con representantes, a los de <span class="math">\mathbb{Z}</span>; el inverso es dar vuelta la fracción.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-cuerpo">Teorema 4.9</a></summary><p>Por el <a class="ref" href="#c04-bien-definidas">Teorema 4.6</a> se comprueba con representantes. Neutro: <span class="math">\frac ab+\frac01=\frac{a\cdot1+b\cdot0}{b}=\frac ab</span>. Opuesto: <span class="math">\frac ab+\frac{-a}{b}=\frac{ab-ba}{b^2}=\frac0{b^2}=\frac01</span>, porque <span class="math">0\cdot1=b^2\cdot0</span>. Distributiva:</p><div class="math-display">\frac ab\Big(\frac cd+\frac ef\Big)=\frac{a(cf+de)}{bdf}\qquad\text{y}\qquad \frac{ac}{bd}+\frac{ae}{bf}=\frac{acbf+bdae}{b^2df}=\frac{b\,a(cf+de)}{b\cdot bdf},</div><p>que son el mismo racional (se cancela <span class="math">b</span> en el segundo: <span class="math">(bx,\ by)\sim(x,y)</span> siempre). Las asociativas y conmutativas son cuentas parecidas. <span class="math">1\ne0</span> porque <span class="math">1\cdot1\ne1\cdot0</span>. Inverso: <span class="math">\frac ab\ne\frac01</span> quiere decir <span class="math">a\cdot1\ne b\cdot0</span>, es decir, <span class="math">a\ne0</span>; entonces <span class="math">(b,a)</span> es un par permitido y <span class="math">\frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el inverso, la división existe: <span class="math">x\div y=x\cdot y^{-1}</span> para <span class="math">y\ne0</span>. La ecuación del reparto, <span class="math">4x=3</span>, tiene la solución única <span class="math">x=\frac34</span>, y en general <span class="math">ax=b</span> con <span class="math">a\ne0</span> tiene la solución <span class="math">x=a^{-1}b</span>. Cada ampliación del curso resuelve una ecuación que la anterior no podía.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 400" style="min-width:640px" role="img" aria-label="Cinco cajas anidadas, una dentro de otra: N, Z, Q, R y C. En el borde de cada caja, la ecuación que obligó a construirla: x más 5 igual a 3 para Z, 4x igual a 3 para Q, x al cuadrado igual a 2 para R y x al cuadrado igual a menos 1 para C. N, Z y Q, ya construidas, van en color; R y C, en gris, con el capítulo donde se construyen">
+<rect x="10.0" y="14.0" width="740.0" height="372.0" rx="10" class="caja"/>
+<text x="26.0" y="48.0" class="t t-b t-m" style="font-size:26px">ℂ</text>
+<text x="64.0" y="40.0" class="t t-b t-m" style="font-size:15px">girar</text>
+<text x="64.0" y="56.0" class="t t-s t-m">se construye en los cap. 10 y 11</text>
+<text x="734.0" y="44.0" class="t t-mono t-s t-m" text-anchor="end" style="font-size:12px">x² = −1 no tiene solución en ℝ</text>
+<rect x="24.0" y="64.0" width="712.0" height="308.0" rx="10" class="caja"/>
+<text x="40.0" y="98.0" class="t t-b t-m" style="font-size:26px">ℝ</text>
+<text x="78.0" y="90.0" class="t t-b t-m" style="font-size:15px">medir</text>
+<text x="78.0" y="106.0" class="t t-s t-m">se construye en los cap. 5 a 9</text>
+<text x="720.0" y="94.0" class="t t-mono t-s t-m" text-anchor="end" style="font-size:12px">x² = 2 no tiene solución en ℚ</text>
+<rect x="38.0" y="114.0" width="684.0" height="244.0" rx="10" class="c-enl"/>
+<text x="54.0" y="148.0" class="t t-b k-enl" style="font-size:26px">ℚ</text>
+<text x="92.0" y="140.0" class="t t-b" style="font-size:15px">repartir</text>
+<text x="92.0" y="156.0" class="t t-s t-m">cap. 4</text>
+<text x="706.0" y="144.0" class="t t-mono t-s" text-anchor="end" style="font-size:12px">4x = 3 no tiene solución en ℤ</text>
+<rect x="52.0" y="164.0" width="656.0" height="180.0" rx="10" class="c-apl"/>
+<text x="68.0" y="198.0" class="t t-b k-apl" style="font-size:26px">ℤ</text>
+<text x="106.0" y="190.0" class="t t-b" style="font-size:15px">restar</text>
+<text x="106.0" y="206.0" class="t t-s t-m">cap. 3</text>
+<text x="692.0" y="194.0" class="t t-mono t-s" text-anchor="end" style="font-size:12px">x + 5 = 3 no tiene solución en ℕ</text>
+<rect x="66.0" y="214.0" width="628.0" height="116.0" rx="10" class="c-tra"/>
+<text x="82.0" y="248.0" class="t t-b k-tra" style="font-size:26px">ℕ</text>
+<text x="120.0" y="240.0" class="t t-b" style="font-size:15px">contar</text>
+<text x="120.0" y="256.0" class="t t-s t-m">cap. 1 y 2</text>
+<text x="678.0" y="244.0" class="t t-mono t-s" text-anchor="end" style="font-size:12px">el punto de partida: 0, 1, 2, 3, …</text>
+<text x="380.0" y="292.0" class="t t-s t-m" text-anchor="middle">cada caja contiene a la anterior</text>
+<text x="380.0" y="312.0" class="t t-s t-m" text-anchor="middle">en color, lo ya construido; en gris, lo que viene</text>
+</svg></div><figcaption><b>La escalera de los sistemas numéricos.</b> Cinco cajas, una dentro de otra: <span class="math">\mathbb{N}</span>, <span class="math">\mathbb{Z}</span>, <span class="math">\mathbb{Q}</span>, <span class="math">\mathbb{R}</span> y <span class="math">\mathbb{C}</span>. En el borde de cada caja, la ecuación que obligó a construirla: <span class="math">x+5=3</span> para <span class="math">\mathbb{Z}</span>, <span class="math">4x=3</span> para <span class="math">\mathbb{Q}</span>, <span class="math">x^2=2</span> para <span class="math">\mathbb{R}</span> y <span class="math">x^2=-1</span> para <span class="math">\mathbb{C}</span>. Las tres primeras cajas, ya construidas, van en color; <span class="math">\mathbb{R}</span> y <span class="math">\mathbb{C}</span>, en gris, con el capítulo donde se construyen.</figcaption></figure></section>
+<section><h2>El orden y la densidad: entre dos fracciones siempre hay otra</h2><div class="prose"><p>Para comparar <span class="math">\frac34</span> con <span class="math">\frac57</span>, la escuela cruza: <span class="math">3\cdot7=21</span> y <span class="math">4\cdot5=20</span>, y como <span class="math">21&gt;20</span>, <span class="math">\frac34&gt;\frac57</span>. Cruzar funciona si los denominadores son positivos, y todo racional tiene un representante así.</p></div><div class="enunciado enunciado-definicion" id="c04-def-orden"><p class="enunciado-t"><b>Definición 4.10</b> <span class="nombre">(orden de los racionales)</span></p><p>Un racional es <b>positivo</b> si tiene un representante <span class="math">(a,b)</span> con <span class="math">a&gt;0</span> y <span class="math">b&gt;0</span>. Para <span class="math">x,y\in\mathbb{Q}</span>, <span class="math">x&lt;y</span> si <span class="math">y-x</span> es positivo. Con representantes de denominador positivo, <span class="math">\frac ab&lt;\frac cd</span> si y solo si <span class="math">ad&lt;bc</span>.</p></div><div class="prose"><p>La última frase es una cuenta: con <span class="math">b,d&gt;0</span>, <span class="math">\frac cd-\frac ab=\frac{bc-ad}{bd}</span>, y como <span class="math">bd&gt;0</span>, ese racional es positivo exactamente cuando <span class="math">bc-ad&gt;0</span>. Que la definición no depende del representante elegido es el ejercicio 5.</p></div><div class="enunciado enunciado-teorema" id="c04-orden"><p class="enunciado-t"><b>Teorema 4.11</b> <span class="nombre">(cuerpo ordenado)</span></p><p>Los racionales positivos cumplen la tricotomía (cada racional es positivo, cero o su opuesto es positivo, y solo una de las tres) y son cerrados bajo la suma y el producto. Por eso <span class="math">\mathbb{Q}</span> es un <b>cuerpo ordenado</b> (<i>ordered field</i>), y su orden extiende al de <span class="math">\mathbb{Z}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-orden">Teorema 4.11</a></summary><p>Tomemos el representante con denominador positivo, <span class="math">\frac ab</span> con <span class="math">b\ge1</span>. Por la tricotomía de <span class="math">\mathbb{Z}</span>, <span class="math">a&gt;0</span>, <span class="math">a=0</span> o <span class="math">a&lt;0</span>, y entonces el racional es positivo, cero o tiene opuesto <span class="math">\frac{-a}{b}</span> positivo; esto no depende del representante elegido con <span class="math">b\ge1</span>, porque dos de ellos, <span class="math">(a,b)</span> y <span class="math">(a',b')</span>, cumplen <span class="math">ab'=ba'</span> con <span class="math">b,b'&gt;0</span>, y así <span class="math">a</span> y <span class="math">a'</span> tienen el mismo signo. Si <span class="math">\frac ab</span> y <span class="math">\frac cd</span> son positivos con <span class="math">a,b,c,d&gt;0</span>, la suma <span class="math">\frac{ad+bc}{bd}</span> y el producto <span class="math">\frac{ac}{bd}</span> tienen numerador y denominador positivos. Para enteros, <span class="math">\frac m1&lt;\frac n1</span> si y solo si <span class="math">m\cdot1&lt;1\cdot n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Todas las reglas de las desigualdades del capítulo 3 (sumar a los dos lados, multiplicar por un positivo, invertir al multiplicar por un negativo) valen igual en <span class="math">\mathbb{Q}</span>, con las mismas demostraciones, porque solo usaban los axiomas de anillo y las propiedades de los positivos. Y hay una más: si <span class="math">0&lt;x&lt;y</span>, entonces <span class="math">0&lt;y^{-1}&lt;x^{-1}</span>.</p><p>Ahora la diferencia grande con los enteros. En <span class="math">\mathbb{Z}</span>, después del 3 viene el 4 y no hay nada en medio: cada entero tiene un <b>siguiente</b>. En <span class="math">\mathbb{Q}</span> no hay siguiente para nadie: se dice que los racionales son <b>densos</b> (<i>dense</i>).</p></div><div class="enunciado enunciado-teorema" id="c04-densidad"><p class="enunciado-t"><b>Teorema 4.12</b> <span class="nombre">(densidad de los racionales)</span></p><p>Si <span class="math">x,y\in\mathbb{Q}</span> y <span class="math">x&lt;y</span>, entonces <span class="math">x&lt;\frac{x+y}2&lt;y</span>. Además, si <span class="math">x=\frac ab</span> e <span class="math">y=\frac cd</span> con <span class="math">b,d&gt;0</span>, la mediante cumple <span class="math">\frac ab&lt;\frac{a+c}{b+d}&lt;\frac cd</span>.</p></div><div class="prose"><p>La idea: el promedio está a mitad de camino; la mediante es la proporción de juntar las dos recetas, y queda entre las dos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-densidad">Teorema 4.12</a></summary><p>Como <span class="math">x&lt;y</span>, sumando <span class="math">x</span> a los dos lados, <span class="math">2x&lt;x+y</span>; sumando <span class="math">y</span>, <span class="math">x+y&lt;2y</span>. Multiplicando por <span class="math">\frac12&gt;0</span> queda <span class="math">x&lt;\frac{x+y}2&lt;y</span>. Para la mediante, la hipótesis es <span class="math">ad&lt;bc</span>. Entonces</p><div class="math-display">\frac{a+c}{b+d}-\frac ab=\frac{b(a+c)-a(b+d)}{b(b+d)}=\frac{bc-ad}{b(b+d)}&gt;0,</div><p>y del mismo modo <span class="math">\frac cd-\frac{a+c}{b+d}=\frac{bc-ad}{d(b+d)}&gt;0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c04-infinitos"><p class="enunciado-t"><b>Corolario 4.13</b> <span class="nombre">(infinitos entre dos)</span></p><p>Entre dos racionales distintos hay infinitos racionales. En particular, ningún racional tiene un siguiente.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-infinitos">Corolario 4.13</a></summary><p>Si entre <span class="math">x&lt;y</span> hubiera solo una cantidad finita, sea <span class="math">z</span> el menor de ellos, o <span class="math">z=y</span> si no hay ninguno: el promedio de <span class="math">x</span> y <span class="math">z</span> estaría entre <span class="math">x</span> y <span class="math">y</span> y sería menor que <span class="math">z</span>, una contradicción. Si <span class="math">y</span> fuera el siguiente de <span class="math">x</span>, el promedio estaría en medio. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una propiedad más, que en los racionales es fácil y en los reales será un teorema importante: para todo racional <span class="math">x</span> hay un natural <span class="math">n</span> con <span class="math">n&gt;x</span>. Si <span class="math">x=\frac ab</span> con <span class="math">b\ge1</span>, basta <span class="math">n=|a|+1</span>, porque <span class="math">\frac ab\le|a|&lt;|a|+1</span>. Es la <b>propiedad arquimediana</b> (<i>Archimedean property</i>), y su versión para los reales, que necesita el axioma del supremo, está en el <a href="07-supremo.html">capítulo 7</a>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 516" style="min-width:640px" role="img" aria-label="Arriba, la recta de los enteros de menos 2 a 2: cinco puntos con huecos de una unidad, y entre el 0 y el 1 no hay nada. Abajo, tres acercamientos sucesivos a los racionales. Primero el tramo de 0 a 1 con las fracciones de denominador hasta 4: 0, un cuarto, un tercio, un medio, dos tercios, tres cuartos y 1. Después el tramo entre un tercio y un medio ampliado, donde aparecen dos quintos, tres séptimos y tres octavos. Por último, el tramo entre dos quintos y un medio, con tres séptimos, cuatro novenos y cinco doceavos. Unas líneas unen cada tramo con su ampliación: en cada acercamiento aparecen fracciones nuevas.">
+<text x="14.0" y="72.0" class="t t-b">Enteros</text>
+<text x="14.0" y="88.0" class="t t-s t-m">discretos</text>
+<path d="M160.0 78.0 L750.0 78.0" class="ln"/>
+<circle cx="200.0" cy="78.0" r="7" class="c-tra"/>
+<text x="200.0" y="104.0" class="t t-s t-mono" text-anchor="middle">−2</text>
+<circle cx="335.0" cy="78.0" r="7" class="c-tra"/>
+<text x="335.0" y="104.0" class="t t-s t-mono" text-anchor="middle">−1</text>
+<circle cx="470.0" cy="78.0" r="7" class="c-tra"/>
+<text x="470.0" y="104.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<circle cx="605.0" cy="78.0" r="7" class="c-tra"/>
+<text x="605.0" y="104.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="740.0" cy="78.0" r="7" class="c-tra"/>
+<text x="740.0" y="104.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="537.5" y="60.0" class="t t-s t-b k-warm" text-anchor="middle">entre 0 y 1 no hay nada</text>
+<path d="M480.0 66.0 L595.0 66.0" class="ln s-warm" style="stroke-width:2"/>
+<text x="14.0" y="186.0" class="t t-s t-b">Racionales de 0 a 1</text>
+<text x="14.0" y="200.0" class="t t-s t-m">con denominador hasta 4</text>
+<path d="M160.0 190.0 L750.0 190.0" class="ln"/>
+<circle cx="180.0" cy="190.0" r="5" class="c-tra"/>
+<text x="180.0" y="215.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M173.7 218.0 L186.3 218.0" class="ln " style="stroke-width:1.2"/>
+<text x="180.0" y="229.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="317.5" cy="190.0" r="5" class="c-tra"/>
+<text x="317.5" y="215.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M311.2 218.0 L323.8 218.0" class="ln " style="stroke-width:1.2"/>
+<text x="317.5" y="229.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="363.3" cy="190.0" r="5" class="c-tra"/>
+<text x="363.3" y="215.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M357.0 218.0 L369.6 218.0" class="ln " style="stroke-width:1.2"/>
+<text x="363.3" y="229.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="455.0" cy="190.0" r="5" class="c-tra"/>
+<text x="455.0" y="215.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M448.7 218.0 L461.3 218.0" class="ln " style="stroke-width:1.2"/>
+<text x="455.0" y="229.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="546.7" cy="190.0" r="5" class="c-tra"/>
+<text x="546.7" y="215.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M540.4 218.0 L553.0 218.0" class="ln " style="stroke-width:1.2"/>
+<text x="546.7" y="229.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="592.5" cy="190.0" r="5" class="c-tra"/>
+<text x="592.5" y="215.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<path d="M586.2 218.0 L598.8 218.0" class="ln " style="stroke-width:1.2"/>
+<text x="592.5" y="229.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="730.0" cy="190.0" r="5" class="c-tra"/>
+<text x="730.0" y="215.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M723.7 218.0 L736.3 218.0" class="ln " style="stroke-width:1.2"/>
+<text x="730.0" y="229.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="14.0" y="306.0" class="t t-s t-b">Ampliación del tramo</text>
+<text x="14.0" y="320.0" class="t t-s t-m">de 1/3 a 1/2</text>
+<path d="M160.0 310.0 L750.0 310.0" class="ln"/>
+<circle cx="180.0" cy="310.0" r="5" class="c-tra"/>
+<text x="180.0" y="335.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M173.7 338.0 L186.3 338.0" class="ln " style="stroke-width:1.2"/>
+<text x="180.0" y="349.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="317.5" cy="310.0" r="6" class="c-apl"/>
+<text x="317.5" y="335.0" class="t t-s t-mono k-apl" text-anchor="middle">3</text>
+<path d="M311.2 338.0 L323.8 338.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="317.5" y="349.0" class="t t-s t-mono k-apl" text-anchor="middle">8</text>
+<circle cx="400.0" cy="310.0" r="6" class="c-apl"/>
+<text x="400.0" y="335.0" class="t t-s t-mono k-apl" text-anchor="middle">2</text>
+<path d="M393.7 338.0 L406.3 338.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="400.0" y="349.0" class="t t-s t-mono k-apl" text-anchor="middle">5</text>
+<circle cx="494.3" cy="310.0" r="6" class="c-apl"/>
+<text x="494.3" y="335.0" class="t t-s t-mono k-apl" text-anchor="middle">3</text>
+<path d="M488.0 338.0 L500.6 338.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="494.3" y="349.0" class="t t-s t-mono k-apl" text-anchor="middle">7</text>
+<circle cx="730.0" cy="310.0" r="5" class="c-tra"/>
+<text x="730.0" y="335.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M723.7 338.0 L736.3 338.0" class="ln " style="stroke-width:1.2"/>
+<text x="730.0" y="349.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="357.3" y="178.0" width="103.7" height="24.0" rx="6" class="c-tra" style="opacity:.35"/>
+<path d="M363.3 204.0 L180.0 296.0" class="ln ln-d s-tra"/>
+<path d="M455.0 204.0 L730.0 296.0" class="ln ln-d s-tra"/>
+<text x="14.0" y="426.0" class="t t-s t-b">Ampliación del tramo</text>
+<text x="14.0" y="440.0" class="t t-s t-m">de 2/5 a 1/2</text>
+<path d="M160.0 430.0 L750.0 430.0" class="ln"/>
+<circle cx="180.0" cy="430.0" r="5" class="c-tra"/>
+<text x="180.0" y="455.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M173.7 458.0 L186.3 458.0" class="ln " style="stroke-width:1.2"/>
+<text x="180.0" y="469.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<circle cx="271.7" cy="430.0" r="6" class="c-apl"/>
+<text x="271.7" y="455.0" class="t t-s t-mono k-apl" text-anchor="middle">5</text>
+<path d="M262.1 458.0 L281.3 458.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="271.7" y="469.0" class="t t-s t-mono k-apl" text-anchor="middle">12</text>
+<circle cx="337.1" cy="430.0" r="6" class="c-apl"/>
+<text x="337.1" y="455.0" class="t t-s t-mono k-apl" text-anchor="middle">3</text>
+<path d="M330.8 458.0 L343.4 458.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="337.1" y="469.0" class="t t-s t-mono k-apl" text-anchor="middle">7</text>
+<circle cx="424.4" cy="430.0" r="6" class="c-apl"/>
+<text x="424.4" y="455.0" class="t t-s t-mono k-apl" text-anchor="middle">4</text>
+<path d="M418.1 458.0 L430.7 458.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="424.4" y="469.0" class="t t-s t-mono k-apl" text-anchor="middle">9</text>
+<circle cx="730.0" cy="430.0" r="5" class="c-tra"/>
+<text x="730.0" y="455.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M723.7 458.0 L736.3 458.0" class="ln " style="stroke-width:1.2"/>
+<text x="730.0" y="469.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="394.0" y="298.0" width="342.0" height="24.0" rx="6" class="c-tra" style="opacity:.35"/>
+<path d="M400.0 324.0 L180.0 416.0" class="ln ln-d s-tra"/>
+<path d="M730.0 324.0 L730.0 416.0" class="ln ln-d s-tra"/>
+<text x="730.0" y="504.0" class="t t-s t-m" text-anchor="end">en cada acercamiento aparecen fracciones nuevas (en rosa)</text>
+</svg></div><figcaption><b>Discreto contra denso.</b> Arriba, la recta de los enteros de <span class="math">-2</span> a <span class="math">2</span>: cinco puntos con huecos de una unidad, y entre el 0 y el 1 no hay nada. Abajo, tres acercamientos sucesivos a los racionales. Primero el tramo de 0 a 1 con las fracciones de denominador hasta 4: <span class="math">0</span>, <span class="math">\frac14</span>, <span class="math">\frac13</span>, <span class="math">\frac12</span>, <span class="math">\frac23</span>, <span class="math">\frac34</span>, <span class="math">1</span>. Después, el tramo entre <span class="math">\frac13</span> y <span class="math">\frac12</span> ampliado, donde aparecen <span class="math">\frac25</span>, <span class="math">\frac37</span> y <span class="math">\frac38</span>. Por último, el tramo entre <span class="math">\frac25</span> y <span class="math">\frac12</span>, con <span class="math">\frac37</span>, <span class="math">\frac49</span> y <span class="math">\frac5{12}</span>. Unas líneas unen cada tramo con su ampliación: a cada acercamiento aparecen fracciones nuevas.</figcaption></figure><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Acércate a la recta: siempre aparecen más fracciones</h3></div><p class="hint">La recta muestra un tramo entre dos fracciones, con todas las fracciones de denominador hasta <span class="math">N</span> que caen dentro; las de denominador pequeño tienen marcas más altas. Sube <span class="math">N</span> y mira aparecer fracciones nuevas. Elige un hueco entre dos marcas vecinas con el deslizador «hueco» (o tocándolo) y pulsa «Acercar»: el tramo se amplía y, al subir <span class="math">N</span>, vuelve a llenarse. La lectura dice cuántas fracciones hay a la vista, cuál es la más simple del tramo y la mediante de los dos extremos, que siempre está entre ellos.</p><style>
+[id="04-lab-1"] .c4a-mono{font-family:var(--f-mono)}
+</style>
+<div class="ctls">
+  <label class="ctl">Denominadores hasta N <output id="c4a-n-o"></output><input id="c4a-n" type="range" min="1" max="60" step="1" value="4"></label>
+  <label class="ctl">Hueco <output id="c4a-g-o"></output><input id="c4a-g" type="range" min="1" max="6" step="1" value="1"></label>
+</div>
+<div class="btns"><button type="button" id="c4a-ac" class="primary">Acercar</button><button type="button" id="c4a-vol">Volver al tramo de 0 a 1</button></div>
+<canvas id="c4a-cv" role="img" aria-label="Un tramo de la recta con las fracciones de denominador hasta N; las de denominador pequeño tienen marcas más altas; el hueco elegido está sombreado y su mediante marcada"></canvas>
+<p class="hint">Toca un hueco entre dos marcas para elegirlo, o usa el deslizador «hueco». Sube N para llenar el tramo y pulsa «Acercar» para ampliar el hueco elegido.</p>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>fracciones de denominador hasta N (marca alta = denominador chico)</span><span><i style="background:var(--c-apl)"></i>el hueco elegido</span><span><i style="background:var(--warm)"></i>la mediante de sus dos extremos</span></div>
+<div class="readout texto" id="c4a-out" aria-live="polite"></div></div><div class="prose"><p>Densos, sin embargo, no quiere decir sin huecos. Entre las fracciones hay puntos de la recta que no son fracciones, como la diagonal de un cuadrado de lado 1, y el <a href="05-irracionales.html">capítulo 5</a> lo demuestra. La recta racional está en todas partes y, aun así, está llena de agujeros.</p></div></section>
+<section><h2>Decimales finitos y periódicos son exactamente los racionales</h2><div class="prose"><p>Divide 1 entre 7 a mano. El primer paso: 10 entre 7 da 1 y sobran 3. Luego 30 entre 7 da 4 y sobran 2; 20 entre 7 da 2 y sobran 6; luego 60 da 8 y sobran 4; 40 da 5 y sobran 5; 50 da 7 y sobra 1. Y con resto 1 estamos de nuevo al principio: las cifras <span class="math">142857</span> se van a repetir para siempre. ¿Pasa siempre? Sí, y la razón es el <b>principio del palomar</b> (<i>pigeonhole principle</i>).</p><p>Primero, qué hace exactamente la división larga. Para <span class="math">0\le p&lt;q</span>, sea <span class="math">r_0=p</span>; en cada paso se divide <span class="math">10\,r_n</span> entre <span class="math">q</span> con resto (la división con resto del <a href="03-enteros.html">capítulo 3</a>):</p><div class="math-display" id="eq:c04-paso">10\,r_n=q\,d_{n+1}+r_{n+1},\qquad 0\le r_{n+1}&lt;q.\tag{4.3}</div><p>La cifra <span class="math">d_{n+1}</span> está entre 0 y 9, porque <span class="math">10\,r_n&lt;10\,q</span>.</p></div><div class="enunciado enunciado-lema" id="c04-division-larga"><p class="enunciado-t"><b>Lema 4.14</b> <span class="nombre">(lo que dice la división larga)</span></p><p>Para todo <span class="math">n\in\mathbb{N}</span>,</p><div class="math-display">\frac pq=\frac{d_1}{10}+\frac{d_2}{10^2}+\dots+\frac{d_n}{10^n}+\frac{r_n}{q\cdot10^n}.</div><p>En particular, el decimal <span class="math">0{,}d_1d_2\dots d_n</span> aproxima a <span class="math">\frac pq</span> por defecto con un error menor que <span class="math">\frac1{10^n}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-division-larga">Lema 4.14</a></summary><p>Por inducción en <span class="math">n</span>. Con <span class="math">n=0</span> dice <span class="math">\frac pq=\frac{r_0}{q}</span>, cierto. Si vale para <span class="math">n</span>, por <a class="ref" href="#eq:c04-paso">(4.3)</a>, <span class="math">\frac{r_n}{q\,10^n}=\frac{q\,d_{n+1}+r_{n+1}}{q\,10^{n+1}}=\frac{d_{n+1}}{10^{n+1}}+\frac{r_{n+1}}{q\,10^{n+1}}</span>, que da la igualdad para <span class="math">n+1</span>. El error es <span class="math">\frac{r_n}{q\,10^n}</span>, que está entre 0 y <span class="math">\frac1{10^n}</span> porque <span class="math">0\le r_n&lt;q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Este lema no habla de sumas infinitas: es una igualdad exacta entre racionales para cada <span class="math">n</span>. Qué significa una expresión decimal <b>infinita</b> como número real, y por qué <span class="math">0{,}999\ldots=1</span>, es del <a href="09-decimales-y-aproximacion.html">capítulo 9</a>. Aquí la pregunta es sobre la sucesión de cifras que fabrica el algoritmo.</p></div><div class="enunciado enunciado-teorema" id="c04-periodico"><p class="enunciado-t"><b>Teorema 4.15</b> <span class="nombre">(los decimales de una fracción)</span></p><p>Sea <span class="math">\frac pq</span> con <span class="math">0\le p&lt;q</span> y <span class="math">\gcd(p,q)=1</span>. La sucesión de cifras <span class="math">d_1,d_2,\dots</span> de la división larga es <b>periódica a partir de algún lugar</b>: existen <span class="math">i\ge0</span> y <span class="math">k\ge1</span> con <span class="math">d_{n+k}=d_n</span> para todo <span class="math">n&gt;i</span>, y se puede tomar <span class="math">i+k\le q</span>. Además, el decimal es <b>finito</b> (todas las cifras son 0 a partir de algún lugar) si y solo si <span class="math">q</span> no tiene más factores primos que 2 y 5.</p></div><div class="prose"><p>La idea: los restos solo pueden tomar <span class="math">q</span> valores, así que alguno se repite, y desde ahí la cuenta se repite igual porque cada paso depende solo del resto anterior.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-periodico">Teorema 4.15</a></summary><p>Los restos <span class="math">r_0,r_1,\dots,r_q</span> son <span class="math">q+1</span> números en <span class="math">\{0,1,\dots,q-1\}</span>, así que, por el principio del palomar, hay dos iguales: <span class="math">r_i=r_{i+k}</span> con <span class="math">k\ge1</span> e <span class="math">i+k\le q</span>. Por <a class="ref" href="#eq:c04-paso">(4.3)</a>, el resto <span class="math">r_n</span> determina <span class="math">d_{n+1}</span> y <span class="math">r_{n+1}</span>; por inducción, <span class="math">r_{n+k}=r_n</span> y <span class="math">d_{n+1+k}=d_{n+1}</span> para todo <span class="math">n\ge i</span>.</p><p>Si algún resto es 0, todos los siguientes son 0 y el decimal es finito. Supón que <span class="math">r_n=0</span>; por el <a class="ref" href="#c04-division-larga">Lema 4.14</a>, <span class="math">\frac pq=\frac D{10^n}</span> con <span class="math">D</span> entero, es decir, <span class="math">p\cdot10^n=qD</span>. Entonces <span class="math">q</span> divide a <span class="math">p\cdot10^n</span> y, como <span class="math">\gcd(q,p)=1</span>, divide a <span class="math">10^n=2^n5^n</span>: por el teorema fundamental de la aritmética, <span class="math">q=2^\alpha5^\beta</span>. Recíprocamente, si <span class="math">q=2^\alpha5^\beta</span> y <span class="math">n=\max(\alpha,\beta)</span>, entonces <span class="math">q</span> divide a <span class="math">10^n</span> y <span class="math">\frac pq=\frac N{10^n}</span> con <span class="math">N</span> entero. El lema da <span class="math">\frac{r_n}{q\,10^n}=\frac{N-D}{10^n}</span>, con <span class="math">D=d_1d_2\dots d_n</span> leído como entero; así <span class="math">\frac{r_n}q=N-D</span> es un entero entre 0 y 1, sin llegar a 1: es 0, y <span class="math">r_n=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El bloque que se repite es el <b>periodo</b> (<i>repetend</i>) y las cifras anteriores, el <b>anteperiodo</b>. Se escribe el periodo entre paréntesis o con una barra: <span class="math">\frac17=0{,}(142857)</span>, <span class="math">\frac16=0{,}1(6)</span>, <span class="math">\frac38=0{,}375</span>. Para una fracción mayor que 1 o negativa, se separa la parte entera y el signo: <span class="math">\frac{-7}{3}=-2{,}(3)</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 492" style="min-width:520px" role="img" aria-label="Seis círculos en un anillo con los restos posibles distintos de 0 de la división de 1 entre 7, en el orden en que aparecen: 1, 3, 2, 6, 4, 5. Cada flecha va de un resto al siguiente y lleva la cifra que produce ese paso: de 1 a 3 sale el 1, de 3 a 2 el 4, de 2 a 6 el 2, de 6 a 4 el 8, de 4 a 5 el 5 y de 5 vuelve a 1 con el 7. Recorrer el anillo una vez escribe el periodo 142857. En el centro, la regla de cada paso: 10 r igual a 7 d más r prima.">
+<defs><marker id="m04-d4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m04-d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M345.1 86.5 L430.9 136.0" class="ln s-tra" style="stroke-width:2" marker-end="url(#m04-d4-tra)"/>
+<circle cx="399.3" cy="94.7" r="12" class="c-apl"/>
+<text x="399.3" y="99.7" class="t t-b t-mono k-apl" text-anchor="middle">1</text>
+<path d="M458.6 181.0 L458.6 280.0" class="ln s-tra" style="stroke-width:2" marker-end="url(#m04-d4-tra)"/>
+<circle cx="478.6" cy="232.0" r="12" class="c-apl"/>
+<text x="478.6" y="237.0" class="t t-b t-mono k-apl" text-anchor="middle">4</text>
+<path d="M433.4 326.5 L347.7 376.0" class="ln s-tra" style="stroke-width:2" marker-end="url(#m04-d4-tra)"/>
+<circle cx="399.3" cy="369.3" r="12" class="c-apl"/>
+<text x="399.3" y="374.3" class="t t-b t-mono k-apl" text-anchor="middle">2</text>
+<path d="M294.9 377.5 L209.1 328.0" class="ln s-tra" style="stroke-width:2" marker-end="url(#m04-d4-tra)"/>
+<circle cx="240.7" cy="369.3" r="12" class="c-apl"/>
+<text x="240.7" y="374.3" class="t t-b t-mono k-apl" text-anchor="middle">8</text>
+<path d="M181.4 283.0 L181.4 184.0" class="ln s-tra" style="stroke-width:2" marker-end="url(#m04-d4-tra)"/>
+<circle cx="161.4" cy="232.0" r="12" class="c-apl"/>
+<text x="161.4" y="237.0" class="t t-b t-mono k-apl" text-anchor="middle">5</text>
+<path d="M206.6 137.5 L292.3 88.0" class="ln s-warm" style="stroke-width:2" marker-end="url(#m04-d4-warm)"/>
+<circle cx="240.7" cy="94.7" r="12" class="ln s-warm" style="fill:var(--card)"/>
+<text x="240.7" y="99.7" class="t t-b t-mono k-warm" text-anchor="middle">7</text>
+<circle cx="320.0" cy="72.0" r="26" class="c-tra"/>
+<text x="320.0" y="78.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:17px">1</text>
+<circle cx="458.6" cy="152.0" r="26" class="c-tra"/>
+<text x="458.6" y="158.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:17px">3</text>
+<circle cx="458.6" cy="312.0" r="26" class="c-tra"/>
+<text x="458.6" y="318.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:17px">2</text>
+<circle cx="320.0" cy="392.0" r="26" class="c-tra"/>
+<text x="320.0" y="398.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:17px">6</text>
+<circle cx="181.4" cy="312.0" r="26" class="c-tra"/>
+<text x="181.4" y="318.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:17px">4</text>
+<circle cx="181.4" cy="152.0" r="26" class="c-tra"/>
+<text x="181.4" y="158.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:17px">5</text>
+<text x="320.0" y="210.0" class="t t-b t-mono" text-anchor="middle" style="font-size:15px">10 r = 7 d + r′</text>
+<text x="320.0" y="234.0" class="t t-s t-m" text-anchor="middle">r: resto actual</text>
+<text x="320.0" y="250.0" class="t t-s t-m" text-anchor="middle">d: cifra que sale</text>
+<text x="320.0" y="266.0" class="t t-s t-m" text-anchor="middle">r′: resto siguiente</text>
+<text x="320.0" y="26.0" class="t t-s t-m" text-anchor="middle">empieza con el resto 1 (1 = 10⁰)</text>
+<text x="320.0" y="462.0" class="t t-b k-tra" text-anchor="middle">recorrer el anillo una vez escribe el periodo 142857</text>
+<text x="320.0" y="482.0" class="t t-s t-m" text-anchor="middle">la cifra que sale va en rosa, sobre cada flecha; la flecha de 5 a 1 cierra el ciclo</text>
+</svg></div><figcaption><b>El ciclo de restos de 1/7.</b> Seis círculos dispuestos en un anillo, con los restos posibles distintos de 0 en el orden en que aparecen: 1, 3, 2, 6, 4, 5. Cada flecha va de un resto al siguiente y lleva la cifra que produce ese paso: de 1 a 3 sale el 1, de 3 a 2 el 4, de 2 a 6 el 2, de 6 a 4 el 8, de 4 a 5 el 5 y de 5 vuelve a 1 con el 7. Recorrer el anillo una vez escribe el periodo 142857. En el centro, la regla de cada paso: <span class="math">10\,r=7\,d+r'</span>.</figcaption></figure><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Periodo de un decimal: mira la división larga repetir el ciclo de restos</h3></div><p class="hint">Elige el numerador <span class="math">p</span> y el denominador <span class="math">q</span>. El laboratorio hace la división larga paso a paso («Siguiente paso» o «Hasta el ciclo»): cada resto se marca sobre un reloj de <span class="math">q</span> posiciones y una línea une cada resto con el siguiente. Cuando un resto se repite, el ciclo se pinta de otro color y la lectura escribe el decimal con su anteperiodo y su periodo, y en qué paso se repitió el resto. Prueba <span class="math">q=7</span>, <span class="math">q=13</span>, <span class="math">q=12</span> y <span class="math">q=40</span>, y compara los largos de los periodos.</p><style>
+[id="04-lab-2"] .c4b-traza{font-family:var(--f-mono);font-size:.84rem;background:var(--paper);border-radius:8px;padding:8px 10px;max-height:230px;overflow:auto;display:grid;gap:2px}
+[id="04-lab-2"] .c4b-traza div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:6px}
+[id="04-lab-2"] .c4b-traza .c4b-n{color:var(--muted);text-align:right}
+[id="04-lab-2"] .c4b-traza .c4b-ult{color:var(--accent);font-weight:600}
+[id="04-lab-2"] .c4b-traza .c4b-ci{color:var(--warm);font-weight:600}
+[id="04-lab-2"] .c4b-dec{font-family:var(--f-mono);font-size:1.05rem;word-break:break-all}
+</style>
+<div class="ctls">
+  <label class="ctl">Numerador p <output id="c4b-p-o"></output><input id="c4b-p" type="range" min="0" max="99" step="1" value="1"></label>
+  <label class="ctl">Denominador q <output id="c4b-q-o"></output><input id="c4b-q" type="range" min="2" max="99" step="1" value="7"></label>
+</div>
+<div class="btns"><button type="button" id="c4b-paso" class="primary">Siguiente paso</button><button type="button" id="c4b-todo">Hasta el ciclo</button><button type="button" id="c4b-reset">Empezar de nuevo</button></div>
+<canvas id="c4b-cv" role="img" aria-label="Reloj de q posiciones con los restos de la división larga; una flecha une cada resto con el siguiente y, cuando un resto se repite, el ciclo se pinta de otro color"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>restos antes del ciclo (anteperiodo)</span><span><i style="background:var(--warm)"></i>restos del ciclo (periodo)</span><span><i style="background:var(--good)"></i>resto 0: el decimal termina</span></div>
+<div class="c4b-traza" id="c4b-traza" aria-live="polite"></div>
+<div class="readout texto" id="c4b-out" aria-live="polite"></div></div><div class="prose"><p>Falta el camino de vuelta: dado un decimal periódico, encontrar la fracción. El truco escolar es multiplicar por potencias de 10 para alinear los periodos y restar. Con <span class="math">x=0{,}1272727\ldots</span>:</p><div class="math-display">\begin{aligned}
+1000\,x&amp;=127{,}272727\ldots\\
+10\,x&amp;=1{,}272727\ldots\\
+990\,x&amp;=126,
+\end{aligned}</div><p>así que <span class="math">x=\frac{126}{990}=\frac7{55}</span>. Pero la resta de dos expresiones infinitas es justo lo que todavía no está justificado. La versión rigurosa da la fracción directamente y comprueba que la división larga la devuelve.</p></div><div class="enunciado enunciado-proposicion" id="c04-reciproco"><p class="enunciado-t"><b>Proposición 4.16</b> <span class="nombre">(de periódico a fracción)</span></p><p>Sean <span class="math">a_1\dots a_m</span> (el anteperiodo, <span class="math">m\ge0</span> cifras) y <span class="math">b_1\dots b_k</span> (el periodo, <span class="math">k\ge1</span> cifras, no todas 9), y sean <span class="math">A</span> y <span class="math">B</span> los enteros que forman. La división larga del racional</p><div class="math-display" id="eq:c04-reciproco">x=\frac{A\,(10^k-1)+B}{10^m\,(10^k-1)}\tag{4.4}</div><p>produce exactamente las cifras <span class="math">0{,}a_1\dots a_m\,b_1\dots b_k\,b_1\dots b_k\dots</span></p></div><div class="prose"><p>La idea: el racional <span class="math">y=\frac B{10^k-1}</span> cumple <span class="math">10^k\,y=B+y</span>; correr la coma <span class="math">k</span> lugares devuelve las mismas cifras <span class="math">B</span> y otra vez <span class="math">y</span>, y eso es un periodo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-reciproco">Proposición 4.16</a></summary><p>Por el <a class="ref" href="#c04-division-larga">Lema 4.14</a>, <span class="math">10^n\,x=D_n+\frac{r_n}{q}</span> con <span class="math">D_n</span> el entero <span class="math">d_1\dots d_n</span> y <span class="math">0\le\frac{r_n}q&lt;1</span>; así <span class="math">D_n</span> es la parte entera de <span class="math">10^nx</span>, y las cifras de cualquier racional entre 0 y 1 quedan determinadas por las partes enteras de <span class="math">10^nx</span>. Sea <span class="math">y=\frac B{10^k-1}</span>. Como <span class="math">B&lt;10^k-1</span>, es <span class="math">0\le y&lt;1</span>, y <span class="math">10^k\,y=B+y</span>. Entonces la parte entera de <span class="math">10^k y</span> es <span class="math">B</span>: las primeras <span class="math">k</span> cifras de <span class="math">y</span> son las de <span class="math">B</span>, completadas con ceros a la izquierda; y como después de esas <span class="math">k</span> cifras lo que queda es otra vez <span class="math">y</span>, por inducción las cifras de <span class="math">y</span> son <span class="math">B</span> repetido. Por último, <a class="ref" href="#eq:c04-reciproco">(4.4)</a> es <span class="math">x=\frac{A+y}{10^m}</span>: las primeras <span class="math">m</span> cifras de <span class="math">x</span> son las de <span class="math">A</span> y las siguientes son las de <span class="math">y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">x=0{,}1(27)</span>: <span class="math">A=1</span>, <span class="math">m=1</span>, <span class="math">B=27</span>, <span class="math">k=2</span>, y <span class="math">x=\frac{1\cdot99+27}{10\cdot99}=\frac{126}{990}=\frac7{55}</span>, lo mismo que con el truco. El caso excluido, el periodo formado solo por nueves, es el de <span class="math">0{,}999\ldots</span>: la fórmula daría <span class="math">y=1</span>, y ninguna división larga produce infinitos nueves, porque el resto tendría que valer <span class="math">q</span>. Ese caso es del capítulo 9.</p></div><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 310" style="min-width:660px" role="img" aria-label="Dos filas de casillas, una cifra por casilla, alineadas por la coma. Arriba, 1000 x igual a 127,272727 y puntos suspensivos; abajo, 10 x igual a 1,272727 y puntos suspensivos. Las colas periódicas 272727 de las dos filas van en el mismo color y quedan una debajo de la otra, cifra con cifra. Una línea de resta debajo da 990 x igual a 126, sin cola. A la derecha, la regla general: multiplicar por 10 elevado a m más k y por 10 elevado a m, con m cifras de anteperiodo y k de periodo, y restar.">
+<text x="20.0" y="30.0" class="t t-b">x = 0,1272727…   (anteperiodo 1: m = 1; periodo 27: k = 2)</text>
+<rect x="276.0" y="54.0" width="212.0" height="104.0" rx="8" class="c-tra" style="opacity:.45"/>
+<text x="150.0" y="86.0" class="t t-b t-mono" text-anchor="end" style="font-size:14px">1000 x =</text>
+<rect x="160.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="175.0" y="87.0" class="t t-b t-mono" text-anchor="middle" style="font-size:18px">1</text>
+<rect x="194.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="209.0" y="87.0" class="t t-b t-mono" text-anchor="middle" style="font-size:18px">2</text>
+<rect x="228.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="243.0" y="87.0" class="t t-b t-mono" text-anchor="middle" style="font-size:18px">7</text>
+<text x="268.0" y="90.0" class="t t-b t-mono" text-anchor="middle" style="font-size:20px">,</text>
+<rect x="280.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="295.0" y="87.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">2</text>
+<rect x="314.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="329.0" y="87.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">7</text>
+<rect x="348.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="363.0" y="87.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">2</text>
+<rect x="382.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="397.0" y="87.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">7</text>
+<rect x="416.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="431.0" y="87.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">2</text>
+<rect x="450.0" y="60.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="465.0" y="87.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">7</text>
+<text x="490.0" y="90.0" class="t t-b" style="font-size:20px">…</text>
+<text x="150.0" y="138.0" class="t t-b t-mono" text-anchor="end" style="font-size:14px">− 10 x =</text>
+<rect x="228.0" y="112.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="243.0" y="139.0" class="t t-b t-mono" text-anchor="middle" style="font-size:18px">1</text>
+<text x="268.0" y="142.0" class="t t-b t-mono" text-anchor="middle" style="font-size:20px">,</text>
+<rect x="280.0" y="112.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="295.0" y="139.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">2</text>
+<rect x="314.0" y="112.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="329.0" y="139.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">7</text>
+<rect x="348.0" y="112.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="363.0" y="139.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">2</text>
+<rect x="382.0" y="112.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="397.0" y="139.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">7</text>
+<rect x="416.0" y="112.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="431.0" y="139.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">2</text>
+<rect x="450.0" y="112.0" width="30.0" height="40.0" rx="5" class="caja"/>
+<text x="465.0" y="139.0" class="t t-b t-mono k-tra" text-anchor="middle" style="font-size:18px">7</text>
+<text x="490.0" y="142.0" class="t t-b" style="font-size:20px">…</text>
+<path d="M150.0 164.0 L540.0 164.0" class="ln" style="stroke-width:2"/>
+<text x="150.0" y="202.0" class="t t-b t-mono" text-anchor="end" style="font-size:14px">990 x =</text>
+<rect x="160.0" y="176.0" width="30.0" height="40.0" rx="5" class="c-apl"/>
+<text x="175.0" y="203.0" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">1</text>
+<rect x="194.0" y="176.0" width="30.0" height="40.0" rx="5" class="c-apl"/>
+<text x="209.0" y="203.0" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">2</text>
+<rect x="228.0" y="176.0" width="30.0" height="40.0" rx="5" class="c-apl"/>
+<text x="243.0" y="203.0" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">6</text>
+<text x="268.0" y="206.0" class="t t-b t-mono" text-anchor="middle" style="font-size:20px">,</text>
+<text x="295.0" y="203.0" class="t t-mono t-m" text-anchor="middle" style="font-size:18px">0</text>
+<text x="329.0" y="203.0" class="t t-mono t-m" text-anchor="middle" style="font-size:18px">0</text>
+<text x="363.0" y="203.0" class="t t-mono t-m" text-anchor="middle" style="font-size:18px">0</text>
+<text x="397.0" y="203.0" class="t t-mono t-m" text-anchor="middle" style="font-size:18px">0</text>
+<text x="431.0" y="203.0" class="t t-mono t-m" text-anchor="middle" style="font-size:18px">0</text>
+<text x="465.0" y="203.0" class="t t-mono t-m" text-anchor="middle" style="font-size:18px">0</text>
+<text x="490.0" y="206.0" class="t t-b t-m" style="font-size:20px">…</text>
+<text x="280.0" y="234.0" class="t t-s k-tra">las colas iguales se cancelan: no queda cola</text>
+<text x="160.0" y="262.0" class="t t-b" style="font-size:16px">x = 126 / 990 = 7 / 55</text>
+<text x="160.0" y="284.0" class="t t-s t-m">m = 1, k = 2:  10^(m+k) = 1000  y  10^m = 10</text>
+<rect x="548.0" y="44.0" width="202.0" height="196.0" rx="10" class="caja"/>
+<text x="562.0" y="64.0" class="t t-xs t-b">REGLA GENERAL</text>
+<text x="562.0" y="88.0" class="t t-s">m: cifras del anteperiodo</text>
+<text x="562.0" y="108.0" class="t t-s">k: cifras del periodo</text>
+<text x="562.0" y="128.0" class="t t-s">multiplica x por 10<tspan dy="-5" style="font-size:9px">m+k</tspan><tspan dy="5"> y por 10</tspan><tspan dy="-5" style="font-size:9px">m</tspan><tspan dy="5">,</tspan></text>
+<text x="562.0" y="148.0" class="t t-s">resta las dos filas y despeja:</text>
+<text x="562.0" y="174.0" class="t t-b t-mono" style="font-size:12px">x = (B − A) / (10<tspan dy="-5" style="font-size:9px">m+k</tspan><tspan dy="5"> − 10</tspan><tspan dy="-5" style="font-size:9px">m</tspan><tspan dy="5">)</tspan></text>
+<text x="562.0" y="200.0" class="t t-s t-m">A: las cifras hasta el anteperiodo,</text>
+<text x="562.0" y="216.0" class="t t-s t-m">B: las mismas más un periodo,</text>
+<text x="562.0" y="232.0" class="t t-s t-m">las dos leídas como enteros.</text>
+<text x="562.0" y="258.0" class="t t-s t-mono k-apl">aquí A = 1 y B = 127</text>
+</svg></div><figcaption><b>El truco de restar para borrar el periodo.</b> Dos filas de casillas, una cifra por casilla, alineadas por la coma. Arriba, <span class="math">1000x=127{,}272727\ldots</span>; abajo, <span class="math">10x=1{,}272727\ldots</span>. Las colas periódicas <span class="math">272727\ldots</span> de las dos filas van en el mismo color y quedan una debajo de la otra, cifra con cifra. Una línea de resta debajo da <span class="math">990x=126</span>, sin cola. A la derecha, la fórmula general: multiplicar por <span class="math">10^{m+k}</span> y por <span class="math">10^m</span>, con <span class="math">m</span> cifras de anteperiodo y <span class="math">k</span> de periodo, y restar.</figcaption></figure><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del periódico a la fracción, paso a paso</h3></div><p class="hint">Escribe la parte entera, el anteperiodo y el periodo (por ejemplo, 0, 1 y 27 para <span class="math">0{,}1272727\ldots</span>). El laboratorio dibuja las dos filas multiplicadas por <span class="math">10^{m+k}</span> y por <span class="math">10^m</span>, con las colas periódicas alineadas, hace la resta, simplifica la fracción con el máximo común divisor y, para comprobar, hace la división larga de la fracción obtenida y muestra que devuelve las mismas cifras. Prueba también con periodo 9.</p><style>
+[id="04-lab-4"] .c4d-in{font-family:var(--f-mono);font-size:1rem;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="04-lab-4"] .c4d-x{font-family:var(--f-mono);font-size:1.05rem}
+[id="04-lab-4"] .c4d-tabla{display:grid;gap:6px;overflow-x:auto;padding:10px;background:var(--card);border-radius:8px;border:1px solid var(--line)}
+[id="04-lab-4"] .c4d-fila{display:flex;align-items:center;gap:3px;white-space:nowrap;min-width:max-content}
+[id="04-lab-4"] .c4d-et{font-family:var(--f-mono);font-size:.85rem;font-weight:700;width:9.5em;text-align:right;padding-right:8px;flex:none}
+[id="04-lab-4"] .c4d-c{width:1.7em;height:2em;display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-weight:700;border:1px solid var(--line);border-radius:5px;background:var(--paper);flex:none}
+[id="04-lab-4"] .c4d-v{border:0;background:transparent}
+[id="04-lab-4"] .c4d-co{width:.8em;text-align:center;font-family:var(--f-mono);font-weight:700;flex:none}
+[id="04-lab-4"] .c4d-t{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+[id="04-lab-4"] .c4d-r{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+[id="04-lab-4"] .c4d-ce{color:var(--muted);background:transparent;border-style:dashed}
+[id="04-lab-4"] .c4d-raya{border-top:2px solid var(--muted);margin:2px 0}
+[id="04-lab-4"] .c4d-pt{font-weight:700;color:var(--muted);flex:none;padding-left:4px}
+</style>
+<div class="opciones">
+  <label>Parte entera <input class="c4d-in" id="c4d-e" type="text" inputmode="numeric" value="0" maxlength="6"></label>
+  <label>Anteperiodo (puede quedar vacío) <input class="c4d-in" id="c4d-a" type="text" inputmode="numeric" value="1" maxlength="8"></label>
+  <label>Periodo <input class="c4d-in" id="c4d-p" type="text" inputmode="numeric" value="27" maxlength="8"></label>
+</div>
+<div class="btns"><button type="button" data-ej="0,1,27">0,1(27)</button><button type="button" data-ej="0,,3">0,(3)</button><button type="button" data-ej="2,4,3">2,4(3)</button><button type="button" data-ej="0,,142857">0,(142857)</button><button type="button" data-ej="0,,9">0,(9)</button><button type="button" data-ej="0,1,9">0,1(9)</button></div>
+<div class="c4d-tabla" id="c4d-tabla" role="img" aria-label="Dos filas de cifras alineadas por la coma: el número multiplicado por 10 elevado a m más k y por 10 elevado a m, con las colas periódicas una debajo de la otra, y debajo la resta"></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>la cola periódica (idéntica en las dos filas)</span><span><i style="background:var(--good)"></i>la resta: sin cola</span></div>
+<div class="readout texto" id="c4d-out" aria-live="polite"></div></div><div class="prose"><p>¿Cuánto mide el periodo? En la división de <span class="math">\frac17</span> el periodo tiene 6 cifras, el máximo posible con 6 restos no nulos. Para <span class="math">\frac1{13}=0{,}(076923)</span> también son 6, aunque había 12 restos disponibles. Hay una regla.</p></div><div class="enunciado enunciado-proposicion" id="c04-periodo"><p class="enunciado-t"><b>Proposición 4.17</b> <span class="nombre">(el largo del periodo de 1/q)</span></p><p>Sea <span class="math">q</span> un primo distinto de 2 y de 5. El decimal de <span class="math">\frac1q</span> es periódico desde la primera cifra, y su periodo tiene <span class="math">k</span> cifras, donde <span class="math">k</span> es el menor entero <span class="math">\ge1</span> con <span class="math">10^k\equiv1\pmod q</span>. Además, <span class="math">k</span> divide a <span class="math">q-1</span>.</p></div><div class="prose"><p>La idea: el resto del paso <span class="math">n</span> es <span class="math">10^n</span> módulo <span class="math">q</span>; el periodo se cierra cuando una potencia de 10 vuelve a dar resto 1, y el pequeño teorema de Fermat dice que <span class="math">10^{q-1}</span> lo da.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-periodo">Proposición 4.17</a></summary><p>Por <a class="ref" href="#eq:c04-paso">(4.3)</a> y por inducción, <span class="math">r_n\equiv10^n\pmod q</span>, y como <span class="math">0\le r_n&lt;q</span>, <span class="math">r_n</span> es el resto de <span class="math">10^n</span> al dividir entre <span class="math">q</span>. Si <span class="math">r_i=r_j</span> con <span class="math">i&lt;j</span>, entonces <span class="math">q</span> divide a <span class="math">10^i(10^{j-i}-1)</span> y, como <span class="math">q</span> es primo y no divide a 10, divide a <span class="math">10^{j-i}-1</span>: <span class="math">r_{j-i}=1=r_0</span>. Así que el primer resto que se repite es <span class="math">r_0</span>, el periodo empieza en la primera cifra y su largo es el menor <span class="math">k\ge1</span> con <span class="math">10^k\equiv1\pmod q</span>. Por el pequeño teorema de Fermat, del <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">capítulo de congruencias de Matemáticas discretas</a>, <span class="math">10^{q-1}\equiv1\pmod q</span>. Divide <span class="math">q-1=sk+t</span> con <span class="math">0\le t&lt;k</span>; entonces <span class="math">10^t\cdot(10^k)^s\equiv1</span> y, como <span class="math">10^k\equiv1</span>, <span class="math">10^t\equiv1\pmod q</span>. Si fuera <span class="math">t\ge1</span>, contradiría que <span class="math">k</span> es el menor; luego <span class="math">t=0</span> y <span class="math">k</span> divide a <span class="math">q-1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Decimales periódicos con Fraction y SymPy</h3></div><p>Vas a convertir decimales periódicos en fracciones con la fórmula de la <a class="ref" href="#c04-reciproco">Proposición 4.16</a> y a medir el periodo de <span class="math">\frac1q</span> para varios primos. La clase <code>fractions.Fraction</code> de la biblioteca estándar de Python guarda cada racional en su forma irreducible, y <code>n_order(10, q)</code> de <b>SymPy</b> calcula el menor <span class="math">k</span> con <span class="math">10^k\equiv1\pmod q</span>. Entra a la carpeta <code>numeros</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-naturales.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>periodos.py</code> dentro de <code>numeros</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Decimales periódicos y fracciones, con fractions.Fraction y SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python periodos.py</span>
+<span class="ln">"""</span>
+<span class="ln">from fractions import Fraction</span>
+<span class="ln">from sympy import primerange</span>
+<span class="ln">from sympy.ntheory import n_order</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def periodico_a_fraccion(entero, ante, periodo):</span>
+<span class="ln">    """El número entero,ante(periodo): 2,4(3) es periodico_a_fraccion("2", "4", "3")."""</span>
+<span class="ln">    m, k = len(ante), len(periodo)</span>
+<span class="ln">    A = int(entero + ante)                 # las cifras antes del periodo, sin la coma</span>
+<span class="ln">    B = int(entero + ante + periodo)       # las mismas, seguidas de un periodo</span>
+<span class="ln">    return Fraction(B - A, 10 ** m * (10 ** k - 1))   # (10^(m+k) x - 10^m x) / (10^(m+k) - 10^m)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def division_larga(p, q, cifras):</span>
+<span class="ln">    """Las primeras cifras decimales de p/q (0 &lt;= p &lt; q) y los restos de cada paso."""</span>
+<span class="ln">    salida, restos, r = [], [], p</span>
+<span class="ln">    for _ in range(cifras):</span>
+<span class="ln">        restos.append(r)</span>
+<span class="ln">        salida.append(str(10 * r // q))</span>
+<span class="ln">        r = 10 * r % q</span>
+<span class="ln">    return "".join(salida), restos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def periodo(q):</span>
+<span class="ln">    """Largo del periodo de 1/q, con q coprimo con 10: pasos hasta que el resto vuelve a 1."""</span>
+<span class="ln">    r, pasos = 10 % q, 1</span>
+<span class="ln">    while r != 1:</span>
+<span class="ln">        r, pasos = 10 * r % q, pasos + 1</span>
+<span class="ln">    return pasos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for e, a, p in [("0", "1", "27"), ("0", "", "142857"), ("2", "4", "3"), ("0", "", "9")]:</span>
+<span class="ln">    x = periodico_a_fraccion(e, a, p)</span>
+<span class="ln">    print("%s,%s(%s) = %s" % (e, a, p, x))</span>
+<span class="ln"></span>
+<span class="ln">cifras, restos = division_larga(1, 7, 12)</span>
+<span class="ln">print("1/7 = 0,%s...  restos: %s" % (cifras, restos))</span>
+<span class="ln"></span>
+<span class="ln">print(" q  periodo  (q-1)/periodo  n_order(10, q)")</span>
+<span class="ln">for q in primerange(3, 60):</span>
+<span class="ln">    if q == 5:</span>
+<span class="ln">        continue</span>
+<span class="ln">    L = periodo(q)</span>
+<span class="ln">    assert L == n_order(10, q) and (q - 1) % L == 0</span>
+<span class="ln">    print("%2d  %7d  %13d  %14d" % (q, L, (q - 1) // L, n_order(10, q)))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 49 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python periodos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 periodos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">0,1(27) = 7/55</span>
+<span class="ln">0,(142857) = 1/7</span>
+<span class="ln">2,4(3) = 73/30</span>
+<span class="ln">0,(9) = 1</span>
+<span class="ln">1/7 = 0,142857142857...  restos: [1, 3, 2, 6, 4, 5, 1, 3, 2, 6, 4, 5]</span>
+<span class="ln"> q  periodo  (q-1)/periodo  n_order(10, q)</span>
+<span class="ln"> 3        1              2               1</span>
+<span class="ln"> 7        6              1               6</span>
+<span class="ln">11        2              5               2</span>
+<span class="ln">13        6              2               6</span>
+<span class="ln">17       16              1              16</span>
+<span class="ln">19       18              1              18</span>
+<span class="ln">23       22              1              22</span>
+<span class="ln">29       28              1              28</span>
+<span class="ln">31       15              2              15</span>
+<span class="ln">37        3             12               3</span>
+<span class="ln">41        5              8               5</span>
+<span class="ln">43       21              2              21</span>
+<span class="ln">47       46              1              46</span>
+<span class="ln">53       13              4              13</span>
+<span class="ln">59       58              1              58</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 21 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <code>Fraction</code> simplifica sola: <span class="math">\frac{126}{990}</span> sale como <code>7/55</code>, la forma irreducible de la <a class="ref" href="#c04-irreducible">Proposición 4.4</a>. La fórmula aplicada a <span class="math">0{,}(9)</span> da <code>1</code>, el caso que la proposición excluye. Los restos de <span class="math">\frac17</span> recorren 1, 3, 2, 6, 4, 5 y vuelven a 1, el anillo de la figura. En la tabla, el periodo divide a <span class="math">q-1</span> en todos los casos (la tercera columna es siempre entera) y coincide con <code>n_order(10, q)</code>: unas veces es <span class="math">q-1</span>, como en 7, 17 y 19, y otras es mucho menor, como el 3 de <span class="math">\frac1{37}=0{,}(027)</span>.</p></div></section>
+<section><h2>Los racionales son numerables (con la cardinalidad de Lógica y conjuntos)</h2><div class="prose"><p>Los racionales están en todas partes de la recta: entre dos cualesquiera hay infinitos. Parecería que tienen que ser «muchos más» que los naturales, que están aislados y separados por huecos de una unidad. No lo son: son <b>numerables</b> (<i>countable</i>), se pueden poner en una lista. En el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">capítulo 9 de Lógica y conjuntos</a> se demuestra que <span class="math">|\mathbb{Q}|=|\mathbb{N}|</span> con una sobreyección desde los pares de enteros. Con la forma irreducible hay una prueba todavía más corta.</p></div><div class="enunciado enunciado-teorema" id="c04-numerable"><p class="enunciado-t"><b>Teorema 4.18</b> <span class="nombre">(los racionales son numerables)</span></p><p>La función <span class="math">f\colon\mathbb{Q}\to\mathbb{N}</span> que a la forma irreducible <span class="math">\frac pq</span> le asigna</p><div class="math-display">f\Big(\frac pq\Big)=2^{|p|}\,3^{q}\,5^{s},\qquad s=\begin{cases}1&amp;\text{si }p&lt;0,\\0&amp;\text{si }p\ge0,\end{cases}</div><p>es inyectiva. Por lo tanto <span class="math">\mathbb{Q}</span> es numerable.</p></div><div class="prose"><p>La idea: la forma irreducible da a cada racional un trío de naturales (tamaño del numerador, denominador y signo) que lo determina, y la factorización en primos guarda el trío en un solo número sin perder nada.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-numerable">Teorema 4.18</a></summary><p>Si <span class="math">f(\frac pq)=f(\frac{p'}{q'})</span>, por la unicidad de la factorización en primos (el teorema fundamental de la aritmética de Matemáticas discretas) los exponentes coinciden: <span class="math">|p|=|p'|</span>, <span class="math">q=q'</span> y los dos tienen el mismo signo. Entonces <span class="math">p=p'</span>, y como la forma irreducible es única (<a class="ref" href="#c04-irreducible">Proposición 4.4</a>), los racionales son iguales. Una función inyectiva hacia <span class="math">\mathbb{N}</span> dice que <span class="math">\mathbb{Q}</span> es a lo sumo numerable, por la caracterización del capítulo 9 de Lógica y conjuntos, y <span class="math">\mathbb{Q}</span> es infinito porque contiene a <span class="math">\mathbb{N}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por ejemplo, <span class="math">f(\frac{-2}{3})=2^2\cdot3^3\cdot5=540</span> y <span class="math">f(\frac12)=2\cdot3^2=18</span>. La función no es sobreyectiva (el 7 no es imagen de nadie), pero no hace falta: alcanza con no repetir. Si se quiere una lista sin huecos, basta recorrer los naturales en orden y anotar los racionales que van apareciendo como imagen.</p><p>Hay listas más elegantes. Si se recorren las fracciones positivas <span class="math">\frac pq</span> por diagonales, con <span class="math">p+q=2</span>, luego <span class="math">p+q=3</span>, y así, saltando las que no son irreducibles, cada racional positivo aparece una sola vez.</p></div><figure class="fig fig-esquema" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:640px" role="img" aria-label="Una cuadrícula con p de 1 a 5 en el eje horizontal y q de 1 a 5 en el vertical; cada casilla tiene la fracción p sobre q. Las fracciones que no son irreducibles, como 2 sobre 2, 2 sobre 4, 4 sobre 2 y 3 sobre 3, van en gris con borde punteado. Una línea recorre las diagonales p más q igual a 2, 3, 4, 5, 6 y numera solo las irreducibles: 1 sobre 1 es la 0; 1 sobre 2 y 2 sobre 1, la 1 y la 2; 1 sobre 3 y 3 sobre 1, la 3 y la 4; 1 sobre 4, 2 sobre 3, 3 sobre 2 y 4 sobre 1, de la 5 a la 8; 1 sobre 5 y 5 sobre 1, la 9 y la 10.">
+<text x="270.0" y="28.0" class="t t-s t-b t-m" text-anchor="middle">p  (numerador) →</text>
+<text x="14.0" y="58.0" class="t t-s t-b t-m">q (denominador) ↓</text>
+<text x="134.0" y="64.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="202.0" y="64.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="270.0" y="64.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="338.0" y="64.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<text x="406.0" y="64.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="90.0" y="108.0" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="90.0" y="176.0" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<text x="90.0" y="244.0" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<text x="90.0" y="312.0" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<text x="90.0" y="380.0" class="t t-s t-mono t-m" text-anchor="end">5</text>
+<rect x="102.0" y="72.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="170.0" y="72.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="238.0" y="72.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="306.0" y="72.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="374.0" y="72.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="102.0" y="140.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="170.0" y="140.0" width="64.0" height="64.0" rx="6" class="caja" style="fill:var(--paper);stroke-dasharray:4 3;stroke:var(--muted)"/>
+<rect x="238.0" y="140.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="306.0" y="140.0" width="64.0" height="64.0" rx="6" class="caja" style="fill:var(--paper);stroke-dasharray:4 3;stroke:var(--muted)"/>
+<g class="apagado"><rect x="374.0" y="140.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<rect x="102.0" y="208.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="170.0" y="208.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="238.0" y="208.0" width="64.0" height="64.0" rx="6" class="caja" style="fill:var(--paper);stroke-dasharray:4 3;stroke:var(--muted)"/>
+<g class="apagado"><rect x="306.0" y="208.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<g class="apagado"><rect x="374.0" y="208.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<rect x="102.0" y="276.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<rect x="170.0" y="276.0" width="64.0" height="64.0" rx="6" class="caja" style="fill:var(--paper);stroke-dasharray:4 3;stroke:var(--muted)"/>
+<g class="apagado"><rect x="238.0" y="276.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<g class="apagado"><rect x="306.0" y="276.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<g class="apagado"><rect x="374.0" y="276.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<rect x="102.0" y="344.0" width="64.0" height="64.0" rx="6" class="c-tra"/>
+<g class="apagado"><rect x="170.0" y="344.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<g class="apagado"><rect x="238.0" y="344.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<g class="apagado"><rect x="306.0" y="344.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<g class="apagado"><rect x="374.0" y="344.0" width="64.0" height="64.0" rx="6" class="caja"/></g>
+<path d="M134.0 104.0 L134.0 172.0 L202.0 104.0 L134.0 240.0 L270.0 104.0 L134.0 308.0 L202.0 240.0 L270.0 172.0 L338.0 104.0 L134.0 376.0 L406.0 104.0" class="ln s-warm" style="stroke-width:1.6;opacity:.6"/>
+<text x="134.0" y="103.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<path d="M127.1 106.0 L140.9 106.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="134.0" y="119.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<circle cx="111.0" cy="81.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="111.0" y="85.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">0</text>
+<text x="134.0" y="171.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<path d="M127.1 174.0 L140.9 174.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="134.0" y="187.0" class="t t-mono t-b k-tra" text-anchor="middle">2</text>
+<circle cx="111.0" cy="149.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="111.0" y="153.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">1</text>
+<text x="134.0" y="239.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<path d="M127.1 242.0 L140.9 242.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="134.0" y="255.0" class="t t-mono t-b k-tra" text-anchor="middle">3</text>
+<circle cx="111.0" cy="217.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="111.0" y="221.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">3</text>
+<text x="134.0" y="307.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<path d="M127.1 310.0 L140.9 310.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="134.0" y="323.0" class="t t-mono t-b k-tra" text-anchor="middle">4</text>
+<circle cx="111.0" cy="285.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="111.0" y="289.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">5</text>
+<text x="134.0" y="375.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<path d="M127.1 378.0 L140.9 378.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="134.0" y="391.0" class="t t-mono t-b k-tra" text-anchor="middle">5</text>
+<circle cx="111.0" cy="353.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="111.0" y="357.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">9</text>
+<text x="202.0" y="103.0" class="t t-mono t-b k-tra" text-anchor="middle">2</text>
+<path d="M195.1 106.0 L208.9 106.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="202.0" y="119.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<circle cx="179.0" cy="81.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="179.0" y="85.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">2</text>
+<text x="202.0" y="171.0" class="t t-mono t-b t-m" text-anchor="middle">2</text>
+<path d="M195.1 174.0 L208.9 174.0" class="ln t-m" style="stroke-width:1.2"/>
+<text x="202.0" y="187.0" class="t t-mono t-b t-m" text-anchor="middle">2</text>
+<text x="202.0" y="239.0" class="t t-mono t-b k-tra" text-anchor="middle">2</text>
+<path d="M195.1 242.0 L208.9 242.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="202.0" y="255.0" class="t t-mono t-b k-tra" text-anchor="middle">3</text>
+<circle cx="179.0" cy="217.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="179.0" y="221.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">6</text>
+<text x="202.0" y="307.0" class="t t-mono t-b t-m" text-anchor="middle">2</text>
+<path d="M195.1 310.0 L208.9 310.0" class="ln t-m" style="stroke-width:1.2"/>
+<text x="202.0" y="323.0" class="t t-mono t-b t-m" text-anchor="middle">4</text>
+<g class="apagado"><text x="202.0" y="375.0" class="t t-mono t-b" text-anchor="middle">2</text>
+<path d="M195.1 378.0 L208.9 378.0" class="ln " style="stroke-width:1.2"/>
+<text x="202.0" y="391.0" class="t t-mono t-b" text-anchor="middle">5</text></g>
+<text x="270.0" y="103.0" class="t t-mono t-b k-tra" text-anchor="middle">3</text>
+<path d="M263.1 106.0 L276.9 106.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="270.0" y="119.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<circle cx="247.0" cy="81.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="247.0" y="85.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">4</text>
+<text x="270.0" y="171.0" class="t t-mono t-b k-tra" text-anchor="middle">3</text>
+<path d="M263.1 174.0 L276.9 174.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="270.0" y="187.0" class="t t-mono t-b k-tra" text-anchor="middle">2</text>
+<circle cx="247.0" cy="149.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="247.0" y="153.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">7</text>
+<text x="270.0" y="239.0" class="t t-mono t-b t-m" text-anchor="middle">3</text>
+<path d="M263.1 242.0 L276.9 242.0" class="ln t-m" style="stroke-width:1.2"/>
+<text x="270.0" y="255.0" class="t t-mono t-b t-m" text-anchor="middle">3</text>
+<g class="apagado"><text x="270.0" y="307.0" class="t t-mono t-b" text-anchor="middle">3</text>
+<path d="M263.1 310.0 L276.9 310.0" class="ln " style="stroke-width:1.2"/>
+<text x="270.0" y="323.0" class="t t-mono t-b" text-anchor="middle">4</text></g>
+<g class="apagado"><text x="270.0" y="375.0" class="t t-mono t-b" text-anchor="middle">3</text>
+<path d="M263.1 378.0 L276.9 378.0" class="ln " style="stroke-width:1.2"/>
+<text x="270.0" y="391.0" class="t t-mono t-b" text-anchor="middle">5</text></g>
+<text x="338.0" y="103.0" class="t t-mono t-b k-tra" text-anchor="middle">4</text>
+<path d="M331.1 106.0 L344.9 106.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="338.0" y="119.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<circle cx="315.0" cy="81.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="315.0" y="85.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">8</text>
+<text x="338.0" y="171.0" class="t t-mono t-b t-m" text-anchor="middle">4</text>
+<path d="M331.1 174.0 L344.9 174.0" class="ln t-m" style="stroke-width:1.2"/>
+<text x="338.0" y="187.0" class="t t-mono t-b t-m" text-anchor="middle">2</text>
+<g class="apagado"><text x="338.0" y="239.0" class="t t-mono t-b" text-anchor="middle">4</text>
+<path d="M331.1 242.0 L344.9 242.0" class="ln " style="stroke-width:1.2"/>
+<text x="338.0" y="255.0" class="t t-mono t-b" text-anchor="middle">3</text></g>
+<g class="apagado"><text x="338.0" y="307.0" class="t t-mono t-b" text-anchor="middle">4</text>
+<path d="M331.1 310.0 L344.9 310.0" class="ln " style="stroke-width:1.2"/>
+<text x="338.0" y="323.0" class="t t-mono t-b" text-anchor="middle">4</text></g>
+<g class="apagado"><text x="338.0" y="375.0" class="t t-mono t-b" text-anchor="middle">4</text>
+<path d="M331.1 378.0 L344.9 378.0" class="ln " style="stroke-width:1.2"/>
+<text x="338.0" y="391.0" class="t t-mono t-b" text-anchor="middle">5</text></g>
+<text x="406.0" y="103.0" class="t t-mono t-b k-tra" text-anchor="middle">5</text>
+<path d="M399.1 106.0 L412.9 106.0" class="ln s-tra" style="stroke-width:1.2"/>
+<text x="406.0" y="119.0" class="t t-mono t-b k-tra" text-anchor="middle">1</text>
+<circle cx="383.0" cy="81.0" r="9" class="ln s-warm" style="fill:var(--card);stroke-width:1.6"/>
+<text x="383.0" y="85.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">10</text>
+<g class="apagado"><text x="406.0" y="171.0" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M399.1 174.0 L412.9 174.0" class="ln " style="stroke-width:1.2"/>
+<text x="406.0" y="187.0" class="t t-mono t-b" text-anchor="middle">2</text></g>
+<g class="apagado"><text x="406.0" y="239.0" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M399.1 242.0 L412.9 242.0" class="ln " style="stroke-width:1.2"/>
+<text x="406.0" y="255.0" class="t t-mono t-b" text-anchor="middle">3</text></g>
+<g class="apagado"><text x="406.0" y="307.0" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M399.1 310.0 L412.9 310.0" class="ln " style="stroke-width:1.2"/>
+<text x="406.0" y="323.0" class="t t-mono t-b" text-anchor="middle">4</text></g>
+<g class="apagado"><text x="406.0" y="375.0" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M399.1 378.0 L412.9 378.0" class="ln " style="stroke-width:1.2"/>
+<text x="406.0" y="391.0" class="t t-mono t-b" text-anchor="middle">5</text></g>
+<text x="470.0" y="80.0" class="t t-xs t-b">LISTA QUE SE OBTIENE</text>
+<text x="470.0" y="104.0" class="t t-s t-m">p + q = 2:</text>
+<text x="548.0" y="104.0" class="t t-s t-mono t-b k-tra">1/1</text>
+<text x="470.0" y="126.0" class="t t-s t-m">p + q = 3:</text>
+<text x="548.0" y="126.0" class="t t-s t-mono t-b k-tra">1/2  2/1</text>
+<text x="470.0" y="148.0" class="t t-s t-m">p + q = 4:</text>
+<text x="548.0" y="148.0" class="t t-s t-mono t-b k-tra">1/3  3/1</text>
+<text x="470.0" y="170.0" class="t t-s t-m">p + q = 5:</text>
+<text x="548.0" y="170.0" class="t t-s t-mono t-b k-tra">1/4  2/3  3/2  4/1</text>
+<text x="470.0" y="192.0" class="t t-s t-m">p + q = 6:</text>
+<text x="548.0" y="192.0" class="t t-s t-mono t-b k-tra">1/5  5/1</text>
+<text x="470.0" y="228.0" class="t t-s t-m">numeración: 0, 1, 2, 3, …, 10</text>
+<text x="470.0" y="254.0" class="t t-s t-m">gris con borde punteado: no es irreducible,</text>
+<text x="470.0" y="270.0" class="t t-s t-m">se salta (2/2, 3/3, 2/4, 4/2)</text>
+<text x="470.0" y="294.0" class="t t-s t-m">tenue: diagonales que faltan</text>
+</svg></div><figcaption><b>Una lista de los racionales positivos.</b> Una cuadrícula con <span class="math">p</span> de 1 a 5 en el eje horizontal y <span class="math">q</span> de 1 a 5 en el vertical; cada casilla tiene la fracción <span class="math">\frac pq</span>. Las fracciones que no son irreducibles, como <span class="math">\frac22</span>, <span class="math">\frac24</span>, <span class="math">\frac42</span> y <span class="math">\frac33</span>, van en gris. Una línea recorre las diagonales <span class="math">p+q=2,3,4,5,6</span> y numera solo las irreducibles: <span class="math">\frac11</span> es la 0; <span class="math">\frac12</span> y <span class="math">\frac21</span>, la 1 y la 2; <span class="math">\frac13</span> y <span class="math">\frac31</span>, la 3 y la 4; <span class="math">\frac14</span>, <span class="math">\frac23</span>, <span class="math">\frac32</span> y <span class="math">\frac41</span>, de la 5 a la 8; <span class="math">\frac15</span> y <span class="math">\frac51</span>, la 9 y la 10.</figcaption></figure><div class="prose"><p>La paradoja aparente se disuelve al mirar la lista sobre la recta: salta de un lado a otro sin orden. Ninguna lista de los racionales puede recorrerlos de menor a mayor, porque no hay un siguiente (el <a class="ref" href="#c04-infinitos">Corolario 4.13</a>). Ser denso es una propiedad del orden; ser numerable, del tamaño. Son cosas distintas.</p></div></section>
+<section><h2>El árbol de Stern-Brocot: todas las fracciones, una sola vez</h2><div class="prose"><p>La lista por diagonales tiene que saltarse las fracciones repetidas. ¿Existe una manera de <b>fabricar</b> las fracciones positivas, cada una una sola vez, ya simplificada y en su lugar en la recta? Existe, y usa la mediante, la «suma incorrecta» de los estudiantes.</p><p>Empieza con dos fracciones, <span class="math">\frac01</span> y <span class="math">\frac10</span>. La segunda no es un racional, sino un marcador del infinito: un denominador 0 que solo sirve de extremo. Entre cada par de fracciones vecinas inserta su mediante. En la primera ronda aparece <span class="math">\frac{0+1}{1+0}=\frac11</span>; en la segunda, <span class="math">\frac12</span> entre <span class="math">\frac01</span> y <span class="math">\frac11</span>, y <span class="math">\frac21</span> entre <span class="math">\frac11</span> y <span class="math">\frac10</span>; en la tercera, <span class="math">\frac13</span>, <span class="math">\frac23</span>, <span class="math">\frac32</span> y <span class="math">\frac31</span>. Si cada fracción nueva cuelga de la más reciente de sus dos vecinas, se forma un árbol binario: el <b>árbol de Stern-Brocot</b> (<i>Stern–Brocot tree</i>). Lo describió el matemático alemán Moritz Stern en 1858 y, de forma independiente, el relojero francés Achille Brocot en 1861, que lo usaba para elegir engranajes con números de dientes pequeños cuya razón se acercara a una dada.</p></div><figure class="fig fig-esquema" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 800 446" style="min-width:700px" role="img" aria-label="Las cuatro primeras filas del árbol de Stern-Brocot. En la cima, 1 sobre 1, entre los extremos 0 sobre 1 y 1 sobre 0, dibujados en gris a los lados. Debajo, 1 sobre 2 y 2 sobre 1; luego 1 sobre 3, 2 sobre 3, 3 sobre 2 y 3 sobre 1; y en la cuarta fila, 1 sobre 4, 2 sobre 5, 3 sobre 5, 3 sobre 4, 4 sobre 3, 5 sobre 3, 5 sobre 2 y 4 sobre 1. Leídas de izquierda a derecha, las fracciones quedan de menor a mayor. El camino de 1 sobre 1 a 3 sobre 5 va resaltado: izquierda, derecha, izquierda.">
+<defs><marker id="m04-d7-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<path d="M414.0 112.0 L242.0 158.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<path d="M414.0 112.0 L586.0 158.0" class="ln" style="stroke-width:1.4"/>
+<path d="M242.0 202.0 L156.0 248.0" class="ln" style="stroke-width:1.4"/>
+<path d="M242.0 202.0 L328.0 248.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<path d="M586.0 202.0 L500.0 248.0" class="ln" style="stroke-width:1.4"/>
+<path d="M586.0 202.0 L672.0 248.0" class="ln" style="stroke-width:1.4"/>
+<path d="M156.0 292.0 L113.0 338.0" class="ln" style="stroke-width:1.4"/>
+<path d="M156.0 292.0 L199.0 338.0" class="ln" style="stroke-width:1.4"/>
+<path d="M328.0 292.0 L285.0 338.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<path d="M328.0 292.0 L371.0 338.0" class="ln" style="stroke-width:1.4"/>
+<path d="M500.0 292.0 L457.0 338.0" class="ln" style="stroke-width:1.4"/>
+<path d="M500.0 292.0 L543.0 338.0" class="ln" style="stroke-width:1.4"/>
+<path d="M672.0 292.0 L629.0 338.0" class="ln" style="stroke-width:1.4"/>
+<path d="M672.0 292.0 L715.0 338.0" class="ln" style="stroke-width:1.4"/>
+<text x="320.0" y="139.0" class="t t-s t-b k-warm" text-anchor="end">izq. (L)</text>
+<text x="293.0" y="229.0" class="t t-s t-b k-warm" text-anchor="start">der. (R)</text>
+<text x="298.5" y="319.0" class="t t-s t-b k-warm" text-anchor="end">izq. (L)</text>
+<rect x="395.0" y="68.0" width="38.0" height="44.0" rx="7" class="caja" style="stroke:var(--warm);stroke-width:2.4;fill:var(--warm-soft)"/>
+<text x="414.0" y="90.0" class="t t-mono t-b k-warm" text-anchor="middle">1</text>
+<path d="M407.1 93.0 L420.9 93.0" class="ln s-warm" style="stroke-width:1.2"/>
+<text x="414.0" y="106.0" class="t t-mono t-b k-warm" text-anchor="middle">1</text>
+<rect x="223.0" y="158.0" width="38.0" height="44.0" rx="7" class="caja" style="stroke:var(--warm);stroke-width:2.4;fill:var(--warm-soft)"/>
+<text x="242.0" y="180.0" class="t t-mono t-b k-warm" text-anchor="middle">1</text>
+<path d="M235.1 183.0 L248.9 183.0" class="ln s-warm" style="stroke-width:1.2"/>
+<text x="242.0" y="196.0" class="t t-mono t-b k-warm" text-anchor="middle">2</text>
+<rect x="567.0" y="158.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="586.0" y="180.0" class="t t-mono t-b k-apl" text-anchor="middle">2</text>
+<path d="M579.1 183.0 L592.9 183.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="586.0" y="196.0" class="t t-mono t-b k-apl" text-anchor="middle">1</text>
+<rect x="137.0" y="248.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="156.0" y="270.0" class="t t-mono t-b k-apl" text-anchor="middle">1</text>
+<path d="M149.1 273.0 L162.9 273.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="156.0" y="286.0" class="t t-mono t-b k-apl" text-anchor="middle">3</text>
+<rect x="309.0" y="248.0" width="38.0" height="44.0" rx="7" class="caja" style="stroke:var(--warm);stroke-width:2.4;fill:var(--warm-soft)"/>
+<text x="328.0" y="270.0" class="t t-mono t-b k-warm" text-anchor="middle">2</text>
+<path d="M321.1 273.0 L334.9 273.0" class="ln s-warm" style="stroke-width:1.2"/>
+<text x="328.0" y="286.0" class="t t-mono t-b k-warm" text-anchor="middle">3</text>
+<rect x="481.0" y="248.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="500.0" y="270.0" class="t t-mono t-b k-apl" text-anchor="middle">3</text>
+<path d="M493.1 273.0 L506.9 273.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="500.0" y="286.0" class="t t-mono t-b k-apl" text-anchor="middle">2</text>
+<rect x="653.0" y="248.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="672.0" y="270.0" class="t t-mono t-b k-apl" text-anchor="middle">3</text>
+<path d="M665.1 273.0 L678.9 273.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="672.0" y="286.0" class="t t-mono t-b k-apl" text-anchor="middle">1</text>
+<rect x="94.0" y="338.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="113.0" y="360.0" class="t t-mono t-b k-apl" text-anchor="middle">1</text>
+<path d="M106.1 363.0 L119.9 363.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="113.0" y="376.0" class="t t-mono t-b k-apl" text-anchor="middle">4</text>
+<rect x="180.0" y="338.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="199.0" y="360.0" class="t t-mono t-b k-apl" text-anchor="middle">2</text>
+<path d="M192.1 363.0 L205.9 363.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="199.0" y="376.0" class="t t-mono t-b k-apl" text-anchor="middle">5</text>
+<rect x="266.0" y="338.0" width="38.0" height="44.0" rx="7" class="caja" style="stroke:var(--warm);stroke-width:2.4;fill:var(--warm-soft)"/>
+<text x="285.0" y="360.0" class="t t-mono t-b k-warm" text-anchor="middle">3</text>
+<path d="M278.1 363.0 L291.9 363.0" class="ln s-warm" style="stroke-width:1.2"/>
+<text x="285.0" y="376.0" class="t t-mono t-b k-warm" text-anchor="middle">5</text>
+<rect x="352.0" y="338.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="371.0" y="360.0" class="t t-mono t-b k-apl" text-anchor="middle">3</text>
+<path d="M364.1 363.0 L377.9 363.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="371.0" y="376.0" class="t t-mono t-b k-apl" text-anchor="middle">4</text>
+<rect x="438.0" y="338.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="457.0" y="360.0" class="t t-mono t-b k-apl" text-anchor="middle">4</text>
+<path d="M450.1 363.0 L463.9 363.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="457.0" y="376.0" class="t t-mono t-b k-apl" text-anchor="middle">3</text>
+<rect x="524.0" y="338.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="543.0" y="360.0" class="t t-mono t-b k-apl" text-anchor="middle">5</text>
+<path d="M536.1 363.0 L549.9 363.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="543.0" y="376.0" class="t t-mono t-b k-apl" text-anchor="middle">3</text>
+<rect x="610.0" y="338.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="629.0" y="360.0" class="t t-mono t-b k-apl" text-anchor="middle">5</text>
+<path d="M622.1 363.0 L635.9 363.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="629.0" y="376.0" class="t t-mono t-b k-apl" text-anchor="middle">2</text>
+<rect x="696.0" y="338.0" width="38.0" height="44.0" rx="7" class="c-apl"/>
+<text x="715.0" y="360.0" class="t t-mono t-b k-apl" text-anchor="middle">4</text>
+<path d="M708.1 363.0 L721.9 363.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="715.0" y="376.0" class="t t-mono t-b k-apl" text-anchor="middle">1</text>
+<g class="apagado"><rect x="51.0" y="68.0" width="38.0" height="44.0" rx="7" class="caja"/><text x="70.0" y="90.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<path d="M63.1 93.0 L76.9 93.0" class="ln " style="stroke-width:1.2"/>
+<text x="70.0" y="106.0" class="t t-mono t-b" text-anchor="middle">1</text></g>
+<text x="70.0" y="128.0" class="t t-s t-m" text-anchor="middle">extremo</text>
+<g class="apagado"><rect x="739.0" y="68.0" width="38.0" height="44.0" rx="7" class="caja"/><text x="758.0" y="90.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<path d="M751.1 93.0 L764.9 93.0" class="ln " style="stroke-width:1.2"/>
+<text x="758.0" y="106.0" class="t t-mono t-b" text-anchor="middle">0</text></g>
+<text x="758.0" y="128.0" class="t t-s t-m" text-anchor="middle">infinito</text>
+<text x="10.0" y="94.0" class="t t-s t-b t-m">fila 1</text>
+<text x="10.0" y="184.0" class="t t-s t-b t-m">fila 2</text>
+<text x="10.0" y="274.0" class="t t-s t-b t-m">fila 3</text>
+<text x="10.0" y="364.0" class="t t-s t-b t-m">fila 4</text>
+<path d="M70.0 418.0 L758.0 418.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#m04-d7-tra)"/>
+<text x="70.0" y="436.0" class="t t-s t-b t-m">menor</text>
+<text x="758.0" y="436.0" class="t t-s t-b t-m" text-anchor="end">mayor</text>
+<text x="414.0" y="436.0" class="t t-s t-m" text-anchor="middle">de izquierda a derecha, las fracciones quedan ordenadas</text>
+</svg></div><figcaption><b>Las cuatro primeras filas del árbol de Stern-Brocot.</b> En la cima, <span class="math">\frac11</span>, entre los extremos <span class="math">\frac01</span> y <span class="math">\frac10</span>, dibujados en gris a los lados. Debajo, <span class="math">\frac12</span> y <span class="math">\frac21</span>; luego <span class="math">\frac13</span>, <span class="math">\frac23</span>, <span class="math">\frac32</span> y <span class="math">\frac31</span>; y en la cuarta fila, <span class="math">\frac14</span>, <span class="math">\frac25</span>, <span class="math">\frac35</span>, <span class="math">\frac34</span>, <span class="math">\frac43</span>, <span class="math">\frac53</span>, <span class="math">\frac52</span> y <span class="math">\frac41</span>. Leídas de izquierda a derecha, las fracciones de cada fila, junto con las de las filas de arriba, quedan de menor a mayor. El camino de <span class="math">\frac11</span> a <span class="math">\frac35</span> va resaltado: izquierda, derecha, izquierda.</figcaption></figure><div class="prose"><p>Todo descansa en una propiedad de las fracciones vecinas.</p></div><div class="enunciado enunciado-lema" id="c04-vecinas"><p class="enunciado-t"><b>Lema 4.19</b> <span class="nombre">(vecinas de Stern-Brocot)</span></p><p>En cada ronda de la construcción, si <span class="math">\frac ab</span> y <span class="math">\frac cd</span> son vecinas, con <span class="math">\frac ab</span> a la izquierda, entonces <span class="math">bc-ad=1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-vecinas">Lema 4.19</a></summary><p>Por inducción en las rondas. Al principio, <span class="math">\frac01</span> y <span class="math">\frac10</span> dan <span class="math">1\cdot1-0\cdot0=1</span>. Si <span class="math">\frac ab</span> y <span class="math">\frac cd</span> son vecinas con <span class="math">bc-ad=1</span> y se inserta <span class="math">\frac{a+c}{b+d}</span>, los dos nuevos pares de vecinas cumplen</p><div class="math-display">b(a+c)-a(b+d)=bc-ad=1\qquad\text{y}\qquad(b+d)\,c-(a+c)\,d=bc-ad=1.</div><p>Los demás pares de vecinas no cambian. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c04-stern-brocot"><p class="enunciado-t"><b>Teorema 4.20</b> <span class="nombre">(Stern-Brocot)</span></p><ol class="steps"><li><span>Cada fracción del árbol está en forma irreducible.</span></li><li><span>En cada ronda, las fracciones están ordenadas de menor a mayor.</span></li><li><span>Cada racional positivo aparece en el árbol, y aparece una sola vez.</span></li></ol></div><div class="prose"><p>La idea de la parte (3): una fracción <span class="math">\frac pq</span> que todavía no apareció está atrapada entre dos vecinas, y la suma de los cuatro números de esas vecinas no puede superar <span class="math">p+q</span>; como esa suma crece en cada ronda, la fracción tiene que aparecer en un número finito de pasos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-stern-brocot">Teorema 4.20</a></summary><p>(1) Si <span class="math">\frac mn</span> aparece en una ronda, tiene una vecina <span class="math">\frac ab</span> a su izquierda, y por el lema <span class="math">bm-an=1</span>. Todo divisor común de <span class="math">m</span> y <span class="math">n</span> divide a <span class="math">bm-an=1</span>; luego <span class="math">\gcd(m,n)=1</span>.</p><p>(2) En la primera ronda, <span class="math">\frac01&lt;\frac10</span>, con la convención de que <span class="math">\frac10</span> está por encima de todo. Al insertar la mediante entre dos vecinas ordenadas, queda estrictamente entre ellas por el <a class="ref" href="#c04-densidad">Teorema 4.12</a> (si la de la derecha es <span class="math">\frac10</span>, la mediante <span class="math">\frac{a+1}{b}</span> es mayor que <span class="math">\frac ab</span>). Por inducción, cada ronda está ordenada.</p><p>(3) Sea <span class="math">\frac pq</span> irreducible y positiva, y supón que no ha aparecido en alguna ronda. Por (2) está estrictamente entre dos vecinas <span class="math">\frac ab&lt;\frac pq&lt;\frac cd</span>, lo que en enteros dice <span class="math">bp-aq\ge1</span> y <span class="math">cq-dp\ge1</span> (también si <span class="math">\frac cd=\frac10</span>, porque entonces <span class="math">cq-dp=q\ge1</span>). Entonces</p><div class="math-display">a+b+c+d\le(c+d)(bp-aq)+(a+b)(cq-dp)=(bc-ad)(p+q)=p+q,</div><p>donde la igualdad del medio es una cuenta en la que se cancelan los términos cruzados, y la última usa el lema. En la ronda siguiente, o <span class="math">\frac pq</span> es la mediante <span class="math">\frac{a+c}{b+d}</span>, o queda entre dos vecinas cuya suma de numeradores y denominadores es mayor que <span class="math">a+b+c+d</span>, porque una de ellas es la mediante. Como esas sumas crecen y no pasan de <span class="math">p+q</span>, después de un número finito de rondas <span class="math">\frac pq</span> es una mediante: aparece. Y aparece una sola vez, porque desde entonces está en la lista y las rondas siguientes solo insertan fracciones estrictamente entre vecinas, por (2). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema convierte cada racional positivo en un camino. Para encontrar <span class="math">\frac pq</span> se baja desde <span class="math">\frac11</span>: si <span class="math">\frac pq</span> es menor que la fracción del nodo, a la izquierda (L); si es mayor, a la derecha (R). Es una <b>búsqueda binaria</b> (<i>binary search</i>) con fracciones, y termina siempre. Por ejemplo, <span class="math">\frac35</span> es LRL: menor que <span class="math">\frac11</span>, mayor que <span class="math">\frac12</span> y menor que <span class="math">\frac23</span>, cuya mediante con <span class="math">\frac12</span> es <span class="math">\frac35</span>. Los largos de los tramos de letras iguales son los cocientes de la fracción continua de <span class="math">\frac pq</span>, una forma de escribir un número que da muy buenas aproximaciones racionales y que presenta el <a href="09-decimales-y-aproximacion.html">capítulo 9</a>.</p></div><figure class="fig fig-esquema" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 780 452" style="min-width:660px" role="img" aria-label="Cinco filas, una por cada denominador máximo n de 1 a 5, con las fracciones de 0 a 1 de denominador hasta n en orden sobre una recta: la primera tiene 0 sobre 1 y 1 sobre 1; la quinta, 0, un quinto, un cuarto, un tercio, dos quintos, un medio, tres quintos, dos tercios, tres cuartos, cuatro quintos y 1. Las fracciones nuevas de cada fila van resaltadas y cada una es la mediante de sus dos vecinas de la fila anterior. Debajo del par de vecinas dos quintos y un medio, la cuenta 5 por 1 menos 2 por 2 igual a 1, la propiedad de las vecinas.">
+<text x="10.0" y="48.0" class="t t-b">n = 1</text>
+<text x="10.0" y="64.0" class="t t-s t-m">denominador ≤ 1</text>
+<path d="M110.0 50.0 L720.0 50.0" class="ln"/>
+<circle cx="130.0" cy="50.0" r="6.5" class="c-apl"/>
+<text x="130.0" y="71.0" class="t t-s t-mono k-apl" text-anchor="middle">0</text>
+<path d="M123.7 74.0 L136.3 74.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="130.0" y="85.0" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<circle cx="700.0" cy="50.0" r="6.5" class="c-apl"/>
+<text x="700.0" y="71.0" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<path d="M693.7 74.0 L706.3 74.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="700.0" y="85.0" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<text x="10.0" y="118.0" class="t t-b">n = 2</text>
+<text x="10.0" y="134.0" class="t t-s t-m">denominador ≤ 2</text>
+<path d="M110.0 120.0 L720.0 120.0" class="ln"/>
+<path d="M130.0 94.0 L415.0 112.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M700.0 94.0 L415.0 112.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<circle cx="130.0" cy="120.0" r="4.5" class="c-tra"/>
+<text x="130.0" y="141.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M123.7 144.0 L136.3 144.0" class="ln " style="stroke-width:1.2"/>
+<text x="130.0" y="155.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="415.0" cy="120.0" r="6.5" class="c-apl"/>
+<text x="415.0" y="141.0" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<path d="M408.7 144.0 L421.3 144.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="415.0" y="155.0" class="t t-s t-mono k-apl" text-anchor="middle">2</text>
+<circle cx="700.0" cy="120.0" r="4.5" class="c-tra"/>
+<text x="700.0" y="141.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M693.7 144.0 L706.3 144.0" class="ln " style="stroke-width:1.2"/>
+<text x="700.0" y="155.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="10.0" y="188.0" class="t t-b">n = 3</text>
+<text x="10.0" y="204.0" class="t t-s t-m">denominador ≤ 3</text>
+<path d="M110.0 190.0 L720.0 190.0" class="ln"/>
+<path d="M130.0 164.0 L320.0 182.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M415.0 164.0 L320.0 182.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M415.0 164.0 L510.0 182.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M700.0 164.0 L510.0 182.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<circle cx="130.0" cy="190.0" r="4.5" class="c-tra"/>
+<text x="130.0" y="211.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M123.7 214.0 L136.3 214.0" class="ln " style="stroke-width:1.2"/>
+<text x="130.0" y="225.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="320.0" cy="190.0" r="6.5" class="c-apl"/>
+<text x="320.0" y="211.0" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<path d="M313.7 214.0 L326.3 214.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="320.0" y="225.0" class="t t-s t-mono k-apl" text-anchor="middle">3</text>
+<circle cx="415.0" cy="190.0" r="4.5" class="c-tra"/>
+<text x="415.0" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M408.7 214.0 L421.3 214.0" class="ln " style="stroke-width:1.2"/>
+<text x="415.0" y="225.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="510.0" cy="190.0" r="6.5" class="c-apl"/>
+<text x="510.0" y="211.0" class="t t-s t-mono k-apl" text-anchor="middle">2</text>
+<path d="M503.7 214.0 L516.3 214.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="510.0" y="225.0" class="t t-s t-mono k-apl" text-anchor="middle">3</text>
+<circle cx="700.0" cy="190.0" r="4.5" class="c-tra"/>
+<text x="700.0" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M693.7 214.0 L706.3 214.0" class="ln " style="stroke-width:1.2"/>
+<text x="700.0" y="225.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="10.0" y="258.0" class="t t-b">n = 4</text>
+<text x="10.0" y="274.0" class="t t-s t-m">denominador ≤ 4</text>
+<path d="M110.0 260.0 L720.0 260.0" class="ln"/>
+<path d="M130.0 234.0 L272.5 252.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M320.0 234.0 L272.5 252.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M510.0 234.0 L557.5 252.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M700.0 234.0 L557.5 252.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<circle cx="130.0" cy="260.0" r="4.5" class="c-tra"/>
+<text x="130.0" y="281.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M123.7 284.0 L136.3 284.0" class="ln " style="stroke-width:1.2"/>
+<text x="130.0" y="295.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="272.5" cy="260.0" r="6.5" class="c-apl"/>
+<text x="272.5" y="281.0" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<path d="M266.2 284.0 L278.8 284.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="272.5" y="295.0" class="t t-s t-mono k-apl" text-anchor="middle">4</text>
+<circle cx="320.0" cy="260.0" r="4.5" class="c-tra"/>
+<text x="320.0" y="281.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M313.7 284.0 L326.3 284.0" class="ln " style="stroke-width:1.2"/>
+<text x="320.0" y="295.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="415.0" cy="260.0" r="4.5" class="c-tra"/>
+<text x="415.0" y="281.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M408.7 284.0 L421.3 284.0" class="ln " style="stroke-width:1.2"/>
+<text x="415.0" y="295.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="510.0" cy="260.0" r="4.5" class="c-tra"/>
+<text x="510.0" y="281.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M503.7 284.0 L516.3 284.0" class="ln " style="stroke-width:1.2"/>
+<text x="510.0" y="295.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="557.5" cy="260.0" r="6.5" class="c-apl"/>
+<text x="557.5" y="281.0" class="t t-s t-mono k-apl" text-anchor="middle">3</text>
+<path d="M551.2 284.0 L563.8 284.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="557.5" y="295.0" class="t t-s t-mono k-apl" text-anchor="middle">4</text>
+<circle cx="700.0" cy="260.0" r="4.5" class="c-tra"/>
+<text x="700.0" y="281.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M693.7 284.0 L706.3 284.0" class="ln " style="stroke-width:1.2"/>
+<text x="700.0" y="295.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="10.0" y="328.0" class="t t-b">n = 5</text>
+<text x="10.0" y="344.0" class="t t-s t-m">denominador ≤ 5</text>
+<path d="M110.0 330.0 L720.0 330.0" class="ln"/>
+<path d="M130.0 304.0 L244.0 322.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M272.5 304.0 L244.0 322.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M320.0 304.0 L358.0 322.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M415.0 304.0 L358.0 322.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M415.0 304.0 L472.0 322.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M510.0 304.0 L472.0 322.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M557.5 304.0 L586.0 322.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<path d="M700.0 304.0 L586.0 322.0" class="ln ln-d s-apl" style="stroke-width:1;opacity:.8"/>
+<circle cx="130.0" cy="330.0" r="4.5" class="c-tra"/>
+<text x="130.0" y="351.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M123.7 354.0 L136.3 354.0" class="ln " style="stroke-width:1.2"/>
+<text x="130.0" y="365.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="244.0" cy="330.0" r="6.5" class="c-apl"/>
+<text x="244.0" y="351.0" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<path d="M237.7 354.0 L250.3 354.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="244.0" y="365.0" class="t t-s t-mono k-apl" text-anchor="middle">5</text>
+<circle cx="272.5" cy="330.0" r="4.5" class="c-tra"/>
+<text x="272.5" y="351.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M266.2 354.0 L278.8 354.0" class="ln " style="stroke-width:1.2"/>
+<text x="272.5" y="365.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="320.0" cy="330.0" r="4.5" class="c-tra"/>
+<text x="320.0" y="351.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M313.7 354.0 L326.3 354.0" class="ln " style="stroke-width:1.2"/>
+<text x="320.0" y="365.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="358.0" cy="330.0" r="6.5" class="c-apl"/>
+<text x="358.0" y="351.0" class="t t-s t-mono k-apl" text-anchor="middle">2</text>
+<path d="M351.7 354.0 L364.3 354.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="358.0" y="365.0" class="t t-s t-mono k-apl" text-anchor="middle">5</text>
+<circle cx="415.0" cy="330.0" r="4.5" class="c-tra"/>
+<text x="415.0" y="351.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M408.7 354.0 L421.3 354.0" class="ln " style="stroke-width:1.2"/>
+<text x="415.0" y="365.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="472.0" cy="330.0" r="6.5" class="c-apl"/>
+<text x="472.0" y="351.0" class="t t-s t-mono k-apl" text-anchor="middle">3</text>
+<path d="M465.7 354.0 L478.3 354.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="472.0" y="365.0" class="t t-s t-mono k-apl" text-anchor="middle">5</text>
+<circle cx="510.0" cy="330.0" r="4.5" class="c-tra"/>
+<text x="510.0" y="351.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M503.7 354.0 L516.3 354.0" class="ln " style="stroke-width:1.2"/>
+<text x="510.0" y="365.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="557.5" cy="330.0" r="4.5" class="c-tra"/>
+<text x="557.5" y="351.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<path d="M551.2 354.0 L563.8 354.0" class="ln " style="stroke-width:1.2"/>
+<text x="557.5" y="365.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="586.0" cy="330.0" r="6.5" class="c-apl"/>
+<text x="586.0" y="351.0" class="t t-s t-mono k-apl" text-anchor="middle">4</text>
+<path d="M579.7 354.0 L592.3 354.0" class="ln s-apl" style="stroke-width:1.2"/>
+<text x="586.0" y="365.0" class="t t-s t-mono k-apl" text-anchor="middle">5</text>
+<circle cx="700.0" cy="330.0" r="4.5" class="c-tra"/>
+<text x="700.0" y="351.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M693.7 354.0 L706.3 354.0" class="ln " style="stroke-width:1.2"/>
+<text x="700.0" y="365.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M358.0 378 L358.0 386 L415.0 386 L415.0 378" class="ln s-warm" style="stroke-width:1.8"/>
+<text x="386.5" y="404.0" class="t t-b k-warm" text-anchor="middle">vecinas 2/5 y 1/2:  5·1 − 2·2 = 1</text>
+<text x="720.0" y="440.0" class="t t-s t-m" text-anchor="end">cada fracción nueva (en rosa) es la mediante de sus dos vecinas de la fila anterior</text>
+</svg></div><figcaption><b>Las fracciones de 0 a 1, fila por fila.</b> Cinco filas, una por cada denominador máximo <span class="math">n</span> de 1 a 5, con las fracciones de <span class="math">[0,1]</span> de denominador hasta <span class="math">n</span> en orden, sobre una recta: la primera tiene <span class="math">\frac01</span> y <span class="math">\frac11</span>; la quinta, <span class="math">\frac01</span>, <span class="math">\frac15</span>, <span class="math">\frac14</span>, <span class="math">\frac13</span>, <span class="math">\frac25</span>, <span class="math">\frac12</span>, <span class="math">\frac35</span>, <span class="math">\frac23</span>, <span class="math">\frac34</span>, <span class="math">\frac45</span> y <span class="math">\frac11</span>. Las fracciones nuevas de cada fila van resaltadas, y cada una es la mediante de sus dos vecinas de la fila anterior. Debajo de un par de vecinas, <span class="math">\frac25</span> y <span class="math">\frac12</span>, la cuenta <span class="math">5\cdot1-2\cdot2=1</span>, la propiedad de las vecinas.</figcaption></figure><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Baja por Stern-Brocot hasta una fracción dada</h3></div><p class="hint">Escribe una fracción positiva (por ejemplo <span class="math">\frac{7}{5}</span>) y baja por el árbol con «Izquierda» y «Derecha». El dibujo muestra el tramo del árbol alrededor de donde estás, con el camino recorrido resaltado, y una recta con el intervalo entre las dos vecinas actuales, la mediante y la fracción buscada. La lectura dice el camino en letras L y R, si la fracción buscada sigue dentro del intervalo y, cuando la encuentras, en qué fila aparece. «Camino automático» la busca solo. Comprueba que la fracción aparece una sola vez: con cualquier otra elección, se sale del intervalo.</p><style>
+[id="04-lab-5"] .c4e-in{font-family:var(--f-mono);font-size:1rem;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="04-lab-5"] .c4e-cam{font-family:var(--f-mono);font-size:1.05rem;letter-spacing:.08em}
+</style>
+<div class="opciones">
+  <label>Numerador de la fracción buscada <input class="c4e-in" id="c4e-p" type="number" min="1" max="99" step="1" value="7"></label>
+  <label>Denominador de la fracción buscada <input class="c4e-in" id="c4e-q" type="number" min="1" max="99" step="1" value="5"></label>
+</div>
+<div class="btns"><button type="button" id="c4e-l" class="primary">Izquierda (L)</button><button type="button" id="c4e-r" class="primary">Derecha (R)</button><button type="button" id="c4e-u">Deshacer</button><button type="button" id="c4e-auto">Camino automático</button><button type="button" id="c4e-reset">Empezar de nuevo</button></div>
+<canvas id="c4e-cv" role="img" aria-label="Arriba, el tramo del árbol de Stern-Brocot alrededor del nodo actual con el camino recorrido resaltado y los dos hijos posibles; abajo, una recta con el intervalo entre las dos fracciones vecinas, la mediante y la fracción buscada"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>el camino y la mediante actual</span><span><i style="background:var(--c-apl)"></i>el intervalo entre las dos vecinas</span><span><i style="background:var(--warm)"></i>la fracción buscada</span><span><i style="background:var(--good)"></i>encontrada</span></div>
+<div class="readout texto" id="c4e-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Racionales exactos en el software.</b> Python trae <code>fractions.Fraction</code>, que guarda numerador y denominador en forma irreducible y opera sin redondeo; su método <code>limit_denominator(n)</code> devuelve la fracción con denominador a lo sumo <span class="math">n</span> más cercana a un número, el mismo problema que resolvía Brocot con sus engranajes. SymPy usa racionales exactos (<code>Rational</code>) en todos sus cálculos simbólicos. La biblioteca multimedia FFmpeg representa las bases de tiempo y las tasas de cuadros con una estructura <code>AVRational</code>, un par numerador y denominador, para que los tiempos de video y audio no acumulen errores de redondeo. Y en Lean 4 el tipo <code>Rat</code> es exactamente la forma irreducible de la <a class="ref" href="#c04-irreducible">Proposición 4.4</a>: una estructura con un numerador entero <code>num</code>, un denominador natural <code>den</code>, una prueba de que <code>den</code> no es cero y otra de que son coprimos. Una curiosidad de diseño: en Lean, dividir entre cero da 0 por convención, porque toda función tiene que dar algún valor; los teoremas que importan llevan la hipótesis de que el divisor no es cero.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide si los pares son equivalentes: (a) <span class="math">(6,-8)</span> y <span class="math">(-9,12)</span>; (b) <span class="math">(2,3)</span> y <span class="math">(3,2)</span>; (c) <span class="math">(0,5)</span> y <span class="math">(0,-7)</span>. Después, escribe la forma irreducible de <span class="math">\frac{84}{-126}</span> y de <span class="math">\frac{-35}{-21}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Cruza: <span class="math">ad=bc</span>. Para la forma irreducible, haz positivo el denominador y divide entre el máximo común divisor.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Sí: <span class="math">6\cdot12=72=(-8)(-9)</span>. (b) No: <span class="math">4\ne9</span>. (c) Sí: <span class="math">0\cdot(-7)=0=5\cdot0</span>. <span class="math">\frac{84}{-126}=\frac{-84}{126}=\frac{-2}{3}</span>, porque <span class="math">\gcd(84,126)=42</span>. <span class="math">\frac{-35}{-21}=\frac{35}{21}=\frac53</span>.</p></details><div class="ejercicio" id="c04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula con las definiciones <span class="math">\frac23+\frac{-5}{4}</span>, <span class="math">\frac23\cdot\frac{-5}{4}</span> y el inverso de <span class="math">\frac{-6}{10}</span>, y da cada resultado en forma irreducible.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\frac ab+\frac cd=\frac{ad+bc}{bd}</span>; el inverso de <span class="math">\frac ab</span> es <span class="math">\frac ba</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac{2\cdot4+3\cdot(-5)}{12}=\frac{-7}{12}</span>. <span class="math">\frac{-10}{12}=\frac{-5}{6}</span>. El inverso de <span class="math">\frac{-6}{10}=\frac{-3}{5}</span> es <span class="math">\frac{5}{-3}=\frac{-5}{3}</span>; comprobación: <span class="math">\frac{-3}{5}\cdot\frac{-5}{3}=\frac{15}{15}=1</span>.</p></details><div class="ejercicio" id="c04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe <span class="math">0{,}3181818\ldots</span> como fracción irreducible, con la <a class="ref" href="#c04-reciproco">Proposición 4.16</a>, y escribe <span class="math">\frac5{12}</span> como decimal, señalando anteperiodo y periodo.</p></div><details class="pista"><summary>Pista</summary><p>Anteperiodo 3 (<span class="math">m=1</span>), periodo 18 (<span class="math">k=2</span>). Para <span class="math">\frac5{12}</span>, haz la división larga y mira cuándo se repite un resto.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x=\frac{3\cdot99+18}{10\cdot99}=\frac{315}{990}=\frac7{22}</span>. <span class="math">\frac5{12}=0{,}41666\ldots=0{,}41(6)</span>: anteperiodo 41 y periodo 6; los restos son 5, 2, 8, 8, … y el 8 se repite desde el tercer paso.</p></details><div class="ejercicio" id="c04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Encuentra tres racionales entre <span class="math">\frac7{10}</span> y <span class="math">\frac57</span> usando mediantes, y ordénalos. ¿Hay alguno con denominador menor que 17?</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">5\cdot10-7\cdot7</span>: ¿qué dice el <a class="ref" href="#c04-vecinas">Lema 4.19</a>?</p></details><details class="solucion"><summary>Solución</summary><p>La mediante es <span class="math">\frac{12}{17}</span>. Entre <span class="math">\frac7{10}</span> y <span class="math">\frac{12}{17}</span> está <span class="math">\frac{19}{27}</span>, y entre <span class="math">\frac{12}{17}</span> y <span class="math">\frac57</span> está <span class="math">\frac{17}{24}</span>. En orden: <span class="math">\frac7{10}&lt;\frac{19}{27}&lt;\frac{12}{17}&lt;\frac{17}{24}&lt;\frac57</span>. Como <span class="math">10\cdot5-7\cdot7=1</span>, las dos fracciones son vecinas en la construcción de Stern-Brocot, y la demostración de la parte (3) del teorema dice que toda fracción <span class="math">\frac pq</span> entre ellas cumple <span class="math">p+q\ge7+10+5+7=29</span>; la mediante, con <span class="math">12+17=29</span>, es la más simple, y ninguna fracción del intervalo tiene denominador menor que 17 (si <span class="math">\frac pq&lt;\frac57</span>, entonces <span class="math">p&lt;\frac57q</span> y <span class="math">p+q&lt;\frac{12}7q</span>; con <span class="math">q\le16</span> eso es menos de <span class="math">27{,}5</span>, menor que 29).</p></details><div class="ejercicio" id="c04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el orden de los racionales está bien definido: si <span class="math">(a,b)\sim(a',b')</span> con <span class="math">b,b'&gt;0</span>, y <span class="math">d&gt;0</span>, entonces <span class="math">ad&lt;bc</span> si y solo si <span class="math">a'd&lt;b'c</span>.</p></div><details class="pista"><summary>Pista</summary><p>Multiplica <span class="math">ad&lt;bc</span> por <span class="math">b'&gt;0</span> y usa <span class="math">ab'=ba'</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">ad&lt;bc</span> equivale a <span class="math">ab'd&lt;bb'c</span> (multiplicar por <span class="math">b'&gt;0</span> conserva y, por la tricotomía, también refleja la desigualdad). Como <span class="math">ab'=ba'</span>, el lado izquierdo es <span class="math">ba'd</span>, y queda <span class="math">b\,(a'd)&lt;b\,(b'c)</span>, que equivale a <span class="math">a'd&lt;b'c</span> porque <span class="math">b&gt;0</span>.</p></details><div class="ejercicio" id="c04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sin hacer la división, decide cuáles de estas fracciones tienen decimal finito y, en ese caso, cuántas cifras: <span class="math">\frac7{80}</span>, <span class="math">\frac{11}{30}</span>, <span class="math">\frac3{125}</span>, <span class="math">\frac{21}{14}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Primero simplifica. Con <span class="math">q=2^\alpha5^\beta</span>, el decimal tiene <span class="math">\max(\alpha,\beta)</span> cifras.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac7{80}</span>: <span class="math">80=2^4\cdot5</span>, finito con 4 cifras, <span class="math">0{,}0875</span>. <span class="math">\frac{11}{30}</span>: <span class="math">30=2\cdot3\cdot5</span> tiene el factor 3, periódico: <span class="math">0{,}3(6)</span>. <span class="math">\frac3{125}</span>: <span class="math">125=5^3</span>, finito con 3 cifras, <span class="math">0{,}024</span>. <span class="math">\frac{21}{14}=\frac32</span>: aunque 14 tiene el factor 7, la fracción simplificada tiene denominador 2, y es <span class="math">1{,}5</span>. La hipótesis <span class="math">\gcd(p,q)=1</span> del teorema importa.</p></details><div class="ejercicio" id="c04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Encuentra el camino de <span class="math">\frac75</span> en el árbol de Stern-Brocot y la fracción a la que lleva el camino RRLLR.</p></div><details class="pista"><summary>Pista</summary><p>En cada paso, guarda las dos vecinas del intervalo y compara con su mediante.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">\frac75=1{,}4</span>, se parte de <span class="math">\frac11</span> y en cada nodo se compara:</p><ul><li>En <span class="math">\frac11</span>: <span class="math">1{,}4&gt;1</span>, letra R. Se baja al nodo <span class="math">\frac21</span> (intervalo <span class="math">(\frac11,\frac10)</span>).</li><li>En <span class="math">\frac21</span>: <span class="math">1{,}4&lt;2</span>, letra L. Se baja a <span class="math">\frac32</span> (intervalo <span class="math">(\frac11,\frac21)</span>).</li><li>En <span class="math">\frac32</span>: <span class="math">1{,}4&lt;1{,}5</span>, letra L. Se baja a <span class="math">\frac43</span> (intervalo <span class="math">(\frac11,\frac32)</span>).</li><li>En <span class="math">\frac43</span>: <span class="math">1{,}4&gt;1{,}33</span>, letra R. Se baja a <span class="math">\frac75</span> (intervalo <span class="math">(\frac43,\frac32)</span>): llegamos.</li></ul><p>Camino: RLLR. Para RRLLR, se sigue cada letra desde <span class="math">\frac11</span>:</p><ul><li>R: nodo <span class="math">\frac21</span>.</li><li>R: nodo <span class="math">\frac31</span>, mediante de <span class="math">\frac21</span> y <span class="math">\frac10</span>.</li><li>L: nodo <span class="math">\frac52</span>, mediante de <span class="math">\frac21</span> y <span class="math">\frac31</span>.</li><li>L: nodo <span class="math">\frac73</span>, mediante de <span class="math">\frac21</span> y <span class="math">\frac52</span>.</li><li>R: nodo <span class="math">\frac{12}5</span>, mediante de <span class="math">\frac73</span> y <span class="math">\frac52</span>.</li></ul><p>Llega a <span class="math">\frac{12}{5}</span>.</p></details><div class="ejercicio" id="c04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\mathbb{Q}</span> es el cuerpo más pequeño que contiene a <span class="math">\mathbb{Z}</span>: si <span class="math">K</span> es un cuerpo y <span class="math">j\colon\mathbb{Z}\to K</span> es inyectiva y respeta la suma, el producto y el 1, entonces <span class="math">\frac ab\mapsto j(a)\,j(b)^{-1}</span> está bien definida, es inyectiva y respeta las operaciones.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">j(b)\ne0</span> si <span class="math">b\ne0</span>, porque <span class="math">j</span> es inyectiva y <span class="math">j(0)=0</span>. Para ver que está bien definida, multiplica <span class="math">ab'=ba'</span> por <span class="math">j(b)^{-1}j(b')^{-1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">j(0)=0</span> porque <span class="math">j(0)=j(0+0)=j(0)+j(0)</span>. Si <span class="math">b\ne0</span>, <span class="math">j(b)\ne j(0)=0</span> y tiene inverso. Si <span class="math">ab'=ba'</span>, aplicando <span class="math">j</span>, <span class="math">j(a)j(b')=j(b)j(a')</span>, y multiplicando por <span class="math">j(b)^{-1}j(b')^{-1}</span> queda <span class="math">j(a)j(b)^{-1}=j(a')j(b')^{-1}</span>: está bien definida. Inyectiva: si <span class="math">j(a)j(b)^{-1}=j(c)j(d)^{-1}</span>, multiplicando por <span class="math">j(b)j(d)</span>, <span class="math">j(ad)=j(bc)</span>, y como <span class="math">j</span> es inyectiva, <span class="math">ad=bc</span>. Respeta las operaciones: por ejemplo, <span class="math">j(ad+bc)\,j(bd)^{-1}=\big(j(a)j(d)+j(b)j(c)\big)j(b)^{-1}j(d)^{-1}=j(a)j(b)^{-1}+j(c)j(d)^{-1}</span>. Esta construcción, para un dominio de integridad cualquiera, es el <b>cuerpo de fracciones</b>, del curso de Álgebra.</p></details><div class="ejercicio" id="c04-ejr-9"><p class="enunciado-t"><b>Ejercicio 4.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En el <b>árbol de Calkin-Wilf</b> (<i>Calkin–Wilf tree</i>), la raíz es <span class="math">\frac11</span> y cada <span class="math">\frac ab</span> tiene dos hijos, <span class="math">\frac a{a+b}</span> y <span class="math">\frac{a+b}b</span>. Demuestra que cada racional positivo aparece en él exactamente una vez. (Neil Calkin y Herbert Wilf lo publicaron en 2000 con el título <i>Recounting the rationals</i>.)</p></div><details class="pista"><summary>Pista</summary><p>Mira hacia arriba: si <span class="math">a&lt;b</span>, la fracción <span class="math">\frac ab</span> solo puede ser hija izquierda, de <span class="math">\frac a{b-a}</span>; si <span class="math">a&gt;b</span>, solo derecha, de <span class="math">\frac{a-b}b</span>. Usa inducción fuerte sobre <span class="math">a+b</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por inducción fuerte en <span class="math">a+b</span>, con <span class="math">\frac ab</span> positiva e irreducible. Si <span class="math">a+b=2</span>, es <span class="math">\frac11</span>, la raíz, que no es hija de nadie (los hijos de cualquier nodo tienen numerador o denominador mayor que 1). Si <span class="math">a+b&gt;2</span>, entonces <span class="math">a\ne b</span>. Si <span class="math">a&lt;b</span>, <span class="math">\frac ab</span> no puede ser hija derecha (esas son mayores que 1) y es hija izquierda exactamente de <span class="math">\frac a{b-a}</span>, que es irreducible y tiene suma menor; por hipótesis inductiva esa aparece una sola vez, y entonces <span class="math">\frac ab</span> también. Si <span class="math">a&gt;b</span>, igual con <span class="math">\frac{a-b}b</span>. Además, todos los nodos son irreducibles: si <span class="math">\gcd(a,b)=1</span>, también <span class="math">\gcd(a,a+b)=\gcd(a+b,b)=1</span>. El camino hacia arriba es el algoritmo de Euclides por restas.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Practicar la conversión de decimales</h3></div><div class="code-copia"><pre><code>Dame cinco decimales periódicos, con y sin anteperiodo, de dificultad creciente. Para cada uno, pídeme la fracción irreducible y que diga qué valores toman $m$, $k$, $A$ y $B$ en la fórmula $\frac{A(10^k-1)+B}{10^m(10^k-1)}$. Después pídeme que compruebe mi resultado con la división larga. No me des la respuesta hasta que yo responda, y si me equivoco, señálame en qué cifra se separa mi fracción del decimal.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de Stern-Brocot</h3></div><div class="code-copia"><pre><code>Voy a explicar con mis palabras por qué cada racional positivo aparece una sola vez en el árbol de Stern-Brocot. Revisa si uso la propiedad $bc-ad=1$ de las vecinas, si justifico que la búsqueda termina y si distingo entre «aparece» y «aparece una sola vez». Hazme preguntas sobre los pasos flojos en lugar de corregirlos tú.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Para dividir siempre, un racional se define como una clase de pares de enteros <span class="math">(a,b)</span> con <span class="math">b\ne0</span>, donde dos pares son la misma fracción cuando <span class="math">ad=bc</span>; la falta de divisores de cero de <span class="math">\mathbb{Z}</span> es lo que hace transitiva esa relación, y la razón de que no se divida entre cero. Cada racional tiene una única forma irreducible. Con la suma y el producto, que no dependen de los representantes, <span class="math">\mathbb{Q}</span> es un cuerpo ordenado: todo número distinto de cero tiene inverso. Es denso, porque entre dos racionales siempre está su promedio y su mediante, y sus decimales son exactamente los finitos y los periódicos, porque los restos de la división larga se repiten. Aun así es numerable, y el árbol de Stern-Brocot fabrica cada fracción positiva una sola vez, ya simplificada. Densos no es lo mismo que completos: los racionales están en todas partes y aun así dejan huecos.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué se excluyen los pares con segundo término 0 en la definición de <span class="math">\mathbb{Q}</span>?</summary><p>Porque con ellos la relación deja de ser transitiva: <span class="math">(1,1)\sim(0,0)\sim(2,1)</span>, pero <span class="math">(1,1)\not\sim(2,1)</span>.</p></details><details><summary>¿Cuál es la forma irreducible de <span class="math">\frac{18}{-24}</span>?</summary><p><span class="math">\frac{-3}{4}</span>.</p></details><details><summary>¿Qué propiedad tiene <span class="math">\mathbb{Q}</span> que no tiene <span class="math">\mathbb{Z}</span>?</summary><p>Todo elemento distinto de cero tiene inverso: <span class="math">\mathbb{Q}</span> es un cuerpo.</p></details><details><summary>Da un racional entre <span class="math">\frac23</span> y <span class="math">\frac34</span> con el menor denominador posible.</summary><p><span class="math">\frac57</span>, la mediante: como <span class="math">3\cdot3-2\cdot4=1</span>, las dos son vecinas de Stern-Brocot.</p></details><details><summary>¿El decimal de <span class="math">\frac{3}{40}</span> es finito o periódico?</summary><p>Finito, porque <span class="math">40=2^3\cdot5</span>: <span class="math">\frac3{40}=0{,}075</span>.</p></details><details><summary>¿Por qué el periodo de <span class="math">\frac1q</span> tiene a lo sumo <span class="math">q-1</span> cifras?</summary><p>Porque los restos no nulos de la división larga son a lo sumo <span class="math">q-1</span> valores distintos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los números <span class="math">p</span>-ádicos y en qué sentido completan <span class="math">\mathbb{Q}</span> de una manera distinta de los reales?<small>Pista: busca «números p-ádicos» y «valor absoluto p-ádico».</small></li><li>¿Qué es un número cíclico como 142857 y para qué primos <span class="math">q</span> el periodo de <span class="math">\frac1q</span> tiene exactamente <span class="math">q-1</span> cifras? ¿Qué dice la conjetura de Artin sobre ellos?<small>Pista: busca «full reptend prime» y «Artin's conjecture on primitive roots».</small></li><li>¿Qué es el cuerpo de fracciones de un dominio de integridad y qué se obtiene al aplicarlo a los polinomios con coeficientes racionales?<small>Pista: busca «field of fractions» y «funciones racionales».</small></li><li>¿Qué relación hay entre el árbol de Stern-Brocot y la función de interrogación de Minkowski <span class="math">?(x)</span>?<small>Pista: busca «Minkowski question mark function».</small></li><li>¿Por qué los videos de televisión de la norma NTSC usan una tasa de 30000/1001 cuadros por segundo y cómo la representa FFmpeg?<small>Pista: busca «29.97 fps NTSC» y la documentación de <code>AVRational</code>.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/3/library/fractions.html" target="_blank" rel="noopener">fractions en la documentación de Python <small>la clase <code>Fraction</code> y su método <code>limit_denominator</code>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree" target="_blank" rel="noopener">Stern–Brocot tree <small>el árbol, su historia con Stern y Brocot y su relación con las fracciones continuas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Calkin%E2%80%93Wilf_tree" target="_blank" rel="noopener">Calkin–Wilf tree <small>el árbol del ejercicio 9 y la fórmula de Newman para recorrerlo, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Init/Data/Rat/Basic.html" target="_blank" rel="noopener">Rat en la documentación de Lean <small>el tipo de los racionales en forma irreducible, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">Cardinalidad en Lógica y conjuntos <small>la numerabilidad de los racionales con el emparejamiento de Cantor</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const QM=8,PM=6;                                   // ventana: q en [−8, 8], p en [−6, 6]
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const mn=x=>String(x).replace('-','−');
+  const par=x=>x<0?'('+mn(x)+')':String(x);
+  let cur={p:3,q:4},base={p:3,q:4},prev={p:6,q:8},aviso='';
+  let G=null;
+  const dibujar=canvasWidget($('#c4c-cv'),w=>w<520?.78:.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const m=26,cs=Math.min((w-2*m)/(2*QM),(h-2*m)/(2*PM)),ox=w/2,oy=h/2;
+    const X=q=>ox+cs*q,Y=p=>oy-cs*p;G={X,Y,cs,ox,oy};
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');
+    for(let q=-QM;q<=QM;q++){ctx.beginPath();ctx.moveTo(X(q),Y(PM));ctx.lineTo(X(q),Y(-PM));ctx.stroke();}
+    for(let p=-PM;p<=PM;p++){ctx.beginPath();ctx.moveTo(X(-QM),Y(p));ctx.lineTo(X(QM),Y(p));ctx.stroke();}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(X(-QM),oy);ctx.lineTo(X(QM),oy);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let q=-QM;q<=QM;q+=2)if(q)ctx.fillText(mn(q),X(q),Y(-PM)+5);
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let p=-PM;p<=PM;p+=2)if(p)ctx.fillText(mn(p),X(-QM)-6,Y(p));
+    ctx.font='600 11px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('q (denominador)',ox+cs*QM*.55,Y(PM)-7+0);
+    ctx.textAlign='left';ctx.fillText('p (numerador)',X(-QM),Y(PM)-7);
+    // columna prohibida q = 0
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(ox,Y(PM));ctx.lineTo(ox,Y(-PM));ctx.stroke();ctx.setLineDash([]);
+    for(let p=-PM+1;p<=PM;p+=2){if(p===0)continue;const s=cs*.12+2;ctx.beginPath();ctx.moveTo(ox-s,Y(p)-s);ctx.lineTo(ox+s,Y(p)+s);ctx.moveTo(ox-s,Y(p)+s);ctx.lineTo(ox+s,Y(p)-s);ctx.stroke();}
+    // recta por el punto marcado
+    const g=gcd(cur.p,cur.q),q0=cur.q/g,p0=cur.p/g;       // dirección (q0, p0), puede tener q0 negativo
+    const t=Math.min(QM/Math.abs(q0),PM/Math.abs(p0||1e-9));
+    ctx.strokeStyle=tok('--c-tra');ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(X(-q0*t),Y(-p0*t));ctx.lineTo(X(q0*t),Y(p0*t));ctx.stroke();
+    // puntos enteros sobre la recta (sin q = 0)
+    const sq=q0<0?-q0:q0,sp=q0<0?-p0:p0;                  // representante con q > 0
+    for(let k=-QM;k<=QM;k++){
+      if(!k)continue;const qq=k*sq,pp=k*sp;if(Math.abs(qq)>QM||Math.abs(pp)>PM)continue;
+      ctx.beginPath();ctx.arc(X(qq),Y(pp),cs*.17+2,0,7);ctx.fillStyle=tok('--c-tra');ctx.fill();
+      if(k===1){ctx.beginPath();ctx.arc(X(qq),Y(pp),cs*.17+7,0,7);ctx.strokeStyle=tok('--c-tra');ctx.lineWidth=2;ctx.stroke();}
+    }
+    // el punto anterior y el actual
+    if(prev&&!(prev.p===cur.p&&prev.q===cur.q)){ctx.beginPath();ctx.arc(X(prev.q),Y(prev.p),cs*.17+8,0,7);ctx.strokeStyle=tok('--warm');ctx.lineWidth=3;ctx.stroke();}
+    ctx.beginPath();ctx.arc(X(cur.q),Y(cur.p),cs*.17+4,0,7);ctx.fillStyle=tok('--accent');ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();
+  });
+  function fr(p,q){return mn(p)+'/'+mn(q);}
+  function leer(){
+    $('#c4c-p-o').textContent=mn(cur.p);$('#c4c-q-o').textContent=mn(cur.q);
+    dibujar();
+    const g=gcd(cur.p,cur.q),sg=cur.q<0?-1:1,pi=sg*cur.p/g,qi=sg*cur.q/g;
+    const pts=[];
+    for(let k=-QM;k<=QM;k++){if(!k)continue;const qq=k*qi,pp=k*pi;if(Math.abs(qq)<=QM&&Math.abs(pp)<=PM)pts.push({p:pp,q:qq});}
+    pts.sort((a,b)=>a.q-b.q);
+    let h='';
+    if(aviso)h+='<span class="warn">'+aviso+'</span>';
+    h+='<span>Marcaste (p, q) = ('+mn(cur.p)+', '+mn(cur.q)+'), la fracción <b>'+fr(cur.p,cur.q)+'</b>. Forma irreducible: <b>'+fr(pi,qi)+'</b> (dividida entre mcd = '+g+', con denominador positivo).</span>';
+    h+='<span>Puntos enteros sobre su recta en la ventana ('+pts.length+'): <span class="c4c-lista">'+pts.map(x=>fr(x.p,x.q)).join(' = ')+'</span>.</span>';
+    if(prev&&!(prev.p===cur.p&&prev.q===cur.q)){
+      const a=cur.p*prev.q,b=cur.q*prev.p,igual=a===b;
+      h+='<span class="'+(igual?'ok':'warn')+'">Comparación con el punto de antes, '+fr(prev.p,prev.q)+': p·q′ = '+par(cur.p)+'·'+par(prev.q)+' = '+mn(a)+' y q·p′ = '+par(cur.q)+'·'+par(prev.p)+' = '+mn(b)+'. '+(igual?'Son iguales: es la misma fracción y los dos puntos están en la misma recta por el origen.':'Son distintos: son fracciones distintas y los puntos están en rectas distintas.')+'</span>';
+    }else h+='<span>Marca otro punto para compararlo con este con la prueba cruzada p·q′ = q·p′.</span>';
+    $('#c4c-out').innerHTML=h;
+  }
+  const sp=$('#c4c-p'),sq=$('#c4c-q');
+  function desdeSliders(){
+    const p=+sp.value,q=+sq.value;
+    if(q===0){aviso='q = 0 no se puede marcar: la columna del denominador 0 está prohibida. Sigue marcado el punto de antes.';leer();return false;}
+    aviso='';cur={p,q};leer();return true;
+  }
+  function confirmar(){
+    if(cur.p!==base.p||cur.q!==base.q){prev={p:base.p,q:base.q};base={p:cur.p,q:cur.q};}
+    leer();
+  }
+  sp.addEventListener('input',desdeSliders);sq.addEventListener('input',desdeSliders);
+  sp.addEventListener('change',()=>{if(desdeSliders())confirmar();});sq.addEventListener('change',()=>{if(desdeSliders())confirmar();});
+  $('#c4c-cv').addEventListener('pointerdown',ev=>{
+    if(!G)return;const r=$('#c4c-cv').getBoundingClientRect();
+    const q=Math.round((ev.clientX-r.left-G.ox)/G.cs),p=Math.round((G.oy-(ev.clientY-r.top))/G.cs);
+    if(Math.abs(q)>QM||Math.abs(p)>PM)return;
+    if(q===0){aviso='La columna q = 0 no se puede marcar: dividir entre cero no está definido (el eje tachado).';leer();return;}
+    aviso='';sp.value=p;sq.value=q;cur={p,q};confirmar();
+  });
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const fdiv=(a,b)=>(a-(((a%b)+b)%b))/b;
+  const cdiv=(a,b)=>-fdiv(-a,b);
+  const cmp=(x,y)=>x.p*y.q-y.p*x.q;           // q > 0 siempre
+  const eq=(x,y)=>x.p===y.p&&x.q===y.q;
+  const txt=x=>x.q===1?String(x.p):x.p+'/'+x.q;
+  const dec=(x,d=4)=>{const k=Math.pow(10,d);const r=Math.round(x.p*k/x.q);const e=Math.floor(r/k),f=String(r-e*k).padStart(d,'0');return e+','+f;};
+  let lo={p:0,q:1},hi={p:1,q:1},nivel=0,sel={p:1,q:2},gi=0,lista=[];
+  const N=()=>+$('#c4a-n').value;
+  function armar(){
+    const n=N(),L=[{p:lo.p,q:lo.q}];
+    for(let q=1;q<=n;q++){
+      const pmin=cdiv(lo.p*q,lo.q),pmax=fdiv(hi.p*q,hi.q);
+      for(let p=pmin;p<=pmax;p++){
+        if(gcd(p,q)!==1)continue;
+        const f={p,q};if(eq(f,lo)||eq(f,hi))continue;
+        L.push(f);
+      }
+    }
+    L.push({p:hi.p,q:hi.q});
+    L.sort(cmp);lista=L;
+    // el hueco elegido es el que contiene a la mediante guardada
+    let g=-1;
+    for(let i=0;i<L.length-1;i++){if(cmp(L[i],sel)<0&&cmp(sel,L[i+1])<0){g=i;break;}}
+    if(g<0){const j=L.findIndex(f=>eq(f,sel));if(j>=0)g=Math.min(j,L.length-2);}
+    gi=g<0?0:g;
+    const s=$('#c4a-g');s.max=L.length-1;s.value=gi+1;
+  }
+  function elegir(i){gi=Math.max(0,Math.min(lista.length-2,i));const a=lista[gi],b=lista[gi+1];sel={p:a.p+b.p,q:a.q+b.q};$('#c4a-g').value=gi+1;leer();}
+  function simple(){
+    for(let q=1;q<=100000;q++){
+      const p=fdiv(lo.p*q,lo.q)+1,f={p,q};
+      if(cmp(f,hi)<0)return f;
+    }
+    return null;
+  }
+  let Fx=null;
+  const dibujar=canvasWidget($('#c4a-cv'),w=>w<520?.5:.28,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const L0=18,R0=w-18,y=h*.62,lov=lo.p/lo.q,hiv=hi.p/hi.q;
+    const X=v=>L0+(R0-L0)*(v-lov)/(hiv-lov);
+    const xs=lista.map(f=>X(f.p/f.q));
+    Fx={xs};
+    // hueco elegido
+    if(gi<lista.length-1){ctx.fillStyle=tok('--c-apl');ctx.globalAlpha=.14;ctx.fillRect(xs[gi],8,xs[gi+1]-xs[gi],h-16);ctx.globalAlpha=1;}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(L0-8,y);ctx.lineTo(R0+8,y);ctx.stroke();
+    const top=h*.52;
+    lista.forEach((f,i)=>{
+      const alt=Math.max(5,top/Math.sqrt(f.q)),x=xs[i];
+      ctx.strokeStyle=tok('--c-tra');ctx.lineWidth=f.q<=2?2.4:1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-alt);ctx.stroke();
+      ctx.fillStyle=tok('--c-tra');ctx.beginPath();ctx.arc(x,y,3.2,0,7);ctx.fill();
+    });
+    // etiquetas: primero las de denominador chico, sin encimarse
+    const orden=lista.map((f,i)=>i).sort((a,b)=>lista[a].q-lista[b].q||a-b),puestas=[];
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=tok('--ink');
+    orden.forEach(i=>{
+      const t=txt(lista[i]),ancho=ctx.measureText(t).width+8,x=xs[i];
+      if(i!==0&&i!==lista.length-1&&puestas.some(o=>Math.abs(o-x)<Math.max(ancho,34)))return;
+      if(x-ancho/2<0||x+ancho/2>w)return;
+      puestas.push(x);ctx.fillText(t,x,y+9);
+    });
+    // mediante del hueco elegido
+    if(gi<lista.length-1){
+      const m=(lista[gi].p+lista[gi+1].p)/(lista[gi].q+lista[gi+1].q),xm=X(m);
+      ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(xm,y,7,0,7);ctx.stroke();
+      ctx.fillStyle=tok('--warm');ctx.font='600 12px '+tok('--f-display');ctx.textBaseline='bottom';ctx.fillText('mediante',xm,y-8);
+    }
+  });
+  function leer(){
+    const a=lista[gi],b=lista[gi+1],n=N(),m={p:a.p+b.p,q:a.q+b.q};
+    $('#c4a-n-o').textContent=n;$('#c4a-g-o').textContent=(gi+1)+' de '+(lista.length-1);
+    dibujar();
+    const s=simple(),med={p:lo.p+hi.p,q:lo.q+hi.q},ok=cmp(lo,med)<0&&cmp(med,hi)<0;
+    let h='<span>Tramo: de <b>'+txt(lo)+'</b> ('+dec(lo)+') a <b>'+txt(hi)+'</b> ('+dec(hi)+'). Acercamientos hechos: <b>'+nivel+'</b>.</span>';
+    h+='<span>Con denominadores hasta N = <b>'+n+'</b> hay <b>'+lista.length+'</b> fracciones a la vista (contando los extremos).</span>';
+    h+='<span>La más simple del tramo, sin los extremos: <b>'+(s?txt(s):'—')+'</b>'+(s?' (denominador '+s.q+')':'')+'.</span>';
+    h+='<span class="'+(ok?'ok':'warn')+'">La mediante de los extremos es '+txt(med)+' = '+dec(med,5)+', y '+(ok?'está entre ellos':'NO está entre ellos')+': '+lo.p+'·'+med.q+' = '+(lo.p*med.q)+' &lt; '+med.p+'·'+lo.q+' = '+(med.p*lo.q)+' y '+med.p+'·'+hi.q+' = '+(med.p*hi.q)+' &lt; '+hi.p+'·'+med.q+' = '+(hi.p*med.q)+'. Aparece cuando N ≥ '+med.q+'.</span>';
+    h+='<span>Hueco elegido: entre <b>'+txt(a)+'</b> y <b>'+txt(b)+'</b>. Su mediante es <b>'+txt(m)+'</b>'+(m.q>n?'; todavía no se ve: aparece al subir N hasta '+m.q+'.':' y ya está a la vista, entre las dos marcas del hueco ampliado.')+'</span>';
+    if(lista.length===2)h+='<span class="big">Entre '+txt(lo)+' y '+txt(hi)+' no se ve ninguna fracción con este N, pero sí hay: sube N y aparecen.</span>';
+    $('#c4a-out').innerHTML=h;
+  }
+  $('#c4a-n').addEventListener('input',()=>{armar();leer();});
+  $('#c4a-g').addEventListener('input',()=>elegir(+$('#c4a-g').value-1));
+  $('#c4a-ac').addEventListener('click',()=>{
+    if(gi>=lista.length-1)return;
+    const a=lista[gi],b=lista[gi+1];lo={p:a.p,q:a.q};hi={p:b.p,q:b.q};nivel++;
+    sel={p:lo.p+hi.p,q:lo.q+hi.q};
+    // al acercar se elige el hueco del medio del nuevo tramo
+    armar();elegir(0);
+  });
+  $('#c4a-vol').addEventListener('click',()=>{lo={p:0,q:1};hi={p:1,q:1};nivel=0;sel={p:1,q:2};armar();leer();});
+  $('#c4a-cv').addEventListener('pointerdown',ev=>{
+    if(!Fx)return;const r=$('#c4a-cv').getBoundingClientRect(),x=ev.clientX-r.left;
+    for(let i=0;i<Fx.xs.length-1;i++){if(x>=Fx.xs[i]&&x<=Fx.xs[i+1]){elegir(i);return;}}
+  });
+  armar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t;}return a;};
+  const P=()=>+$('#c4b-p').value,Q=()=>+$('#c4b-q').value;
+  let r0=0,rs=[0],ds=[],visto=new Map(),fin=null,ini=0,fin_i=0; // rs: restos; ds: cifras; visto: resto → índice; fin: null, ciclo o cero
+  function reset(){
+    const p=P(),q=Q();r0=p%q;rs=[r0];ds=[];visto=new Map([[r0,0]]);fin=null;ini=0;fin_i=0;
+    if(r0===0){fin='cero';}
+    render();
+  }
+  function paso(){
+    if(fin)return false;
+    const q=Q(),r=rs[rs.length-1],d=Math.floor(10*r/q),r2=10*r%q;
+    ds.push(d);rs.push(r2);
+    if(r2===0){fin='cero';}
+    else if(visto.has(r2)){fin='ciclo';ini=visto.get(r2);fin_i=rs.length-1;}
+    else visto.set(r2,rs.length-1);
+    return true;
+  }
+  function ord10(m){let r=10%m,k=1;while(r!==1){r=r*10%m;k++;}return k;}
+  const dibujar=canvasWidget($('#c4b-cv'),w=>w<520?.85:.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const q=Q(),cx=w/2,cy=h/2,Rr=Math.min(w*.42,h*.42);
+    const pos=r=>{const a=-Math.PI/2+2*Math.PI*r/q;return [cx+Rr*Math.cos(a),cy+Rr*Math.sin(a),a];};
+    const enCiclo=new Set();
+    if(fin==='ciclo')for(let i=ini;i<fin_i;i++)enCiclo.add(i);
+    const idxDe=new Map();rs.forEach((r,i)=>{if(!idxDe.has(r))idxDe.set(r,i);});
+    // flechas
+    for(let i=0;i<rs.length-1;i++){
+      const a=pos(rs[i]),b=pos(rs[i+1]);
+      const col=enCiclo.has(i)?tok('--warm'):(rs[i+1]===0?tok('--good'):tok('--accent'));
+      const mx=(a[0]+b[0])/2*.8+cx*.2,my=(a[1]+b[1])/2*.8+cy*.2;
+      ctx.strokeStyle=col;ctx.lineWidth=enCiclo.has(i)?2.4:1.6;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.quadraticCurveTo(mx,my,b[0],b[1]);ctx.stroke();
+      // punta de flecha según la tangente final
+      const tx=b[0]-mx,ty=b[1]-my,l=Math.hypot(tx,ty)||1,ux=tx/l,uy=ty/l,s=7;
+      ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(b[0]-ux*s-uy*s*.5,b[1]-uy*s+ux*s*.5);ctx.lineTo(b[0]-ux*s+uy*s*.5,b[1]-uy*s-ux*s*.5);ctx.fill();
+    }
+    // puntos del reloj
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let r=0;r<q;r++){
+      const [x,y,a]=pos(r),i=idxDe.get(r);
+      let col=null;
+      if(i!==undefined){
+        col=r===0&&fin==='cero'?tok('--good'):((fin==='ciclo'&&i>=ini&&i<fin_i)?tok('--warm'):tok('--accent'));
+        if(r===0&&i===0&&fin!=='cero')col=tok('--accent');
+      }
+      ctx.beginPath();ctx.arc(x,y,col?6:2.6,0,7);ctx.fillStyle=col||tok('--line');ctx.fill();
+      if(col||q<=40){
+        const lx=cx+(Rr+16)*Math.cos(a),ly=cy+(Rr+16)*Math.sin(a);
+        ctx.font=(col?'600 ':'')+'11px '+tok('--f-mono');ctx.fillStyle=col||tok('--muted');ctx.fillText(r,lx,ly);
+      }
+    }
+    // el resto de partida
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');
+    ctx.fillText('p/q = '+P()+'/'+q,cx,cy-8);ctx.font='11px '+tok('--f-display');ctx.fillText('reloj de '+q+' restos',cx,cy+10);
+  });
+  function decimal(){
+    const q=Q(),e=Math.floor(P()/q);
+    const cif=a=>a.join('');
+    if(fin==='ciclo')return e+','+cif(ds.slice(0,ini))+'('+cif(ds.slice(ini,fin_i))+')';
+    if(fin==='cero')return e+(ds.length?','+cif(ds):'');
+    return e+','+cif(ds)+'…';
+  }
+  function render(){
+    const p=P(),q=Q(),e=Math.floor(p/q);
+    $('#c4b-p-o').textContent=p;$('#c4b-q-o').textContent=q;
+    const tz=$('#c4b-traza');
+    let h='<div><span class="c4b-n">paso</span><span>resto r → 10·r = q·d + r′</span></div>';
+    for(let i=0;i<ds.length;i++){
+      const r=rs[i],cl=(fin==='ciclo'&&i>=ini&&i<fin_i)?' class="c4b-ci"':(i===ds.length-1?' class="c4b-ult"':'');
+      h+='<div'+cl+'><span class="c4b-n">'+(i+1)+'</span><span>r = '+r+' → 10·'+r+' = '+q+'·'+ds[i]+' + '+rs[i+1]+'</span></div>';
+    }
+    if(!ds.length)h+='<div><span class="c4b-n">0</span><span>resto inicial r₀ = '+r0+(p>=q?' (p mod q; la parte entera es '+e+')':'')+'</span></div>';
+    tz.innerHTML=h;tz.scrollTop=tz.scrollHeight;
+    dibujar();
+    const g=gcd(p,q),b=q/g;
+    let s='<span class="c4b-dec">'+p+'/'+q+(g>1?' = '+(p/g)+'/'+b:'')+' = <b>'+decimal().replace('.',',')+'</b></span>';
+    if(fin==='ciclo'){
+      const k=fin_i-ini;
+      s+='<span class="big">El resto '+rs[fin_i]+' ya había salido en el paso '+ini+' (r<sub>'+ini+'</sub> = r<sub>'+fin_i+'</sub>): desde ahí todo se repite. Anteperiodo: '+ini+' cifra'+(ini===1?'':'s')+'. Periodo: '+k+' cifra'+(k===1?'':'s')+'.</span>';
+      s+='<span>Los restos no nulos posibles son a lo sumo '+(q-1)+', y el periodo usó '+k+': '+(k<=q-1?'cabe, como dice el teorema':'')+'.</span>';
+    }else if(fin==='cero'){
+      s+='<span class="ok">El resto llegó a 0 en el paso '+ds.length+': el decimal termina, con '+ds.length+' cifra'+(ds.length===1?'':'s')+' decimales.</span>';
+    }else s+='<span>Pulsa «Siguiente paso» o «Hasta el ciclo». Pasos hechos: <b>'+ds.length+'</b>.</span>';
+    if(fin){
+      // lo que predice la teoría para la fracción irreducible
+      let m=p===0?1:b,a2=0,a5=0;
+      while(m%2===0){m/=2;a2++;}while(m%5===0){m/=5;a5++;}
+      const ante=Math.max(a2,a5);
+      if(p===0||b===1)s+='<span>La fracción irreducible es un entero ('+(p/g)+'/'+b+'): no hay cifras decimales.</span>';
+      else if(m===1)s+='<span>El denominador irreducible '+b+' = 2<sup>'+a2+'</sup>·5<sup>'+a5+'</sup> solo tiene factores 2 y 5: decimal finito con max('+a2+', '+a5+') = '+ante+' cifras. Coincide con lo que salió.</span>';
+      else{const k=ord10(m);s+='<span>El denominador irreducible '+b+' = 2<sup>'+a2+'</sup>·5<sup>'+a5+'</sup>·'+m+' tiene un factor distinto de 2 y de 5: periódico. La teoría da anteperiodo max('+a2+', '+a5+') = '+ante+' y periodo igual al menor k con 10<sup>k</sup> ≡ 1 (mod '+m+'), que es '+k+'. '+((fin==='ciclo'&&ini===ante&&fin_i-ini===k)?'Coincide con lo que salió.':'Revisa: no coincide.')+'</span>';}
+    }
+    $('#c4b-out').innerHTML=s;
+    $('#c4b-paso').disabled=!!fin;$('#c4b-todo').disabled=!!fin;
+  }
+  $('#c4b-paso').addEventListener('click',()=>{paso();render();});
+  $('#c4b-todo').addEventListener('click',()=>{let g=0;while(paso()&&g<400)g++;render();});
+  $('#c4b-reset').addEventListener('click',reset);
+  ['#c4b-p','#c4b-q'].forEach(id=>$(id).addEventListener('input',reset));
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok}=window.Lab;
+  const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t;}return a;};
+  const pot=n=>10n**BigInt(n);
+  const sd=s=>s.replace(/[^0-9]/g,'');
+  const quita=s=>{const t=s.replace(/^0+/,'');return t===''?'0':t;};
+  const c=(d,cl)=>'<span class="c4d-c '+(cl||'')+'">'+d+'</span>';
+  const vacia='<span class="c4d-c c4d-v"></span>';
+  function fila(et,ent,dec,cl,anchoEnt,suspensivos){
+    let h='<div class="c4d-fila"><span class="c4d-et">'+et+'</span>';
+    for(let i=0;i<anchoEnt-ent.length;i++)h+=vacia;
+    for(const d of ent)h+=c(d,'');
+    h+='<span class="c4d-co">,</span>';
+    for(const d of dec)h+=c(d,cl);
+    return h+(suspensivos?'<span class="c4d-pt">…</span>':'')+'</div>';
+  }
+  function divLarga(n,d,cuantas){   // n/d con BigInt: parte entera, cifras y restos
+    const e=n/d;let r=n%d;const cif=[],rs=[r];
+    for(let i=0;i<cuantas;i++){cif.push(String(10n*r/d));r=10n*r%d;rs.push(r);}
+    return {e,cif,rs};
+  }
+  function render(){
+    const E=sd($('#c4d-e').value)||'0',A=sd($('#c4d-a').value),P=sd($('#c4d-p').value);
+    const salida=$('#c4d-out'),tabla=$('#c4d-tabla');
+    if(!P){tabla.innerHTML='';salida.innerHTML='<span class="warn">Escribe al menos una cifra en el periodo.</span>';return;}
+    const m=A.length,k=P.length;
+    const U=BigInt(E+A),V=BigInt(E+A+P),dif=V-U,den=pot(m+k)-pot(m);
+    const g=gcd(dif,den),n=dif/g,d=den/g;
+    // filas alineadas por la coma
+    const rep=Math.max(2,Math.ceil(10/k)),cola=P.repeat(rep);
+    const e1=V.toString(),e2=U.toString(),difs=dif.toString(),ancho=Math.max(e1.length,e2.length,difs.length);
+    const exp=n=>'10<sup>'+n+'</sup>';
+    let h='';
+    h+='<div class="c4d-fila"><span class="c4d-et">x =</span><span class="c4d-x">'+E+','+(A?A+'':'')+'('+P+') = '+E+','+A+P+P+P+'…</span></div>';
+    h+=fila(exp(m+k)+' x =',e1,cola,'c4d-t',ancho,true);
+    h+=fila('− '+exp(m)+' x =',e2,cola,'c4d-t',ancho,true);
+    h+='<div class="c4d-raya"></div>';
+    h+=fila('('+exp(m+k)+' − '+exp(m)+') x =',difs,'0'.repeat(Math.min(cola.length,6)),'c4d-r',ancho,true).replace(/c4d-c c4d-r">0/g,'c4d-c c4d-r">0');
+    tabla.innerHTML=h;
+    // lectura
+    let s='<span>m = <b>'+m+'</b> cifra'+(m===1?'':'s')+' de anteperiodo y k = <b>'+k+'</b> de periodo. Se multiplica por 10<sup>m+k</sup> = '+pot(m+k)+' y por 10<sup>m</sup> = '+pot(m)+'; las colas son iguales y al restar desaparecen.</span>';
+    s+='<span>'+pot(m+k)+'·x − '+pot(m)+'·x = '+V+' − '+U+' = '+dif+', y ('+pot(m+k)+' − '+pot(m)+')·x = '+den+'·x, así que x = <b>'+dif+'/'+den+'</b>'+(g>1n?' = (÷ mcd '+g+') <b>'+n+'/'+d+'</b>':'')+(d===1n?' = <b>'+n+'</b>.':'.')+'</span>';
+    // fórmula del capítulo para la parte decimal
+    const Aint=BigInt(A||'0'),Bint=BigInt(P),num2=Aint*(pot(k)-1n)+Bint,den2=pot(m)*(pot(k)-1n);
+    const num3=BigInt(E)*den2+num2,g3=gcd(num3,den2);
+    s+='<span>Con la fórmula del capítulo para la parte decimal, A = '+Aint+', B = '+Bint+': ('+Aint+'·'+(pot(k)-1n)+' + '+Bint+') / ('+pot(m)+'·'+(pot(k)-1n)+') = '+num2+'/'+den2+', y sumando la parte entera '+E+': <b>'+(num3/g3)+'/'+(den2/g3)+'</b>'+((num3/g3===n&&den2/g3===d)?', la misma fracción.':' (¡distinta!).')+'</span>';
+    // comprobación con la división larga
+    const cuantas=Math.min(48,m+3*k+4),dl=divLarga(n,d,cuantas);
+    const esperado=(A+P.repeat(Math.ceil(cuantas/k)+1)).slice(0,cuantas),obtenido=dl.cif.join('');
+    const ok=esperado===obtenido&&dl.e===BigInt(E);
+    s+='<span>Comprobación: la división larga de '+n+'/'+d+' da <span class="c4d-x"><b>'+dl.e+','+obtenido.slice(0,Math.min(cuantas,m+2*k+6))+'…</b></span></span>';
+    if(ok){
+      // periodo y anteperiodo mínimos por los restos
+      const vistos=new Map();let i=0,ini=-1,fin=-1;
+      const big=divLarga(n,d,Number(d)+2<400?Number(d)+2:400);
+      for(let j=0;j<big.rs.length;j++){const r=String(big.rs[j]);if(r==='0'){fin=-2;break;}if(vistos.has(r)){ini=vistos.get(r);fin=j;break;}vistos.set(r,j);}
+      s+='<span class="ok">Coincide con '+E+','+A+'('+P+')…: las mismas cifras, tanto en el anteperiodo como en el periodo.</span>';
+      if(fin>=0&&(fin-ini!==k||ini!==m))s+='<span>Esa misma fracción tiene anteperiodo mínimo de '+ini+' y periodo mínimo de '+(fin-ini)+' cifra'+((fin-ini)===1?'':'s')+': '+E+','+big.cif.slice(0,ini).join('')+'('+big.cif.slice(ini,fin).join('')+') (se puede escribir de forma más corta).</span>';
+    }else if(/^9+$/.test(P)){
+      s+='<span class="warn">No coincide, y es lo esperado: con periodo formado solo por nueves, '+E+','+A+'(9)… vale lo mismo que '+n+(d===1n?'':'/'+d)+', pero la división larga de esa fracción escribe '+dl.e+','+obtenido.slice(0,6)+'…, nunca infinitos nueves (el resto tendría que valer q, y los restos son menores que q). Por eso la proposición excluye este caso: el decimal con periodo 9 es otra escritura del mismo número, y se explica en el capítulo 9.</span>';
+    }else s+='<span class="warn">No coincide: revisa los datos.</span>';
+    salida.innerHTML=s;
+  }
+  ['#c4d-e','#c4d-a','#c4d-p'].forEach(id=>$(id).addEventListener('input',render));
+  document.querySelectorAll('[id="04-lab-4"] [data-ej]').forEach(b=>b.addEventListener('click',()=>{
+    const [e,a,p]=b.dataset.ej.split(',');$('#c4d-e').value=e;$('#c4d-a').value=a;$('#c4d-p').value=p;render();}));
+  render();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t;}return a;};
+  const txt=f=>f.p+'/'+f.q;
+  const med=(a,b)=>({p:a.p+b.p,q:a.q+b.q});
+  const menor=(x,y)=>x.p*y.q<y.p*x.q;          // x < y, también con denominador 0 (infinito)
+  const val=f=>f.q===0?Infinity:f.p/f.q;
+  let t={p:7,q:5},hist=[{lo:{p:0,q:1},hi:{p:1,q:0},m:{p:1,q:1},dir:''}];
+  function entrada(){
+    let p=Math.round(+$('#c4e-p').value)||1,q=Math.round(+$('#c4e-q').value)||1;
+    p=Math.max(1,Math.min(99,p));q=Math.max(1,Math.min(99,q));
+    const g=gcd(p,q);return {p:p/g,q:q/g,orig:p+'/'+q};
+  }
+  let nota='';
+  function reset(){
+    const e=entrada();t={p:e.p,q:e.q};nota=(e.orig!==txt(t))?'Se usa la forma irreducible '+txt(t)+' de '+e.orig+'.':'';
+    hist=[{lo:{p:0,q:1},hi:{p:1,q:0},m:{p:1,q:1},dir:''}];render();
+  }
+  const cur=()=>hist[hist.length-1];
+  const hallada=()=>cur().m.p===t.p&&cur().m.q===t.q;
+  function dentro(s){return menor(s.lo,t)&&menor(t,s.hi);}
+  function ir(d){
+    if(hallada())return;
+    const s=cur();let lo=s.lo,hi=s.hi;
+    if(d==='L')hi=s.m;else lo=s.m;
+    hist.push({lo,hi,m:med(lo,hi),dir:d});render();
+  }
+  function auto(){
+    hist=[hist[0]];let g=0;
+    while(!hallada()&&g<400){const s=cur();ir(menor(t,s.m)?'L':'R');g++;}
+    render();
+  }
+  const dibujar=canvasWidget($('#c4e-cv'),w=>w<520?1.1:.56,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const s=cur(),fin=hallada(),fuera=!dentro(s);
+    // ---- árbol
+    const arbH=h*.62,K=4,a=Math.min(hist.length-1,K),rowH=Math.min(54,(arbH-30)/(a+2)),step=Math.max(40,Math.min(84,w/7));
+    const cadena=hist.slice(hist.length-1-a);
+    const xs=new Array(cadena.length);xs[cadena.length-1]=0;
+    for(let j=cadena.length-2;j>=0;j--)xs[j]=xs[j+1]+(cadena[j+1].dir==='L'?step:-step);
+    const hl=med(s.lo,s.m),hr=med(s.m,s.hi),cl=-step,cr=step;
+    const todos=xs.concat([cl,cr]);const mn=Math.min(...todos),mx=Math.max(...todos),bw=62;
+    // centra el nodo actual y lo ajusta a los bordes
+    let ox=w/2;if(ox+mn-bw/2<8)ox=8+bw/2-mn;if(ox+mx+bw/2>w-8)ox=w-8-bw/2-mx;
+    const y0=(hist.length-1>a?30:16)+rowH*.5;
+    const P=j=>[ox+xs[j],y0+j*rowH];
+    const nodo=(x,y,t2,estilo)=>{
+      ctx.beginPath();ctx.roundRect?ctx.roundRect(x-bw/2,y-13,bw,26,7):ctx.rect(x-bw/2,y-13,bw,26);
+      if(estilo==='hijo'){ctx.setLineDash([4,3]);ctx.fillStyle=tok('--card');ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;ctx.fill();ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=tok('--muted');}
+      else if(estilo==='actual'){ctx.fillStyle=fin?tok('--good'):tok('--accent');ctx.fill();ctx.fillStyle=tok('--card');}
+      else{ctx.fillStyle=tok('--accent-soft');ctx.strokeStyle=tok('--accent');ctx.lineWidth=1.6;ctx.fill();ctx.stroke();ctx.fillStyle=tok('--accent');}
+      ctx.font='600 13px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t2,x,y+1);
+    };
+    // aristas del camino
+    ctx.lineWidth=2.4;ctx.strokeStyle=tok('--accent');
+    for(let j=0;j<cadena.length-1;j++){const [x1,y1]=P(j),[x2,y2]=P(j+1);ctx.beginPath();ctx.moveTo(x1,y1+13);ctx.lineTo(x2,y2-13);ctx.stroke();
+      ctx.fillStyle=tok('--accent');ctx.font='700 12px '+tok('--f-display');ctx.textAlign=cadena[j+1].dir==='L'?'right':'left';ctx.textBaseline='middle';
+      ctx.fillText(cadena[j+1].dir,(x1+x2)/2+(cadena[j+1].dir==='L'?-6:6),(y1+y2)/2);}
+    // hijos posibles
+    const [cx0,cy0]=P(cadena.length-1),yh=cy0+rowH;
+    if(!fin){
+      ctx.setLineDash([4,3]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+      [[cl,'L'],[cr,'R']].forEach(([d,l])=>{ctx.beginPath();ctx.moveTo(cx0,cy0+13);ctx.lineTo(cx0+d,yh-13);ctx.stroke();});ctx.setLineDash([]);
+      nodo(cx0+cl,yh,txt(hl),'hijo');nodo(cx0+cr,yh,txt(hr),'hijo');
+      ctx.font='600 11px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textBaseline='top';ctx.textAlign='center';
+      ctx.fillText('L',cx0+cl,yh+16);ctx.fillText('R',cx0+cr,yh+16);
+    }
+    for(let j=0;j<cadena.length-1;j++){const [x,y]=P(j);nodo(x,y,txt(cadena[j].m),'camino');}
+    nodo(cx0,cy0,txt(s.m),'actual');
+    if(hist.length-1>a){const [x,y]=P(0);ctx.fillStyle=tok('--muted');ctx.font='600 16px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('⋮',x,y-24);}
+    // ---- recta
+    const yl=h*.86,L0=24,R0=w-24;
+    const lo=val(s.lo),hi=val(s.hi),m=val(s.m),tv=val(t);
+    let vmin=Math.min(lo,m,tv),vmax=Math.max(m,tv,isFinite(hi)?hi:0,lo);
+    if(!isFinite(hi))vmax=Math.max(vmax*1.4,vmax+1);
+    const pad=Math.max((vmax-vmin)*.1,.02);vmin-=pad;vmax+=pad;
+    const X=v=>L0+(R0-L0)*(v-vmin)/(vmax-vmin);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(L0-8,yl);ctx.lineTo(R0+8,yl);ctx.stroke();
+    // intervalo
+    const xa=X(lo),xb=isFinite(hi)?X(hi):R0+8;
+    ctx.fillStyle=tok('--c-apl');ctx.globalAlpha=.3;ctx.fillRect(xa,yl-12,xb-xa,24);ctx.globalAlpha=1;
+    ctx.strokeStyle=tok('--c-apl');ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(xa,yl-14);ctx.lineTo(xa,yl+14);ctx.stroke();
+    if(isFinite(hi)){ctx.beginPath();ctx.moveTo(xb,yl-14);ctx.lineTo(xb,yl+14);ctx.stroke();}
+    else{ctx.fillStyle=tok('--c-apl');ctx.beginPath();ctx.moveTo(R0+10,yl);ctx.lineTo(R0,yl-6);ctx.lineTo(R0,yl+6);ctx.fill();}
+    ctx.font='600 11px '+tok('--f-mono');ctx.textBaseline='top';ctx.fillStyle=tok('--c-apl');
+    ctx.textAlign='center';ctx.fillText(txt(s.lo),Math.max(L0,xa),yl+17);
+    ctx.textAlign=isFinite(hi)?'center':'right';ctx.fillText(isFinite(hi)?txt(s.hi):'1/0 = ∞',isFinite(hi)?Math.min(R0,xb):R0,yl+17);
+    // mediante y buscada
+    ctx.fillStyle=fin?tok('--good'):tok('--accent');ctx.beginPath();ctx.arc(X(m),yl,6,0,7);ctx.fill();
+    ctx.textBaseline='bottom';ctx.textAlign='center';ctx.fillText('m = '+txt(s.m),Math.min(R0-20,Math.max(L0+20,X(m))),yl-18);
+    const xt=X(tv);ctx.fillStyle=tok('--warm');ctx.beginPath();ctx.moveTo(xt,yl+9);ctx.lineTo(xt-6,yl+19);ctx.lineTo(xt+6,yl+19);ctx.fill();
+    ctx.textBaseline='top';ctx.font='600 11px '+tok('--f-mono');ctx.fillText('buscada '+txt(t),Math.min(R0-30,Math.max(L0+30,xt)),yl+30);
+    if(fuera){ctx.fillStyle=tok('--warm');ctx.font='700 12px '+tok('--f-display');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('la buscada quedó fuera del intervalo',L0,h*.62+6);}
+  });
+  function render(){
+    const s=cur(),fin=hallada(),fuera=!dentro(s);
+    const camino=hist.slice(1).map(x=>x.dir).join('');
+    $('#c4e-l').disabled=fin;$('#c4e-r').disabled=fin;$('#c4e-u').disabled=hist.length<2;
+    dibujar();
+    const fila=hist.length,ve=s.hi.p*s.lo.q-s.lo.p*s.hi.q;      // c·b − a·d con a/b = lo y c/d = hi
+    let h='';
+    if(nota)h+='<span>'+nota+'</span>';
+    h+='<span>Camino: <b class="c4e-cam">'+(camino?camino.split('').join(' '):'(estás en la raíz)')+'</b> · estás en <b>'+txt(s.m)+'</b>, en la fila <b>'+fila+'</b>.</span>';
+    h+='<span>Intervalo entre las dos vecinas: ('+txt(s.lo)+', '+(s.hi.q===0?'1/0, el infinito':txt(s.hi))+'). Propiedad de las vecinas: '+s.hi.p+'·'+s.lo.q+' − '+s.lo.p+'·'+s.hi.q+' = <b>'+ve+'</b>. Mediante: '+txt(s.lo)+' ⊕ '+txt(s.hi)+' = <b>'+txt(s.m)+'</b>.</span>';
+    h+='<span>Comparación: buscada '+txt(t)+' ≈ '+(t.p/t.q).toFixed(4).replace('.',',')+' y mediante '+txt(s.m)+' ≈ '+(s.m.p/s.m.q).toFixed(4).replace('.',',')+'.</span>';
+    if(fin)h+='<span class="ok">¡Encontrada! '+txt(t)+' aparece en la fila '+fila+' con el camino '+(camino||'(raíz)')+'. Aparece una sola vez: cualquier otra elección de L y R en algún paso deja a '+txt(t)+' fuera del intervalo y ya no se puede volver a ella (prueba con «Deshacer»).</span>';
+    else if(fuera)h+='<span class="warn">Te saliste: '+txt(t)+' ya no está entre '+txt(s.lo)+' y '+(s.hi.q===0?'el infinito':txt(s.hi))+'. Desde aquí todas las mediantes quedan dentro de ese intervalo, así que nunca llegarás. Usa «Deshacer».</span>';
+    else h+='<span>Sigue dentro del intervalo: '+txt(s.lo)+' &lt; '+txt(t)+' &lt; '+(s.hi.q===0?'∞':txt(s.hi))+'. Elige izquierda (hacia las menores) o derecha (hacia las mayores).</span>';
+    $('#c4e-out').innerHTML=h;
+  }
+  $('#c4e-l').addEventListener('click',()=>ir('L'));
+  $('#c4e-r').addEventListener('click',()=>ir('R'));
+  $('#c4e-u').addEventListener('click',()=>{if(hist.length>1){hist.pop();render();}});
+  $('#c4e-auto').addEventListener('click',auto);
+  $('#c4e-reset').addEventListener('click',reset);
+  ['#c4e-p','#c4e-q'].forEach(id=>$(id).addEventListener('change',reset));
+  reset();
+})();
+</script>
+</body>
+</html>

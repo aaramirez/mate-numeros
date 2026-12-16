@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los irracionales · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="irracionales">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 11</span><h1>Los huecos: números irracionales</h1><p class="lede">Dibuja un cuadrado de lado 1, gira su diagonal con un compás hasta acostarla sobre la recta y mira dónde cae. Las fracciones están por todas partes en la recta, tan apretadas que entre dos siempre hay otra, y aun así ninguna cae en ese punto. Este capítulo demuestra que la recta de los racionales está llena de huecos, encuentra un conjunto de fracciones que se amontona contra uno de ellos sin poder tocarlo y separa los irracionales en dos familias: los algebraicos y los trascendentes.</p><p class="descargas"><a href="05-irracionales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>El descubrimiento pitagórico: la diagonal del cuadrado</h2><div class="prose"><p>En el <a href="04-racionales.html">capítulo 4</a> la recta numérica se llenó de fracciones. Entre dos fracciones siempre hay otra, así que no hay un tramo de recta, por pequeño que sea, que no tenga fracciones adentro. Parece que ya no queda lugar para nada más. Haz este experimento: dibuja un cuadrado de lado 1 apoyado sobre la recta, con un vértice en el 0. Pon la punta de un compás en el 0, ábrelo hasta el vértice opuesto y gira la diagonal hasta que se acueste sobre la recta. El compás marca un punto entre 1 y 2. ¿Qué fracción es?</p><p>Por el teorema de Pitágoras, la diagonal <span class="math">d</span> cumple <span class="math">d^2 = 1^2 + 1^2 = 2</span>. La pregunta es entonces si existe una fracción <span class="math">p/q</span> con <span class="math">(p/q)^2 = 2</span>. La respuesta, que se conoce desde la Grecia del siglo V antes de nuestra era, es que no: el compás cae en un <b>hueco</b> de la recta racional.</p></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 400" style="min-width:640px" role="img" aria-label="Un cuadrado de lado 1 apoyado sobre la recta numérica con un vértice en el 0; su diagonal mide raíz de 2 y un arco de compás la baja hasta la recta, entre 1 y 2. Debajo, la recta ampliada entre 1,4 y 1,5 con las fracciones de denominador hasta 12 de ese tramo, extremos incluidos: 7/5, 17/12, 10/7, 13/9, 16/11 y 3/2. El punto de raíz de 2, en rosa, no coincide con ninguna.">
+<defs><marker id="c5d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<path d="M22.0 220.0 L528.0 220.0" class="ln" style="stroke-width:1.4"/>
+<path d="M60.0 215.0 L60.0 225.0" class="ln"/>
+<text x="60.0" y="238.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M260.0 215.0 L260.0 225.0" class="ln"/>
+<text x="260.0" y="238.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M460.0 215.0 L460.0 225.0" class="ln"/>
+<text x="460.0" y="238.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="330.0" y="26.0" class="t t-xs t-b k-apl">EL COMPÁS BAJA LA DIAGONAL HASTA LA RECTA</text>
+<rect x="60.0" y="20.0" width="200.0" height="200.0" rx="0" class="c-red" style="fill-opacity:.35"/>
+<text x="160.0" y="12.0" class="t t-s k-red" text-anchor="middle">lado 1</text>
+<text x="52.0" y="120.0" class="t t-s k-red" text-anchor="end">1</text>
+<path d="M60.0 220.0 L260.0 20.0" class="ln s-apl" style="stroke-width:2.6"/>
+<text x="144.0" y="110.0" class="t t-b k-apl" text-anchor="end">d</text>
+<text x="132.0" y="136.0" class="t t-s t-mono">d² = 1² + 1² = 2</text>
+<path d="M260.0 20.0 A282.8 282.8 0 0 1 342.8 218.0" class="ln s-apl ln-d" style="stroke-width:1.8" marker-end="url(#c5d1-a)"/>
+<circle cx="342.8" cy="220.0" r="6" class="c-apl" style="stroke-width:2.5"/>
+<text x="346.8" y="206.0" class="t t-b k-apl">√2</text>
+<text x="600.0" y="90.0" class="t t-s">¿Qué fracción p/q</text>
+<text x="600.0" y="110.0" class="t t-s">es este punto?</text>
+<text x="600.0" y="130.0" class="t t-s"></text>
+<text x="600.0" y="150.0" class="t t-s t-b k-apl">Ninguna: el compás</text>
+<text x="600.0" y="170.0" class="t t-s t-b k-apl">cae en un hueco</text>
+<text x="600.0" y="190.0" class="t t-s t-b k-apl">de la recta racional.</text>
+<path d="M340.0 226 L60 300 M360.0 226 L720 300" class="ln ln-d" style="stroke-width:1"/>
+<path d="M52.0 330.0 L728.0 330.0" class="ln" style="stroke-width:1.4"/>
+<path d="M60.0 325.0 L60.0 335.0" class="ln"/>
+<text x="60.0" y="318.0" class="t t-s t-mono" text-anchor="middle">1,4</text>
+<path d="M225.0 325.0 L225.0 335.0" class="ln"/>
+<path d="M390.0 325.0 L390.0 335.0" class="ln"/>
+<text x="390.0" y="318.0" class="t t-s t-mono" text-anchor="middle">1,45</text>
+<path d="M555.0 325.0 L555.0 335.0" class="ln"/>
+<path d="M720.0 325.0 L720.0 335.0" class="ln"/>
+<text x="720.0" y="318.0" class="t t-s t-mono" text-anchor="middle">1,5</text>
+<circle cx="60.0" cy="330.0" r="5" class="c-red"/>
+<text x="60.0" y="356.0" class="t t-s t-mono k-red" text-anchor="middle">7/5</text>
+<circle cx="170.0" cy="330.0" r="5" class="c-red"/>
+<text x="170.0" y="356.0" class="t t-s t-mono k-red" text-anchor="middle">17/12</text>
+<circle cx="248.6" cy="330.0" r="5" class="c-red"/>
+<text x="248.6" y="356.0" class="t t-s t-mono k-red" text-anchor="middle">10/7</text>
+<circle cx="353.3" cy="330.0" r="5" class="c-red"/>
+<text x="353.3" y="356.0" class="t t-s t-mono k-red" text-anchor="middle">13/9</text>
+<circle cx="420.0" cy="330.0" r="5" class="c-red"/>
+<text x="420.0" y="356.0" class="t t-s t-mono k-red" text-anchor="middle">16/11</text>
+<circle cx="720.0" cy="330.0" r="5" class="c-red"/>
+<text x="720.0" y="356.0" class="t t-s t-mono k-red" text-anchor="middle">3/2</text>
+<circle cx="153.8" cy="330.0" r="6" class="c-apl" style="stroke-width:2.5"/>
+<text x="153.8" y="380.0" class="t t-s t-b k-apl" text-anchor="middle">√2 ≈ 1,41421</text>
+</svg></div><figcaption><b>La diagonal cae en un hueco.</b> Un cuadrado de lado 1 apoyado sobre la recta, con su diagonal desde el 0. El arco del compás baja la diagonal hasta la recta y marca un punto entre 1 y 2. Debajo, la recta ampliada entre 1,4 y 1,5 con las fracciones de denominador hasta 12 que caen en ese tramo, extremos incluidos (<span class="math">7/5</span>, <span class="math">17/12</span>, <span class="math">10/7</span>, <span class="math">13/9</span>, <span class="math">16/11</span> y <span class="math">3/2</span>). El punto del compás, en rosa, no coincide con ninguna, y el texto de la derecha recuerda que tampoco coincide con ninguna otra fracción.</figcaption></figure><div class="analogia"><b>Imagínalo así</b><p>Tienes dos varillas y quieres medirlas con una misma regla, sin decimales: una regla con marcas iguales donde las dos varillas terminen justo en una marca. Si una mide 3 marcas y la otra 5, la regla sirve. Con dos varillas cualesquiera parece que siempre se podrá, eligiendo marcas lo bastante finas. Los griegos descubrieron que no: el lado y la diagonal de un cuadrado son dos varillas para las que no existe ninguna regla común, por fina que sea.</p></div><div class="enunciado enunciado-definicion" id="c05-conmensurable"><p class="enunciado-t"><b>Definición 5.1</b> <span class="nombre">(magnitudes conmensurables)</span></p><p>Dos longitudes positivas <span class="math">a</span> y <span class="math">b</span> son <b>conmensurables</b> (<i>commensurable</i>) si existe una longitud <span class="math">u &gt; 0</span>, una <b>medida común</b>, y naturales <span class="math">m, n \in \mathbb{N}_{\ge1}</span> con <span class="math">a = m u</span> y <span class="math">b = n u</span>. Si no existe, son <b>inconmensurables</b> (<i>incommensurable</i>).</p></div><div class="prose"><p>Ejemplo: <span class="math">a = 0{,}6</span> y <span class="math">b = 1{,}5</span> son conmensurables con <span class="math">u = 0{,}3</span>, porque <span class="math">a = 2u</span> y <span class="math">b = 5u</span>. En general, <span class="math">a</span> y <span class="math">b</span> son conmensurables exactamente cuando el cociente <span class="math">a/b = m/n</span> es racional. Contraejemplo, que es el tema del capítulo: el lado y la diagonal de un cuadrado.</p><p>Los números que no se escriben como fracción tienen nombre. En este capítulo se usa la recta de los reales <span class="math">\mathbb{R}</span> como la usaste siempre, como el conjunto de todas las longitudes con signo; el <a href="06-axiomas-de-los-reales.html">capítulo 6</a> la convierte en una lista de axiomas y el <a href="07-supremo.html">capítulo 7</a> demuestra que en ella existe un número positivo cuyo cuadrado es 2, que se escribe <span class="math">\sqrt 2</span>.</p></div><div class="enunciado enunciado-definicion" id="c05-irracional"><p class="enunciado-t"><b>Definición 5.2</b> <span class="nombre">(número irracional)</span></p><p>Un número real <span class="math">x</span> es <b>irracional</b> (<i>irrational</i>) si no es racional, es decir, si no existen <span class="math">p \in \mathbb{Z}</span> y <span class="math">q \in \mathbb{N}_{\ge1}</span> con <span class="math">x = p/q</span>. El conjunto de los irracionales es <span class="math">\mathbb{R} \setminus \mathbb{Q}</span>.</p></div><div class="prose"><p>Ejemplo: el número <span class="math">0{,}101001000100001\ldots</span>, con un 1 seguido de cada vez más ceros, es irracional, porque su desarrollo decimal no es periódico y, por el <a href="04-racionales.html">capítulo 4</a>, los racionales son exactamente los decimales finitos o periódicos. Contraejemplo: <span class="math">0{,}142857142857\ldots</span> parece desordenado, pero repite el bloque <span class="math">142857</span> y es <span class="math">1/7</span>.</p><p>La tradición cuenta que el descubrimiento ocurrió entre los pitagóricos, la escuela que enseñaba que «todo es número» (número entero, o razón entre enteros). Una leyenda tardía lo atribuye a Hipaso de Metaponto y dice que fue castigado por divulgarlo, pero ningún autor antiguo le atribuye explícitamente el descubrimiento, y los historiadores lo tratan como leyenda. Lo seguro es posterior: en el diálogo <i>Teeteto</i> de Platón se cuenta que Teodoro de Cirene (siglo V a. C.; lo cuenta Platón en el <i>Teeteto</i>, del siglo IV) demostró que los lados de los cuadrados de área <span class="math">3, 5, 6, 7, 8, 10, \dots, 17</span>, es decir, de los que no son cuadrados perfectos, son inconmensurables con la unidad. La interpretación habitual es que empezó en el 3 porque el caso del 2 ya se conocía; el texto no lo dice, y tampoco explica por qué se detuvo en el 17.</p><h3>Restar una y otra vez: el método de los griegos</h3><p>¿Cómo se busca una medida común? Igual que el máximo común divisor con el algoritmo de Euclides: se resta la longitud menor de la mayor tantas veces como quepa, se cambia el papel de las dos y se repite. Los griegos llamaban a este proceso <b>antifairesis</b> (<i>anthyphairesis</i>, «restar alternadamente»). Con <span class="math">a = 21</span> y <span class="math">b = 8</span>: <span class="math">21 - 8 - 8 = 5</span>, luego <span class="math">8 - 5 = 3</span>, <span class="math">5 - 3 = 2</span>, <span class="math">3 - 2 = 1</span> y <span class="math">2 - 1 - 1 = 0</span>. El proceso termina, y el último resto que no es cero, 1, es la medida común.</p></div><div class="enunciado enunciado-proposicion" id="c05-antifairesis"><p class="enunciado-t"><b>Proposición 5.3</b> <span class="nombre">(Euclides, Elementos X.2)</span></p><p>Si dos longitudes son conmensurables, el proceso de restar alternadamente la menor de la mayor termina después de una cantidad finita de pasos. En consecuencia, si el proceso no termina, las longitudes son inconmensurables.</p></div><div class="prose"><p>La idea: si las dos longitudes son múltiplos de la misma <span class="math">u</span>, todos los restos también lo son, y una sucesión de múltiplos positivos de <span class="math">u</span> que decrece no puede durar para siempre.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-antifairesis">Proposición 5.3</a></summary><p>Sean <span class="math">a = mu</span> y <span class="math">b = nu</span>. Restar un múltiplo de <span class="math">u</span> de otro deja un múltiplo de <span class="math">u</span>, así que cada resto del proceso es de la forma <span class="math">ku</span> con <span class="math">k \in \mathbb{N}</span>. Mientras el proceso sigue, los restos son positivos y cada uno es menor que el anterior, de modo que sus coeficientes <span class="math">k</span> forman una sucesión estrictamente decreciente de naturales positivos. Por el principio del buen orden del <a href="02-induccion.html">capítulo 2</a>, una sucesión así no puede ser infinita: el conjunto de sus coeficientes tendría un mínimo, y el siguiente coeficiente sería todavía menor. Así que algún resto es <span class="math">0</span> y el proceso termina. La segunda frase es la contrarrecíproca de la primera. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el cuadrado, el proceso no termina nunca, y se ve con una figura. Resta el lado <span class="math">\ell</span> de la diagonal <span class="math">d</span>: queda un segmento <span class="math">d - \ell</span>, más corto que el lado. Con ese segmento como lado se arma un cuadrado nuevo, más pequeño, en la esquina del original, y su diagonal resulta ser <span class="math">\ell - (d - \ell) = 2\ell - d</span>. Es la misma situación que al principio, a otra escala: un cuadrado con su lado y su diagonal. Como la figura se repite, el proceso también, y por la <a class="ref" href="#c05-antifairesis">Proposición 5.3</a> el lado y la diagonal son inconmensurables.</p></div><figure class="fig fig-esquema" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 360" style="min-width:640px" role="img" aria-label="Un cuadrado de lado l con su diagonal d. Desde un vértice se marca sobre la diagonal un segmento igual al lado; lo que sobra, d menos l, en naranja, es el lado de un cuadrado pequeño en la esquina opuesta, cuya diagonal, en morado, mide 2l menos d. A la derecha, la cuenta de restas: el lado cabe una vez en la diagonal y desde ahí cada lado nuevo cabe dos veces en el anterior: 1, 2, 2, 2.">
+<polygon points="60,330 340,330 340,50 60,50" class="c-red" style="fill-opacity:.25"/>
+<path d="M60.0 330.0 L340.0 50.0" class="ln s-red" style="stroke-width:2"/>
+<path d="M340.0 330.0 A280 280 0 0 0 258.0 132.0" class="ln ln-d" style="stroke-width:1.3"/>
+<polygon points="258.0,132.0 340.0,50.0 422.0,132.0 340.0,214.0" class="c-fis" style="fill-opacity:.35"/>
+<path d="M258.0 132.0 L340.0 50.0" class="ln s-fis" style="stroke-width:4"/>
+<path d="M258.0 132.0 L340.0 214.0" class="ln s-fis" style="stroke-width:2"/>
+<path d="M340.0 214.0 L340.0 50.0" class="ln s-tra" style="stroke-width:4"/>
+<text x="46.0" y="346.0" class="t t-s t-b">A</text>
+<text x="346.0" y="346.0" class="t t-s t-b">B</text>
+<text x="346.0" y="44.0" class="t t-s t-b">C</text>
+<text x="46.0" y="44.0" class="t t-s t-b">D</text>
+<text x="240.0" y="128.0" class="t t-s t-b">E</text>
+<text x="348.0" y="218.0" class="t t-s t-b">F</text>
+<text x="200.0" y="352.0" class="t t-s k-red" text-anchor="middle">lado ℓ</text>
+<text x="152.4" y="212.4" class="t t-s t-b k-red" text-anchor="middle">AE = ℓ</text>
+<text x="289.0" y="83.0" class="t t-s t-b k-fis" text-anchor="end">d − ℓ</text>
+<text x="350.0" y="136.0" class="t t-s t-b k-tra">2ℓ − d</text>
+<text x="450.0" y="40.0" class="t t-xs t-b k-apl">LA CUENTA DE LAS RESTAS</text>
+<text x="450.0" y="78.0" class="t t-s t-mono">d  =  1 · ℓ  +  (d − ℓ)</text>
+<text x="450.0" y="96.0" class="t t-s t-m">el lado cabe 1 vez</text>
+<text x="450.0" y="124.0" class="t t-s t-mono">ℓ  =  2 · (d − ℓ)  +  (3ℓ − 2d)</text>
+<text x="450.0" y="142.0" class="t t-s t-m">cabe 2 veces</text>
+<text x="450.0" y="170.0" class="t t-s t-mono">d − ℓ  =  2 · (3ℓ − 2d)  +  (5d − 7ℓ)</text>
+<text x="450.0" y="188.0" class="t t-s t-m">cabe 2 veces</text>
+<text x="450.0" y="216.0" class="t t-s t-mono">…</text>
+<text x="450.0" y="234.0" class="t t-s t-m">y así para siempre</text>
+<rect x="440.0" y="262.0" width="320.0" height="54.0" rx="8" class="c-apl"/>
+<text x="450.0" y="284.0" class="t t-s t-b k-apl">Cocientes 1, 2, 2, 2, …: el proceso</text>
+<text x="450.0" y="304.0" class="t t-s t-b k-apl">no termina, así que no hay medida común.</text>
+</svg></div><figcaption><b>El cuadrado que se repite adentro de sí mismo.</b> El cuadrado grande tiene lado <span class="math">\ell</span> y diagonal <span class="math">d</span>. Sobre la diagonal se marca, desde un vértice, un segmento igual al lado; lo que sobra, <span class="math">d - \ell</span>, en naranja, es el lado de un cuadrado pequeño que se forma en la esquina opuesta. La diagonal de ese cuadrado pequeño mide <span class="math">2\ell - d</span>. A la derecha, la cuenta de las restas: el lado cabe una vez en la diagonal y, desde ahí, cada lado nuevo cabe dos veces en el anterior, siempre con resto: 1, 2, 2, 2…</figcaption></figure><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Lado y diagonal sin medida común: resta y mira si el proceso termina</h3></div><p class="hint">Elige un par de longitudes: dos enteros, o el lado y la diagonal de un cuadrado. Cada clic en «Restar» quita la longitud menor de la mayor tantas veces como cabe y dibuja los cuadrados que se van cortando en el rectángulo. La lectura lleva la cuenta exacta de los restos (con <span class="math">\sqrt 2</span> escrito como símbolo, sin redondear) y de cuántas veces cupo cada uno. Con enteros, el proceso llega a cero; con la diagonal, los cocientes se quedan en 2 para siempre.</p><style>
+[id="05-lab-1"] .c5b-fr{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+[id="05-lab-1"] .c5b-fr label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="05-lab-1"] .c5b-fr input{font:500 .95rem var(--f-mono);width:6em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="05-lab-1"] .c5b-fr input:disabled{opacity:.45}
+[id="05-lab-1"] .c5b-lista{display:grid;gap:2px}
+[id="05-lab-1"] .c5b-lista span{overflow-wrap:anywhere}
+</style>
+<div class="opciones">
+  <label>Qué longitudes
+    <select id="c5b-m">
+      <option value="cuad">lado y diagonal (1 y √2)</option>
+      <option value="int" selected>dos enteros</option>
+    </select></label>
+</div>
+<div class="c5b-fr">
+  <label>Longitud mayor <input id="c5b-a" type="number" min="1" max="999" step="1" value="21"></label>
+  <label>Longitud menor <input id="c5b-b" type="number" min="1" max="999" step="1" value="8"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="c5b-go">Restar</button>
+  <button type="button" id="c5b-5">Restar 5 veces</button>
+  <button type="button" id="c5b-rst">Reiniciar</button>
+</div>
+<canvas id="c5b-cv" role="img" aria-label="Un rectángulo de lados las dos longitudes elegidas, cortado en los cuadrados que se van quitando; cada cuadrado lleva el número del paso en que se cortó"></canvas>
+<div class="legend"><span><i style="background:var(--c-red)"></i>cuadrados del paso 1, 4, 7…</span><span><i style="background:var(--warm)"></i>paso 2, 5, 8…</span><span><i style="background:var(--good)"></i>paso 3, 6, 9…</span><span><i style="background:var(--muted);opacity:.35"></i>lo que queda sin cortar</span></div>
+<div class="readout texto" id="c5b-out" aria-live="polite"></div></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La caza del hueco: encierra la raíz entre fracciones cada vez más cercanas</h3></div><p class="hint">Elige <span class="math">n</span> y un método: agregar una cifra decimal por clic, partir el intervalo por la mitad o escribir tú una fracción. El laboratorio dice si cada fracción cae a la izquierda o a la derecha de <span class="math">\sqrt n</span> comparando <span class="math">p^2</span> con <span class="math">n q^2</span> con enteros exactos, sin coma flotante, y la recta hace zoom sobre el intervalo que queda. Con <span class="math">n = 2</span> ninguna fracción cae justo encima; prueba con <span class="math">n = 4</span> o <span class="math">n = 9</span> y mira la diferencia.</p><style>
+[id="05-lab-2"] .c5a-fr{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+[id="05-lab-2"] .c5a-fr label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="05-lab-2"] .c5a-fr input{font:500 .95rem var(--f-mono);width:11em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="05-lab-2"] .c5a-izq{color:var(--c-red)} [id="05-lab-2"] .c5a-der{color:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Método
+    <select id="c5a-m">
+      <option value="cifra">una cifra decimal por clic</option>
+      <option value="mitad">partir por la mitad</option>
+      <option value="frac">escribir una fracción</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">n (se busca √n) <output id="c5a-n-o"></output><input id="c5a-n" type="range" min="2" max="30" step="1" value="2"></label>
+</div>
+<div class="btns" id="c5a-btns">
+  <button type="button" class="primary" id="c5a-go">Dar un paso</button>
+  <button type="button" id="c5a-rst">Reiniciar</button>
+</div>
+<div class="c5a-fr" id="c5a-fr" hidden>
+  <label>Fracción p/q (o un decimal con coma)<input id="c5a-f" type="text" value="3/2" maxlength="30" autocomplete="off" spellcheck="false"></label>
+  <button type="button" class="primary" id="c5a-try">Probar</button>
+</div>
+<canvas id="c5a-cv" role="img" aria-label="Recta con zoom sobre el intervalo que encierra la raíz de n: el extremo izquierdo, en azul, el derecho, en naranja, y la posición de la raíz marcada con un círculo vacío rosa"></canvas>
+<div class="legend"><span><i style="background:var(--c-red)"></i>fracción a la izquierda de √n</span><span><i style="background:var(--warm)"></i>fracción a la derecha de √n</span><span><i style="background:var(--c-apl)"></i>√n (el hueco)</span><span><i style="background:var(--good)"></i>fracción justo encima</span></div>
+<div class="readout texto" id="c5a-out" aria-live="polite"></div></div></section>
+<section><h2>Demostración de que √2 no es racional, y su generalización a √n</h2><div class="prose"><p>El argumento de la figura es convincente, pero está escrito con dibujos. La versión aritmética más conocida, la de la paridad («si <span class="math">p^2 = 2q^2</span>, entonces <span class="math">p</span> y <span class="math">q</span> son pares»), está en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/03-metodos-de-demostracion.html" target="_blank" rel="noopener">capítulo 3 de Lógica y conjuntos</a> como ejemplo de reducción al absurdo. Aquí va otra, que traduce el cuadrado que se repite a números y que, con un cambio mínimo, sirve para todas las raíces.</p></div><div class="enunciado enunciado-teorema" id="c05-raiz-dos"><p class="enunciado-t"><b>Teorema 5.4</b> <span class="nombre">(√2 es irracional)</span></p><p>No existen naturales <span class="math">p, q \ge 1</span> con <span class="math">p^2 = 2q^2</span>. Es decir, <span class="math">\sqrt 2</span> es irracional.</p></div><div class="prose"><p>La idea: si hubiera una fracción con cuadrado 2, la figura del cuadrado pequeño daría otra con denominador más chico, y eso no puede seguir para siempre.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-raiz-dos">Teorema 5.4</a></summary><p>Supongamos que sí existen, y entre todos los pares <span class="math">(p, q)</span> con <span class="math">p^2 = 2q^2</span> tomemos uno con <span class="math">q</span> mínimo, que existe por el buen orden. Como <span class="math">q^2 &lt; p^2 = 2q^2 &lt; 4q^2</span>, se tiene <span class="math">q &lt; p &lt; 2q</span>. Definimos</p><div class="math-display">p' = 2q - p, \qquad q' = p - q.</div><p>Por las desigualdades anteriores, <span class="math">p' \ge 1</span> y <span class="math">0 &lt; q' &lt; q</span>. Y el par nuevo también cumple la ecuación:</p><div class="math-display">\begin{aligned}
+p'^2 - 2q'^2 &amp;= (4q^2 - 4pq + p^2) - 2(p^2 - 2pq + q^2) \\
+&amp;= 2q^2 - p^2 = 0 .
+\end{aligned}</div><p>Así <span class="math">(p', q')</span> es un par con <span class="math">p'^2 = 2q'^2</span> y <span class="math">q' &lt; q</span>, contra la minimalidad de <span class="math">q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las fórmulas <span class="math">p' = 2q - p</span> y <span class="math">q' = p - q</span> son la figura del cuadrado pequeño: si el cuadrado grande tuviera lado <span class="math">q</span> y diagonal <span class="math">p</span>, el pequeño tendría lado <span class="math">p - q</span> y diagonal <span class="math">2q - p</span>. Este estilo de prueba, que de una solución fabrica otra más pequeña sin fin, se llama <b>descenso infinito</b> (<i>infinite descent</i>), y Fermat lo usó en el siglo XVII para varios teoremas de números.</p></div><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 380" style="min-width:640px" role="img" aria-label="Un cuadrado grande de lado p. Dos cuadrados azules de lado q en esquinas opuestas se superponen en un cuadrado central morado de lado 2q menos p y dejan dos esquinas naranjas sin cubrir, de lado p menos q. Si p al cuadrado es igual a 2 q al cuadrado, el área morada es igual a la suma de las dos naranjas.">
+<rect x="40.0" y="30.0" width="308.0" height="308.0" rx="0" class="caja" style="stroke-width:2"/>
+<rect x="40.0" y="30.0" width="220.0" height="220.0" rx="0" class="c-red" style="fill-opacity:.5"/>
+<rect x="128.0" y="118.0" width="220.0" height="220.0" rx="0" class="c-red" style="fill-opacity:.5"/>
+<rect x="128.0" y="118.0" width="132.0" height="132.0" rx="0" class="c-tra" style="stroke-width:2"/>
+<rect x="260.0" y="30.0" width="88.0" height="88.0" rx="0" class="c-fis" style="stroke-width:2"/>
+<rect x="40.0" y="250.0" width="88.0" height="88.0" rx="0" class="c-fis" style="stroke-width:2"/>
+<text x="194.0" y="360.0" class="t t-s t-b" text-anchor="middle">lado p</text>
+<text x="120.0" y="60.0" class="t t-b k-red" text-anchor="middle">q</text>
+<text x="318.0" y="318.0" class="t t-b k-red" text-anchor="middle">q</text>
+<text x="194.0" y="189.0" class="t t-s t-b k-tra" text-anchor="middle">2q − p</text>
+<text x="304.0" y="78.0" class="t t-s t-b k-fis" text-anchor="middle">p − q</text>
+<text x="84.0" y="298.0" class="t t-s t-b k-fis" text-anchor="middle">p − q</text>
+<text x="400.0" y="50.0" class="t t-xs t-b k-apl">SI p² = 2q² …</text>
+<text x="400.0" y="80.0" class="t t-s">El cuadrado grande tiene área p².</text>
+<text x="400.0" y="102.0" class="t t-s">Los dos azules suman 2q², la misma área.</text>
+<text x="400.0" y="124.0" class="t t-s">Al ponerlos adentro, el centro morado</text>
+<text x="400.0" y="146.0" class="t t-s">se cubre dos veces y las esquinas</text>
+<text x="400.0" y="168.0" class="t t-s">naranjas no se cubren. Para que las</text>
+<text x="400.0" y="190.0" class="t t-s">áreas cuadren:</text>
+<rect x="392.0" y="222.0" width="350.0" height="40.0" rx="8" class="c-tra"/>
+<text x="567.0" y="248.0" class="t t-b t-mono k-tra" text-anchor="middle">(2q − p)² = 2 (p − q)²</text>
+<text x="400.0" y="292.0" class="t t-s">Otra solución de la misma ecuación,</text>
+<text x="400.0" y="314.0" class="t t-s">con lado q' = p − q más pequeño que q.</text>
+<text x="400.0" y="336.0" class="t t-s t-b k-apl">Repetirlo para siempre es imposible.</text>
+</svg></div><figcaption><b>El descenso como cuadrados que se superponen.</b> Si <span class="math">p^2 = 2q^2</span>, un cuadrado de lado <span class="math">p</span> tendría la misma área que dos cuadrados de lado <span class="math">q</span>. Se ponen los dos cuadrados de lado <span class="math">q</span> (en azul) en esquinas opuestas del cuadrado de lado <span class="math">p</span>. Se superponen en un cuadrado central de lado <span class="math">2q - p</span> (en morado) y dejan dos esquinas sin cubrir, cada una de lado <span class="math">p - q</span> (en naranja). Como el área cubierta dos veces debe igualar a la que queda sin cubrir, <span class="math">(2q - p)^2 = 2(p - q)^2</span>: una solución más pequeña de la misma ecuación.</figcaption></figure><div class="prose"><p>Con la misma idea se resuelve cualquier raíz cuadrada. Un natural <span class="math">n</span> es un <b>cuadrado perfecto</b> (<i>perfect square</i>) si <span class="math">n = m^2</span> para algún <span class="math">m \in \mathbb{N}</span>: <span class="math">0, 1, 4, 9, 16, \dots</span></p></div><div class="enunciado enunciado-teorema" id="c05-raiz-n"><p class="enunciado-t"><b>Teorema 5.5</b> <span class="nombre">(la raíz de un natural)</span></p><p>Sea <span class="math">n \in \mathbb{N}</span>. Si <span class="math">n</span> no es un cuadrado perfecto, <span class="math">\sqrt n</span> es irracional. Así, <span class="math">\sqrt n</span> es racional si y solo si es un natural.</p></div><div class="prose"><p>La idea: se repite el descenso, usando la parte entera <span class="math">k</span> de <span class="math">\sqrt n</span> en lugar del 1 que se usó para <span class="math">\sqrt 2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-raiz-n">Teorema 5.5</a></summary><p>Sea <span class="math">k</span> el natural con <span class="math">k^2 &lt; n &lt; (k+1)^2</span>; existe porque <span class="math">n</span> no es un cuadrado y está entre dos cuadrados consecutivos. Supongamos que <span class="math">\sqrt n = p/q</span> con <span class="math">p, q \ge 1</span>, y tomemos <span class="math">q</span> mínimo. Entonces <span class="math">p^2 = nq^2</span> y, como <span class="math">k &lt; p/q &lt; k + 1</span>, se tiene <span class="math">0 &lt; p - kq &lt; q</span>. Definimos</p><div class="math-display">q' = p - kq, \qquad p' = nq - kp .</div><p>Usando <span class="math">p^2 = nq^2</span>:</p><div class="math-display">q' \cdot \frac{p}{q} = \frac{p^2 - kpq}{q} = \frac{nq^2 - kpq}{q} = nq - kp = p' .</div><p>Así <span class="math">p'/q' = p/q = \sqrt n</span> con <span class="math">0 &lt; q' &lt; q</span> (y <span class="math">p' &gt; 0</span> porque es <span class="math">q'\sqrt n</span>), contra la minimalidad de <span class="math">q</span>. La última frase del teorema sale de aquí: si <span class="math">\sqrt n</span> es racional, <span class="math">n</span> es un cuadrado <span class="math">m^2</span> y <span class="math">\sqrt n = m</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">n = 2</span> y <span class="math">k = 1</span> salen exactamente las fórmulas del <a class="ref" href="#c05-raiz-dos">Teorema 5.4</a>. ¿Y dónde falla con <span class="math">n = 9</span>? La demostración necesita <span class="math">k &lt; \sqrt n &lt; k + 1</span> para que <span class="math">q' = p - kq</span> sea positivo. Con <span class="math">n = 9</span>, la fracción <span class="math">3/1</span> cumple <span class="math">p^2 = 9q^2</span>, el único <span class="math">k</span> posible es <span class="math">3</span> y <span class="math">q' = 3 - 3 \cdot 1 = 0</span>: el descenso no tiene a dónde bajar.</p></div><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 440" style="min-width:640px" role="img" aria-label="La espiral de Teodoro: dieciséis triángulos rectángulos alrededor de un mismo vértice, cada uno con un cateto exterior de longitud 1. Los radios miden raíz de 1, raíz de 2, hasta raíz de 17. Los cuatro radios enteros, 1, 2, 3 y 4, en verde; los otros trece, irracionales, en rosa.">
+<polygon points="330,225 378.0,225.0 378.0,177.0" class="caja" style="stroke-width:1"/>
+<path d="M378.0 225.0 L378.0 177.0" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 378.0,177.0 344.1,143.1" class="caja" style="stroke-width:1"/>
+<path d="M378.0 177.0 L344.1 143.1" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 344.1,143.1 296.8,134.9" class="caja" style="stroke-width:1"/>
+<path d="M344.1 143.1 L296.8 134.9" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 296.8,134.9 251.7,151.6" class="caja" style="stroke-width:1"/>
+<path d="M296.8 134.9 L251.7 151.6" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 251.7,151.6 218.9,186.6" class="caja" style="stroke-width:1"/>
+<path d="M251.7 151.6 L218.9 186.6" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 218.9,186.6 203.2,231.9" class="caja" style="stroke-width:1"/>
+<path d="M218.9 186.6 L203.2 231.9" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 203.2,231.9 205.8,279.9" class="caja" style="stroke-width:1"/>
+<path d="M203.2 231.9 L205.8 279.9" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 205.8,279.9 225.2,323.8" class="caja" style="stroke-width:1"/>
+<path d="M205.8 279.9 L225.2 323.8" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 225.2,323.8 258.1,358.7" class="caja" style="stroke-width:1"/>
+<path d="M225.2 323.8 L258.1 358.7" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 258.1,358.7 300.4,381.4" class="caja" style="stroke-width:1"/>
+<path d="M258.1 358.7 L300.4 381.4" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 300.4,381.4 347.6,390.3" class="caja" style="stroke-width:1"/>
+<path d="M300.4 381.4 L347.6 390.3" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 347.6,390.3 395.3,385.3" class="caja" style="stroke-width:1"/>
+<path d="M347.6 390.3 L395.3 385.3" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 395.3,385.3 439.8,367.2" class="caja" style="stroke-width:1"/>
+<path d="M395.3 385.3 L439.8 367.2" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 439.8,367.2 477.8,337.8" class="caja" style="stroke-width:1"/>
+<path d="M439.8 367.2 L477.8 337.8" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 477.8,337.8 506.9,299.7" class="caja" style="stroke-width:1"/>
+<path d="M477.8 337.8 L506.9 299.7" class="ln" style="stroke-width:2"/>
+<polygon points="330,225 506.9,299.7 525.6,255.4" class="caja" style="stroke-width:1"/>
+<path d="M506.9 299.7 L525.6 255.4" class="ln" style="stroke-width:2"/>
+<path d="M330.0 225.0 L378.0 225.0" class="ln s-enl" style="stroke-width:3"/>
+<text x="398.0" y="229.0" class="t t-s t-b k-enl" text-anchor="middle">√1 = 1</text>
+<path d="M330.0 225.0 L378.0 177.0" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="392.1" y="166.9" class="t t-s t-b k-apl" text-anchor="middle">√2</text>
+<path d="M330.0 225.0 L344.1 143.1" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="347.4" y="127.3" class="t t-s t-b k-apl" text-anchor="middle">√3</text>
+<path d="M330.0 225.0 L296.8 134.9" class="ln s-enl" style="stroke-width:3"/>
+<text x="289.8" y="120.2" class="t t-s t-b k-enl" text-anchor="middle">√4 = 2</text>
+<path d="M330.0 225.0 L251.7 151.6" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="237.1" y="141.9" class="t t-s t-b k-apl" text-anchor="middle">√5</text>
+<path d="M330.0 225.0 L218.9 186.6" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="200.0" y="184.0" class="t t-s t-b k-apl" text-anchor="middle">√6</text>
+<path d="M330.0 225.0 L203.2 231.9" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="183.2" y="237.0" class="t t-s t-b k-apl" text-anchor="middle">√7</text>
+<path d="M330.0 225.0 L205.8 279.9" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="187.5" y="291.9" class="t t-s t-b k-apl" text-anchor="middle">√8</text>
+<path d="M330.0 225.0 L225.2 323.8" class="ln s-enl" style="stroke-width:3"/>
+<text x="210.7" y="341.5" class="t t-s t-b k-enl" text-anchor="middle">√9 = 3</text>
+<path d="M330.0 225.0 L258.1 358.7" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="248.7" y="380.3" class="t t-s t-b k-apl" text-anchor="middle">√10</text>
+<path d="M330.0 225.0 L300.4 381.4" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="296.7" y="405.1" class="t t-s t-b k-apl" text-anchor="middle">√11</text>
+<path d="M330.0 225.0 L347.6 390.3" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="349.7" y="414.2" class="t t-s t-b k-apl" text-anchor="middle">√12</text>
+<path d="M330.0 225.0 L395.3 385.3" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="402.9" y="407.8" class="t t-s t-b k-apl" text-anchor="middle">√13</text>
+<path d="M330.0 225.0 L439.8 367.2" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="452.0" y="387.0" class="t t-s t-b k-apl" text-anchor="middle">√14</text>
+<path d="M330.0 225.0 L477.8 337.8" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="493.7" y="354.0" class="t t-s t-b k-apl" text-anchor="middle">√15</text>
+<path d="M330.0 225.0 L506.9 299.7" class="ln s-enl" style="stroke-width:3"/>
+<text x="525.3" y="311.4" class="t t-s t-b k-enl" text-anchor="middle">√16 = 4</text>
+<path d="M330.0 225.0 L525.6 255.4" class="ln s-apl" style="stroke-width:1.6"/>
+<text x="545.3" y="262.5" class="t t-s t-b k-apl" text-anchor="middle">√17</text>
+<circle cx="330.0" cy="225.0" r="3" class="c-red"/>
+<text x="600.0" y="60.0" class="t t-xs t-b k-red">CADA CATETO EXTERIOR MIDE 1</text>
+<text x="600.0" y="88.0" class="t t-s">Radio nuevo² = radio anterior² + 1,</text>
+<text x="600.0" y="108.0" class="t t-s">así que los radios son √1, √2, …, √17.</text>
+<text x="600.0" y="128.0" class="t t-s"></text>
+<text x="600.0" y="148.0" class="t t-s">En verde, los enteros: √1, √4, √9, √16.</text>
+<text x="600.0" y="168.0" class="t t-s">En rosa, los otros trece: irracionales,</text>
+<text x="600.0" y="188.0" class="t t-s">porque 2, 3, 5, 6, 7, 8, 10, …, 17</text>
+<text x="600.0" y="208.0" class="t t-s">no son cuadrados perfectos.</text>
+</svg></div><figcaption><b>La espiral de Teodoro.</b> Dieciséis triángulos rectángulos pegados uno tras otro alrededor de un mismo vértice, cada uno con un cateto exterior de longitud 1 y el otro igual a la hipotenusa del anterior. Los radios que salen del vértice miden <span class="math">\sqrt 1, \sqrt 2, \sqrt 3, \dots, \sqrt{17}</span>, y de <span class="math">\sqrt 3</span> a <span class="math">\sqrt{17}</span> son la lista de Teodoro en el <i>Teeteto</i>. Los cuatro radios enteros, <span class="math">\sqrt 1 = 1</span>, <span class="math">\sqrt 4 = 2</span>, <span class="math">\sqrt 9 = 3</span> y <span class="math">\sqrt{16} = 4</span>, van en verde; los otros trece, irracionales por el <a class="ref" href="#c05-raiz-n">Teorema 5.5</a>, en rosa.</figcaption></figure><div class="prose"><p>Hay otra demostración, más corta si se tiene a mano el <b>teorema fundamental de la aritmética</b> (<i>fundamental theorem of arithmetic</i>): todo natural mayor que 1 se escribe como producto de primos de una sola manera, salvo el orden. Está demostrado en el <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">capítulo 12 de Matemáticas discretas</a>, y aquí solo se usa.</p></div><div class="enunciado enunciado-corolario" id="c05-paridad-exponentes"><p class="enunciado-t"><b>Corolario 5.6</b> <span class="nombre">(los exponentes de un cuadrado son pares)</span></p><p>Si <span class="math">n \ge 1</span> tiene algún primo con exponente impar en su factorización, no existen <span class="math">p, q \ge 1</span> con <span class="math">p^2 = nq^2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-paridad-exponentes">Corolario 5.6</a></summary><p>Sea <span class="math">r</span> un primo con exponente impar <span class="math">e</span> en <span class="math">n</span>. Si <span class="math">r</span> aparece con exponente <span class="math">a</span> en <span class="math">p</span> y <span class="math">b</span> en <span class="math">q</span>, entonces aparece con exponente <span class="math">2a</span> (par) en <span class="math">p^2</span> y con exponente <span class="math">e + 2b</span> (impar) en <span class="math">nq^2</span>. Por la unicidad de la factorización, <span class="math">p^2 \ne nq^2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un natural es un cuadrado perfecto exactamente cuando todos los exponentes de su factorización son pares, así que el corolario es otra forma del <a class="ref" href="#c05-raiz-n">Teorema 5.5</a>. Tiene una ventaja: se generaliza sin esfuerzo a raíces cúbicas y de cualquier orden (el <a class="ref" href="#c05-ejr-4">Ejercicio 5.4</a>).</p></div><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>√n por el absurdo: busca el primo que rompe la igualdad</h3></div><p class="hint">Elige <span class="math">n</span> con el deslizador. El laboratorio factoriza <span class="math">n</span> en primos y marca uno con exponente impar. Después escribe una fracción candidata <span class="math">p/q</span> (o usa la que propone el laboratorio, muy cercana a <span class="math">\sqrt n</span>) y mira, en las barras, el exponente de ese primo en <span class="math">p^2</span> y en <span class="math">nq^2</span>: uno es par y el otro impar, así que nunca son iguales. Cuando <span class="math">n</span> es un cuadrado perfecto no hay primo con exponente impar, el paso falla y la lectura muestra la fracción exacta.</p><style>
+[id="05-lab-3"] .c5c-fr{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+[id="05-lab-3"] .c5c-fr label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="05-lab-3"] .c5c-fr input{font:500 .95rem var(--f-mono);width:9.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="05-lab-3"] .c5c-pf{font-family:var(--f-mono);overflow-wrap:anywhere}
+[id="05-lab-3"] .c5c-par{color:var(--good)} [id="05-lab-3"] .c5c-imp{color:var(--warm)}
+</style>
+<div class="ctls">
+  <label class="ctl">n <output id="c5c-n-o"></output><input id="c5c-n" type="range" min="2" max="200" step="1" value="12"></label>
+</div>
+<div class="c5c-fr">
+  <label>Candidata: p (entero positivo)<input id="c5c-p" type="text" inputmode="numeric" maxlength="12" value="3464" autocomplete="off"></label>
+  <label>q (entero positivo)<input id="c5c-q" type="text" inputmode="numeric" maxlength="12" value="1000" autocomplete="off"></label>
+  <button type="button" id="c5c-prop">Proponer una candidata cercana a √n</button>
+</div>
+<canvas id="c5c-cv" role="img" aria-label="Dos barras de unidades que comparan el exponente del primo elegido en p al cuadrado y en n por q al cuadrado: uno es par y el otro impar"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>exponente par</span><span><i style="background:var(--warm)"></i>exponente impar</span></div>
+<div class="readout texto" id="c5c-out" aria-live="polite"></div></div></section>
+<section><h2>Un conjunto de racionales acotado sin supremo racional</h2><div class="prose"><p>Saber que <span class="math">\sqrt 2</span> no es racional dice que <b>un</b> punto de la recta no es una fracción. Hay una forma más fuerte de decir lo mismo, que solo habla de racionales y no necesita saber qué es <span class="math">\sqrt 2</span>. Mira el conjunto</p><div class="math-display">A = \{x \in \mathbb{Q} : x^2 &lt; 2\}.</div><p>Contiene a <span class="math">1</span>, <span class="math">1{,}4</span>, <span class="math">1{,}41</span>, <span class="math">1{,}414</span>… y a sus negativos. Está acotado: ningún elemento pasa de 2, porque si <span class="math">x \ge 2</span>, entonces <span class="math">x^2 \ge 4</span>. Su borde derecho debería ser el número cuyo cuadrado es 2. Si solo se tienen los racionales, ese borde no existe.</p><p>Recuerda del <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/08-ordenes.html" target="_blank" rel="noopener">capítulo 8 de Lógica y conjuntos</a> que, en un conjunto ordenado <span class="math">X</span>, una <b>cota superior</b> (<i>upper bound</i>) de <span class="math">A \subseteq X</span> es un <span class="math">c \in X</span> con <span class="math">a \le c</span> para todo <span class="math">a \in A</span>, y que el <b>supremo</b> (<i>supremum</i>) de <span class="math">A</span> es la menor de las cotas superiores, si existe. El <a href="07-supremo.html">capítulo 7</a> estudia el supremo en los reales; aquí basta la definición. La herramienta para mover fracciones hacia el hueco es una sola función.</p></div><div class="enunciado enunciado-lema" id="c05-funcion-mejora"><p class="enunciado-t"><b>Lema 5.7</b> <span class="nombre">(una fracción mejor)</span></p><p>Para cada racional <span class="math">x &gt; 0</span>, sea</p><div class="math-display">f(x) = \frac{2x + 2}{x + 2}.</div><p>Entonces <span class="math">f(x)</span> es racional y positivo, y</p><div class="math-display">f(x) - x = \frac{2 - x^2}{x + 2}, \qquad f(x)^2 - 2 = \frac{2(x^2 - 2)}{(x + 2)^2}.</div><p>En consecuencia: si <span class="math">x^2 &lt; 2</span>, entonces <span class="math">x &lt; f(x)</span> y <span class="math">f(x)^2 &lt; 2</span>; si <span class="math">x^2 &gt; 2</span>, entonces <span class="math">f(x) &lt; x</span> y <span class="math">f(x)^2 &gt; 2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-funcion-mejora">Lema 5.7</a></summary><p><span class="math">f(x)</span> es un cociente de racionales con denominador <span class="math">x + 2 &gt; 0</span>, luego es racional y positivo. Para la primera igualdad, <span class="math">f(x) - x = \frac{2x + 2 - x^2 - 2x}{x+2} = \frac{2 - x^2}{x + 2}</span>. Para la segunda,</p><div class="math-display">(2x+2)^2 - 2(x+2)^2 = 4x^2 + 8x + 4 - 2x^2 - 8x - 8 = 2(x^2 - 2),</div><p>y se divide por <span class="math">(x+2)^2</span>. Como <span class="math">x + 2 &gt; 0</span>, el signo de <span class="math">f(x) - x</span> es el de <span class="math">2 - x^2</span> y el signo de <span class="math">f(x)^2 - 2</span> es el de <span class="math">x^2 - 2</span>, que es lo que dice la última frase. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Desde abajo, <span class="math">f</span> empuja cada fracción hacia la derecha sin dejarla salir de <span class="math">A</span>: <span class="math">1 \mapsto 4/3 \mapsto 7/5 \mapsto 24/17 \mapsto 41/29</span>. Desde arriba la empuja hacia la izquierda sin dejarla entrar: <span class="math">2 \mapsto 3/2 \mapsto 10/7 \mapsto 17/12 \mapsto 58/41</span>. Las dos sucesiones se acercan al hueco y ninguna llega.</p></div><div class="enunciado enunciado-teorema" id="c05-sin-supremo"><p class="enunciado-t"><b>Teorema 5.8</b> <span class="nombre">(un hueco en Q)</span></p><p>El conjunto <span class="math">A = \{x \in \mathbb{Q} : x^2 &lt; 2\}</span> es no vacío y está acotado superiormente en <span class="math">\mathbb{Q}</span>, pero no tiene supremo en <span class="math">\mathbb{Q}</span>.</p></div><div class="prose"><p>La idea: un supremo racional <span class="math">s</span> tendría que cumplir <span class="math">s^2 &lt; 2</span>, <span class="math">s^2 = 2</span> o <span class="math">s^2 &gt; 2</span>. Lo segundo es imposible por el <a class="ref" href="#c05-raiz-dos">Teorema 5.4</a>, y en los otros dos casos <span class="math">f(s)</span> demuestra que <span class="math">s</span> no era el supremo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-sin-supremo">Teorema 5.8</a></summary><p><span class="math">1 \in A</span> y <span class="math">2</span> es una cota superior, como se vio arriba. Supongamos que <span class="math">s \in \mathbb{Q}</span> es el supremo de <span class="math">A</span>. Como <span class="math">1 \in A</span>, <span class="math">s \ge 1 &gt; 0</span>. Por el <a class="ref" href="#c05-raiz-dos">Teorema 5.4</a>, <span class="math">s^2 \ne 2</span>, así que hay dos casos.</p><p><i>Caso <span class="math">s^2 &lt; 2</span>.</i> Entonces <span class="math">s \in A</span> y, por el <a class="ref" href="#c05-funcion-mejora">Lema 5.7</a>, <span class="math">f(s) \in A</span> con <span class="math">f(s) &gt; s</span>: hay un elemento de <span class="math">A</span> mayor que <span class="math">s</span>, y <span class="math">s</span> no es cota superior.</p><p><i>Caso <span class="math">s^2 &gt; 2</span>.</i> Entonces <span class="math">f(s) &lt; s</span> y <span class="math">f(s)^2 &gt; 2</span>. Para todo <span class="math">a \in A</span>: si <span class="math">a \le 0</span>, es <span class="math">a &lt; f(s)</span>; si <span class="math">a &gt; 0</span> y fuera <span class="math">a \ge f(s)</span>, sería <span class="math">a^2 \ge f(s)^2 &gt; 2</span>, imposible. Así <span class="math">f(s)</span> es una cota superior de <span class="math">A</span> menor que <span class="math">s</span>, y <span class="math">s</span> no era la menor.</p><p>En los dos casos hay contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 780 340" style="min-width:640px" role="img" aria-label="La recta entre 1 y 2. En azul, elementos del conjunto de racionales con cuadrado menor que 2 producidos por f desde abajo: 1, 4/3 y 7/5; en naranja, cotas superiores desde arriba: 2, 3/2 y 10/7. Raíz de 2 es un círculo vacío. Una lupa amplía el tramo de 1,40 a 1,43 con 7/5, 24/17, el hueco de raíz de 2, 17/12 y 10/7.">
+<defs><marker id="c5d5-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c5d5-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<path d="M42.0 110.0 L738.0 110.0" class="ln" style="stroke-width:1.4"/>
+<path d="M50.0 105.0 L50.0 115.0" class="ln"/>
+<text x="50.0" y="134.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M220.0 105.0 L220.0 115.0" class="ln"/>
+<text x="220.0" y="134.0" class="t t-s t-mono" text-anchor="middle">1,25</text>
+<path d="M390.0 105.0 L390.0 115.0" class="ln"/>
+<path d="M560.0 105.0 L560.0 115.0" class="ln"/>
+<text x="560.0" y="134.0" class="t t-s t-mono" text-anchor="middle">1,75</text>
+<path d="M730.0 105.0 L730.0 115.0" class="ln"/>
+<text x="730.0" y="134.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="20.0" y="26.0" class="t t-xs t-b k-apl">f EMPUJA LAS FRACCIONES HACIA EL HUECO DESDE LOS DOS LADOS</text>
+<circle cx="50.0" cy="110.0" r="6" class="c-red"/>
+<text x="50.0" y="148.0" class="t t-s t-mono k-red" text-anchor="middle">1</text>
+<path d="M54.0 100 Q163.3 70 271.7 100" class="ln s-red" style="stroke-width:1.6" marker-end="url(#c5d5-ab)"/>
+<circle cx="276.7" cy="110.0" r="6" class="c-red"/>
+<text x="276.7" y="148.0" class="t t-s t-mono k-red" text-anchor="middle">4/3</text>
+<path d="M280.7 100 Q299.3 70 317.0 100" class="ln s-red" style="stroke-width:1.6" marker-end="url(#c5d5-ab)"/>
+<circle cx="322.0" cy="110.0" r="6" class="c-red"/>
+<text x="322.0" y="148.0" class="t t-s t-mono k-red" text-anchor="middle">7/5</text>
+<circle cx="730.0" cy="110.0" r="6" class="c-fis"/>
+<text x="730.0" y="88.0" class="t t-s t-mono k-fis" text-anchor="middle">2</text>
+<path d="M726.0 120 Q560.0 158 395.0 120" class="ln s-fis" style="stroke-width:1.6" marker-end="url(#c5d5-ar)"/>
+<circle cx="390.0" cy="110.0" r="6" class="c-fis"/>
+<text x="390.0" y="88.0" class="t t-s t-mono k-fis" text-anchor="middle">3/2</text>
+<path d="M386.0 120 Q365.7 158 346.4 120" class="ln s-fis" style="stroke-width:1.6" marker-end="url(#c5d5-ar)"/>
+<circle cx="341.4" cy="110.0" r="6" class="c-fis"/>
+<text x="341.4" y="88.0" class="t t-s t-mono k-fis" text-anchor="middle">10/7</text>
+<circle cx="331.7" cy="110" r="7" class="caja" style="stroke:var(--c-apl);stroke-width:2.5"/>
+<path d="M322.0 116 L50 215 M342.4 116 L730 215" class="ln ln-d" style="stroke-width:1"/>
+<path d="M42.0 250.0 L738.0 250.0" class="ln" style="stroke-width:1.4"/>
+<path d="M50.0 245.0 L50.0 255.0" class="ln"/>
+<text x="50.0" y="296.0" class="t t-s t-mono" text-anchor="middle">1,40</text>
+<path d="M276.7 245.0 L276.7 255.0" class="ln"/>
+<text x="276.7" y="296.0" class="t t-s t-mono" text-anchor="middle">1,41</text>
+<path d="M503.3 245.0 L503.3 255.0" class="ln"/>
+<text x="503.3" y="296.0" class="t t-s t-mono" text-anchor="middle">1,42</text>
+<path d="M730.0 245.0 L730.0 255.0" class="ln"/>
+<text x="730.0" y="296.0" class="t t-s t-mono" text-anchor="middle">1,43</text>
+<circle cx="50.0" cy="250.0" r="6" class="c-red"/>
+<text x="50.0" y="276.0" class="t t-s t-mono k-red" text-anchor="middle">7/5</text>
+<circle cx="316.7" cy="250.0" r="6" class="c-red"/>
+<text x="316.7" y="276.0" class="t t-s t-mono k-red" text-anchor="middle">24/17</text>
+<circle cx="427.8" cy="250.0" r="6" class="c-fis"/>
+<text x="427.8" y="236.0" class="t t-s t-mono k-fis" text-anchor="middle">17/12</text>
+<circle cx="697.6" cy="250.0" r="6" class="c-fis"/>
+<text x="697.6" y="236.0" class="t t-s t-mono k-fis" text-anchor="middle">10/7</text>
+<circle cx="372.2" cy="250" r="7" class="caja" style="stroke:var(--c-apl);stroke-width:2.5"/>
+<text x="372.2" y="236.0" class="t t-s t-b k-apl" text-anchor="middle">√2 ∉ ℚ</text>
+<text x="50.0" y="324.0" class="t t-s k-red">azul: x² &lt; 2 (elementos)</text>
+<text x="300.0" y="324.0" class="t t-s k-fis">naranja: x² &gt; 2 (cotas superiores)</text>
+<text x="600.0" y="324.0" class="t t-s k-apl">círculo vacío: el hueco</text>
+</svg></div><figcaption><b>Dos filas de fracciones que se amontonan contra el hueco.</b> La recta entre 1 y 2. En azul, los elementos de <span class="math">A</span> que produce <span class="math">f</span> desde abajo: <span class="math">1</span>, <span class="math">4/3</span>, <span class="math">7/5</span>, <span class="math">24/17</span>; en naranja, las cotas superiores desde arriba: <span class="math">2</span>, <span class="math">3/2</span>, <span class="math">10/7</span>, <span class="math">17/12</span>. Las flechas de cada fila apuntan al punto <span class="math">\sqrt 2</span>, marcado con un círculo vacío: no pertenece a <span class="math">\mathbb{Q}</span>. Debajo, la lupa muestra que <span class="math">24/17 \approx 1{,}4118</span> y <span class="math">17/12 \approx 1{,}4167</span> no se distinguen en la recta de arriba, pero la lupa los separa, y el hueco sigue entre las dos filas.</figcaption></figure><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sin supremo racional: propón una cota y mira cómo el laboratorio la mejora</h3></div><p class="hint">Escribe una fracción <span class="math">r</span> como cota superior de <span class="math">A = \{x \in \mathbb{Q} : x^2 &lt; 2\}</span>, o muévete con los botones. Si <span class="math">r^2 &gt; 2</span>, el laboratorio calcula <span class="math">f(r)</span>, una cota más pequeña, y la dibuja; si <span class="math">r^2 &lt; 2</span>, muestra que <span class="math">r</span> ni siquiera es cota, porque <span class="math">f(r)</span> es un elemento de <span class="math">A</span> más grande. Todo con fracciones exactas: mira cómo crecen el numerador y el denominador y cómo <span class="math">r^2 - 2</span> se acerca a cero sin llegar nunca.</p><style>
+[id="05-lab-4"] .c5d-fr{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+[id="05-lab-4"] .c5d-fr label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="05-lab-4"] .c5d-fr input{font:500 .95rem var(--f-mono);width:13em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="05-lab-4"] .c5d-izq{color:var(--accent)} [id="05-lab-4"] .c5d-der{color:var(--warm)}
+</style>
+<div class="c5d-fr">
+  <label>Cota candidata r (fracción p/q o decimal con coma)<input id="c5d-r" type="text" value="2" maxlength="40" autocomplete="off" spellcheck="false"></label>
+  <button type="button" class="primary" id="c5d-set">Usar esta r</button>
+</div>
+<div class="btns">
+  <button type="button" id="c5d-dn">Bajar 0,1</button>
+  <button type="button" id="c5d-up">Subir 0,1</button>
+  <button type="button" class="primary" id="c5d-f">Aplicar f: r pasa a f(r)</button>
+  <button type="button" id="c5d-rst">Reiniciar (r = 2)</button>
+</div>
+<canvas id="c5d-cv" role="img" aria-label="Recta con zoom alrededor de la raíz de 2, marcada con un círculo vacío: a la izquierda, en azul, el conjunto A; a la derecha, en naranja, las cotas superiores. La cota candidata r y la fracción mejorada f de r están marcadas, con una flecha de una a la otra"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>A: racionales con x² &lt; 2</span><span><i style="background:var(--warm)"></i>cotas superiores racionales</span><span><i style="background:var(--c-tra)"></i>tu r</span><span><i style="background:var(--good)"></i>f(r)</span><span><i style="background:var(--c-apl)"></i>√2 (no es racional)</span></div>
+<div class="readout texto" id="c5d-out" aria-live="polite"></div></div><div class="prose"><p>El <a class="ref" href="#c05-sin-supremo">Teorema 5.8</a> es el defecto que el resto del curso repara. Un sistema numérico donde todo conjunto no vacío y acotado superiormente tiene supremo se llama <b>completo</b> (<i>complete</i>), y los reales se definen en el <a href="06-axiomas-de-los-reales.html">capítulo 6</a> como un cuerpo ordenado completo. En ese mundo el conjunto <span class="math">\{x \in \mathbb{R} : x^2 &lt; 2\}</span> sí tiene supremo, y el <a href="07-supremo.html">capítulo 7</a> demuestra que su cuadrado es exactamente 2.</p></div></section>
+<section><h2>La suma y el producto de irracionales</h2><div class="prose"><p>Los racionales forman un cuerpo: sumar, restar, multiplicar y dividir (por algo distinto de cero) fracciones da fracciones. ¿Pasa lo mismo con los irracionales? La mitad de la respuesta es una regla fija y la otra mitad es «depende».</p></div><div class="enunciado enunciado-proposicion" id="c05-racional-irracional"><p class="enunciado-t"><b>Proposición 5.9</b> <span class="nombre">(un racional no arregla un irracional)</span></p><p>Sean <span class="math">r \in \mathbb{Q}</span> y <span class="math">x</span> irracional. Entonces <span class="math">r + x</span> y <span class="math">-x</span> son irracionales, y si <span class="math">r \ne 0</span>, también <span class="math">rx</span>, <span class="math">x/r</span> y <span class="math">1/x</span> son irracionales.</p></div><div class="prose"><p>La idea: si el resultado fuera racional, se podría despejar <span class="math">x</span> con operaciones de cuerpo entre racionales, y <span class="math">x</span> sería racional.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-racional-irracional">Proposición 5.9</a></summary><p>Si <span class="math">r + x = s \in \mathbb{Q}</span>, entonces <span class="math">x = s - r \in \mathbb{Q}</span>, una contradicción. Si <span class="math">-x = s</span>, entonces <span class="math">x = -s</span>. Si <span class="math">r \ne 0</span> y <span class="math">rx = s</span>, entonces <span class="math">x = s/r</span>. Si <span class="math">x/r = s</span>, entonces <span class="math">x = rs</span>. Si <span class="math">1/x = s</span>, entonces <span class="math">s \ne 0</span> y <span class="math">x = 1/s</span>. En cada caso <span class="math">x</span> sería racional. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, <span class="math">3 + \sqrt 2</span>, <span class="math">5\sqrt 2</span>, <span class="math">\sqrt 2/7</span> y <span class="math">1/\sqrt 2</span> son irracionales sin más trabajo. Entre dos irracionales, en cambio, puede pasar cualquier cosa:</p><div class="tbl"><table><thead><tr><th><span class="math">x</span></th><th><span class="math">y</span></th><th><span class="math">x + y</span></th><th><span class="math">x \cdot y</span></th></tr></thead><tbody><tr><td><span class="math">\sqrt 2</span></td><td><span class="math">\sqrt 2</span></td><td><span class="math">2\sqrt 2</span>, irracional</td><td><span class="math">2</span>, racional</td></tr><tr><td><span class="math">\sqrt 2</span></td><td><span class="math">-\sqrt 2</span></td><td><span class="math">0</span>, racional</td><td><span class="math">-2</span>, racional</td></tr><tr><td><span class="math">\sqrt 2</span></td><td><span class="math">2 - \sqrt 2</span></td><td><span class="math">2</span>, racional</td><td><span class="math">2\sqrt 2 - 2</span>, irracional</td></tr><tr><td><span class="math">\sqrt 2</span></td><td><span class="math">\sqrt 3</span></td><td><span class="math">\sqrt 2 + \sqrt 3</span>, irracional</td><td><span class="math">\sqrt 6</span>, irracional</td></tr></tbody></table></div><p>Los irracionales no son cerrados ni para la suma ni para el producto. No forman un cuerpo, ni un grupo, ni nada parecido: son lo que sobra de la recta cuando se quitan los racionales.</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-raiz2-raiz3"><p class="enunciado-t"><b>Ejemplo 5.10</b> <span class="nombre">(√2 + √3 es irracional)</span></p><p>Si <span class="math">s = \sqrt 2 + \sqrt 3</span> fuera racional, también lo sería <span class="math">s^2 = 2 + 2\sqrt 6 + 3 = 5 + 2\sqrt 6</span>, y entonces <span class="math">\sqrt 6 = (s^2 - 5)/2</span> sería racional. Pero <span class="math">6</span> no es un cuadrado perfecto, y por el <a class="ref" href="#c05-raiz-n">Teorema 5.5</a> <span class="math">\sqrt 6</span> es irracional. Fíjate en la estrategia: no se trabaja con la suma directamente, sino con una expresión racional en <span class="math">s</span> que obliga a un irracional conocido a ser racional.</p></div><figure class="fig fig-comparacion" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 300" style="min-width:640px" role="img" aria-label="Dos tablas de dos por dos, para la suma y para el producto, con racional (Q) e irracional (I) en filas y columnas. Q más Q y Q por Q son verdes, siempre racionales. Q más I y Q por I, con el racional distinto de cero, son rosas, siempre irracionales. I más I e I por I son grises, con un ejemplo racional y uno irracional, porque depende.">
+<text x="200.0" y="30.0" class="t t-xs t-b k-apl" text-anchor="middle">LA SUMA</text>
+<text x="125.0" y="62.0" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="30.0" y="130.0" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="275.0" y="62.0" class="t t-b" text-anchor="middle">𝕀</text>
+<text x="30.0" y="222.0" class="t t-b" text-anchor="middle">𝕀</text>
+<rect x="53.0" y="81.0" width="144.0" height="86.0" rx="8" class="c-enl"/>
+<text x="125.0" y="118.0" class="t t-s t-b k-enl" text-anchor="middle">siempre ℚ</text>
+<text x="125.0" y="140.0" class="t t-s t-mono" text-anchor="middle">1/2 + 1/3 = 5/6</text>
+<rect x="203.0" y="81.0" width="144.0" height="86.0" rx="8" class="c-apl"/>
+<text x="275.0" y="118.0" class="t t-s t-b k-apl" text-anchor="middle">siempre 𝕀</text>
+<text x="275.0" y="140.0" class="t t-s t-mono" text-anchor="middle">3 + √2</text>
+<rect x="53.0" y="173.0" width="144.0" height="86.0" rx="8" class="c-apl"/>
+<text x="125.0" y="210.0" class="t t-s t-b k-apl" text-anchor="middle">siempre 𝕀</text>
+<text x="125.0" y="232.0" class="t t-s t-mono" text-anchor="middle">√2 + 3</text>
+<rect x="203.0" y="173.0" width="144.0" height="86.0" rx="8" class="caja"/>
+<text x="275.0" y="210.0" class="t t-s t-b t-m" text-anchor="middle">depende</text>
+<text x="275.0" y="232.0" class="t t-s t-mono" text-anchor="middle">√2 + (−√2) = 0</text>
+<text x="590.0" y="30.0" class="t t-xs t-b k-apl" text-anchor="middle">EL PRODUCTO</text>
+<text x="515.0" y="62.0" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="420.0" y="130.0" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="665.0" y="62.0" class="t t-b" text-anchor="middle">𝕀</text>
+<text x="420.0" y="222.0" class="t t-b" text-anchor="middle">𝕀</text>
+<rect x="443.0" y="81.0" width="144.0" height="86.0" rx="8" class="c-enl"/>
+<text x="515.0" y="118.0" class="t t-s t-b k-enl" text-anchor="middle">siempre ℚ</text>
+<text x="515.0" y="140.0" class="t t-s t-mono" text-anchor="middle">2 · 3/4 = 3/2</text>
+<rect x="593.0" y="81.0" width="144.0" height="86.0" rx="8" class="c-apl"/>
+<text x="665.0" y="118.0" class="t t-s t-b k-apl" text-anchor="middle">𝕀 si r ≠ 0</text>
+<text x="665.0" y="140.0" class="t t-s t-mono" text-anchor="middle">5 · √2</text>
+<rect x="443.0" y="173.0" width="144.0" height="86.0" rx="8" class="c-apl"/>
+<text x="515.0" y="210.0" class="t t-s t-b k-apl" text-anchor="middle">𝕀 si r ≠ 0</text>
+<text x="515.0" y="232.0" class="t t-s t-mono" text-anchor="middle">√2 · 5</text>
+<rect x="593.0" y="173.0" width="144.0" height="86.0" rx="8" class="caja"/>
+<text x="665.0" y="210.0" class="t t-s t-b t-m" text-anchor="middle">depende</text>
+<text x="665.0" y="232.0" class="t t-s t-mono" text-anchor="middle">√2 · √2 = 2</text>
+<text x="275.0" y="290.0" class="t t-s t-m" text-anchor="middle">pero √2 + √2 = 2√2 ∈ 𝕀</text>
+<text x="665.0" y="290.0" class="t t-s t-m" text-anchor="middle">pero √2 · √3 = √6 ∈ 𝕀</text>
+</svg></div><figcaption><b>Qué se puede saber de antemano.</b> Una tabla de dos por dos con las combinaciones de racional (<span class="math">\mathbb{Q}</span>) e irracional (<span class="math">\mathbb{I}</span>) para la suma (izquierda) y el producto (derecha). Las casillas <span class="math">\mathbb{Q} + \mathbb{Q}</span> y <span class="math">\mathbb{Q} \cdot \mathbb{Q}</span> son verdes: siempre racional. <span class="math">\mathbb{Q} + \mathbb{I}</span> y <span class="math">\mathbb{Q} \cdot \mathbb{I}</span> (con el racional distinto de cero) son rosas: siempre irracional. <span class="math">\mathbb{I} + \mathbb{I}</span> e <span class="math">\mathbb{I} \cdot \mathbb{I}</span> son grises, con un ejemplo de cada resultado posible, porque depende de los números.</figcaption></figure><div class="lab" id="05-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Irracional más irracional: predice y comprueba</h3></div><p class="hint">Elige dos números de la lista (<span class="math">\sqrt 2</span>, <span class="math">-\sqrt 2</span>, <span class="math">2 - \sqrt 2</span>, <span class="math">1/\sqrt 2</span>, <span class="math">\pi</span>, <span class="math">-\pi</span>, <span class="math">1 - \pi</span> y algunos racionales). Antes de mirar, predice si la suma y el producto son racionales; después pulsa «Comprobar». La recta marca los dos números, su suma y su producto, y la lectura explica la razón con la forma exacta del resultado. El marcador cuenta tus aciertos: busca un par irracional con suma racional y producto irracional, y otro con los dos resultados racionales.</p><style>
+[id="05-lab-5"] .c5e-metas{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .88rem var(--f-display)}
+[id="05-lab-5"] .c5e-metas span::before{content:"☐ ";color:var(--muted)}
+[id="05-lab-5"] .c5e-metas span.hecho{color:var(--good)} [id="05-lab-5"] .c5e-metas span.hecho::before{content:"☑ ";color:var(--good)}
+</style>
+<div class="opciones">
+  <label>Primer número x <select id="c5e-x"></select></label>
+  <label>Segundo número y <select id="c5e-y"></select></label>
+  <label>Tu predicción para x + y
+    <select id="c5e-ps"><option value="">— elige —</option><option value="q">racional</option><option value="i">irracional</option></select></label>
+  <label>Tu predicción para x · y
+    <select id="c5e-pp"><option value="">— elige —</option><option value="q">racional</option><option value="i">irracional</option></select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="c5e-ok">Comprobar</button>
+  <button type="button" id="c5e-az">Otro par al azar</button>
+</div>
+<canvas id="c5e-cv" role="img" aria-label="Recta de menos 11 a 11 con los dos números elegidos, y, después de comprobar, su suma y su producto, cada uno con una etiqueta"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>x</span><span><i style="background:var(--c-fis)"></i>y</span><span><i style="background:var(--good)"></i>x + y</span><span><i style="background:var(--c-tra)"></i>x · y</span></div>
+<div class="readout texto" id="c5e-out" aria-live="polite"></div>
+<div class="c5e-metas" id="c5e-metas"><span id="c5e-m1">un par irracional con suma racional y producto irracional</span><span id="c5e-m2">un par irracional con suma y producto racionales</span></div></div><div class="prose"><p>Lo que el laboratorio sabe de <span class="math">\pi</span> descansa en un resultado profundo: como <span class="math">\pi</span> es trascendente (lo verás dos secciones más adelante), una expresión como <span class="math">a + b\sqrt 2 + c\pi + d\pi\sqrt 2 + e\pi^2</span> con coeficientes racionales solo es racional si todos los coeficientes salvo <span class="math">a</span> son cero. Sin ese teorema, <span class="math">\pi + \sqrt 2</span> podría ser racional, y nadie lo sabría.</p></div></section>
+<section><h2>e y π son irracionales (enunciados; la de e se demuestra en Sucesiones y series)</h2><div class="prose"><p>Los irracionales que aparecen al resolver ecuaciones, como <span class="math">\sqrt 2</span> o <span class="math">\sqrt 2 + \sqrt 3</span>, se tratan con álgebra. Los dos números más importantes del análisis, <span class="math">\pi</span> y <span class="math">e</span>, no vienen de ninguna ecuación con coeficientes enteros, y demostrar que son irracionales requiere herramientas de cálculo.</p></div><div class="enunciado enunciado-teorema" id="c05-e-irracional"><p class="enunciado-t"><b>Teorema 5.11</b> <span class="nombre">(Euler)</span></p><p>El número <span class="math">e = \sum_{k \ge 0} \frac{1}{k!} = 2{,}71828\ldots</span> es irracional.</p></div><div class="prose"><p>Leonhard Euler lo demostró en 1737 en un trabajo sobre <b>fracciones continuas</b> (<i>continued fractions</i>), publicado en 1744. La demostración que se enseña hoy, atribuida a Fourier, compara <span class="math">e</span> con las sumas parciales de su serie: si <span class="math">e = p/q</span>, el número <span class="math">q!\,(e - \sum_{k \le q} 1/k!)</span> tendría que ser un entero estrictamente entre 0 y 1. Usa series convergentes, que son el tema de <a href="https://aaramirez.github.io/mate-sucesiones-y-series/temario.html" target="_blank" rel="noopener">Sucesiones y series</a>, y allí se demuestra completa.</p></div><div class="enunciado enunciado-teorema" id="c05-pi-irracional"><p class="enunciado-t"><b>Teorema 5.12</b> <span class="nombre">(Lambert)</span></p><p>El número <span class="math">\pi</span>, el cociente entre la longitud de una circunferencia y su diámetro, es irracional.</p></div><div class="prose"><p>Johann Heinrich Lambert lo demostró en la década de 1760, con un desarrollo en fracción continua de la tangente, y lo publicó en 1768. En 1947 Ivan Niven publicó una demostración de una página que solo usa integrales. Las dos quedan fuera de este curso.</p><p>Que dos números sean irracionales no dice nada de su suma, como vimos. Hoy nadie sabe si <span class="math">e + \pi</span> o <span class="math">e\pi</span> son racionales, aunque se sabe que al menos uno de los dos es irracional (el <a class="ref" href="#c05-ejr-7">Ejercicio 5.7</a>). Otros resultados son recientes: en 1978 Roger Apéry demostró que <span class="math">\zeta(3) = 1 + \frac{1}{2^3} + \frac{1}{3^3} + \cdots</span> es irracional.</p></div><figure class="fig fig-mapa" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 800 320" style="min-width:660px" role="img" aria-label="Línea de tiempo con nueve hitos. Arriba, en rosa, la irracionalidad: los pitagóricos en el siglo V antes de nuestra era, Teodoro (siglo V antes de nuestra era, contado en el Teeteto, del siglo IV) y las raíces hasta raíz de 17 sin los cuadrados perfectos, el libro X de Euclides hacia el 300 antes de nuestra era, Euler y e en 1737, Lambert y pi publicado en 1768. Abajo, en morado, la trascendencia: Liouville en 1844, Hermite y e en 1873, Lindemann y pi en 1882, Gelfond y Schneider en 1934.">
+<path d="M30.0 160.0 L770.0 160.0" class="ln" style="stroke-width:2"/>
+<path d="M268 150 L276 170 M278 150 L286 170" class="ln" style="stroke-width:1.6"/>
+<circle cx="60.0" cy="160.0" r="7" class="c-apl"/>
+<path d="M60.0 152.0 L60.0 136.0" class="ln" style="stroke-width:1"/>
+<text x="60.0" y="86.0" class="t t-s t-b k-apl" text-anchor="middle">s. V a. C.</text>
+<text x="60.0" y="103.0" class="t t-s t-b" text-anchor="middle">Pitagóricos</text>
+<text x="60.0" y="119.0" class="t t-xs t-m" text-anchor="middle">inconmensurables</text>
+<circle cx="140.0" cy="160.0" r="7" class="c-apl"/>
+<path d="M140.0 168.0 L140.0 178.0" class="ln" style="stroke-width:1"/>
+<text x="140.0" y="204.0" class="t t-s t-b k-apl" text-anchor="middle">s. V a. C.</text>
+<text x="140.0" y="221.0" class="t t-s t-b" text-anchor="middle">Teodoro</text>
+<text x="140.0" y="237.0" class="t t-xs t-m" text-anchor="middle">√3 … √17, sin los cuadrados</text>
+<text x="140.0" y="251.0" class="t t-xs t-m" text-anchor="middle">(lo cuenta el Teeteto, s. IV)</text>
+<circle cx="220.0" cy="160.0" r="7" class="c-apl"/>
+<path d="M220.0 152.0 L220.0 136.0" class="ln" style="stroke-width:1"/>
+<text x="220.0" y="86.0" class="t t-s t-b k-apl" text-anchor="middle">c. 300 a. C.</text>
+<text x="220.0" y="103.0" class="t t-s t-b" text-anchor="middle">Euclides</text>
+<text x="220.0" y="119.0" class="t t-xs t-m" text-anchor="middle">Elementos, libro X</text>
+<circle cx="330.0" cy="160.0" r="7" class="c-apl"/>
+<path d="M330.0 168.0 L330.0 178.0" class="ln" style="stroke-width:1"/>
+<text x="330.0" y="204.0" class="t t-s t-b k-apl" text-anchor="middle">1737</text>
+<text x="330.0" y="221.0" class="t t-s t-b" text-anchor="middle">Euler</text>
+<text x="330.0" y="237.0" class="t t-xs t-m" text-anchor="middle">e es irracional</text>
+<circle cx="410.0" cy="160.0" r="7" class="c-apl"/>
+<path d="M410.0 152.0 L410.0 136.0" class="ln" style="stroke-width:1"/>
+<text x="410.0" y="86.0" class="t t-s t-b k-apl" text-anchor="middle">1768</text>
+<text x="410.0" y="103.0" class="t t-s t-b" text-anchor="middle">Lambert</text>
+<text x="410.0" y="119.0" class="t t-xs t-m" text-anchor="middle">π es irracional</text>
+<circle cx="500.0" cy="160.0" r="7" class="c-tra"/>
+<path d="M500.0 168.0 L500.0 178.0" class="ln" style="stroke-width:1"/>
+<text x="500.0" y="204.0" class="t t-s t-b k-tra" text-anchor="middle">1844</text>
+<text x="500.0" y="221.0" class="t t-s t-b" text-anchor="middle">Liouville</text>
+<text x="500.0" y="237.0" class="t t-xs t-m" text-anchor="middle">primeros trascendentes</text>
+<circle cx="580.0" cy="160.0" r="7" class="c-tra"/>
+<path d="M580.0 152.0 L580.0 136.0" class="ln" style="stroke-width:1"/>
+<text x="580.0" y="86.0" class="t t-s t-b k-tra" text-anchor="middle">1873</text>
+<text x="580.0" y="103.0" class="t t-s t-b" text-anchor="middle">Hermite</text>
+<text x="580.0" y="119.0" class="t t-xs t-m" text-anchor="middle">e es trascendente</text>
+<circle cx="660.0" cy="160.0" r="7" class="c-tra"/>
+<path d="M660.0 168.0 L660.0 178.0" class="ln" style="stroke-width:1"/>
+<text x="660.0" y="204.0" class="t t-s t-b k-tra" text-anchor="middle">1882</text>
+<text x="660.0" y="221.0" class="t t-s t-b" text-anchor="middle">Lindemann</text>
+<text x="660.0" y="237.0" class="t t-xs t-m" text-anchor="middle">π es trascendente</text>
+<circle cx="740.0" cy="160.0" r="7" class="c-tra"/>
+<path d="M740.0 152.0 L740.0 136.0" class="ln" style="stroke-width:1"/>
+<text x="740.0" y="86.0" class="t t-s t-b k-tra" text-anchor="middle">1934</text>
+<text x="740.0" y="103.0" class="t t-s t-b" text-anchor="middle">Gelfond-Schneider</text>
+<text x="740.0" y="119.0" class="t t-xs t-m" text-anchor="middle">a^b trascendente</text>
+<text x="30.0" y="24.0" class="t t-xs t-b k-apl">IRRACIONALIDAD (ROSA) · TRASCENDENCIA (MORADO)</text>
+<text x="277.0" y="190.0" class="t t-xs t-m" text-anchor="middle">(escala cortada)</text>
+</svg></div><figcaption><b>De la diagonal a los trascendentes, en el tiempo.</b> Una línea de tiempo con nueve hitos: la inconmensurabilidad entre los pitagóricos (siglo V a. C.), Teodoro (siglo V a. C.) y las raíces hasta <span class="math">\sqrt{17}</span>, que cuenta el <i>Teeteto</i> de Platón, el libro X de los <i>Elementos</i> de Euclides (hacia 300 a. C.), Euler y <span class="math">e</span> (1737), Lambert y <span class="math">\pi</span> (publicado en 1768), Liouville y los primeros trascendentes (1844), Hermite y <span class="math">e</span> trascendente (1873), Lindemann y <span class="math">\pi</span> trascendente (1882) y Gelfond y Schneider (1934). Los hitos sobre irracionalidad van arriba, en rosa; los de trascendencia, abajo, en morado.</figcaption></figure></section>
+<section><h2>Algebraicos y trascendentes en una mirada</h2><div class="prose"><p>¿Por qué <span class="math">\sqrt 2</span> y <span class="math">\pi</span> se sienten distintos? Porque <span class="math">\sqrt 2</span> es solución de una ecuación muy simple, <span class="math">x^2 - 2 = 0</span>, y <span class="math">\pi</span> no es solución de ninguna ecuación así.</p></div><div class="enunciado enunciado-definicion" id="c05-algebraico"><p class="enunciado-t"><b>Definición 5.13</b> <span class="nombre">(algebraico y trascendente)</span></p><p>Un número real (o complejo) <span class="math">\alpha</span> es <b>algebraico</b> (<i>algebraic</i>) si es raíz de algún polinomio no nulo con coeficientes enteros: existen <span class="math">a_0, \dots, a_d \in \mathbb{Z}</span>, no todos cero, con <span class="math">a_d\alpha^d + \cdots + a_1\alpha + a_0 = 0</span>. Si no es algebraico, es <b>trascendente</b> (<i>transcendental</i>).</p></div><div class="prose"><p>Ejemplos: todo racional <span class="math">p/q</span> es algebraico, raíz de <span class="math">qx - p</span>. También <span class="math">\sqrt 2</span> (raíz de <span class="math">x^2 - 2</span>), <span class="math">\sqrt[3]{5}</span> (de <span class="math">x^3 - 5</span>), el número de oro <span class="math">\frac{1 + \sqrt 5}{2}</span> (de <span class="math">x^2 - x - 1</span>) y <span class="math">\sqrt 2 + \sqrt 3</span>, que es raíz de <span class="math">x^4 - 10x^2 + 1</span>: eleva al cuadrado <span class="math">s - \sqrt 2 = \sqrt 3</span> y vuelve a elevar. Contraejemplos: <span class="math">e</span> y <span class="math">\pi</span>, como dicen los teoremas de abajo. Así, todo trascendente es irracional, pero no al revés: <span class="math">\sqrt 2</span> es irracional y algebraico.</p><p>Durante siglos nadie supo si existía algún número trascendente. Joseph Liouville dio los primeros en 1844, números como <span class="math">\sum_{k \ge 1} 10^{-k!} = 0{,}110001000\ldots</span>, que se dejan aproximar por fracciones tan bien que ningún polinomio puede anularlos. Después llegaron los famosos:</p></div><div class="enunciado enunciado-teorema" id="c05-trascendentes"><p class="enunciado-t"><b>Teorema 5.14</b> <span class="nombre">(Hermite y Lindemann)</span></p><p>El número <span class="math">e</span> es trascendente (Charles Hermite, 1873), y el número <span class="math">\pi</span> es trascendente (Ferdinand von Lindemann, 1882).</p></div><div class="prose"><p>El teorema de Lindemann cerró un problema de dos mil años. Con <b>regla y compás</b> (<i>straightedge and compass</i>) solo se construyen longitudes algebraicas, así que no se puede construir un segmento de longitud <span class="math">\sqrt\pi</span>: es imposible <b>cuadrar el círculo</b> (<i>squaring the circle</i>), es decir, construir un cuadrado con la misma área que un círculo dado. Las construcciones con regla y compás son tema de <a href="https://aaramirez.github.io/mate-geometria/temario.html" target="_blank" rel="noopener">Geometría</a>.</p><p>Hay una manera de ver que los trascendentes existen sin exhibir ninguno. Georg Cantor demostró en 1874 que los números algebraicos se pueden poner en una lista, es decir, que son <b>numerables</b> (<i>countable</i>), mientras que los reales no lo son; la demostración está en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">capítulo 9 de Lógica y conjuntos</a>. Si se quitan de la recta los algebraicos, queda casi todo: en el sentido del tamaño, casi todos los reales son trascendentes, aunque probar que un número concreto lo es sea muy difícil. El estudio de cuán bien se aproxima un irracional por fracciones sigue en el <a href="09-decimales-y-aproximacion.html">capítulo 9</a>, con las fracciones continuas, y en <a href="https://aaramirez.github.io/mate-teoria-de-numeros-analitica/temario.html" target="_blank" rel="noopener">Teoría de números analítica</a>.</p></div><figure class="fig fig-esquema" id="05-diagrama-8"><div class="lienzo"><svg viewBox="0 0 780 400" style="min-width:640px" role="img" aria-label="Rectángulos anidados: los naturales dentro de los enteros, dentro de los racionales, dentro de los reales algebraicos, dentro de los reales. El borde de los racionales es discontinuo: fuera de él están los irracionales. Ejemplos: 3 en los naturales; menos 2 en los enteros; 3/4 y 0,3 periódico en los racionales; raíz de 2, raíz cúbica de 5 y el número de oro entre los algebraicos irracionales; pi, e y el número de Liouville entre los trascendentes. Al costado: las cuatro primeras cajas son numerables y los trascendentes no.">
+<rect x="20.0" y="40.0" width="560.0" height="340.0" rx="10" class="caja"/>
+<text x="30.0" y="60.0" class="t t-s t-b t-b">ℝ  reales</text>
+<rect x="40.0" y="70.0" width="420.0" height="290.0" rx="10" class="c-tra"/>
+<text x="50.0" y="90.0" class="t t-s t-b k-tra">reales algebraicos</text>
+<rect x="60.0" y="100.0" width="260.0" height="240.0" rx="10" class="c-red" style="stroke-dasharray:7 5;stroke-width:2.4"/>
+<text x="70.0" y="120.0" class="t t-s t-b k-red">ℚ  racionales</text>
+<rect x="80.0" y="130.0" width="160.0" height="140.0" rx="10" class="c-enl"/>
+<text x="90.0" y="150.0" class="t t-s t-b k-enl">ℤ  enteros</text>
+<rect x="100.0" y="160.0" width="100.0" height="70.0" rx="10" class="c-fis"/>
+<text x="110.0" y="180.0" class="t t-s t-b k-fis">ℕ</text>
+<text x="150.0" y="210.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="160.0" y="255.0" class="t t-b t-mono" text-anchor="middle">−2</text>
+<text x="280.0" y="160.0" class="t t-b t-mono" text-anchor="middle">3/4</text>
+<text x="280.0" y="200.0" class="t t-b t-mono" text-anchor="middle">0,333…</text>
+<text x="390.0" y="150.0" class="t t-b t-mono k-tra" text-anchor="middle">√2</text>
+<text x="390.0" y="200.0" class="t t-b t-mono k-tra" text-anchor="middle">∛5</text>
+<text x="390.0" y="250.0" class="t t-b t-mono k-tra" text-anchor="middle">(1 + √5)/2</text>
+<text x="520.0" y="130.0" class="t t-b t-mono" text-anchor="middle">π</text>
+<text x="520.0" y="180.0" class="t t-b t-mono" text-anchor="middle">e</text>
+<text x="520.0" y="230.0" class="t t-s t-b t-mono" text-anchor="middle">Σ 10^(−k!)</text>
+<text x="520.0" y="330.0" class="t t-s t-b t-m" text-anchor="middle">trascendentes</text>
+<text x="250.0" y="370.0" class="t t-s t-m" text-anchor="middle">fuera del borde discontinuo: irracionales</text>
+<text x="600.0" y="70.0" class="t t-xs t-b k-apl">CUÁNTOS HAY</text>
+<text x="600.0" y="98.0" class="t t-s">ℕ, ℤ, ℚ y los</text>
+<text x="600.0" y="118.0" class="t t-s">algebraicos son</text>
+<text x="600.0" y="138.0" class="t t-s">numerables:</text>
+<text x="600.0" y="158.0" class="t t-s">caben en una lista.</text>
+<text x="600.0" y="178.0" class="t t-s"></text>
+<text x="600.0" y="198.0" class="t t-s">Los trascendentes</text>
+<text x="600.0" y="218.0" class="t t-s t-b k-apl">no son numerables:</text>
+<text x="600.0" y="238.0" class="t t-s t-b k-apl">son casi todos</text>
+<text x="600.0" y="258.0" class="t t-s">los reales (Cantor,</text>
+<text x="600.0" y="278.0" class="t t-s">1874).</text>
+</svg></div><figcaption><b>El mapa de los números reales.</b> Rectángulos anidados: <span class="math">\mathbb{N}</span> dentro de <span class="math">\mathbb{Z}</span>, dentro de <span class="math">\mathbb{Q}</span>, dentro de los reales algebraicos, dentro de <span class="math">\mathbb{R}</span>. Una línea discontinua separa <span class="math">\mathbb{Q}</span> del resto: lo que queda fuera son los irracionales. En cada región hay ejemplos: <span class="math">3</span> en <span class="math">\mathbb{N}</span>; <span class="math">-2</span> en <span class="math">\mathbb{Z}</span>; <span class="math">3/4</span> y <span class="math">0{,}\overline{3}</span> en <span class="math">\mathbb{Q}</span>; <span class="math">\sqrt 2</span>, <span class="math">\sqrt[3]{5}</span> y el número de oro entre los algebraicos irracionales; <span class="math">\pi</span>, <span class="math">e</span> y el número de Liouville entre los trascendentes. Al costado, la cardinalidad: las cuatro primeras cajas son numerables y la franja de los trascendentes no lo es.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El hueco con fracciones exactas, y lo que SymPy sabe de los irracionales</h3></div><p>Vas a iterar la función <span class="math">f</span> del <a class="ref" href="#c05-funcion-mejora">Lema 5.7</a> con <code>fractions.Fraction</code>, que guarda cada fracción exacta con enteros de cualquier tamaño, a confirmar que ninguna fracción con denominador hasta 10.000 tiene cuadrado 2 y a preguntarle a <b>SymPy</b> qué sabe de algunos irracionales. Entra a la carpeta <code>numeros</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-naturales.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>huecos.py</code> dentro de <code>numeros</code>. En SymPy, <code>is_rational</code> y <code>is_algebraic</code> devuelven <code>True</code>, <code>False</code> o <code>None</code>; <code>None</code> quiere decir «no lo sé».</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El hueco de raíz de 2 con fracciones exactas, y lo que SymPy sabe de los irracionales.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python huecos.py</span>
+<span class="ln">"""</span>
+<span class="ln">from fractions import Fraction</span>
+<span class="ln">from math import isqrt</span>
+<span class="ln">from sympy import sqrt, pi, E, Symbol, minimal_polynomial</span>
+<span class="ln"></span>
+<span class="ln"># 1. La función f(x) = (2x + 2)/(x + 2): mejora cualquier fracción, desde abajo o desde arriba</span>
+<span class="ln">f = lambda x: (2 * x + 2) / (x + 2)</span>
+<span class="ln">for inicio in (Fraction(1), Fraction(2)):</span>
+<span class="ln">    x = inicio</span>
+<span class="ln">    print(f"Desde {inicio}:")</span>
+<span class="ln">    for _ in range(5):</span>
+<span class="ln">        print(f"  x = {str(x):&gt;9}   x^2 - 2 = {str(x * x - 2):&gt;12}")</span>
+<span class="ln">        x = f(x)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Ninguna fracción con denominador hasta 10.000 tiene cuadrado 2</span>
+<span class="ln">choques = [(isqrt(2 * q * q), q) for q in range(1, 10_001) if isqrt(2 * q * q) ** 2 == 2 * q * q]</span>
+<span class="ln">print("Fracciones p/q con p^2 = 2q^2 y q &lt;= 10000:", choques)</span>
+<span class="ln"></span>
+<span class="ln"># 3. Lo que SymPy sabe (True, False) y lo que no sabe (None)</span>
+<span class="ln">x = Symbol("x")</span>
+<span class="ln">print("sqrt(8) =", sqrt(8), "  sqrt(2)*sqrt(8) =", sqrt(2) * sqrt(8))</span>
+<span class="ln">for nombre, numero in [("sqrt(2)", sqrt(2)), ("sqrt(2) - sqrt(2)", sqrt(2) - sqrt(2)),</span>
+<span class="ln">                       ("sqrt(2)*sqrt(2)", sqrt(2) * sqrt(2)), ("pi", pi), ("pi + E", pi + E)]:</span>
+<span class="ln">    print(f"{nombre:&gt;18}: racional? {numero.is_rational}   algebraico? {numero.is_algebraic}")</span>
+<span class="ln">print("Polinomio minimo de sqrt(2) + sqrt(3):", minimal_polynomial(sqrt(2) + sqrt(3), x))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python huecos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 huecos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Desde 1:</span>
+<span class="ln">  x =         1   x^2 - 2 =           -1</span>
+<span class="ln">  x =       4/3   x^2 - 2 =         -2/9</span>
+<span class="ln">  x =       7/5   x^2 - 2 =        -1/25</span>
+<span class="ln">  x =     24/17   x^2 - 2 =       -2/289</span>
+<span class="ln">  x =     41/29   x^2 - 2 =       -1/841</span>
+<span class="ln">Desde 2:</span>
+<span class="ln">  x =         2   x^2 - 2 =            2</span>
+<span class="ln">  x =       3/2   x^2 - 2 =          1/4</span>
+<span class="ln">  x =      10/7   x^2 - 2 =         2/49</span>
+<span class="ln">  x =     17/12   x^2 - 2 =        1/144</span>
+<span class="ln">  x =     58/41   x^2 - 2 =       2/1681</span>
+<span class="ln">Fracciones p/q con p^2 = 2q^2 y q &lt;= 10000: []</span>
+<span class="ln">sqrt(8) = 2*sqrt(2)   sqrt(2)*sqrt(8) = 4</span>
+<span class="ln">           sqrt(2): racional? False   algebraico? True</span>
+<span class="ln"> sqrt(2) - sqrt(2): racional? True   algebraico? True</span>
+<span class="ln">   sqrt(2)*sqrt(2): racional? True   algebraico? True</span>
+<span class="ln">                pi: racional? False   algebraico? False</span>
+<span class="ln">            pi + E: racional? None   algebraico? None</span>
+<span class="ln">Polinomio minimo de sqrt(2) + sqrt(3): x**4 - 10*x**2 + 1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> desde abajo, <span class="math">x^2 - 2</span> es siempre negativo y desde arriba siempre positivo, como dice el <a class="ref" href="#c05-funcion-mejora">Lema 5.7</a>, y en ninguna fila es cero. Los denominadores de <span class="math">x^2 - 2</span> son los cuadrados de los denominadores de <span class="math">x</span> (<span class="math">841 = 29^2</span>, <span class="math">1681 = 41^2</span>), mientras que los numeradores se quedan en 1 o 2: el error baja como <span class="math">1/q^2</span>, tema del <a href="09-decimales-y-aproximacion.html">capítulo 9</a>. La búsqueda hasta 10.000 no demuestra nada (el teorema sí), pero tampoco encuentra nada. SymPy sabe que <span class="math">\pi</span> no es algebraico, porque se lo enseñaron con el teorema de Lindemann, y responde <code>None</code> ante <span class="math">\pi + e</span>: es la pregunta abierta de la sección anterior.</p></div><div class="ml"><b>En la práctica</b><p><b>Las computadoras no guardan irracionales.</b> Un número de coma flotante de la norma IEEE 754 (<i>Institute of Electrical and Electronics Engineers</i>, la norma de aritmética binaria que usan casi todos los procesadores) es siempre una fracción cuyo denominador es una potencia de 2, así que <code>math.sqrt(2)</code> en Python es un racional muy cercano a <span class="math">\sqrt 2</span>, no <span class="math">\sqrt 2</span>. Hay tres maneras de trabajar con irracionales de verdad. Los <b>sistemas de álgebra computacional</b> (<i>computer algebra systems</i>), como SymPy, guardan <span class="math">\sqrt 2</span> como un símbolo con la regla <span class="math">(\sqrt 2)^2 = 2</span>, y por eso <code>sqrt(2)*sqrt(8)</code> da exactamente 4. La <b>aritmética de intervalos</b> (<i>interval arithmetic</i>) guarda un par de fracciones que encierran al número, como en el primer laboratorio, y garantiza que el valor verdadero está adentro. Y los <b>asistentes de demostración</b> (<i>proof assistants</i>) guardan el teorema: en la biblioteca Mathlib de Lean, <code>Irrational x</code> significa que <span class="math">x</span> no es imagen de ningún racional, y <code>irrational_sqrt_two</code> es el <a class="ref" href="#c05-raiz-dos">Teorema 5.4</a> verificado por la máquina.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c05-ejr-1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Di si son racionales o irracionales, y justifica: (a) <span class="math">\sqrt{50}</span>; (b) <span class="math">\sqrt{0{,}49}</span>; (c) <span class="math">3 - 2\sqrt 7</span>; (d) <span class="math">\sqrt{12}/\sqrt 3</span>; (e) <span class="math">0{,}1234567891011121314\ldots</span> (los naturales escritos uno tras otro).</p></div><details class="pista"><summary>Pista</summary><p>Simplifica antes de decidir, usa el <a class="ref" href="#c05-raiz-n">Teorema 5.5</a> y la <a class="ref" href="#c05-racional-irracional">Proposición 5.9</a>. Para (e), piensa en los bloques de ceros de <span class="math">10^k</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">\sqrt{50} = 5\sqrt 2</span>, irracional (<span class="math">5</span> racional no nulo por irracional). (b) <span class="math">\sqrt{0{,}49} = 0{,}7 = 7/10</span>, racional. (c) <span class="math">\sqrt 7</span> es irracional porque 7 no es cuadrado perfecto; <span class="math">-2\sqrt 7</span> y <span class="math">3 - 2\sqrt 7</span> también. (d) <span class="math">\sqrt{12}/\sqrt 3 = \sqrt 4 = 2</span>, racional: un cociente de irracionales. (e) Irracional: si fuera periódico a partir de cierta cifra con periodo <span class="math">L</span>, al escribir un <span class="math">10^k</span> que aparezca después de esa cifra, con <span class="math">k &gt; L</span>, habría <span class="math">L</span> ceros seguidos dentro de la parte periódica; el bloque que se repite sería solo de ceros y el desarrollo terminaría en ceros, lo que no pasa porque después vienen <span class="math">10^k + 1</span>, <span class="math">10^k + 2</span>, etc.</p></details><div class="ejercicio" id="c05-ejr-2"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Aplica el proceso de restas alternadas a las longitudes 34 y 13. ¿Cuántas veces cabe cada resto en el anterior, y cuál es la medida común? Compara con la sucesión de cocientes del lado y la diagonal del cuadrado.</p></div><details class="pista"><summary>Pista</summary><p>Resta 13 de 34 todas las veces que quepa, y repite con 13 y el resto.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">34 = 2 \cdot 13 + 8</span>, <span class="math">13 = 1 \cdot 8 + 5</span>, <span class="math">8 = 1 \cdot 5 + 3</span>, <span class="math">5 = 1 \cdot 3 + 2</span>, <span class="math">3 = 1 \cdot 2 + 1</span>, <span class="math">2 = 2 \cdot 1</span>. Cocientes <span class="math">2, 1, 1, 1, 1, 2</span> y medida común <span class="math">1</span>: el proceso termina, como exige la <a class="ref" href="#c05-antifairesis">Proposición 5.3</a>. Con el cuadrado, los cocientes son <span class="math">1, 2, 2, 2, \dots</span> sin fin. (34 y 13 son números de Fibonacci; con el lado y la diagonal del pentágono regular los cocientes son <span class="math">1, 1, 1, \dots</span> sin fin.)</p></details><div class="ejercicio" id="c05-ejr-3"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa el método del <a class="ref" href="#c05-raiz-n">Teorema 5.5</a> con <span class="math">n = 3</span>: escribe las fórmulas de <span class="math">p'</span> y <span class="math">q'</span>, comprueba que <span class="math">p'^2 = 3q'^2</span> si <span class="math">p^2 = 3q^2</span> y explica por qué <span class="math">0 &lt; q' &lt; q</span>.</p></div><details class="pista"><summary>Pista</summary><p>Aquí <span class="math">k = 1</span>, porque <span class="math">1 &lt; 3 &lt; 4</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">k = 1</span>: <span class="math">q' = p - q</span> y <span class="math">p' = 3q - p</span>. Entonces <span class="math">p'^2 - 3q'^2 = 9q^2 - 6pq + p^2 - 3p^2 + 6pq - 3q^2 = 6q^2 - 2p^2 = -2(p^2 - 3q^2) = 0</span>. Como <span class="math">1 &lt; p/q &lt; 2</span> (porque <span class="math">1 &lt; 3 &lt; 4</span>), <span class="math">q &lt; p &lt; 2q</span>, y por eso <span class="math">0 &lt; p - q &lt; q</span>. Además <span class="math">p' = 3q - p &gt; 3q - 2q &gt; 0</span>.</p></details><div class="ejercicio" id="c05-ejr-4"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Generaliza el <a class="ref" href="#c05-paridad-exponentes">Corolario 5.6</a>: demuestra que si <span class="math">n \ge 1</span> y <span class="math">k \ge 2</span> son naturales y <span class="math">\sqrt[k]{n}</span> es racional, entonces <span class="math">n = m^k</span> para algún natural <span class="math">m</span>. Concluye que <span class="math">\sqrt[3]{2}</span> y <span class="math">\sqrt[3]{9}</span> son irracionales.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">p^k = nq^k</span>, mira el exponente de un primo módulo <span class="math">k</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">\sqrt[k]{n} = p/q</span>, entonces <span class="math">p^k = n q^k</span>. Para cada primo <span class="math">r</span>, sea <span class="math">e</span> su exponente en <span class="math">n</span>, <span class="math">a</span> en <span class="math">p</span> y <span class="math">b</span> en <span class="math">q</span>. Por la unicidad de la factorización, <span class="math">ka = e + kb</span>, así que <span class="math">e = k(a - b)</span> es múltiplo de <span class="math">k</span>. Como todos los exponentes de <span class="math">n</span> son múltiplos de <span class="math">k</span>, <span class="math">n = m^k</span>. El 2 tiene exponente 1 en 2, y el 3 tiene exponente 2 en 9; ninguno es múltiplo de 3.</p></details><div class="ejercicio" id="c05-ejr-5"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\log_{10} 2</span> es irracional. ¿Qué dice eso de las potencias de 2 y las de 10?</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">\log_{10} 2 = p/q</span> con <span class="math">p, q \ge 1</span>, entonces <span class="math">10^p = 2^q</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Como <span class="math">1 &lt; 2 &lt; 10</span>, <span class="math">0 &lt; \log_{10} 2 &lt; 1</span>; si fuera <span class="math">p/q</span> con <span class="math">p, q \ge 1</span>, entonces <span class="math">10^{p/q} = 2</span> y <span class="math">10^p = 2^q</span>. El lado izquierdo es múltiplo de 5 y el derecho no: contradicción. Dice que ninguna potencia positiva de 2 es una potencia de 10.</p></details><div class="ejercicio" id="c05-ejr-6"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Encuentra dos irracionales <span class="math">x, y</span> con <span class="math">x + y</span> irracional y <span class="math">xy</span> racional, y otros dos con <span class="math">x + y</span> y <span class="math">xy</span> racionales. ¿Puede ser <span class="math">x + y</span> racional y <span class="math">x - y</span> racional, con <span class="math">x</span> irracional?</p></div><details class="pista"><summary>Pista</summary><p>Para la última pregunta, suma las dos expresiones.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x = y = \sqrt 2</span>: <span class="math">x + y = 2\sqrt 2</span> irracional, <span class="math">xy = 2</span>. <span class="math">x = \sqrt 2</span>, <span class="math">y = -\sqrt 2</span>: <span class="math">x + y = 0</span>, <span class="math">xy = -2</span>. Para la última: si <span class="math">x + y</span> y <span class="math">x - y</span> fueran racionales, también lo sería <span class="math">x = \frac{(x+y) + (x-y)}{2}</span>. No puede.</p></details><div class="ejercicio" id="c05-ejr-7"><p class="enunciado-t"><b>Ejercicio 5.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sabiendo que <span class="math">\pi</span> es trascendente, demuestra que al menos uno de los números <span class="math">e + \pi</span> y <span class="math">e\pi</span> es irracional.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">e</span> y <span class="math">\pi</span> son las dos raíces de <span class="math">x^2 - (e + \pi)x + e\pi</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Supongamos que <span class="math">s = e + \pi</span> y <span class="math">t = e\pi</span> son racionales, <span class="math">s = a/b</span> y <span class="math">t = c/d</span>. Entonces <span class="math">\pi</span> es raíz de <span class="math">x^2 - sx + t</span>, porque <span class="math">\pi^2 - (e + \pi)\pi + e\pi = 0</span>. Multiplicando por <span class="math">bd</span>, <span class="math">\pi</span> es raíz de <span class="math">bd\,x^2 - ad\,x + bc</span>, un polinomio no nulo con coeficientes enteros, y <span class="math">\pi</span> sería algebraico. Contradice el <a class="ref" href="#c05-trascendentes">Teorema 5.14</a>. (Con un resultado más, que las sumas y productos de algebraicos son algebraicos, el mismo argumento muestra que al menos uno de los dos es trascendente.)</p></details><div class="ejercicio" id="c05-ejr-8"><p class="enunciado-t"><b>Ejercicio 5.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\{x \in \mathbb{Q} : x^3 &lt; 2\}</span> no tiene supremo en <span class="math">\mathbb{Q}</span>. Puedes usar el <a class="ref" href="#c05-ejr-4">Ejercicio 5.4</a> y la función <span class="math">g(x) = x - \frac{x^3 - 2}{3x^2 + 4}</span>, que cumple <span class="math">g(x) &gt; x</span> si <span class="math">x^3 &lt; 2</span>, <span class="math">g(x) &lt; x</span> si <span class="math">x^3 &gt; 2</span>, y <span class="math">g(x)^3 - 2</span> tiene el mismo signo que <span class="math">x^3 - 2</span> cuando <span class="math">1 \le x \le 2</span> (no hace falta demostrar estas tres propiedades).</p></div><details class="pista"><summary>Pista</summary><p>Sigue la demostración del <a class="ref" href="#c05-sin-supremo">Teorema 5.8</a>, cambiando <span class="math">f</span> por <span class="math">g</span> y <span class="math">\sqrt 2</span> por <span class="math">\sqrt[3]{2}</span>. Un supremo <span class="math">s</span> cumple <span class="math">1 \le s \le 2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El conjunto contiene a 1 y está acotado por 2 (si <span class="math">x \ge 2</span>, <span class="math">x^3 \ge 8</span>). Un supremo racional <span class="math">s</span> cumple <span class="math">1 \le s \le 2</span> y <span class="math">s^3 \ne 2</span>, porque <span class="math">\sqrt[3]{2}</span> es irracional. Si <span class="math">s^3 &lt; 2</span>, <span class="math">g(s) &gt; s</span> y <span class="math">g(s)^3 &lt; 2</span>, así que <span class="math">g(s)</span> es un elemento mayor que <span class="math">s</span>. Si <span class="math">s^3 &gt; 2</span>, <span class="math">g(s) &lt; s</span> y <span class="math">g(s)^3 &gt; 2</span>; como <span class="math">x \mapsto x^3</span> es creciente, todo elemento <span class="math">a</span> cumple <span class="math">a^3 &lt; 2 &lt; g(s)^3</span> y por eso <span class="math">a &lt; g(s)</span>, así que <span class="math">g(s)</span> es una cota menor que <span class="math">s</span>. En los dos casos, <span class="math">s</span> no era el supremo. (<span class="math">g</span> es racional si <span class="math">x</span> lo es, porque solo usa operaciones de cuerpo.)</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Otra demostración de la irracionalidad</h3></div><div class="code-copia"><pre><code>Conozco dos demostraciones de que $\sqrt 2$ es irracional: la de paridad y la de descenso con $p' = 2q - p$, $q' = p - q$. Muéstrame una tercera, distinta de esas dos (por ejemplo, con el último dígito de $p^2$ y $2q^2$ en base 10, o con el teorema de la raíz racional), pero no me la des entera: dame el primer paso y deja que yo intente el siguiente. Después pídeme que diga dónde falla esa misma demostración para $\sqrt 4$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de irracionalidad</h3></div><div class="code-copia"><pre><code>Voy a demostrar que un número es irracional (por ejemplo $\sqrt 5 - \sqrt 2$ o $\log_2 3$). Revisa cada paso: si uso algún hecho que no justifiqué (como «la suma de irracionales es irracional», que es falso), señálalo y dame un contraejemplo que muestre por qué no vale. No reescribas la demostración por mí.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La diagonal de un cuadrado de lado 1 no es una fracción: si <span class="math">p^2 = 2q^2</span>, la figura del cuadrado pequeño fabrica otra solución con denominador menor, y eso no puede seguir para siempre. El mismo descenso muestra que <span class="math">\sqrt n</span> es irracional siempre que <span class="math">n</span> no sea un cuadrado perfecto. Dicho solo con racionales, el conjunto de fracciones con cuadrado menor que 2 está acotado y no tiene supremo racional: la función <span class="math">f(x) = (2x+2)/(x+2)</span> mejora cualquier candidato. Un racional no puede arreglar un irracional, pero dos irracionales pueden sumar o multiplicar cualquier cosa. Entre los irracionales hay algebraicos, como <span class="math">\sqrt 2</span>, y trascendentes, como <span class="math">e</span> y <span class="math">\pi</span>, que son casi todos. Un argumento por el absurdo basta para mostrar que la recta racional tiene huecos.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Es irracional <span class="math">\sqrt{18}/\sqrt 2</span>?</summary><p>No: es <span class="math">\sqrt 9 = 3</span>. Un cociente de irracionales puede ser racional.</p></details><details><summary>¿Por qué el proceso de restas alternadas termina siempre con dos longitudes enteras?</summary><p>Porque los restos son naturales positivos que decrecen, y por el buen orden una sucesión así no es infinita.</p></details><details><summary>En la demostración del <a class="ref" href="#c05-raiz-n">Teorema 5.5</a> con <span class="math">n = 16</span>, ¿qué paso falla?</summary><p>El que necesita <span class="math">k &lt; \sqrt n &lt; k + 1</span>: con <span class="math">p/q = 4</span> y <span class="math">k = 4</span>, <span class="math">q' = p - 4q = 0</span> y no hay descenso.</p></details><details><summary>Si <span class="math">s \in \mathbb{Q}</span> cumple <span class="math">s^2 &gt; 2</span>, ¿qué hace <span class="math">f(s)</span>?</summary><p>Es una cota superior de <span class="math">\{x \in \mathbb{Q} : x^2 &lt; 2\}</span> más pequeña que <span class="math">s</span>.</p></details><details><summary>¿Es <span class="math">5 + \pi</span> racional?</summary><p>No: un racional más un irracional es irracional.</p></details><details><summary>¿Todo irracional es trascendente?</summary><p>No: <span class="math">\sqrt 2</span> es irracional y algebraico, raíz de <span class="math">x^2 - 2</span>. Al revés sí: todo trascendente es irracional.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la medida de irracionalidad de un número y por qué la de un número de Liouville es infinita?<small>Pista: busca «irrationality measure» y el teorema de Thue-Siegel-Roth.</small></li><li>¿Por qué la duplicación del cubo y la trisección del ángulo son imposibles con regla y compás?<small>Pista: busca «números construibles» y el trabajo de Pierre Wantzel de 1837.</small></li><li>¿Qué dice la conjetura de Schanuel y qué consecuencias tendría para <span class="math">e + \pi</span>?<small>Pista: busca «Schanuel's conjecture».</small></li><li>¿Qué es un número normal y se sabe si <span class="math">\sqrt 2</span> o <span class="math">\pi</span> lo son?<small>Pista: busca «número normal Borel 1909».</small></li><li>¿Cómo clasificó Euclides en el libro X de los <i>Elementos</i> las longitudes de la forma <span class="math">\sqrt{a} \pm \sqrt{b}</span>?<small>Pista: busca «Euclid Book X binomials apotomes».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://mathshistory.st-andrews.ac.uk/HistTopics/Real_numbers_1/" target="_blank" rel="noopener">The real numbers: Pythagoras to Stevin <small>el artículo de MacTutor sobre la inconmensurabilidad, Teodoro y el libro X de Euclides, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational" target="_blank" rel="noopener">Proof that π is irrational <small>las demostraciones de Lambert, Hermite y Niven, con sus referencias originales, en inglés</small></a><a class="vid" href="https://seewoo5.github.io/DifferentProofs/Irrationality-of-___2/" target="_blank" rel="noopener">Irrationality of √2: different proofs <small>una colección de demostraciones de la irracionalidad de <span class="math">\sqrt 2</span>, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Real/Irrational.html" target="_blank" rel="noopener">Irrational en Mathlib <small>la definición y los teoremas de irracionalidad de la biblioteca de Lean, entre ellos <code>irrational_sqrt_two</code>, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/guides/assumptions.html" target="_blank" rel="noopener">Assumptions en SymPy <small>cómo responde SymPy a <code>is_rational</code> e <code>is_algebraic</code>, y qué significa <code>None</code>, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const abs=x=>x<0n?-x:x;
+  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b];}return a;};
+  const isqrt=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y;}};
+  const ESC=10n**40n,S2=isqrt(2n*ESC*ESC);       // √2 con 40 cifras, solo para estimar cocientes y dibujar
+  // una longitud es a + b√2 con a, b enteros exactos (BigInt); con b = 0 es un entero
+  const sg=x=>{const{a,b}=x;
+    if(a===0n&&b===0n)return 0;
+    if(a>=0n&&b>=0n)return 1;if(a<=0n&&b<=0n)return -1;
+    const ca=a*a,cb=2n*b*b;
+    if(a>0n)return ca>cb?1:-1;      // a>0, b<0
+    return cb>ca?1:-1;              // a<0, b>0
+  };
+  const sub=(x,y)=>({a:x.a-y.a,b:x.b-y.b}),mul=(k,x)=>({a:k*x.a,b:k*x.b});
+  const esc=x=>x.a*ESC+x.b*S2;
+  const flo=x=>Number(esc(x)*1000000n/ESC)/1e6;
+  const f6=x=>{const v=flo(x);return v.toFixed(Math.abs(v)<.001?6:4).replace('.',',');};
+  const fmt=x=>{const{a,b}=x;if(b===0n)return String(a).replace('-','−');
+    const r=(abs(b)===1n?'':String(abs(b)))+'√2';
+    if(a===0n)return (b<0n?'−':'')+r;
+    return String(a).replace('-','−')+(b<0n?' − ':' + ')+r;};
+  const fmtp=x=>(x.b!==0n&&x.a!==0n)?'('+fmt(x)+')':fmt(x);
+  let pasos,cur,fin,orig;
+  const M=()=>$('#c5b-m').value;
+  function reiniciar(){
+    let big,small;
+    if(M()==='cuad'){big={a:0n,b:1n};small={a:1n,b:0n};}
+    else{let a=BigInt(Math.max(1,Math.min(999,Math.round(+$('#c5b-a').value)||1))),b=BigInt(Math.max(1,Math.min(999,Math.round(+$('#c5b-b').value)||1)));
+      if(a<b)[a,b]=[b,a];big={a,b:0n};small={a:b,b:0n};}
+    orig={big,small};cur={big,small};pasos=[];fin=false;
+  }
+  function restar(){
+    if(fin||pasos.length>=40)return;
+    let {big,small}=cur;
+    if(sg(sub(big,small))<0)[big,small]=[small,big];
+    // cociente exacto: estimación con 40 cifras y ajuste con comparaciones exactas
+    let q=esc(big)/esc(small);if(q<0n)q=0n;
+    while(sg(sub(big,mul(q,small)))<0)q--;
+    while(sg(sub(big,mul(q+1n,small)))>=0)q++;
+    const r=sub(big,mul(q,small));
+    pasos.push({big,small,q:Number(q),r});
+    if(sg(r)===0){fin=true;cur={big:small,small:r};}
+    else cur={big:small,small:r};
+  }
+  const COL=['--c-red','--warm','--good'];
+  reiniciar();
+  const dibujar=canvasWidget($('#c5b-cv'),w=>w<520?.7:.4,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const L=flo(orig.big),Sh=flo(orig.small),pad=10;
+    const sc=Math.min((w-2*pad)/L,(h-2*pad-18)/Sh);
+    const x0=(w-L*sc)/2,y0=pad;
+    ctx.fillStyle=tok('--muted');ctx.globalAlpha=.18;ctx.fillRect(x0,y0,L*sc,Sh*sc);ctx.globalAlpha=1;
+    // región que queda: (ox,oy,W,H), orientación horizontal o vertical
+    let ox=0,oy=0,horiz=true;
+    pasos.forEach((p,i)=>{
+      const lado=flo(p.small),qq=p.q;
+      const c=tok(COL[i%3]);
+      for(let k=0;k<qq;k++){
+        const cx=horiz?ox+k*lado:ox,cy=horiz?oy:oy+k*lado;
+        const X=x0+cx*sc,Y=y0+cy*sc,Z=lado*sc;
+        ctx.globalAlpha=.3;ctx.fillStyle=c;ctx.fillRect(X,Y,Z,Z);ctx.globalAlpha=1;
+        ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.strokeRect(X+.8,Y+.8,Math.max(0,Z-1.6),Math.max(0,Z-1.6));
+        if(Z>20){ctx.fillStyle=tok('--ink');ctx.font='600 '+Math.min(15,Math.max(10,Z/4))+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),X+Z/2,Y+Z/2);}
+      }
+      if(horiz)ox+=qq*lado;else oy+=qq*lado;
+      horiz=!horiz;
+    });
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.strokeRect(x0,y0,L*sc,Sh*sc);
+    ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.fillText(fmt(orig.big)+(M()==='cuad'?' (diagonal)':''),x0+L*sc/2,y0+Sh*sc+3);
+    ctx.textAlign='right';ctx.textBaseline='middle';
+  });
+  function leer(){
+    const cuad=M()==='cuad';
+    $('#c5b-a').disabled=cuad;$('#c5b-b').disabled=cuad;
+    let s='<div class="c5b-lista">';
+    if(!pasos.length)s+='<span>'+(cuad?'Lado 1 y diagonal √2 (el lado es la longitud menor).':'Longitudes '+fmt(orig.big)+' y '+fmt(orig.small)+'.')+' Pulsa «Restar»: se quita la menor de la mayor tantas veces como quepa.</span>';
+    pasos.forEach((p,i)=>{
+      s+='<span><b>Paso '+(i+1)+'.</b> '+fmt(p.big)+' = '+p.q+' · '+fmtp(p.small)+' + '+fmtp(p.r)+((sg(p.r)===0||p.r.b===0n)?'':'   (resto ≈ '+f6(p.r)+')')+'</span>';
+    });
+    s+='</div>';
+    if(pasos.length){
+      const qs=pasos.map(p=>p.q);
+      s+='<span class="big">cocientes: '+qs.join(', ')+(fin?'':', …')+'</span>';
+      if(fin){const g=pasos[pasos.length-1].small;
+        s+='<span class="ok">El resto llegó a 0 en '+pasos.length+' paso(s): el último resto distinto de cero, '+fmt(g)+', cabe un número exacto de veces en las dos longitudes. Es la medida común (el máximo común divisor).</span>';}
+      else if(cuad){
+        const tail=qs.slice(1).every(q=>q===2);
+        s+='<span>El resto no es 0 y la situación se repite: un cuadrado más chico con su lado y su diagonal.'+(pasos.length>=3&&tail?' Los cocientes se quedan en 2 y van a seguir en 2 para siempre: el proceso no termina nunca, y por eso el lado y la diagonal son inconmensurables.':'')+'</span>';
+        if(pasos.length>=40)s+='<span class="warn">Llegaste al tope de 40 pasos: reinicia para volver a empezar. Seguirían igual.</span>';
+      }
+      else s+='<span>Todavía queda resto: sigue restando. Con enteros el resto baja siempre y no puede decrecer para siempre.</span>';
+    }
+    $('#c5b-out').innerHTML=s;
+    $('#c5b-go').disabled=fin||pasos.length>=40;$('#c5b-5').disabled=fin||pasos.length>=40;
+    dibujar();
+  }
+  const rein=()=>{reiniciar();leer();};
+  $('#c5b-m').addEventListener('change',rein);$('#c5b-a').addEventListener('input',rein);$('#c5b-b').addEventListener('input',rein);$('#c5b-rst').addEventListener('click',rein);
+  $('#c5b-go').addEventListener('click',()=>{restar();leer();});
+  $('#c5b-5').addEventListener('click',()=>{for(let i=0;i<5;i++)restar();leer();});
+  reiniciar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const abs=x=>x<0n?-x:x;
+  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b];}return a;};
+  const isqrt=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y;}};
+  const dec=(p,q,d)=>{const s=(p*10n**BigInt(d))/q;let t=s.toString().padStart(d+1,'0');return d?t.slice(0,-d)+','+t.slice(-d):t;};
+  const N=()=>BigInt($('#c5a-n').value),M=()=>$('#c5a-m').value;
+  const SC=60n,ESC=10n**SC;                 // √n escrito con 60 cifras, solo para dibujar su posición
+  let lo,hi,exacta,paso,hist,msg;
+  const fr=(p,q)=>{const g=gcd(p,q)||1n;return {p:p/g,q:q/g};};
+  const lado=(p,q)=>{const a=p*p,b=N()*q*q;return a<b?-1:a>b?1:0;};   // -1 izquierda, 0 justo encima, 1 derecha
+  const txt=f=>f.p+'/'+f.q;
+  function reiniciar(){
+    const n=N(),k=isqrt(n);paso=0;exacta=null;
+    if(k*k===n){lo=fr(k-1n,1n);hi=fr(k+1n,1n);
+      msg='<span>n = '+n+' es un cuadrado perfecto. Comparación inicial con enteros: '+(k-1n)+'² = '+((k-1n)**2n)+' &lt; '+n+' &lt; '+((k+1n)**2n)+' = '+(k+1n)+'². √'+n+' está entre '+(k-1n)+' y '+(k+1n)+'. Da un paso (o prueba una fracción) y mira qué pasa.</span>';}
+    else{lo=fr(k,1n);hi=fr(k+1n,1n);
+      msg='<span>Comparación inicial con enteros: '+k+'² = '+(k*k)+' &lt; '+n+' &lt; '+((k+1n)**2n)+' = '+(k+1n)+'². √'+n+' está entre '+k+' y '+(k+1n)+'. Da un paso.</span>';}
+    hist=[{f:lo,l:-1},{f:hi,l:1}];
+  }
+  const ancho=()=>fr(hi.p*lo.q-lo.p*hi.q,hi.q*lo.q);
+  function cmpTxt(f,l){const n=N(),a=f.p*f.p,b=n*f.q*f.q;
+    return f.p+'² = '+a+(l<0?' &lt; ':l>0?' &gt; ':' = ')+n+'·'+f.q+'² = '+b;}
+  function aplicar(f){            // incorpora una fracción probada al intervalo
+    const l=lado(f.p,f.q);hist.push({f,l});
+    if(l===0){exacta=f;lo=f;hi=f;}
+    else if(l<0){if(f.p*lo.q>lo.p*f.q)lo=f;}
+    else{if(f.p*hi.q<hi.p*f.q)hi=f;}
+    return l;
+  }
+  function paseo(){
+    if(exacta){msg='<span class="ok">Ya cayó justo encima: no hay más que cazar.</span>';return;}
+    const n=N(),m=M();
+    if(m==='cifra'){
+      if(paso>=15){msg='<span class="warn">Quince cifras bastan para ver el patrón; reinicia para probar otro n.</span>';return;}
+      paso++;const d=BigInt(paso),P=10n**d,k=isqrt(n*P*P);
+      const f=fr(k,P),g=fr(k+1n,P);
+      const l1=lado(k,P);
+      lo=f;hi=g;hist=[{f:{p:k,q:P},l:l1},{f:{p:k+1n,q:P},l:1}];
+      const nm=N();
+      if(l1===0){exacta={p:k,q:P};hi=lo;msg='<span class="ok">Con '+paso+' cifra(s): '+cmpTxt({p:k,q:P},0)+'. Cae justo encima: √'+nm+' = '+dec(k,P,paso)+' es racional.</span>';}
+      else msg='<span class="c5a-izq">'+dec(k,P,paso)+' = '+k+'/'+P+': '+cmpTxt({p:k,q:P},-1)+'. Cae a la izquierda.</span><span class="c5a-der">'+dec(k+1n,P,paso)+' = '+(k+1n)+'/'+P+': '+cmpTxt({p:k+1n,q:P},1)+'. Cae a la derecha.</span><span>√'+nm+' está entre '+dec(k,P,paso)+' y '+dec(k+1n,P,paso)+'. Ninguna de las dos es justo √'+nm+'.</span>';
+    }else if(m==='mitad'){
+      if(paso>=60){msg='<span class="warn">Sesenta partes bastan; reinicia.</span>';return;}
+      paso++;const mid=fr(lo.p*hi.q+hi.p*lo.q,2n*lo.q*hi.q);const l=aplicar(mid);
+      if(l===0)msg='<span class="ok">Punto medio '+txt(mid)+': '+cmpTxt(mid,0)+'. Cae justo encima.</span>';
+      else msg='<span class="'+(l<0?'c5a-izq':'c5a-der')+'">Punto medio '+txt(mid)+' ≈ '+dec(mid.p,mid.q,8)+': '+cmpTxt(mid,l)+'. Cae a la '+(l<0?'izquierda':'derecha')+', así que el intervalo se queda con la mitad '+(l<0?'derecha':'izquierda')+'.</span>';
+    }
+  }
+  function probar(){
+    let s=$('#c5a-f').value.trim().replace(/\s/g,''),p,q;
+    try{
+      if(/^\d+\/\d+$/.test(s)){[p,q]=s.split('/').map(BigInt);}
+      else if(/^\d+([.,]\d+)?$/.test(s)){const [e,f='']=s.replace(',','.').split('.');p=BigInt(e+f);q=10n**BigInt(f.length);}
+      else throw 0;
+      if(q===0n)throw 1;
+    }catch(e){msg='<span class="warn">Escribe una fracción como 17/12 o un decimal como 1,41 (positivo, con enteros).</span>';return;}
+    if(p===0n){msg='<span class="warn">Escribe un número positivo.</span>';return;}
+    const f=fr(p,q);
+    if(exacta){msg='<span class="ok">Ya hay una fracción justo encima. Reinicia para cazar de nuevo.</span>';return;}
+    paso++;const l=aplicar(f);
+    if(l===0)msg='<span class="ok">'+txt(f)+': '+cmpTxt(f,0)+'. Cae justo encima: √'+N()+' = '+txt(f)+' es racional.</span>';
+    else msg='<span class="'+(l<0?'c5a-izq':'c5a-der')+'">'+txt(f)+' ≈ '+dec(f.p,f.q,8)+': '+cmpTxt(f,l)+'. Cae a la '+(l<0?'izquierda':'derecha')+' de √'+N()+'.</span>';
+  }
+  // posición relativa (0..1) de x dentro de [a,b] con enteros escalados
+  const esc=f=>f.p*ESC/f.q;
+  const rel=(x,a,b)=>{const d=b-a;if(d<=0n)return .5;return Number((x-a)*1000000n/d)/1e6;};
+  reiniciar();
+  const dibujar=canvasWidget($('#c5a-cv'),w=>w<520?.5:.26,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const n=N(),sq=isqrt(n*ESC*ESC);              // √n·10^60 (truncado)
+    let a=esc(lo),b=esc(hi);
+    if(exacta){a=esc(exacta)-ESC/2n;b=esc(exacta)+ESC/2n;}
+    const pl=22,pr=22,y=h*.58,X=t=>pl+t*(w-pl-pr);
+    const m=(b-a)/8n;                              // margen para ver los extremos
+    const va=a-m,vb=b+m;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(w-pr,y);ctx.stroke();
+    const pos=v=>rel(v,va,vb);
+    // fracciones probadas dentro de la ventana
+    const dibujadas=hist.slice(-12);
+    ctx.font='600 12px '+tok('--f-mono');ctx.textBaseline='bottom';
+    dibujadas.forEach(({f,l})=>{const t=pos(esc(f));if(t<-.01||t>1.01)return;
+      const col=l===0?tok('--good'):l<0?tok('--c-red'):tok('--warm');
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(t),y,6,0,7);ctx.fill();
+      ctx.beginPath();ctx.moveTo(X(t),y-8);ctx.lineTo(X(t),y-22);ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.stroke();});
+    // etiquetas de los extremos actuales
+    ctx.textAlign='center';
+    const et=(f,t,col)=>{ctx.fillStyle=col;let s=txt(f);if(s.length>16)s=dec(f.p,f.q,Math.min(12,Math.max(2,paso)));ctx.textBaseline='top';const tw=ctx.measureText(s).width;ctx.textAlign='center';let x=X(t);x=Math.max(pl+tw/2-14,Math.min(w-pr-tw/2+14,x));ctx.fillText(s,x,y+10);};
+    if(!exacta){et(lo,pos(a),tok('--c-red'));et(hi,pos(b),tok('--warm'));}
+    else et(exacta,pos(esc(exacta)),tok('--good'));
+    // la raíz
+    const ts=pos(sq);
+    {ctx.beginPath();ctx.arc(X(ts),y,8,0,7);ctx.fillStyle=exacta?tok('--good'):tok('--card');ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=exacta?tok('--good'):tok('--c-apl');ctx.stroke();
+      if(exacta){ctx.beginPath();ctx.arc(X(ts),y,4,0,7);ctx.fillStyle=tok('--good');ctx.fill();}
+      ctx.fillStyle=exacta?tok('--good'):tok('--c-apl');ctx.font='700 14px '+tok('--f-body');ctx.textBaseline='bottom';ctx.textAlign='center';
+      ctx.fillText('√'+n,Math.max(pl+10,Math.min(w-pr-10,X(ts))),y-26);}
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-display');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('zoom: el intervalo ocupa toda la recta',pl,4);
+  });
+  function leer(){
+    $('#c5a-n-o').textContent=N();
+    const m=M();$('#c5a-fr').hidden=m!=='frac';$('#c5a-go').hidden=m==='frac';
+    let s=msg;
+    if(!exacta){const a=ancho();s+='<span class="big">'+dec(lo.p,lo.q,10)+' &lt; √'+N()+' &lt; '+dec(hi.p,hi.q,10)+'  (ancho '+(a.p===1n?'1/'+a.q:a.p+'/'+a.q)+')</span>';
+      if(paso>=3){const k=isqrt(N());s+=k*k===N()?'<span>Después de '+paso+' intento(s) todavía no cae justo encima, pero aquí sí puede caer: n es un cuadrado perfecto y √'+N()+' = '+k+'. Prueba '+k+'/1.</span>':'<span>Después de '+paso+' intento(s), ninguna fracción cayó justo encima, y con n = '+N()+' nunca caerá: √'+N()+' no es racional.</span>';}}
+    $('#c5a-out').innerHTML=s;
+    dibujar();
+  }
+  const rein=()=>{reiniciar();leer();};
+  $('#c5a-n').addEventListener('input',rein);$('#c5a-m').addEventListener('change',rein);$('#c5a-rst').addEventListener('click',rein);
+  $('#c5a-go').addEventListener('click',()=>{paseo();leer();});
+  $('#c5a-try').addEventListener('click',()=>{probar();leer();});
+  $('#c5a-f').addEventListener('keydown',e=>{if(e.key==='Enter'){probar();leer();}});
+  reiniciar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const sup=s=>String(s).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const isqrt=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y;}};
+  const N=()=>+$('#c5c-n').value;
+  const factor=n=>{const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++;}if(e)f.push([p,e]);}if(n>1)f.push([n,1]);return f;};
+  const val=(x,r)=>{let e=0;const R=BigInt(r);while(x>0n&&x%R===0n){x/=R;e++;}return e;};
+  const leerNum=id=>{const t=$(id).value.trim();return /^\d{1,12}$/.test(t)?BigInt(t):null;};
+  let st={e2p:0,e2q:0,a:0,b:0,pr:null};
+  const dibujar=canvasWidget($('#c5c-cv'),w=>w<520?.5:.24,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    if(!st.pr){ctx.fillStyle=tok('--muted');ctx.font='600 14px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(st.nota||'',w/2,h/2);return;}
+    const ep=st.ep,eq=st.eq,mx=Math.max(ep,eq,1);
+    const pad=12,uw=Math.min(22,(w-pad-120)/mx);
+    ctx.font='600 12px '+tok('--f-mono');ctx.textBaseline='middle';
+    const barra=(y,lab,e)=>{
+      ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.fillText(lab,pad,y-12);
+      const col=e%2===0?tok('--good'):tok('--warm');
+      ctx.fillStyle=col;ctx.globalAlpha=.85;
+      for(let i=0;i<e;i++)ctx.fillRect(pad+i*uw,y,Math.max(1,uw-2),20);
+      ctx.globalAlpha=1;ctx.fillText('= '+e+(e%2===0?' (par)':' (impar)'),pad+e*uw+6,y+10);
+    };
+    barra(h*.3,'exponente del '+st.pr+' en p²',ep);
+    barra(h*.72,'exponente del '+st.pr+' en n·q²',eq);
+  });
+  function leer(){
+    const n=N();$('#c5c-n-o').textContent=n;
+    const fac=factor(n),impar=fac.find(([p,e])=>e%2===1);
+    const nbig=BigInt(n);
+    const pf=fac.map(([p,e])=>'<span class="'+(e%2?'c5c-imp':'c5c-par')+'">'+p+(e>1?sup(e):'')+'</span>').join(' · ');
+    let s='<span class="c5c-pf">'+n+' = '+pf+'  (en naranja, exponente impar)</span>';
+    const p=leerNum('#c5c-p'),q=leerNum('#c5c-q');
+    if(!impar){
+      const m=Math.round(Math.sqrt(n));
+      s+='<span class="warn">n = '+m+'² es un cuadrado perfecto: todos los exponentes son pares, no hay ningún primo que rompa la igualdad y el argumento falla en este paso.</span>';
+      s+='<span class="ok">La fracción exacta existe: '+m+'/1, porque '+m+'² = '+(m*m)+' = '+n+'·1². Aquí √'+n+' = '+m+' es racional.</span>';
+      if(p!==null&&q!==null&&q>0n){const ok=p*p===nbig*q*q;s+='<span>Tu candidata '+p+'/'+q+': p² = '+(p*p)+' y n·q² = '+(nbig*q*q)+(ok?'. ¡Son iguales! (equivale a '+m+'/1).':'. Son distintos: no es √'+n+'.')+'</span>';}
+      st={pr:null,nota:'sin primo de exponente impar: no hay barras que comparar'};
+    }else{
+      const r=impar[0],e=impar[1];
+      s+='<span>Primo elegido: <b>'+r+'</b>, que aparece en n con exponente '+e+' (impar).</span>';
+      if(p===null||q===null||q===0n||p===0n){
+        s+='<span class="warn">Escribe p y q enteros positivos (hasta 12 cifras) para comparar.</span>';st={pr:null,nota:'escribe p y q'};
+      }else{
+        const ap=val(p,r),bq=val(q,r),ep=2*ap,eq=e+2*bq;
+        const P2=p*p,NQ=nbig*q*q;
+        s+='<span>p = '+p+' tiene el primo '+r+' con exponente '+ap+'; q = '+q+' lo tiene con exponente '+bq+'.</span>';
+        s+='<span>En p²: exponente 2·'+ap+' = <b class="c5c-par">'+ep+'</b> (par). En n·q²: '+e+' + 2·'+bq+' = <b class="c5c-imp">'+eq+'</b> (impar).</span>';
+        s+='<span class="big">Un exponente par nunca es igual a uno impar, así que p² ≠ n·q².</span>';
+        s+='<span>Comprobación con enteros: p² = '+P2+' y n·q² = '+NQ+(P2===NQ?' (¡iguales! imposible: algo se escribió mal)':', distintos: la diferencia es '+(P2>NQ?P2-NQ:NQ-P2)+', y el primo '+r+' no puede cerrarla.')+'</span>';
+        s+='<span>Por la unicidad de la factorización, ninguna fracción p/q puede ser √'+n+'.</span>';
+        st={pr:r,ep,eq,ap,bq,en:e};
+      }
+    }
+    $('#c5c-out').innerHTML=s;dibujar();
+  }
+  function proponer(){const n=BigInt(N()),f=factor(N()).find(([p,e])=>e%2===1);let q=1n;if(f){const r=BigInt(f[0]);q=r;while(q<300n)q*=r;}else q=1000n;const p=isqrt(n*q*q);$('#c5c-p').value=String(p);$('#c5c-q').value=String(q);leer();}
+  $('#c5c-n').addEventListener('input',proponer);
+  $('#c5c-prop').addEventListener('click',proponer);
+  $('#c5c-p').addEventListener('input',leer);$('#c5c-q').addEventListener('input',leer);
+  proponer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const abs=x=>x<0n?-x:x;
+  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b];}return a;};
+  const isqrt=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y;}};
+  const fr=(p,q)=>{if(q<0n){p=-p;q=-q;}const g=gcd(p,q)||1n;return {p:p/g,q:q/g};};
+  const D=50n,ESC=10n**D,S2=isqrt(2n*ESC*ESC);
+  const esc=f=>f.p*ESC/f.q;                              // floor(f·10^50), solo para dibujar
+  const sup=s=>String(s).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace('-','⁻');
+  const mm=x=>String(x).replace('-','−');
+  const corto=x=>{const s=abs(x).toString();return (x<0n?'−':'')+(s.length>16?s.slice(0,6)+'…('+s.length+' cifras)':s);};
+  const fa=f=>corto(f.p)+(f.q===1n?'':'/'+corto(f.q));
+  const dec=(f,d)=>{const neg=f.p<0n;const s=(abs(f.p)*10n**BigInt(d))/f.q;let t=s.toString().padStart(d+1,'0');return (neg?'−':'')+t.slice(0,-d)+','+t.slice(-d);};
+  const ciento=x=>{const e=x.toExponential(2),[m,ex]=e.split('e');return m.replace('.',',')+'·10'+sup(+ex);};
+  let r,trail,msg='';
+  const mejora=x=>fr(2n*x.p+2n*x.q,x.p+2n*x.q);          // f(x) = (2x+2)/(x+2)
+  const lado=x=>{const t=x.p*x.p-2n*x.q*x.q;return t<0n?-1:1;}; // x² − 2 ≠ 0 siempre: √2 no es racional
+  function reiniciar(){r=fr(2n,1n);trail=[];msg='';}
+  function parse(s){
+    s=s.trim().replace(/\s/g,'').replace('−','-');
+    let neg=false;if(s[0]==='-'){neg=true;s=s.slice(1);}
+    let p,q;
+    if(/^\d+\/\d+$/.test(s)){[p,q]=s.split('/').map(BigInt);}
+    else if(/^\d+([.,]\d+)?$/.test(s)){const [e,f='']=s.replace(',','.').split('.');p=BigInt(e+f);q=10n**BigInt(f.length);}
+    else return null;
+    if(q===0n)return null;return fr(neg?-p:p,q);
+  }
+  reiniciar();
+  const dibujar=canvasWidget($('#c5d-cv'),w=>w<520?.55:.28,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const fv=r.p>0n?mejora(r):null;
+    const pts=[S2,esc(r)];if(fv)pts.push(esc(fv));
+    let a=pts.reduce((m,x)=>x<m?x:m),b=pts.reduce((m,x)=>x>m?x:m);
+    const sp=b-a,pad=sp/3n>0n?sp/3n:ESC/100n;a-=pad;b+=pad;
+    const pl=18,pr=18,y=h*.56,X=v=>{const t=Number((v-a)*1000000n/(b-a))/1e6;return pl+t*(w-pl-pr);};
+    const xs=Math.max(pl,Math.min(w-pr,X(S2)));
+    ctx.lineWidth=7;ctx.lineCap='butt';
+    ctx.strokeStyle=tok('--accent');ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(xs,y);ctx.stroke();
+    ctx.strokeStyle=tok('--warm');ctx.beginPath();ctx.moveTo(xs,y);ctx.lineTo(w-pr,y);ctx.stroke();
+    ctx.font='600 12px '+tok('--f-mono');
+    // las fracciones anteriores de la secuencia
+    trail.forEach(t=>{const x=X(esc(t));if(x<pl||x>w-pr)return;ctx.beginPath();ctx.arc(x,y,3.5,0,7);ctx.fillStyle=tok('--muted');ctx.fill();});
+    // raíz
+    ctx.beginPath();ctx.arc(xs,y,8,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=tok('--c-apl');ctx.stroke();
+    ctx.fillStyle=tok('--c-apl');ctx.font='700 14px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('√2',xs,y+14);
+    const xr=X(esc(r));
+    const marca=(x,col,txt,arriba,L=24)=>{ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fillStyle=col;ctx.fill();
+      ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y+(arriba?-7:7));ctx.lineTo(x,y+(arriba?-L:L));ctx.stroke();
+      ctx.fillStyle=col;ctx.font='700 13px '+tok('--f-body');ctx.textBaseline=arriba?'bottom':'top';ctx.textAlign='center';ctx.fillText(txt,Math.max(pl+10,Math.min(w-pr-10,x)),y+(arriba?-(L+2):L+2));};
+    if(fv){
+      const xf=X(esc(fv));
+      ctx.strokeStyle=tok('--good');ctx.fillStyle=tok('--good');ctx.lineWidth=2.2;ctx.setLineDash([5,4]);
+      const yy=y-16,mx=Math.abs(xf-xr)>8;
+      if(mx){ctx.beginPath();ctx.moveTo(xr,yy);ctx.lineTo(xf-(xf>xr?8:-8),yy);ctx.stroke();ctx.setLineDash([]);
+        const d=xf>xr?1:-1;ctx.beginPath();ctx.moveTo(xf,yy);ctx.lineTo(xf-9*d,yy-5);ctx.lineTo(xf-9*d,yy+5);ctx.fill();}
+      ctx.setLineDash([]);
+      marca(xf,tok('--good'),'f(r)',true,40);
+    }
+    marca(xr,tok('--c-tra'),'r',false);
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-display');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('zoom automático: la vista se ajusta a √2, r y f(r)',pl,4);
+  });
+  function leer(){
+    const t=r.p*r.p-2n*r.q*r.q,dn=r.q*r.q;
+    let s='<span class="big">r = '+fa(r)+(r.q===1n?'':'   ≈ '+dec(r,8))+'</span>';
+    s+='<span>r² − 2 = ('+corto(r.p)+'² − 2·'+corto(r.q)+'²)/'+corto(r.q)+'² = '+corto(t)+'/'+corto(dn)+(t===0n?'':' ≈ '+(t<0n?'−':'')+ciento(Number(abs(t))/Number(dn)))+'. Es un entero entre un entero y nunca es cero: √2 no es racional.</span>';
+    s+='<span>Tamaño de la fracción: numerador de '+r.p.toString().replace('-','').length+' cifra(s), denominador de '+r.q.toString().length+'.</span>';
+    if(r.p<=0n){
+      s+='<span class="warn">r ≤ 0 no es cota superior de A: 1 pertenece a A y es mayor. (f solo se usa con r positivo.)</span>';
+    }else{
+      const f=mejora(r),l=lado(r);
+      const fT=f.p*f.p-2n*f.q*f.q;
+      if(l>0){
+        s+='<span class="c5d-der">r² &gt; 2: r es una cota superior de A (todo x de A cumple x² &lt; 2 &lt; r², luego x &lt; r).</span>';
+        s+='<span>f(r) = (2r + 2)/(r + 2) = '+fa(f)+' ≈ '+dec(f,8)+'. Es menor que r, y f(r)² − 2 = '+corto(fT)+'/'+corto(f.q*f.q)+' &gt; 0, así que f(r) también es cota.</span>';
+        s+='<span class="big">Una cota racional más pequeña: r no era la menor. Aplica f otra vez y vuelve a pasar.</span>';
+      }else{
+        s+='<span class="c5d-izq">r² &lt; 2: r pertenece a A, así que r no es cota superior de A.</span>';
+        s+='<span>f(r) = (2r + 2)/(r + 2) = '+fa(f)+' ≈ '+dec(f,8)+'. Es mayor que r, y f(r)² − 2 = '+corto(fT)+'/'+corto(f.q*f.q)+' &lt; 0, así que f(r) sigue en A y supera a r: un elemento de A más grande.</span>';
+      }
+      if(trail.length)s+='<span>Aplicaste f '+trail.length+' vez(veces) desde '+fa(trail[0])+'. La distancia a √2 se divide por unas 5,8 en cada aplicación de f, y nunca llega a cero.</span>';
+    }
+    if(msg)s+=msg;
+    $('#c5d-out').innerHTML=s;
+    $('#c5d-f').disabled=r.p<=0n||trail.length>=40;
+    $('#c5d-r').value=fa(r).includes('…')?$('#c5d-r').value:(r.q===1n?String(r.p):r.p+'/'+r.q);
+    dibujar();
+  }
+  const poner=x=>{r=x;leer();};
+  $('#c5d-set').addEventListener('click',()=>{const v=parse($('#c5d-r').value);if(!v||v.p.toString().length>30||v.q.toString().length>30){msg='<span class="warn">Escribe una fracción como 17/12 o un decimal como 1,41 (hasta 30 cifras).</span>';leer();return;}msg='';trail=[];poner(v);});
+  $('#c5d-r').addEventListener('keydown',e=>{if(e.key==='Enter')$('#c5d-set').click();});
+  const paso10=sg=>()=>{msg='';poner(fr(r.p*10n+sg*r.q,r.q*10n));};
+  $('#c5d-up').addEventListener('click',paso10(1n));$('#c5d-dn').addEventListener('click',paso10(-1n));
+  $('#c5d-f').addEventListener('click',()=>{if(r.p<=0n)return;msg='';trail.push(r);poner(mejora(r));});
+  $('#c5d-rst').addEventListener('click',()=>{reiniciar();leer();});
+  reiniciar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const abs=x=>x<0n?-x:x;
+  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b];}return a;};
+  const Q=(n,d=1n)=>{if(d<0n){n=-n;d=-d;}const g=gcd(n,d)||1n;return [n/g,d/g];};
+  const qadd=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),qmul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]);
+  // un número es c00 + c10·√2 + c01·π + c11·π√2 + c02·π²; clave "i,j" = potencia de √2 e de π
+  const P=o=>{const m={};for(const k in o)m[k]=Q(BigInt(o[k][0]),BigInt(o[k][1]));return m;};
+  const get=(p,k)=>p[k]||[0n,1n];
+  const sum=(a,b)=>{const r={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const v=qadd(get(a,k),get(b,k));if(v[0]!==0n)r[k]=v;});return r;};
+  const prod=(a,b)=>{const r={};for(const ka in a)for(const kb in b){const [i1,j1]=ka.split(',').map(Number),[i2,j2]=kb.split(',').map(Number);
+    let c=qmul(a[ka],b[kb]),i=i1+i2;if(i===2){i=0;c=qmul(c,[2n,1n]);}
+    const k=i+','+(j1+j2);r[k]=qadd(get(r,k),c);}
+    Object.keys(r).forEach(k=>{if(r[k][0]===0n)delete r[k];});return r;};
+  const LISTA=[
+    ['√2',P({'1,0':[1,1]}),'i'],['−√2',P({'1,0':[-1,1]}),'i'],['2 − √2',P({'0,0':[2,1],'1,0':[-1,1]}),'i'],['1/√2',P({'1,0':[1,2]}),'i'],
+    ['π',P({'0,1':[1,1]}),'i'],['−π',P({'0,1':[-1,1]}),'i'],['1 − π',P({'0,0':[1,1],'0,1':[-1,1]}),'i'],
+    ['0',P({}),'q'],['1',P({'0,0':[1,1]}),'q'],['1/2',P({'0,0':[1,2]}),'q'],['−3',P({'0,0':[-3,1]}),'q']];
+  const NOM={'0,0':'','1,0':'√2','0,1':'π','1,1':'π√2','0,2':'π²'};
+  const ORD=['0,0','1,0','0,1','1,1','0,2'];
+  const fq=c=>c[1]===1n?String(c[0]).replace('-','−'):String(c[0]).replace('-','−')+'/'+c[1];
+  const fterm=(k,c)=>{const sym=NOM[k],neg=c[0]<0n,n=abs(c[0]),d=c[1];let t;
+    if(!sym)t=String(n)+(d===1n?'':'/'+d);
+    else t=(n===1n?'':String(n))+sym+(d===1n?'':'/'+d);
+    return {neg,t};};
+  const fpoly=p=>{const ks=ORD.filter(k=>p[k]);if(!ks.length)return '0';
+    return ks.map((k,i)=>{const {neg,t}=fterm(k,p[k]);return (i?(neg?' − ':' + '):(neg?'−':''))+t;}).join('');};
+  const esRac=p=>ORD.slice(1).every(k=>!p[k]);
+  const irr=p=>{const r={};ORD.slice(1).forEach(k=>{if(p[k])r[k]=p[k];});return r;};
+  const val=p=>ORD.reduce((s,k)=>{if(!p[k])return s;const [i,j]=k.split(',').map(Number);return s+Number(p[k][0])/Number(p[k][1])*Math.pow(Math.SQRT2,i)*Math.pow(Math.PI,j);},0);
+  const fnum=v=>(Math.round(v*1000)/1000).toString().replace('-','−').replace('.',',');
+  const selx=$('#c5e-x'),sely=$('#c5e-y');
+  const opts=LISTA.map((e,i)=>'<option value="'+i+'">'+e[0]+(e[2]==='q'?'  (racional)':'')+'</option>').join('');
+  selx.innerHTML=opts;sely.innerHTML=opts;selx.value='0';sely.value='2';
+  let rev=false,aciertos=0,preds=0,m1=false,m2=false;
+  const sel=()=>[LISTA[+selx.value],LISTA[+sely.value]];
+  const dibujar=canvasWidget($('#c5e-cv'),w=>w<520?.62:.34,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const [A,B]=sel(),pl=18,pr=18,X=v=>pl+(v+11)/22*(w-pl-pr),y=h*.5;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(w-pr,y);ctx.stroke();
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let t=-10;t<=10;t+=2){ctx.beginPath();ctx.moveTo(X(t),y-4);ctx.lineTo(X(t),y+4);ctx.stroke();ctx.fillText(String(t).replace('-','−'),X(t),y+7);}
+    const marca=(v,col,txt,fila,arriba)=>{const x=X(v),yy=y+(arriba?-1:1)*(18+fila*22);
+      ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,yy);ctx.stroke();
+      ctx.beginPath();ctx.arc(x,y,5.5,0,7);ctx.fillStyle=col;ctx.fill();
+      ctx.font='700 12px '+tok('--f-mono');const tw=ctx.measureText(txt).width;
+      const cx=Math.max(pl+tw/2,Math.min(w-pr-tw/2,x));ctx.fillStyle=tok('--card');ctx.globalAlpha=.85;ctx.fillRect(cx-tw/2-3,yy+(arriba?-15:1),tw+6,15);ctx.globalAlpha=1;
+      ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline=arriba?'bottom':'top';ctx.fillText(txt,cx,yy+(arriba?-2:2));};
+    const vx=val(A[1]),vy=val(B[1]);
+    marca(vx,tok('--accent'),'x',0,true);
+    marca(vy,tok('--c-fis'),'y',1,true);
+    if(rev){const s=sum(A[1],B[1]),m=prod(A[1],B[1]);
+      marca(val(s),tok('--good'),'x + y',0,false);
+      marca(val(m),tok('--c-tra'),'x · y',1,false);}
+  });
+  function leer(){
+    const [A,B]=sel();let s='';
+    if(!rev){
+      s='<span>x = '+A[0]+' ('+(A[2]==='q'?'racional':'irracional')+'), y = '+B[0]+' ('+(B[2]==='q'?'racional':'irracional')+').</span><span>Elige tu predicción para la suma y para el producto y pulsa «Comprobar».</span>';
+    }else{
+      const S=sum(A[1],B[1]),M=prod(A[1],B[1]);
+      const unid=(nombre,p)=>{
+        const rac=esRac(p);
+        let t='<span class="big">'+nombre+' = '+fpoly(p)+'  →  '+(rac?'racional':'irracional')+'</span>';
+        if(rac)t+='<span>La parte irracional se cancela y queda solo el racional '+fpoly(p)+'.</span>';
+        else t+='<span>Queda la parte irracional '+fpoly(irr(p))+', distinta de cero. Como 1, √2, π, π√2 y π² son independientes sobre los racionales (porque π es trascendente), el resultado no se puede escribir como fracción.</span>';
+        return t;};
+      s='<span>x = '+A[0]+' ≈ '+fnum(val(A[1]))+'; y = '+B[0]+' ≈ '+fnum(val(B[1]))+'; x + y ≈ '+fnum(val(S))+'; x · y ≈ '+fnum(val(M))+'.</span>'+unid('x + y',S)+unid('x · y',M);
+      const cero=A[0]==='0'||B[0]==='0';
+      s+='<span>'+(A[2]==='q'&&B[2]==='q'?'Los dos son racionales: la suma y el producto de racionales siempre son racionales.':A[2]==='q'||B[2]==='q'?(cero?'Uno de los dos es 0: la suma es el otro número (irracional) y el producto es 0 (racional).':'Uno es racional distinto de cero y el otro irracional: la suma y el producto son irracionales (proposición del capítulo).'):'Los dos son irracionales: no hay regla fija, hay que mirar la forma exacta.')+'</span>';
+    }
+    s+='<span>Marcador: '+aciertos+' acierto(s) en '+preds+' predicción(es).</span>';
+    $('#c5e-out').innerHTML=s;
+    $('#c5e-m1').className=m1?'hecho':'';$('#c5e-m2').className=m2?'hecho':'';
+    dibujar();
+  }
+  function comprobar(){
+    const ps=$('#c5e-ps').value,pp=$('#c5e-pp').value;
+    if(!ps||!pp){$('#c5e-out').innerHTML='<span class="warn">Primero predice: elige racional o irracional para la suma y para el producto.</span>';return;}
+    const [A,B]=sel(),S=sum(A[1],B[1]),M=prod(A[1],B[1]);
+    const rs=esRac(S),rm=esRac(M);
+    const okS=(ps==='q')===rs,okP=(pp==='q')===rm;
+    preds+=2;aciertos+=(okS?1:0)+(okP?1:0);
+    if(A[2]==='i'&&B[2]==='i'){if(rs&&!rm)m1=true;if(rs&&rm)m2=true;}
+    rev=true;leer();
+    $('#c5e-out').insertAdjacentHTML('afterbegin','<span class="'+(okS&&okP?'ok':'warn')+'">Suma: '+(okS?'acertaste':'fallaste')+' (es '+(rs?'racional':'irracional')+'). Producto: '+(okP?'acertaste':'fallaste')+' (es '+(rm?'racional':'irracional')+').</span>');
+  }
+  const olvidar=()=>{rev=false;leer();};
+  selx.addEventListener('change',olvidar);sely.addEventListener('change',olvidar);
+  $('#c5e-ps').addEventListener('change',()=>{});$('#c5e-pp').addEventListener('change',()=>{});
+  $('#c5e-ok').addEventListener('click',comprobar);
+  $('#c5e-az').addEventListener('click',()=>{selx.value=String(Math.floor(Math.random()*LISTA.length));sely.value=String(Math.floor(Math.random()*LISTA.length));$('#c5e-ps').value='';$('#c5e-pp').value='';olvidar();});
+  leer();
+})();
+</script>
+</body>
+</html>

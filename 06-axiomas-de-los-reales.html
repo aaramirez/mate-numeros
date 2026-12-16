@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axiomas de los reales · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="axiomas-de-los-reales">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 11</span><h1>Los reales como cuerpo ordenado</h1><p class="lede">Desde la escuela sabes que «menos por menos es más», que una desigualdad se invierte al multiplicar por un negativo y que cero por cualquier número da cero. ¿Por qué? Este capítulo describe los números reales con una lista corta de reglas, los axiomas de cuerpo, de orden y de completitud, y demuestra desde ellas todo lo que usabas de memoria. Después usa esas reglas para lo que más se hace con la recta real: pintar intervalos, medir distancias con el valor absoluto y resolver inecuaciones.</p><p class="descargas"><a href="06-axiomas-de-los-reales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>La axiomática: cuerpo, orden y completitud</h2><div class="prose"><p>En los capítulos anteriores cada sistema numérico se <b>construyó</b> a partir del anterior: los enteros como clases de pares de naturales, los racionales como clases de pares de enteros. Con los reales se puede hacer lo mismo, y el <a href="08-construccion-de-los-reales.html">capítulo 8</a> lo hace con las cortaduras de Dedekind. Pero esa construcción es larga, y para usar los reales no hace falta saber de qué están hechos. Basta saber qué reglas cumplen.</p></div><div class="analogia"><b>Imagínalo así</b><p>Para jugar al ajedrez no importa si las piezas son de madera, de plástico o píxeles en una pantalla. Importa cómo se mueve cada una. Un tablero de madera y una aplicación son «el mismo juego» porque cumplen las mismas reglas. Los axiomas de los reales son las reglas del juego: cualquier objeto que las cumpla sirve como recta real, y todo lo que se demuestre desde las reglas vale en todos ellos.</p></div><div class="prose"><p>Las reglas se agrupan en tres bloques. El primero dice cómo se suma y se multiplica. Es la misma definición de cuerpo del capítulo 4 (<a class="ref" href="04-racionales.html.html#c04-def-cuerpo">Definición 4.8</a>); se repite aquí porque este capítulo numera sus axiomas y los usa uno por uno.</p></div><div class="enunciado enunciado-definicion" id="c06-cuerpo"><p class="enunciado-t"><b>Definición 6.1</b> <span class="nombre">(cuerpo)</span></p><p>Un <b>cuerpo</b> (<i>field</i>) es un conjunto <span class="math">K</span> con dos operaciones, suma <span class="math">+</span> y producto <span class="math">\cdot</span>, y dos elementos distintos <span class="math">0</span> y <span class="math">1</span>, que cumplen para todos <span class="math">a, b, c \in K</span>:</p><div class="tbl"><table><thead><tr><th>Nombre</th><th>Suma</th><th>Producto</th></tr></thead><tbody><tr><td>Asociativa</td><td>(A1) <span class="math">(a + b) + c = a + (b + c)</span></td><td>(M1) <span class="math">(ab)c = a(bc)</span></td></tr><tr><td>Conmutativa</td><td>(A2) <span class="math">a + b = b + a</span></td><td>(M2) <span class="math">ab = ba</span></td></tr><tr><td>Neutro</td><td>(A3) <span class="math">a + 0 = a</span></td><td>(M3) <span class="math">a \cdot 1 = a</span></td></tr><tr><td>Inverso</td><td>(A4) existe <span class="math">-a</span> con <span class="math">a + (-a) = 0</span></td><td>(M4) si <span class="math">a \ne 0</span>, existe <span class="math">a^{-1}</span> con <span class="math">a a^{-1} = 1</span></td></tr><tr><td>Distributiva</td><td>(D) <span class="math">a(b + c) = ab + ac</span></td><td></td></tr></tbody></table></div></div><div class="prose"><p>La resta y la división se definen con los inversos: <span class="math">a - b = a + (-b)</span> y, si <span class="math">b \ne 0</span>, <span class="math">a/b = a b^{-1}</span>. Ejemplos: <span class="math">\mathbb{Q}</span> y <span class="math">\mathbb{R}</span> son cuerpos. También lo es <span class="math">\mathbb{Z}/5</span>, los restos de dividir por 5 con la suma y el producto «de reloj», que se estudian en el <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">capítulo 13 de Matemáticas discretas</a>: ahí <span class="math">2 \cdot 3 = 6 = 1</span>, así que <span class="math">2^{-1} = 3</span>. Contraejemplos: <span class="math">\mathbb{Z}</span> no es un cuerpo, porque <span class="math">2</span> no tiene inverso entero (falla M4); <span class="math">\mathbb{Z}/6</span> tampoco, porque <span class="math">2 \cdot 3 = 0</span> y el 2 no tiene inverso. Los cuerpos en abstracto son tema de <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra</a>.</p><p>El segundo bloque dice qué números son positivos. Basta con eso, porque «<span class="math">a &lt; b</span>» va a querer decir «<span class="math">b - a</span> es positivo».</p></div><div class="enunciado enunciado-definicion" id="c06-orden"><p class="enunciado-t"><b>Definición 6.2</b> <span class="nombre">(cuerpo ordenado)</span></p><p>Un <b>cuerpo ordenado</b> (<i>ordered field</i>) es un cuerpo <span class="math">K</span> con un subconjunto <span class="math">P \subseteq K</span>, el de los <b>positivos</b> (<i>positive elements</i>), que cumple:</p><ul><li>(O1) <b>Tricotomía</b> (<i>trichotomy</i>): para cada <span class="math">a \in K</span> pasa exactamente una de tres cosas: <span class="math">a \in P</span>, <span class="math">a = 0</span> o <span class="math">-a \in P</span>.</li><li>(O2) Si <span class="math">a, b \in P</span>, entonces <span class="math">a + b \in P</span>.</li><li>(O3) Si <span class="math">a, b \in P</span>, entonces <span class="math">ab \in P</span>.</li></ul><p>Se escribe <span class="math">a &lt; b</span> (o <span class="math">b &gt; a</span>) si <span class="math">b - a \in P</span>, y <span class="math">a \le b</span> si <span class="math">a &lt; b</span> o <span class="math">a = b</span>. Los elementos con <span class="math">-a \in P</span> son los <b>negativos</b> (<i>negative elements</i>).</p></div><div class="prose"><p>Con esta definición, <span class="math">a &gt; 0</span> significa justo <span class="math">a \in P</span>, y <span class="math">\le</span> resulta un orden total en el sentido del <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/08-ordenes.html" target="_blank" rel="noopener">capítulo 8 de Lógica y conjuntos</a> (el <a class="ref" href="#c06-ejr-2">Ejercicio 6.2</a>). Ejemplo: <span class="math">\mathbb{Q}</span> con <span class="math">P = \{p/q : p, q \in \mathbb{N}_{\ge1}\}</span> es un cuerpo ordenado. Contraejemplo: en <span class="math">\mathbb{Z}/5</span> ninguna elección de <span class="math">P</span> funciona, como se demuestra en la sección siguiente.</p><p>El tercer bloque es una sola regla, y es la que separa a los reales de los racionales. El <a href="05-irracionales.html">capítulo 5</a> mostró que en <span class="math">\mathbb{Q}</span> el conjunto <span class="math">\{x : x^2 &lt; 2\}</span> está acotado y no tiene supremo. La regla prohíbe exactamente eso.</p></div><div class="enunciado enunciado-definicion" id="c06-completitud"><p class="enunciado-t"><b>Definición 6.3</b> <span class="nombre">(axioma de completitud)</span></p><p>Un cuerpo ordenado es <b>completo</b> (<i>complete</i>) si cumple el <b>axioma del supremo</b> (<i>least upper bound property</i>): todo subconjunto no vacío y acotado superiormente tiene supremo, es decir, una cota superior que es menor o igual que todas las demás.</p></div><div class="enunciado enunciado-definicion" id="c06-reales"><p class="enunciado-t"><b>Definición 6.4</b> <span class="nombre">(los números reales)</span></p><p>Los <b>números reales</b> (<i>real numbers</i>) <span class="math">\mathbb{R}</span> son un cuerpo ordenado completo.</p></div><div class="prose"><p>Dicho así, parece que la definición elige uno entre muchos. No es así: el <a href="08-construccion-de-los-reales.html">capítulo 8</a> demuestra que existe un cuerpo ordenado completo y que dos cualesquiera son copias uno del otro, así que «los reales» está bien dicho. El axioma del supremo y sus consecuencias son el tema del <a href="07-supremo.html">capítulo 7</a>. Este capítulo usa solo los dos primeros bloques, de modo que todo lo que se demuestra aquí vale también en <span class="math">\mathbb{Q}</span>.</p></div><figure class="fig fig-capas" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 380" style="min-width:700px" role="img" aria-label="Tres franjas apiladas, de abajo hacia arriba. Abajo, los nueve axiomas de cuerpo, A1 a A4, M1 a M4 y D. En el medio, los tres axiomas de orden, O1 a O3. Arriba, el axioma del supremo. A la derecha, los sistemas que pasan cada filtro: Z/5, Q y R pasan el de cuerpo; Q y R pasan el de orden; solo R pasa el del supremo. A la izquierda, Z se queda debajo de la franja de cuerpo porque le falta el inverso del producto.">
+<defs><marker id="m06-up" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">TRES FILTROS: CADA BLOQUE PIDE MÁS QUE EL ANTERIOR</text>
+<rect x="150" y="44" width="420" height="80" rx="10" class="c-tra"/>
+<text x="166" y="76" class="t t-b k-tra" style="font-size:15px">Completitud · 1 axioma</text>
+<text x="166" y="100" class="t t-s t-m">axioma del supremo: todo conjunto acotado tiene supremo</text>
+<rect x="150" y="140" width="420" height="80" rx="10" class="c-red"/>
+<text x="166" y="172" class="t t-b k-red" style="font-size:15px">Orden · 3 axiomas</text>
+<text x="166" y="196" class="t t-s t-m">O1 tricotomía · O2 suma de positivos · O3 producto de positivos</text>
+<rect x="150" y="236" width="420" height="80" rx="10" class="c-enl"/>
+<text x="166" y="268" class="t t-b k-enl" style="font-size:15px">Cuerpo · 9 axiomas</text>
+<text x="166" y="292" class="t t-s t-m">A1 a A4 (suma) · M1 a M4 (producto) · D (distributiva)</text>
+<text x="360" y="348" class="t t-s t-m" text-anchor="middle">las franjas se apilan: de abajo hacia arriba</text>
+<path d="M132 320 L132 48" class="ln" marker-end="url(#m06-up)"/>
+<text x="590" y="34" class="t t-s t-b t-m">pasan este filtro:</text>
+<rect x="592" y="68" width="70" height="32" rx="16" class="c-tra"/>
+<text x="627" y="90" class="t t-b k-tra" text-anchor="middle" style="font-size:15px">ℝ</text>
+<rect x="592" y="164" width="70" height="32" rx="16" class="c-red"/>
+<text x="627" y="186" class="t t-b k-red" text-anchor="middle" style="font-size:15px">ℚ</text>
+<rect x="676" y="164" width="70" height="32" rx="16" class="c-red"/>
+<text x="711" y="186" class="t t-b k-red" text-anchor="middle" style="font-size:15px">ℝ</text>
+<rect x="592" y="260" width="70" height="32" rx="16" class="c-enl"/>
+<text x="627" y="282" class="t t-b k-enl" text-anchor="middle" style="font-size:15px">ℤ/5</text>
+<rect x="676" y="260" width="70" height="32" rx="16" class="c-enl"/>
+<text x="711" y="282" class="t t-b k-enl" text-anchor="middle" style="font-size:15px">ℚ</text>
+<rect x="760" y="260" width="70" height="32" rx="16" class="c-enl"/>
+<text x="795" y="282" class="t t-b k-enl" text-anchor="middle" style="font-size:15px">ℝ</text>
+<rect x="20" y="296" width="86" height="44" rx="8" class="c-fis"/>
+<text x="63" y="325" class="t t-b k-fis" text-anchor="middle" style="font-size:22px">ℤ</text>
+<path d="M63 296 L63 250" class="ln ln-d"/>
+<text x="63" y="244" class="t t-b k-warm" text-anchor="middle" style="font-size:16px">✗</text>
+<text x="20" y="362" class="t t-s k-fis">ℤ: sin inverso del producto (falla M4)</text>
+</svg></div><figcaption><b>Tres bloques de axiomas, tres filtros.</b> Tres franjas apiladas: abajo, los nueve axiomas de cuerpo (A1 a A4, M1 a M4 y D); en el medio, los tres de orden (O1 a O3); arriba, el axioma del supremo. A la derecha, qué sistemas pasan cada filtro: <span class="math">\mathbb{Z}/5</span> pasa solo la franja de cuerpo; <span class="math">\mathbb{Q}</span> pasa cuerpo y orden; <span class="math">\mathbb{R}</span> pasa las tres. <span class="math">\mathbb{Z}</span>, a la izquierda, se queda abajo del todo: le falta el inverso del producto.</figcaption></figure><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Modelos que fallan: cada sistema frente a la lista de axiomas</h3></div><p class="hint">Elige un sistema: <span class="math">\mathbb{N}</span>, <span class="math">\mathbb{Z}</span>, <span class="math">\mathbb{Q}</span>, <span class="math">\mathbb{R}</span>, <span class="math">\mathbb{Z}/5</span> o <span class="math">\mathbb{Z}/6</span>. La tabla marca qué axiomas cumple y cuáles no; toca un axioma que falla para ver el contraejemplo concreto. Con <span class="math">\mathbb{Z}/5</span> y <span class="math">\mathbb{Z}/6</span>, los elementos se dibujan en un reloj: elige cuáles quieres declarar positivos y el laboratorio encuentra el axioma de orden que se rompe, sumando unos alrededor del reloj.</p><style>
+[id="06-lab-3"] .c6c-tab{width:100%;border-collapse:collapse;font-size:.9rem}
+[id="06-lab-3"] .c6c-tab td{padding:3px 6px;border-bottom:1px solid var(--line)}
+[id="06-lab-3"] .c6c-tab td.c6c-m{width:2.2em;text-align:center;font-weight:700}
+[id="06-lab-3"] .c6c-tab .c6c-g td{font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:0;padding-top:9px}
+[id="06-lab-3"] .c6c-ax{display:block;width:100%;text-align:left;background:none;border:0;padding:3px 4px;border-radius:5px;font:500 .88rem var(--f-display);color:var(--ink)}
+[id="06-lab-3"] .c6c-ax:hover,[id="06-lab-3"] .c6c-ax[aria-pressed="true"]{background:var(--accent-soft)}
+[id="06-lab-3"] .c6c-ok{color:var(--good)}
+[id="06-lab-3"] .c6c-no{color:var(--warm)}
+[id="06-lab-3"] .c6c-na{color:var(--muted)}
+[id="06-lab-3"] .c6c-p{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+[id="06-lab-3"] canvas{touch-action:manipulation}
+</style>
+<div class="opciones">
+  <label>Sistema
+    <select id="c6c-sis">
+      <option value="N">ℕ, los naturales</option>
+      <option value="Z">ℤ, los enteros</option>
+      <option value="Q">ℚ, los racionales</option>
+      <option value="R">ℝ, los reales</option>
+      <option value="5" selected>ℤ/5, los restos al dividir por 5</option>
+      <option value="6">ℤ/6, los restos al dividir por 6</option>
+    </select></label>
+</div>
+<div class="split">
+  <div>
+    <table class="c6c-tab" id="c6c-tab"></table>
+  </div>
+  <div>
+    <canvas id="c6c-cv" role="img" aria-label="Para ℤ/5 y ℤ/6, un reloj con los restos del 0 al n menos 1 y flechas de sumar 1 de un resto al siguiente, que muestran dónde se rompe el orden; para ℕ, ℤ, ℚ y ℝ, la recta con los puntos que tiene cada sistema"></canvas>
+    <div class="c6c-p" id="c6c-pbox" hidden><span class="hint">Elementos positivos P:</span></div>
+  </div>
+</div>
+<div class="readout texto" id="c6c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Los números de la computadora forman un cuerpo?</h3></div><p>Vas a comparar los números de coma flotante de Python con las fracciones exactas de <code>fractions.Fraction</code> en dos axiomas de cuerpo: la asociativa y la distributiva. Entra a la carpeta <code>numeros</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-naturales.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>flotantes.py</code> dentro de <code>numeros</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""¿Cumplen los flotantes los axiomas de cuerpo? Comparacion con Fraction.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python flotantes.py</span>
+<span class="ln">"""</span>
+<span class="ln">from fractions import Fraction as F</span>
+<span class="ln"></span>
+<span class="ln">for nombre, uno, dos, tres in [("Flotantes", 0.1, 0.2, 0.3), ("Fracciones", F(1, 10), F(2, 10), F(3, 10))]:</span>
+<span class="ln">    a, b, c = uno, dos, tres</span>
+<span class="ln">    print(f"{nombre}: (a + b) + c = {(a + b) + c}   a + (b + c) = {a + (b + c)}")</span>
+<span class="ln">    print("  asociativa?", (a + b) + c == a + (b + c))</span>
+<span class="ln">    print("  distributiva? a*(a + c) == a*a + a*c:", a * (a + c) == a * a + a * c)</span>
+<span class="ln"></span>
+<span class="ln">grande = 1e16</span>
+<span class="ln">print("1e16 + 1 - 1e16 =", grande + 1 - grande, "   1e16 - 1e16 + 1 =", grande - grande + 1)</span>
+<span class="ln">print("Fraction(0.1) =", F(0.1))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python flotantes.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 flotantes.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Flotantes: (a + b) + c = 0.6000000000000001   a + (b + c) = 0.6</span>
+<span class="ln">  asociativa? False</span>
+<span class="ln">  distributiva? a*(a + c) == a*a + a*c: False</span>
+<span class="ln">Fracciones: (a + b) + c = 3/5   a + (b + c) = 3/5</span>
+<span class="ln">  asociativa? True</span>
+<span class="ln">  distributiva? a*(a + c) == a*a + a*c: True</span>
+<span class="ln">1e16 + 1 - 1e16 = 0.0    1e16 - 1e16 + 1 = 1.0</span>
+<span class="ln">Fraction(0.1) = 3602879701896397/36028797018963968</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> los flotantes violan A1 y D: el orden en que se suma cambia el resultado, y en el ejemplo de <span class="math">10^{16}</span> el 1 se pierde por completo. Las fracciones cumplen los dos axiomas porque <span class="math">\mathbb{Q}</span> es un cuerpo. La última línea explica por qué: el flotante que Python llama <code>0.1</code> es en realidad la fracción <span class="math">3602879701896397/2^{55}</span>, el racional con denominador potencia de 2 más cercano a <span class="math">1/10</span>. Cada operación de flotantes redondea a uno de esos racionales, y el redondeo no respeta los axiomas. El <a href="09-decimales-y-aproximacion.html">capítulo 9</a> estudia esos números.</p></div></section>
+<section><h2>Consecuencias de los axiomas de cuerpo y de orden, demostradas</h2><div class="prose"><p>Con los axiomas en la mano, las «reglas de la escuela» dejan de ser reglas y pasan a ser teoremas. Empecemos por algo que parece demasiado obvio para demostrarlo.</p></div><div class="enunciado enunciado-proposicion" id="c06-unicidad"><p class="enunciado-t"><b>Proposición 6.5</b> <span class="nombre">(neutros e inversos únicos)</span></p><p>En un cuerpo, el <span class="math">0</span> y el <span class="math">1</span> son los únicos neutros, cada <span class="math">a</span> tiene un único opuesto <span class="math">-a</span>, y cada <span class="math">a \ne 0</span> tiene un único inverso <span class="math">a^{-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-unicidad">Proposición 6.5</a></summary><p>Si <span class="math">0'</span> también cumple <span class="math">a + 0' = a</span> para todo <span class="math">a</span>, entonces <span class="math">0' = 0' + 0 = 0 + 0' = 0</span>, usando A3 para <span class="math">0</span>, A2 y la propiedad de <span class="math">0'</span>. Si <span class="math">b</span> y <span class="math">c</span> cumplen <span class="math">a + b = 0</span> y <span class="math">a + c = 0</span>, entonces</p><div class="math-display">b = b + 0 = b + (a + c) = (b + a) + c = 0 + c = c,</div><p>por A3, la hipótesis, A1, A2 con la hipótesis y A3. Para el <span class="math">1</span> y para <span class="math">a^{-1}</span> la cuenta es la misma con el producto. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Gracias a la unicidad, para demostrar que algo es el opuesto de <span class="math">a</span> basta ver que sumado con <span class="math">a</span> da <span class="math">0</span>. Ese truco aparece en casi todas las pruebas que siguen.</p></div><div class="enunciado enunciado-teorema" id="c06-cero-por-a"><p class="enunciado-t"><b>Teorema 6.6</b> <span class="nombre">(cero por cualquier número)</span></p><p>En un cuerpo, <span class="math">0 \cdot a = 0</span> para todo <span class="math">a</span>.</p></div><div class="prose"><p>La idea: <span class="math">0 \cdot a</span> es igual a sí mismo más sí mismo, y el único número con esa propiedad es el <span class="math">0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-cero-por-a">Teorema 6.6</a></summary><p>Sea <span class="math">x = 0 \cdot a</span>. Entonces</p><div class="math-display">x = (0 + 0) \cdot a = 0 \cdot a + 0 \cdot a = x + x,</div><p>por A3 (que da <span class="math">0 + 0 = 0</span>) y por D con M2. Sumando <span class="math">-x</span> a los dos lados de <span class="math">x = x + x</span>:</p><div class="math-display">0 = x + (-x) = (x + x) + (-x) = x + (x + (-x)) = x + 0 = x,</div><p>por A4, A1, A4 y A3. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 590" style="min-width:640px" role="img" aria-label="Columna de siete cajas unidas por seis flechas hacia abajo, la demostración de que cero por a es cero. Se llama x a cero por a. Primera flecha, justificada por el axioma A3: x igual a (0 + 0) por a. Segunda, por D: igual a 0 por a más 0 por a, que es x más x. Tercera, por A4: 0 igual a x más menos x, igual a (x + x) más menos x. Cuarta, por A1: igual a x más (x más menos x). Quinta, por A4: igual a x más 0. Sexta, por A3: igual a x. Abajo, en verde, la conclusión: cero por a es cero.">
+<defs><marker id="m06-dn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">0 · a = 0, PASO A PASO</text>
+<rect x="130" y="40" width="400" height="38" rx="8" class="c-tra"/>
+<text x="330" y="65" class="t t-mono" text-anchor="middle">Sea x = 0 · a</text>
+<rect x="130" y="108" width="400" height="38" rx="8" class="caja"/>
+<text x="330" y="133" class="t t-mono" text-anchor="middle">x = (0 + 0) · a</text>
+<path d="M330 80 L330 106" class="ln" marker-end="url(#m06-dn)"/>
+<rect x="348" y="82" width="50" height="22" rx="11" class="c-apl"/>
+<text x="373" y="97" class="t t-s t-b k-apl" text-anchor="middle">A3</text>
+<text x="408" y="97" class="t t-s t-m">porque 0 = 0 + 0</text>
+<text x="112" y="133" class="t t-s t-b t-m" text-anchor="end">1</text>
+<rect x="130" y="176" width="400" height="38" rx="8" class="caja"/>
+<text x="330" y="201" class="t t-mono" text-anchor="middle">= 0·a + 0·a = x + x</text>
+<path d="M330 148 L330 174" class="ln" marker-end="url(#m06-dn)"/>
+<rect x="348" y="150" width="50" height="22" rx="11" class="c-apl"/>
+<text x="373" y="165" class="t t-s t-b k-apl" text-anchor="middle">D</text>
+<text x="408" y="165" class="t t-s t-m">repartir (con M2)</text>
+<text x="112" y="201" class="t t-s t-b t-m" text-anchor="end">2</text>
+<rect x="130" y="244" width="400" height="38" rx="8" class="caja"/>
+<text x="330" y="269" class="t t-mono" text-anchor="middle">0 = x + (−x) = (x + x) + (−x)</text>
+<path d="M330 216 L330 242" class="ln" marker-end="url(#m06-dn)"/>
+<rect x="348" y="218" width="50" height="22" rx="11" class="c-apl"/>
+<text x="373" y="233" class="t t-s t-b k-apl" text-anchor="middle">A4</text>
+<text x="408" y="233" class="t t-s t-m">sumar el opuesto de x</text>
+<text x="112" y="269" class="t t-s t-b t-m" text-anchor="end">3</text>
+<rect x="130" y="312" width="400" height="38" rx="8" class="caja"/>
+<text x="330" y="337" class="t t-mono" text-anchor="middle">= x + (x + (−x))</text>
+<path d="M330 284 L330 310" class="ln" marker-end="url(#m06-dn)"/>
+<rect x="348" y="286" width="50" height="22" rx="11" class="c-apl"/>
+<text x="373" y="301" class="t t-s t-b k-apl" text-anchor="middle">A1</text>
+<text x="408" y="301" class="t t-s t-m">reagrupar</text>
+<text x="112" y="337" class="t t-s t-b t-m" text-anchor="end">4</text>
+<rect x="130" y="380" width="400" height="38" rx="8" class="caja"/>
+<text x="330" y="405" class="t t-mono" text-anchor="middle">= x + 0</text>
+<path d="M330 352 L330 378" class="ln" marker-end="url(#m06-dn)"/>
+<rect x="348" y="354" width="50" height="22" rx="11" class="c-apl"/>
+<text x="373" y="369" class="t t-s t-b k-apl" text-anchor="middle">A4</text>
+<text x="408" y="369" class="t t-s t-m">x + (−x) = 0</text>
+<text x="112" y="405" class="t t-s t-b t-m" text-anchor="end">5</text>
+<rect x="130" y="448" width="400" height="38" rx="8" class="caja"/>
+<text x="330" y="473" class="t t-mono" text-anchor="middle">= x</text>
+<path d="M330 420 L330 446" class="ln" marker-end="url(#m06-dn)"/>
+<rect x="348" y="422" width="50" height="22" rx="11" class="c-apl"/>
+<text x="373" y="437" class="t t-s t-b k-apl" text-anchor="middle">A3</text>
+<text x="408" y="437" class="t t-s t-m">x + 0 = x</text>
+<text x="112" y="473" class="t t-s t-b t-m" text-anchor="end">6</text>
+<path d="M330 488 L330 514" class="ln" marker-end="url(#m06-dn)"/>
+<text x="348" y="505" class="t t-s t-m">cada x vuelve a ser 0 · a</text>
+<rect x="130" y="516" width="400" height="42" rx="8" class="c-enl"/>
+<text x="330" y="542" class="t t-b k-enl" text-anchor="middle" style="font-size:15px">Entonces 0 = x, es decir, 0 · a = 0</text>
+</svg></div><figcaption><b>La demostración de <span class="math">0 \cdot a = 0</span>, paso a paso.</b> Una columna de seis igualdades, de arriba hacia abajo, unidas por flechas. A la derecha de cada flecha, en una etiqueta de color, el axioma que la justifica: A3 para escribir <span class="math">0 = 0 + 0</span>, D para repartir, A4 para sumar el opuesto, A1 para reagrupar, de nuevo A4 y por último A3. Abajo, la conclusión en verde. Ningún paso usa algo que no esté en la tabla de axiomas.</figcaption></figure><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Qué axioma se usó? Cada paso de una demostración, con su justificación</h3></div><p class="hint">Elige una demostración: <span class="math">0 \cdot a = 0</span>, <span class="math">(-1)a = -a</span>, <span class="math">(-a)(-b) = ab</span> o <span class="math">1 &gt; 0</span>. Toca un paso y la lista de axiomas de la derecha ilumina el que lo justifica. En el modo «adivina», primero eliges tú el axioma y el laboratorio te dice si acertaste; el marcador cuenta los aciertos y la barra de abajo muestra cuántas veces se usó cada axioma en la demostración completa.</p><style>
+[id="06-lab-4"] .c6d-pasos{display:grid;gap:5px}
+[id="06-lab-4"] .c6d-paso{display:grid;grid-template-columns:1.7em minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;width:100%;font:500 .92rem var(--f-mono);padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:7px}
+[id="06-lab-4"] .c6d-paso[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+[id="06-lab-4"] .c6d-paso .c6d-n{font-family:var(--f-display);font-weight:700;color:var(--muted)}
+[id="06-lab-4"] .c6d-paso .c6d-j{font:700 .78rem var(--f-display);padding:2px 7px;border-radius:10px;background:var(--paper);color:var(--muted);white-space:nowrap}
+[id="06-lab-4"] .c6d-paso.c6d-hecho .c6d-j{background:var(--good-soft);color:var(--good)}
+[id="06-lab-4"] .c6d-paso.c6d-mal{border-color:var(--warm)}
+[id="06-lab-4"] .c6d-axs{display:grid;gap:4px;align-content:start}
+[id="06-lab-4"] .c6d-axs h4{margin:6px 0 0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="06-lab-4"] .c6d-ax{text-align:left;font:500 .85rem var(--f-display);padding:5px 8px;border-radius:6px;width:100%}
+[id="06-lab-4"] .c6d-ax.c6d-luz{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+[id="06-lab-4"] .c6d-ax.c6d-fallo{background:var(--warm-soft);border-color:var(--warm)}
+[id="06-lab-4"] .c6d-barras{display:grid;gap:3px}
+[id="06-lab-4"] .c6d-b{display:grid;grid-template-columns:4.2em minmax(0,1fr) 1.6em;gap:8px;align-items:center;font:500 .8rem var(--f-mono)}
+[id="06-lab-4"] .c6d-b i{display:block;height:11px;border-radius:3px;background:var(--accent);min-width:2px}
+[id="06-lab-4"] .c6d-b.c6d-sel i{background:var(--good)}
+</style>
+<div class="opciones">
+  <label>Demostración
+    <select id="c6d-dem">
+      <option value="0">0 · a = 0</option>
+      <option value="1">(−1) a = −a</option>
+      <option value="2">(−a)(−b) = ab</option>
+      <option value="3">1 &gt; 0</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Modo">
+  <button type="button" id="c6d-ver" aria-pressed="true">Modo ver: toca un paso</button>
+  <button type="button" id="c6d-adi" aria-pressed="false">Modo adivina: elige tú el axioma</button>
+  <button type="button" id="c6d-reset">Reiniciar</button>
+</div>
+<div class="split">
+  <div>
+    <p class="hint" id="c6d-enun"></p>
+    <div class="c6d-pasos" id="c6d-pasos"></div>
+  </div>
+  <div class="c6d-axs" id="c6d-axs"></div>
+</div>
+<div class="readout texto" id="c6d-out" aria-live="polite"></div>
+<div>
+  <p class="hint">Cuántas veces se usa cada axioma en la demostración completa:</p>
+  <div class="c6d-barras" id="c6d-barras"></div>
+</div></div><div class="prose"><p>Con el <span class="math">0 \cdot a = 0</span> salen las reglas de los signos. En el <a href="03-enteros.html">capítulo 3</a> las viste demostradas en los enteros con su construcción; aquí salen solo de los axiomas, y por eso valen en cualquier cuerpo.</p></div><div class="enunciado enunciado-proposicion" id="c06-signos"><p class="enunciado-t"><b>Proposición 6.7</b> <span class="nombre">(reglas de los signos)</span></p><p>En un cuerpo, para todos <span class="math">a, b</span>: (1) <span class="math">(-1)a = -a</span>; (2) <span class="math">-(-a) = a</span>; (3) <span class="math">(-a)b = -(ab)</span>; (4) <span class="math">(-a)(-b) = ab</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-signos">Proposición 6.7</a></summary><p>(1) <span class="math">a + (-1)a = 1 \cdot a + (-1)a = (1 + (-1))a = 0 \cdot a = 0</span>, por M3, D, A4 y el <a class="ref" href="#c06-cero-por-a">Teorema 6.6</a>; por la unicidad del opuesto, <span class="math">(-1)a = -a</span>. (2) <span class="math">-a + a = 0</span>, así que <span class="math">a</span> es el opuesto de <span class="math">-a</span>. (3) <span class="math">(-a)b = ((-1)a)b = (-1)(ab) = -(ab)</span>, por (1), M1 y (1). (4) <span class="math">(-a)(-b) = -(a(-b)) = -(-(ab)) = ab</span>, por (3) dos veces (con M2) y (2). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c06-sin-divisores"><p class="enunciado-t"><b>Proposición 6.8</b> <span class="nombre">(un producto es cero solo si un factor lo es)</span></p><p>En un cuerpo, si <span class="math">ab = 0</span>, entonces <span class="math">a = 0</span> o <span class="math">b = 0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-sin-divisores">Proposición 6.8</a></summary><p>Si <span class="math">a \ne 0</span>, existe <span class="math">a^{-1}</span> y <span class="math">b = 1 \cdot b = (a^{-1}a)b = a^{-1}(ab) = a^{-1} \cdot 0 = 0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Esta proposición es la que permite resolver <span class="math">(x - 1)(x + 2) = 0</span> diciendo «<span class="math">x = 1</span> o <span class="math">x = -2</span>», y la que falla en <span class="math">\mathbb{Z}/6</span>, donde <span class="math">2 \cdot 3 = 0</span>.</p><p>Ahora el orden. Las reglas para manipular desigualdades también son teoremas.</p></div><div class="enunciado enunciado-proposicion" id="c06-orden-reglas"><p class="enunciado-t"><b>Proposición 6.9</b> <span class="nombre">(reglas de las desigualdades)</span></p><p>En un cuerpo ordenado, para todos <span class="math">a, b, c</span>:</p><ol class="steps"><li><span>Pasa exactamente una de <span class="math">a &lt; b</span>, <span class="math">a = b</span>, <span class="math">a &gt; b</span>; y si <span class="math">a &lt; b</span> y <span class="math">b &lt; c</span>, entonces <span class="math">a &lt; c</span>.</span></li><li><span>Si <span class="math">a &lt; b</span>, entonces <span class="math">a + c &lt; b + c</span>.</span></li><li><span>Si <span class="math">a &lt; b</span> y <span class="math">c &gt; 0</span>, entonces <span class="math">ac &lt; bc</span>.</span></li><li><span>Si <span class="math">a &lt; b</span> y <span class="math">c &lt; 0</span>, entonces <span class="math">ac &gt; bc</span>.</span></li><li><span>Si <span class="math">a \ne 0</span>, entonces <span class="math">a^2 &gt; 0</span>. En particular, <span class="math">1 &gt; 0</span>.</span></li><li><span>Si <span class="math">a &gt; 0</span>, entonces <span class="math">a^{-1} &gt; 0</span>; y si <span class="math">0 &lt; a &lt; b</span>, entonces <span class="math">0 &lt; b^{-1} &lt; a^{-1}</span>.</span></li></ol></div><div class="prose"><p>La idea: cada regla se traduce a «tal diferencia está en <span class="math">P</span>» y se resuelve con O1, O2 u O3.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-orden-reglas">Proposición 6.9</a></summary><p>(1) Aplica O1 a <span class="math">b - a</span>: es positivo (<span class="math">a &lt; b</span>), cero (<span class="math">a = b</span>) o su opuesto <span class="math">a - b</span> es positivo (<span class="math">b &lt; a</span>), y solo una cosa. Si <span class="math">b - a</span> y <span class="math">c - b</span> están en <span class="math">P</span>, su suma <span class="math">c - a</span> también, por O2.</p><p>(2) <span class="math">(b + c) - (a + c) = b - a \in P</span>.</p><p>(3) <span class="math">bc - ac = (b - a)c</span> es producto de dos positivos, que está en <span class="math">P</span> por O3.</p><p>(4) Si <span class="math">c &lt; 0</span>, entonces <span class="math">-c \in P</span>, y <span class="math">ac - bc = (b - a)(-c) \in P</span> por O3 y el <a class="ref" href="#c06-signos">Proposición 6.7</a>.</p><p>(5) Si <span class="math">a \in P</span>, <span class="math">a^2 \in P</span> por O3. Si <span class="math">-a \in P</span>, <span class="math">a^2 = (-a)(-a) \in P</span> por el <a class="ref" href="#c06-signos">Proposición 6.7</a>. Como <span class="math">1 \ne 0</span>, <span class="math">1 = 1^2 &gt; 0</span>.</p><p>(6) Si <span class="math">a &gt; 0</span> y fuera <span class="math">a^{-1} \le 0</span>, como <span class="math">a^{-1} \ne 0</span> sería <span class="math">-a^{-1} \in P</span>, y entonces <span class="math">-1 = a \cdot (-a^{-1}) \in P</span> por O3, contra (5) y O1. Si <span class="math">0 &lt; a &lt; b</span>, multiplica <span class="math">a &lt; b</span> por el positivo <span class="math">a^{-1}b^{-1}</span> usando (3): queda <span class="math">b^{-1} &lt; a^{-1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La regla 4 es la famosa «al multiplicar por un negativo, la desigualdad se invierte». Multiplicar por <span class="math">-1</span> refleja la recta como un espejo en el 0: lo que estaba a la izquierda queda a la derecha.</p></div><figure class="fig fig-esquema" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 1000 350" style="min-width:820px" role="img" aria-label="Dos paneles. A la izquierda, multiplicar por menos 1: arriba la recta con a igual a menos 1 y b igual a 3, con a menor que b; abajo la misma recta con menos b igual a menos 3 y menos a igual a 1, y líneas punteadas que cruzan el 0 de un punto a su opuesto; ahora menos b es menor que menos a, el orden se invirtió. A la derecha, multiplicar por 2: arriba a igual a menos 1 y b igual a 3, abajo 2a igual a menos 2 y 2b igual a 6; el orden se conserva: menos 2 menor que 6.">
+<text x="20" y="26" class="t t-xs t-b k-warm">× (−1): ESPEJO EN EL 0, EL ORDEN SE INVIERTE</text>
+<path d="M30 125 L550 125" class="ln"/>
+<path d="M30 120 L30 130" class="ln"/>
+<text x="30" y="147" class="t t-s t-mono t-m" text-anchor="middle">−5</text>
+<path d="M82 120 L82 130" class="ln"/>
+<text x="82" y="147" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M134 120 L134 130" class="ln"/>
+<text x="134" y="147" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M186 120 L186 130" class="ln"/>
+<text x="186" y="147" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M238 120 L238 130" class="ln"/>
+<path d="M290 120 L290 130" class="ln"/>
+<text x="290" y="147" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M342 120 L342 130" class="ln"/>
+<text x="342" y="147" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M394 120 L394 130" class="ln"/>
+<text x="394" y="147" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M446 120 L446 130" class="ln"/>
+<path d="M498 120 L498 130" class="ln"/>
+<text x="498" y="147" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M550 120 L550 130" class="ln"/>
+<text x="550" y="147" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M290 113 L290 137" class="ln" style="stroke-width:3"/>
+<text x="30" y="63" class="t t-s t-b t-m">recta original</text>
+<text x="30" y="83" class="t t-b k-enl" style="font-size:15px">a &lt; b</text>
+<path d="M30 275 L550 275" class="ln"/>
+<path d="M30 270 L30 280" class="ln"/>
+<text x="30" y="297" class="t t-s t-mono t-m" text-anchor="middle">−5</text>
+<path d="M82 270 L82 280" class="ln"/>
+<text x="82" y="297" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M134 270 L134 280" class="ln"/>
+<path d="M186 270 L186 280" class="ln"/>
+<text x="186" y="297" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M238 270 L238 280" class="ln"/>
+<text x="238" y="297" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M290 270 L290 280" class="ln"/>
+<text x="290" y="297" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M342 270 L342 280" class="ln"/>
+<path d="M394 270 L394 280" class="ln"/>
+<text x="394" y="297" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M446 270 L446 280" class="ln"/>
+<text x="446" y="297" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M498 270 L498 280" class="ln"/>
+<text x="498" y="297" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M550 270 L550 280" class="ln"/>
+<text x="550" y="297" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M290 263 L290 287" class="ln" style="stroke-width:3"/>
+<text x="30" y="213" class="t t-s t-b t-m">después de × (−1)</text>
+<text x="30" y="233" class="t t-b k-enl" style="font-size:15px">−b &lt; −a</text>
+<circle cx="238" cy="125" r="7" style="fill:var(--accent)"/>
+<text x="238" y="109" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">a = −1</text>
+<circle cx="446" cy="125" r="7" style="fill:var(--warm)"/>
+<text x="446" y="109" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">b = 3</text>
+<circle cx="342" cy="275" r="7" style="fill:var(--accent)"/>
+<text x="342" y="259" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">−a = 1</text>
+<circle cx="134" cy="275" r="7" style="fill:var(--warm)"/>
+<text x="134" y="259" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">−b = −3</text>
+<path d="M240 133 L340 249" class="ln ln-d" style="stroke:var(--accent)"/>
+<path d="M444 133 L136 249" class="ln ln-d" style="stroke:var(--warm)"/>
+<text x="374" y="194" class="t t-s t-b t-m">× (−1)</text>
+<text x="620" y="26" class="t t-xs t-b k-enl">× 2: ESTIRA, EL ORDEN SE CONSERVA</text>
+<path d="M600 125 L985 125" class="ln"/>
+<path d="M622 120 L622 130" class="ln"/>
+<text x="622" y="147" class="t t-s t-mono t-m" text-anchor="middle">−6</text>
+<path d="M678 120 L678 130" class="ln"/>
+<text x="678" y="147" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M734 120 L734 130" class="ln"/>
+<text x="734" y="147" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M790 120 L790 130" class="ln"/>
+<text x="790" y="147" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M846 120 L846 130" class="ln"/>
+<text x="846" y="147" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M902 120 L902 130" class="ln"/>
+<text x="902" y="147" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M958 120 L958 130" class="ln"/>
+<text x="958" y="147" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M790 113 L790 137" class="ln" style="stroke-width:3"/>
+<text x="600" y="63" class="t t-s t-b t-m">recta original</text>
+<text x="600" y="83" class="t t-b k-enl" style="font-size:15px">a &lt; b</text>
+<path d="M600 275 L985 275" class="ln"/>
+<path d="M622 270 L622 280" class="ln"/>
+<text x="622" y="297" class="t t-s t-mono t-m" text-anchor="middle">−6</text>
+<path d="M678 270 L678 280" class="ln"/>
+<text x="678" y="297" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M734 270 L734 280" class="ln"/>
+<text x="734" y="297" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M790 270 L790 280" class="ln"/>
+<text x="790" y="297" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M846 270 L846 280" class="ln"/>
+<text x="846" y="297" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M902 270 L902 280" class="ln"/>
+<text x="902" y="297" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M958 270 L958 280" class="ln"/>
+<text x="958" y="297" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M790 263 L790 287" class="ln" style="stroke-width:3"/>
+<text x="600" y="213" class="t t-s t-b t-m">después de × 2</text>
+<text x="600" y="233" class="t t-b k-enl" style="font-size:15px">2a &lt; 2b: −2 &lt; 6</text>
+<circle cx="762" cy="125" r="7" style="fill:var(--accent)"/>
+<text x="762" y="109" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">a = −1</text>
+<circle cx="874" cy="125" r="7" style="fill:var(--warm)"/>
+<text x="874" y="109" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">b = 3</text>
+<circle cx="734" cy="275" r="7" style="fill:var(--accent)"/>
+<text x="734" y="259" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">2a = −2</text>
+<circle cx="958" cy="275" r="7" style="fill:var(--warm)"/>
+<text x="958" y="259" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">2b = 6</text>
+<path d="M762 133 L734 249" class="ln ln-d" style="stroke:var(--accent)"/>
+<path d="M874 133 L958 249" class="ln ln-d" style="stroke:var(--warm)"/>
+<text x="850" y="194" class="t t-s t-b t-m">× 2</text>
+<path d="M580 50 L580 330" class="vida"/>
+<text x="550" y="336" class="t t-s t-m" text-anchor="end">cada punto cruza al otro lado del 0</text>
+<text x="985" y="336" class="t t-s t-m" text-anchor="end">cada punto sigue del mismo lado del 0</text>
+</svg></div><figcaption><b>Multiplicar por −1 es un espejo.</b> Arriba, la recta con dos puntos <span class="math">a = -1</span> y <span class="math">b = 3</span>, con <span class="math">a &lt; b</span>. Abajo, la misma recta después de multiplicar por <span class="math">-1</span>: los puntos van a <span class="math">-a = 1</span> y <span class="math">-b = -3</span>, y las líneas punteadas muestran cómo cada punto cruza al otro lado del 0. Ahora <span class="math">-b &lt; -a</span>: el orden se invirtió. A la derecha, multiplicar por <span class="math">2</span>, que estira la recta sin voltearla, conserva el orden: <span class="math">-2 &lt; 6</span>.</figcaption></figure><div class="prose"><p>La regla 5 tiene una consecuencia que sorprende: hay cuerpos que no se pueden ordenar de ninguna manera.</p></div><div class="enunciado enunciado-corolario" id="c06-finito-no-ordenado"><p class="enunciado-t"><b>Corolario 6.10</b> <span class="nombre">(los cuerpos finitos no se ordenan)</span></p><p>Un cuerpo ordenado es infinito: los elementos <span class="math">1, 1 + 1, 1 + 1 + 1, \dots</span> son todos distintos. En particular, <span class="math">\mathbb{Z}/5</span> no admite ningún orden.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-finito-no-ordenado">Corolario 6.10</a></summary><p>Sea <span class="math">n_k = 1 + \cdots + 1</span> (<span class="math">k</span> unos). Como <span class="math">1 &gt; 0</span>, por O2 cada <span class="math">n_k</span> es positivo y <span class="math">n_{k+1} - n_k = 1 &gt; 0</span>, así que <span class="math">n_1 &lt; n_2 &lt; n_3 &lt; \cdots</span> y, por la transitividad, todos son distintos. Un cuerpo finito no tiene infinitos elementos distintos. En <span class="math">\mathbb{Z}/5</span>, concretamente, <span class="math">1 + 1 + 1 + 1 + 1 = 0</span>, que tendría que ser positivo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Otro cuerpo sin orden posible aparece en el <a href="10-complejos.html">capítulo 10</a>: en los complejos, <span class="math">i^2 = -1</span>, y por la regla 5 un cuadrado no puede ser negativo.</p></div></section>
+<section><h2>La recta real e intervalos</h2><div class="prose"><p>Un cuerpo ordenado se puede dibujar: se eligen dos puntos de una recta para el 0 y el 1, y cada número va a su lugar, los positivos a la derecha. El orden se lee como «estar a la izquierda» y la suma de <span class="math">c</span> como un desplazamiento. Por eso se habla de la <b>recta real</b> (<i>real line</i>). En el <a href="05-irracionales.html">capítulo 5</a> la recta de los racionales tenía huecos; el axioma del supremo garantiza que en la recta real no los hay, y que cada punto del dibujo es un número.</p><p>Los conjuntos que más se usan sobre la recta son los tramos sin cortes.</p></div><div class="enunciado enunciado-definicion" id="c06-intervalo"><p class="enunciado-t"><b>Definición 6.11</b> <span class="nombre">(intervalos)</span></p><p>Para <span class="math">a &lt; b</span> reales, los <b>intervalos acotados</b> (<i>bounded intervals</i>) son</p><div class="math-display">\begin{aligned}
+(a, b) &amp;= \{x : a &lt; x &lt; b\}, &amp; [a, b] &amp;= \{x : a \le x \le b\}, \\
+[a, b) &amp;= \{x : a \le x &lt; b\}, &amp; (a, b] &amp;= \{x : a &lt; x \le b\},
+\end{aligned}</div><p>llamados <b>abierto</b> (<i>open</i>), <b>cerrado</b> (<i>closed</i>) y semiabiertos. Los <b>no acotados</b> (<i>unbounded</i>) son <span class="math">(a, +\infty) = \{x : x &gt; a\}</span>, <span class="math">[a, +\infty)</span>, <span class="math">(-\infty, b)</span>, <span class="math">(-\infty, b]</span> y <span class="math">(-\infty, +\infty) = \mathbb{R}</span>.</p></div><div class="prose"><p>Los símbolos <span class="math">+\infty</span> y <span class="math">-\infty</span> no son números: no están en <span class="math">\mathbb{R}</span> y no se suman ni se multiplican. Son una abreviatura de «sin límite por ese lado», y por eso siempre llevan paréntesis. Ejemplo: <span class="math">[0, 1)</span> contiene al 0 y a <span class="math">0{,}999</span>, pero no al 1. Contraejemplo: <span class="math">\{x : x^2 &gt; 1\} = (-\infty, -1) \cup (1, +\infty)</span> no es un intervalo, porque contiene a <span class="math">-2</span> y a <span class="math">2</span> pero no al <span class="math">0</span>, que está entre ellos.</p></div><figure class="fig fig-comparacion" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 448" style="min-width:640px" role="img" aria-label="Tabla de nueve filas, una por tipo de intervalo, con su notación, su descripción como conjunto y su dibujo sobre la recta. Abierto (a, b): puntos vacíos en a y en b. Cerrado [a, b]: puntos rellenos en los dos. Semiabiertos [a, b) y (a, b]: relleno en un extremo y vacío en el otro. No acotados (a, más infinito) y [a, más infinito), con flecha a la derecha; (menos infinito, b) y (menos infinito, b], con flecha a la izquierda. Última fila, la recta completa con flechas a los dos lados y sin extremos.">
+<defs><marker id="m06-f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">INTERVALO</text>
+<text x="150" y="24" class="t t-xs t-b t-m">COMO CONJUNTO</text>
+<text x="420" y="24" class="t t-xs t-b t-m">EN LA RECTA</text>
+<rect x="10" y="38" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="62" class="t t-b t-mono">(a, b)</text>
+<text x="150" y="62" class="t t-mono t-m">{x : a &lt; x &lt; b}</text>
+<path d="M500 57 L640 57" class="ln" style="stroke:var(--accent);stroke-width:5"/>
+<circle cx="500" cy="57" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="640" cy="57" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="500" y="74" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="640" y="74" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<rect x="10" y="82" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="106" class="t t-b t-mono">[a, b]</text>
+<text x="150" y="106" class="t t-mono t-m">{x : a ≤ x ≤ b}</text>
+<path d="M500 101 L640 101" class="ln" style="stroke:var(--accent);stroke-width:5"/>
+<circle cx="500" cy="101" r="7" style="fill:var(--accent)"/>
+<circle cx="640" cy="101" r="7" style="fill:var(--accent)"/>
+<text x="500" y="118" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="640" y="118" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<rect x="10" y="126" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="150" class="t t-b t-mono">[a, b)</text>
+<text x="150" y="150" class="t t-mono t-m">{x : a ≤ x &lt; b}</text>
+<path d="M500 145 L640 145" class="ln" style="stroke:var(--accent);stroke-width:5"/>
+<circle cx="500" cy="145" r="7" style="fill:var(--accent)"/>
+<circle cx="640" cy="145" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="500" y="162" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="640" y="162" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<rect x="10" y="170" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="194" class="t t-b t-mono">(a, b]</text>
+<text x="150" y="194" class="t t-mono t-m">{x : a &lt; x ≤ b}</text>
+<path d="M500 189 L640 189" class="ln" style="stroke:var(--accent);stroke-width:5"/>
+<circle cx="500" cy="189" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="640" cy="189" r="7" style="fill:var(--accent)"/>
+<text x="500" y="206" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="640" y="206" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<rect x="10" y="214" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="238" class="t t-b t-mono">(a, +∞)</text>
+<text x="150" y="238" class="t t-mono t-m">{x : x &gt; a}</text>
+<path d="M500 233 L745 233" class="ln" style="stroke:var(--accent);stroke-width:5" marker-end="url(#m06-f)"/>
+<circle cx="500" cy="233" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="500" y="250" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<rect x="10" y="258" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="282" class="t t-b t-mono">[a, +∞)</text>
+<text x="150" y="282" class="t t-mono t-m">{x : x ≥ a}</text>
+<path d="M500 277 L745 277" class="ln" style="stroke:var(--accent);stroke-width:5" marker-end="url(#m06-f)"/>
+<circle cx="500" cy="277" r="7" style="fill:var(--accent)"/>
+<text x="500" y="294" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<rect x="10" y="302" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="326" class="t t-b t-mono">(−∞, b)</text>
+<text x="150" y="326" class="t t-mono t-m">{x : x &lt; b}</text>
+<path d="M405 321 L640 321" class="ln" style="stroke:var(--accent);stroke-width:5" marker-start="url(#m06-f)"/>
+<circle cx="640" cy="321" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="640" y="338" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<rect x="10" y="346" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="370" class="t t-b t-mono">(−∞, b]</text>
+<text x="150" y="370" class="t t-mono t-m">{x : x ≤ b}</text>
+<path d="M405 365 L640 365" class="ln" style="stroke:var(--accent);stroke-width:5" marker-start="url(#m06-f)"/>
+<circle cx="640" cy="365" r="7" style="fill:var(--accent)"/>
+<text x="640" y="382" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<rect x="10" y="390" width="760" height="38" rx="8" class="caja"/>
+<text x="24" y="414" class="t t-b t-mono">(−∞, +∞)</text>
+<text x="150" y="414" class="t t-mono t-m">ℝ</text>
+<path d="M405 409 L745 409" class="ln" style="stroke:var(--accent);stroke-width:5" marker-start="url(#m06-f)" marker-end="url(#m06-f)"/>
+<text x="20" y="440" class="t t-s t-m">punto relleno: el extremo pertenece · punto vacío: no pertenece · flecha: sigue sin límite</text>
+</svg></div><figcaption><b>Los nueve intervalos, dibujados.</b> Una fila por tipo de intervalo, con su notación a la izquierda y su dibujo sobre la recta a la derecha. Un punto relleno indica que el extremo pertenece al intervalo; un punto vacío, que no. Los intervalos no acotados terminan en una flecha que sigue hasta el borde. En la última fila, la recta completa, sin extremos.</figcaption></figure><div class="prose"><p>En los dibujos de este curso, un extremo que pertenece al conjunto se marca con un punto relleno y uno que no pertenece, con un punto vacío. En algunos países se escribe <span class="math">]a, b[</span> en lugar de <span class="math">(a, b)</span>; significa lo mismo. La intersección de dos intervalos es un intervalo o el vacío: por ejemplo, <span class="math">[0, 3) \cap (1, 5] = (1, 3)</span>. La unión, en cambio, puede no serlo, como en el contraejemplo.</p></div></section>
+<section><h2>Valor absoluto y la desigualdad triangular</h2><div class="prose"><p>¿A qué distancia del 0 está el <span class="math">-3</span>? A 3 pasos, igual que el <span class="math">3</span>. La distancia al 0 no tiene signo, y eso es lo que mide el valor absoluto.</p></div><div class="enunciado enunciado-definicion" id="c06-valor-absoluto"><p class="enunciado-t"><b>Definición 6.12</b> <span class="nombre">(valor absoluto)</span></p><p>El <b>valor absoluto</b> (<i>absolute value</i>) de un real <span class="math">a</span> es</p><div class="math-display">|a| = \begin{cases} a &amp; \text{si } a \ge 0, \\ -a &amp; \text{si } a &lt; 0. \end{cases}</div></div><div class="prose"><p>Ejemplos: <span class="math">|3| = 3</span>, <span class="math">|-3| = 3</span>, <span class="math">|0| = 0</span>, <span class="math">|1 - \sqrt 2| = \sqrt 2 - 1</span>, porque <span class="math">1 - \sqrt 2 &lt; 0</span>. Contraejemplo de un error frecuente: <span class="math">|-a|</span> no es siempre <span class="math">a</span>; si <span class="math">a = -2</span>, <span class="math">|-a| = 2 = -a</span>. Y <span class="math">|a + b|</span> no es <span class="math">|a| + |b|</span> en general: <span class="math">|3 + (-5)| = 2</span>, mientras que <span class="math">|3| + |-5| = 8</span>.</p></div><div class="enunciado enunciado-proposicion" id="c06-abs-propiedades"><p class="enunciado-t"><b>Proposición 6.13</b> <span class="nombre">(propiedades del valor absoluto)</span></p><p>Para todos los reales <span class="math">a, b</span> y todo <span class="math">r \ge 0</span>:</p><ol class="steps"><li><span><span class="math">|a| \ge 0</span>, y <span class="math">|a| = 0</span> si y solo si <span class="math">a = 0</span>.</span></li><li><span><span class="math">|-a| = |a|</span> y <span class="math">-|a| \le a \le |a|</span>.</span></li><li><span><span class="math">|ab| = |a|\,|b|</span>.</span></li><li><span><span class="math">|x| \le r \Leftrightarrow -r \le x \le r</span>, y <span class="math">|x| &lt; r \Leftrightarrow -r &lt; x &lt; r</span>.</span></li><li><span><span class="math">|x| \ge r \Leftrightarrow x \le -r</span> o <span class="math">x \ge r</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-abs-propiedades">Proposición 6.13</a></summary><p>(1) y (2) salen de la definición separando los casos <span class="math">a \ge 0</span> y <span class="math">a &lt; 0</span>. (3) En los cuatro casos de signo de <span class="math">a</span> y <span class="math">b</span> se usa el <a class="ref" href="#c06-signos">Proposición 6.7</a>; por ejemplo, si <span class="math">a &lt; 0 \le b</span>, entonces <span class="math">ab \le 0</span> y <span class="math">|ab| = -(ab) = (-a)b = |a|\,|b|</span>. (4) Si <span class="math">x \ge 0</span>, <span class="math">|x| \le r</span> es <span class="math">x \le r</span>, y <span class="math">-r \le 0 \le x</span> vale siempre; si <span class="math">x &lt; 0</span>, <span class="math">|x| \le r</span> es <span class="math">-x \le r</span>, es decir, <span class="math">-r \le x</span>, y <span class="math">x &lt; 0 \le r</span> vale siempre. En los dos casos <span class="math">|x| \le r</span> equivale a <span class="math">-r \le x \le r</span>. La versión estricta es igual. (5) Es la negación de la versión estricta de (4). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 860 330" style="min-width:700px" role="img" aria-label="Dos paneles. A la izquierda, la gráfica de y igual a valor absoluto de x entre menos 4 y 4: una V con el vértice en el origen; la rama izquierda es y igual a menos x y la derecha y igual a x. A la derecha, el valor absoluto como distancia: sobre una recta, el valor absoluto de menos 3 es 3 y el de 3 es 3, dos flechas de igual largo desde el 0; debajo, el valor absoluto de 5 menos 2 es 3, la distancia entre 2 y 5, igual a la de 2 a 5 en el otro sentido.">
+<defs><marker id="m06-a1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m06-a2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m06-a3" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-oper">COMO GRÁFICA: y = |x|</text>
+<path d="M16 255 L384 255" class="ln"/>
+<path d="M200 255 L200 71" class="ln"/>
+<path d="M40 251 L40 259" class="ln"/>
+<text x="40" y="274" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M80 251 L80 259" class="ln"/>
+<text x="80" y="274" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M120 251 L120 259" class="ln"/>
+<text x="120" y="274" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M160 251 L160 259" class="ln"/>
+<text x="160" y="274" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M200 251 L200 259" class="ln"/>
+<path d="M240 251 L240 259" class="ln"/>
+<text x="240" y="274" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M280 251 L280 259" class="ln"/>
+<text x="280" y="274" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M320 251 L320 259" class="ln"/>
+<text x="320" y="274" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M360 251 L360 259" class="ln"/>
+<text x="360" y="274" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M196 215 L204 215" class="ln"/>
+<text x="191" y="219" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M196 175 L204 175" class="ln"/>
+<text x="191" y="179" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<path d="M196 135 L204 135" class="ln"/>
+<text x="191" y="139" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<path d="M196 95 L204 95" class="ln"/>
+<text x="191" y="99" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<path d="M40 95 L200 255" class="ln" style="stroke:var(--warm);stroke-width:3.2"/>
+<path d="M200 255 L360 95" class="ln" style="stroke:var(--accent);stroke-width:3.2"/>
+<circle cx="200" cy="255" r="5" style="fill:var(--muted)"/>
+<text x="68" y="171" class="t t-b t-mono" text-anchor="end" style="fill:var(--warm)">y = −x</text>
+<text x="332" y="171" class="t t-b t-mono" text-anchor="start" style="fill:var(--accent)">y = x</text>
+<text x="212" y="75" class="t t-s t-mono t-m">y</text>
+<text x="440" y="26" class="t t-xs t-b k-enl">COMO DISTANCIA AL 0 Y ENTRE PUNTOS</text>
+<path d="M450.4 120 L845.6 120" class="ln"/>
+<path d="M458 116 L458 124" class="ln"/>
+<text x="458" y="140" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M496 116 L496 124" class="ln"/>
+<text x="496" y="140" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M534 116 L534 124" class="ln"/>
+<text x="534" y="140" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M572 116 L572 124" class="ln"/>
+<text x="572" y="140" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M610 116 L610 124" class="ln"/>
+<text x="610" y="140" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M648 116 L648 124" class="ln"/>
+<text x="648" y="140" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M686 116 L686 124" class="ln"/>
+<text x="686" y="140" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M724 116 L724 124" class="ln"/>
+<text x="724" y="140" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M762 116 L762 124" class="ln"/>
+<text x="762" y="140" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M800 116 L800 124" class="ln"/>
+<text x="800" y="140" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M838 116 L838 124" class="ln"/>
+<text x="838" y="140" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M610 116 L499 116" class="ln" style="stroke:var(--warm);stroke-width:4" marker-end="url(#m06-a2)"/>
+<path d="M610 116 L721 116" class="ln" style="stroke:var(--accent);stroke-width:4" marker-end="url(#m06-a1)"/>
+<text x="553" y="98" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">|−3| = 3</text>
+<text x="667" y="98" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">|3| = 3</text>
+<text x="610" y="162" class="t t-s t-m" text-anchor="middle">cada flecha mide 3 desde el 0</text>
+<path d="M450.4 250 L845.6 250" class="ln"/>
+<path d="M458 246 L458 254" class="ln"/>
+<text x="458" y="270" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M496 246 L496 254" class="ln"/>
+<text x="496" y="270" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M534 246 L534 254" class="ln"/>
+<text x="534" y="270" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M572 246 L572 254" class="ln"/>
+<text x="572" y="270" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M610 246 L610 254" class="ln"/>
+<text x="610" y="270" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M648 246 L648 254" class="ln"/>
+<text x="648" y="270" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M686 246 L686 254" class="ln"/>
+<text x="686" y="270" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M724 246 L724 254" class="ln"/>
+<text x="724" y="270" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M762 246 L762 254" class="ln"/>
+<text x="762" y="270" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M800 246 L800 254" class="ln"/>
+<text x="800" y="270" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M838 246 L838 254" class="ln"/>
+<text x="838" y="270" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<circle cx="686" cy="250" r="6" style="fill:var(--good)"/>
+<circle cx="800" cy="250" r="6" style="fill:var(--good)"/>
+<path d="M690 236 L796 236" class="ln" style="stroke:var(--good);stroke-width:4" marker-start="url(#m06-a3)" marker-end="url(#m06-a3)"/>
+<text x="743" y="220" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">|5 − 2| = 3 = |2 − 5|</text>
+<text x="743" y="294" class="t t-s t-m" text-anchor="middle">distancia entre 2 y 5, en cualquier sentido</text>
+<path d="M415 40 L415 310" class="vida"/>
+</svg></div><figcaption><b>El valor absoluto, de dos maneras.</b> A la izquierda, la gráfica de <span class="math">y = |x|</span> entre <span class="math">-4</span> y <span class="math">4</span>: una V con el vértice en el origen, la rama izquierda es <span class="math">y = -x</span> y la derecha <span class="math">y = x</span>. A la derecha, el valor absoluto como distancia: sobre la recta, <span class="math">|-3| = 3</span> y <span class="math">|3| = 3</span> son dos flechas de igual largo desde el 0, y <span class="math">|5 - 2| = 3</span> es la distancia entre 2 y 5, igual a la de <span class="math">|2 - 5|</span>.</figcaption></figure><div class="prose"><p>El resultado más usado sobre el valor absoluto compara la suma con las partes. Si caminas <span class="math">a</span> pasos y después <span class="math">b</span> pasos, terminas a lo sumo a <span class="math">|a| + |b|</span> del inicio, y exactamente ahí cuando los dos tramos van en la misma dirección.</p></div><div class="enunciado enunciado-teorema" id="c06-triangular"><p class="enunciado-t"><b>Teorema 6.14</b> <span class="nombre">(desigualdad triangular)</span></p><p>Para todos los reales <span class="math">a, b</span>,</p><div class="math-display" id="eq:c06-triangular">|a + b| \le |a| + |b|,\tag{6.1}</div><p>con igualdad si y solo si <span class="math">ab \ge 0</span>, es decir, si <span class="math">a</span> y <span class="math">b</span> no tienen signos opuestos.</p></div><div class="prose"><p>La idea: <span class="math">a + b</span> está entre <span class="math">-(|a| + |b|)</span> y <span class="math">|a| + |b|</span>, porque cada sumando está entre su valor absoluto con signo menos y con signo más.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-triangular">Teorema 6.14</a></summary><p>Por la propiedad 2 del <a class="ref" href="#c06-abs-propiedades">Proposición 6.13</a>, <span class="math">-|a| \le a \le |a|</span> y <span class="math">-|b| \le b \le |b|</span>. Sumando (regla 2 del <a class="ref" href="#c06-orden-reglas">Proposición 6.9</a>, dos veces),</p><div class="math-display">-(|a| + |b|) \le a + b \le |a| + |b|,</div><p>y por la propiedad 4 eso es <span class="math">|a + b| \le |a| + |b|</span>. Para la igualdad: los dos lados son no negativos, así que son iguales si y solo si lo son sus cuadrados (por el <a class="ref" href="#c06-ejr-4">Ejercicio 6.4</a>: para <span class="math">x,y\ge0</span>, <span class="math">x=y</span> equivale a <span class="math">x^2=y^2</span>). Como <span class="math">|t|^2 = t^2</span>, <span class="math">(a + b)^2 = a^2 + 2ab + b^2</span> y <span class="math">(|a| + |b|)^2 = a^2 + 2|ab| + b^2</span>; son iguales si y solo si <span class="math">ab = |ab|</span>, es decir, <span class="math">ab \ge 0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c06-triangular-inversa"><p class="enunciado-t"><b>Corolario 6.15</b> <span class="nombre">(desigualdad triangular inversa)</span></p><p>Para todos los reales <span class="math">a, b</span>, <span class="math">\big|\,|a| - |b|\,\big| \le |a - b|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-triangular-inversa">Corolario 6.15</a></summary><p>Por <a class="ref" href="#eq:c06-triangular">(6.1)</a>, <span class="math">|a| = |(a - b) + b| \le |a - b| + |b|</span>, así que <span class="math">|a| - |b| \le |a - b|</span>. Cambiando los papeles, <span class="math">|b| - |a| \le |b - a| = |a - b|</span>. Las dos juntas, por la propiedad 4, dan el corolario. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:720px" role="img" aria-label="Dos filas de flechas sobre la recta. Arriba, a igual a 2 y b igual a 3, con el mismo signo: la flecha de b sigue a la de a y la suma llega a 5, que es valor absoluto de 2 más valor absoluto de 3: hay igualdad. Abajo, a igual a 4 y b igual a menos 3, con signos opuestos: la flecha de b vuelve hacia atrás y la suma llega solo a 1, mientras que valor absoluto de 4 más valor absoluto de menos 3 es 7. La diferencia, 6, es el doble del tramo de 3 que se deshizo.">
+<defs><marker id="m06-t1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m06-t2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m06-t3" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="10" width="880" height="172" rx="10" class="caja"/>
+<text x="26" y="36" class="t t-xs t-b t-m">MISMO SIGNO: SE SUMAN LAS DISTANCIAS</text>
+<path d="M22.8 122 L657.2 122" class="ln"/>
+<path d="M54 118 L54 126" class="ln"/>
+<text x="54" y="142" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M106 118 L106 126" class="ln"/>
+<text x="106" y="142" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M158 118 L158 126" class="ln"/>
+<text x="158" y="142" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M210 118 L210 126" class="ln"/>
+<text x="210" y="142" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M262 118 L262 126" class="ln"/>
+<text x="262" y="142" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M314 118 L314 126" class="ln"/>
+<text x="314" y="142" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M366 118 L366 126" class="ln"/>
+<text x="366" y="142" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M418 118 L418 126" class="ln"/>
+<text x="418" y="142" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M470 118 L470 126" class="ln"/>
+<text x="470" y="142" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M522 118 L522 126" class="ln"/>
+<text x="522" y="142" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M574 118 L574 126" class="ln"/>
+<text x="574" y="142" class="t t-s t-mono t-m" text-anchor="middle">7</text>
+<path d="M626 118 L626 126" class="ln"/>
+<text x="626" y="142" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<path d="M210 112 L210 132" class="ln" style="stroke-width:3"/>
+<path d="M212 108 L310 108" class="ln" style="stroke:var(--accent);stroke-width:4.5" marker-end="url(#m06-t1)"/>
+<text x="262" y="98" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">a = 2</text>
+<path d="M316 108 L466 108" class="ln" style="stroke:var(--warm);stroke-width:4.5" marker-end="url(#m06-t2)"/>
+<text x="392" y="98" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">b = 3</text>
+<path d="M212 158 L466 158" class="ln" style="stroke:var(--good);stroke-width:4.5" marker-end="url(#m06-t3)"/>
+<text x="340" y="178" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">a + b = 5</text>
+<rect x="10" y="194" width="880" height="172" rx="10" class="caja"/>
+<text x="26" y="220" class="t t-xs t-b t-m">SIGNOS OPUESTOS: UN TRAMO SE DESHACE</text>
+<path d="M22.8 306 L657.2 306" class="ln"/>
+<path d="M54 302 L54 310" class="ln"/>
+<text x="54" y="326" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M106 302 L106 310" class="ln"/>
+<text x="106" y="326" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M158 302 L158 310" class="ln"/>
+<text x="158" y="326" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M210 302 L210 310" class="ln"/>
+<text x="210" y="326" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M262 302 L262 310" class="ln"/>
+<text x="262" y="326" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M314 302 L314 310" class="ln"/>
+<text x="314" y="326" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M366 302 L366 310" class="ln"/>
+<text x="366" y="326" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M418 302 L418 310" class="ln"/>
+<text x="418" y="326" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M470 302 L470 310" class="ln"/>
+<text x="470" y="326" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M522 302 L522 310" class="ln"/>
+<text x="522" y="326" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M574 302 L574 310" class="ln"/>
+<text x="574" y="326" class="t t-s t-mono t-m" text-anchor="middle">7</text>
+<path d="M626 302 L626 310" class="ln"/>
+<text x="626" y="326" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<path d="M210 296 L210 316" class="ln" style="stroke-width:3"/>
+<path d="M212 292 L414 292" class="ln" style="stroke:var(--accent);stroke-width:4.5" marker-end="url(#m06-t1)"/>
+<text x="314" y="282" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">a = 4</text>
+<path d="M418 292 L418 262" class="ln ln-d"/>
+<path d="M416 262 L266 262" class="ln" style="stroke:var(--warm);stroke-width:4.5" marker-end="url(#m06-t2)"/>
+<text x="340" y="252" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">b = −3</text>
+<path d="M212 342 L258 342" class="ln" style="stroke:var(--good);stroke-width:4.5" marker-end="url(#m06-t3)"/>
+<text x="236" y="362" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">a + b = 1</text>
+<text x="700" y="60" class="t t-b t-mono" style="fill:var(--good)">|a + b| = |5| = 5</text>
+<text x="700" y="82" class="t t-mono">|a| + |b| = 2 + 3 = 5</text>
+<text x="700" y="108" class="t t-b k-enl" style="font-size:15px">igualdad</text>
+<text x="700" y="130" class="t t-s t-mono t-m">ab = 6 ≥ 0</text>
+<text x="700" y="244" class="t t-b t-mono" style="fill:var(--good)">|a + b| = |1| = 1</text>
+<text x="700" y="266" class="t t-mono">|a| + |b| = 4 + 3 = 7</text>
+<text x="700" y="292" class="t t-b k-warm" style="font-size:15px">desigualdad estricta</text>
+<text x="700" y="314" class="t t-s t-mono t-m">7 − 1 = 6 = 2 · 3</text>
+<text x="700" y="332" class="t t-s t-mono t-m">ab = −12 &lt; 0</text>
+</svg></div><figcaption><b>Cuándo la desigualdad triangular es una igualdad.</b> Dos filas de flechas sobre la recta. Arriba, <span class="math">a = 2</span> y <span class="math">b = 3</span>, con el mismo signo: la flecha de <span class="math">b</span> sigue a la de <span class="math">a</span> y la suma llega a <span class="math">5 = |2| + |3|</span>. Abajo, <span class="math">a = 4</span> y <span class="math">b = -3</span>, con signos opuestos: la flecha de <span class="math">b</span> vuelve hacia atrás y la suma llega solo a <span class="math">1</span>, mientras que <span class="math">|4| + |-3| = 7</span>. La diferencia, 6, es el doble del tramo que se deshizo.</figcaption></figure><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La desigualdad triangular: arrastra a y b</h3></div><p class="hint">Arrastra los puntos <span class="math">a</span> y <span class="math">b</span> sobre la recta (o usa los deslizadores). Las flechas muestran <span class="math">a</span> desde el 0 y <span class="math">b</span> a continuación, y debajo una barra compara <span class="math">|a + b|</span> con <span class="math">|a| + |b|</span>. La lectura dice si la desigualdad es estricta o una igualdad, y por qué. Busca todas las posiciones donde hay igualdad: ¿qué tienen en común?</p><style>
+[id="06-lab-2"] canvas{touch-action:none;cursor:grab}
+</style>
+<div class="ctls">
+  <label class="ctl">a <output id="c6b-a-o"></output>
+    <input id="c6b-a" type="range" min="-6" max="6" step="0.5" value="4"></label>
+  <label class="ctl">b <output id="c6b-b-o"></output>
+    <input id="c6b-b" type="range" min="-6" max="6" step="0.5" value="-3"></label>
+</div>
+<div class="btns"><button type="button" id="c6b-mismo">Un caso de igualdad (mismo signo)</button><button type="button" id="c6b-opuesto">Un caso estricto (signos opuestos)</button></div>
+<canvas id="c6b-cv" role="img" aria-label="A la izquierda, la recta con la flecha de a desde el 0, la de b a continuación, la de la suma a más b, y dos barras que comparan el valor absoluto de a más b con la suma de los valores absolutos. A la derecha, el plano de a contra b con las zonas donde ab es mayor o igual que 0 (igualdad) en verde y donde es negativo (desigualdad estricta) en naranja"></canvas>
+<p class="hint">Arrastra la punta de la flecha azul (a) o la de la naranja (b) en la recta, o toca el plano de la derecha. Todo avanza de 0,5 en 0,5.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>a</span><span><i style="background:var(--warm)"></i>b</span><span><i style="background:var(--good)"></i>a + b</span></div>
+<div class="readout" id="c6b-out" aria-live="polite"></div></div></section>
+<section><h2>Inecuaciones: lineales, cuadráticas, racionales y con valor absoluto</h2><div class="prose"><p>Una <b>inecuación</b> (<i>inequality</i>) es una desigualdad con una incógnita, como <span class="math">3x - 5 &lt; 7</span>, y resolverla es encontrar el conjunto de todos los <span class="math">x</span> reales que la cumplen, su <b>conjunto solución</b> (<i>solution set</i>). A diferencia de una ecuación, la respuesta casi nunca es una lista de números: es una unión de intervalos. Las herramientas son las reglas del <a class="ref" href="#c06-orden-reglas">Proposición 6.9</a>.</p><p>Las <b>lineales</b> se despejan como una ecuación, con un cuidado: al multiplicar o dividir por un negativo, la desigualdad se invierte (regla 4).</p></div><div class="enunciado enunciado-ejemplo" id="c06-ej-lineal"><p class="enunciado-t"><b>Ejemplo 6.16</b> <span class="nombre">(una inecuación lineal)</span></p><p><span class="math">3x - 5 &lt; 7 \Leftrightarrow 3x &lt; 12 \Leftrightarrow x &lt; 4</span>: el conjunto solución es <span class="math">(-\infty, 4)</span>. Con <span class="math">-2x + 1 \le 7</span>: <span class="math">-2x \le 6</span> y, al dividir por <span class="math">-2</span>, <span class="math">x \ge -3</span>, es decir, <span class="math">[-3, +\infty)</span>. Cada paso es una equivalencia porque se puede deshacer: sumar <span class="math">5</span> se deshace restando <span class="math">5</span>, y multiplicar por <span class="math">1/3 &gt; 0</span> se deshace multiplicando por <span class="math">3</span>.</p></div><div class="prose"><p>Para todo lo demás hay un solo método: pasar todo a un lado, de modo que la inecuación sea <span class="math">E(x) &gt; 0</span> (o <span class="math">\ge</span>, <span class="math">&lt;</span>, <span class="math">\le</span>), y estudiar el <b>signo</b> de <span class="math">E</span>. Un producto o un cociente es positivo cuando tiene una cantidad par de factores negativos, y un factor <span class="math">x - c</span> cambia de signo solo en <span class="math">c</span>. Así que el signo de <span class="math">E</span> solo puede cambiar en los ceros de sus factores, y entre dos de esos puntos es constante.</p></div><div class="enunciado enunciado-ejemplo" id="c06-ej-cuadratica"><p class="enunciado-t"><b>Ejemplo 6.17</b> <span class="nombre">(una cuadrática)</span></p><p>Resolver <span class="math">x^2 - x - 6 \le 0</span>. Se factoriza: <span class="math">x^2 - x - 6 = (x + 2)(x - 3)</span>. Los ceros, <span class="math">-2</span> y <span class="math">3</span>, parten la recta en tres tramos:</p><div class="tbl"><table><thead><tr><th></th><th><span class="math">x &lt; -2</span></th><th><span class="math">-2 &lt; x &lt; 3</span></th><th><span class="math">x &gt; 3</span></th></tr></thead><tbody><tr><td><span class="math">x + 2</span></td><td><span class="math">-</span></td><td><span class="math">+</span></td><td><span class="math">+</span></td></tr><tr><td><span class="math">x - 3</span></td><td><span class="math">-</span></td><td><span class="math">-</span></td><td><span class="math">+</span></td></tr><tr><td>producto</td><td><span class="math">+</span></td><td><span class="math">-</span></td><td><span class="math">+</span></td></tr></tbody></table></div><p>El producto es negativo en el tramo del medio y vale 0 en <span class="math">-2</span> y en <span class="math">3</span>, que se incluyen por el «<span class="math">\le</span>». Solución: <span class="math">[-2, 3]</span>. Si la cuadrática no tiene raíces reales, como <span class="math">x^2 + 1</span>, su signo es el mismo en toda la recta: <span class="math">x^2 + 1 \ge 1 &gt; 0</span> por la regla 5, y <span class="math">x^2 + 1 &gt; 0</span> tiene solución <span class="math">\mathbb{R}</span>.</p></div><figure class="fig fig-esquema" id="06-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 545" style="min-width:620px" role="img" aria-label="Arriba, la gráfica de y igual a x al cuadrado menos x menos 6, una parábola que corta el eje horizontal en menos 2 y en 3. La parte de la curva debajo del eje, entre los dos cortes, está en naranja; las ramas de arriba, en azul. Abajo, la recta con el conjunto solución de x al cuadrado menos x menos 6 menor o igual que 0: el intervalo cerrado de menos 2 a 3, con los dos extremos rellenos, unido por líneas punteadas a los cortes.">
+<text x="20" y="26" class="t t-xs t-b k-oper">EL SIGNO DE y = x² − x − 6</text>
+<path d="M113.2 215 L650.8 215" class="ln"/>
+<path d="M354 47 L354 383" class="ln"/>
+<path d="M130 211 L130 219" class="ln"/>
+<text x="130" y="207" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M186 211 L186 219" class="ln"/>
+<text x="186" y="207" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M242 211 L242 219" class="ln"/>
+<path d="M298 211 L298 219" class="ln"/>
+<path d="M354 211 L354 219" class="ln"/>
+<path d="M410 211 L410 219" class="ln"/>
+<path d="M466 211 L466 219" class="ln"/>
+<path d="M522 211 L522 219" class="ln"/>
+<path d="M578 211 L578 219" class="ln"/>
+<path d="M634 211 L634 219" class="ln"/>
+<text x="634" y="207" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M350 341 L358 341" class="ln"/>
+<text x="345" y="345" class="t t-s t-mono t-m" text-anchor="end">−6</text>
+<path d="M350 89 L358 89" class="ln"/>
+<text x="345" y="93" class="t t-s t-mono t-m" text-anchor="end">6</text>
+<path d="M178.2 68 L180.3 73.8 L182.4 79.5 L184.5 85.2 L186.7 90.8 L188.8 96.3 L190.9 101.8 L193.1 107.2 L195.2 112.5 L197.3 117.8 L199.4 123.1 L201.6 128.2 L203.7 133.4 L205.8 138.4 L208 143.4 L210.1 148.3 L212.2 153.2 L214.3 158 L216.5 162.8 L218.6 167.4 L220.7 172.1 L222.8 176.6 L225 181.1 L227.1 185.6 L229.2 190 L231.4 194.3 L233.5 198.6 L235.6 202.8 L237.7 206.9 L239.9 211 L242 215" class="ln" style="stroke:var(--accent);stroke-width:3.4"/>
+<path d="M242 215 L251.3 231.9 L260.7 247.7 L270 262.2 L279.3 275.7 L288.7 287.9 L298 299 L307.3 308.9 L316.7 317.7 L326 325.2 L335.3 331.7 L344.7 336.9 L354 341 L363.3 343.9 L372.7 345.7 L382 346.2 L391.3 345.7 L400.7 343.9 L410 341 L419.3 336.9 L428.7 331.7 L438 325.2 L447.3 317.7 L456.7 308.9 L466 299 L475.3 287.9 L484.7 275.7 L494 262.2 L503.3 247.7 L512.7 231.9 L522 215" class="ln" style="stroke:var(--warm);stroke-width:3.4"/>
+<path d="M522 215 L524.1 211 L526.3 206.9 L528.4 202.8 L530.5 198.6 L532.6 194.3 L534.8 190 L536.9 185.6 L539 181.1 L541.2 176.6 L543.3 172.1 L545.4 167.4 L547.5 162.8 L549.7 158 L551.8 153.2 L553.9 148.3 L556 143.4 L558.2 138.4 L560.3 133.4 L562.4 128.2 L564.6 123.1 L566.7 117.8 L568.8 112.5 L570.9 107.2 L573.1 101.8 L575.2 96.3 L577.3 90.8 L579.5 85.2 L581.6 79.5 L583.7 73.8 L585.8 68" class="ln" style="stroke:var(--accent);stroke-width:3.4"/>
+<circle cx="242" cy="215" r="5.5" style="fill:var(--muted)"/>
+<circle cx="522" cy="215" r="5.5" style="fill:var(--muted)"/>
+<text x="233" y="235" class="t t-b t-mono" text-anchor="end">−2</text>
+<text x="531" y="235" class="t t-b t-mono" text-anchor="start">3</text>
+<text x="388" y="368.2" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">y ≤ 0 entre las raíces</text>
+<text x="169.2" y="55.4" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">y &gt; 0</text>
+<text x="589.2" y="55.4" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">y &gt; 0</text>
+<path d="M113.2 462 L650.8 462" class="ln"/>
+<path d="M130 458 L130 466" class="ln"/>
+<text x="130" y="484" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M186 458 L186 466" class="ln"/>
+<text x="186" y="484" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M242 458 L242 466" class="ln"/>
+<text x="242" y="484" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M298 458 L298 466" class="ln"/>
+<text x="298" y="484" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M354 458 L354 466" class="ln"/>
+<text x="354" y="484" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M410 458 L410 466" class="ln"/>
+<text x="410" y="484" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M466 458 L466 466" class="ln"/>
+<text x="466" y="484" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M522 458 L522 466" class="ln"/>
+<text x="522" y="484" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M578 458 L578 466" class="ln"/>
+<text x="578" y="484" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M634 458 L634 466" class="ln"/>
+<text x="634" y="484" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M242 223 L242 454" class="ln ln-d"/>
+<path d="M522 223 L522 454" class="ln ln-d"/>
+<path d="M242 462 L522 462" class="ln" style="stroke:var(--good);stroke-width:6"/>
+<circle cx="242" cy="462" r="7" style="fill:var(--good)"/>
+<circle cx="522" cy="462" r="7" style="fill:var(--good)"/>
+<text x="382" y="444" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good);font-size:16px">[−2, 3]</text>
+<text x="20" y="530" class="t t-b t-mono" style="font-size:13px">x² − x − 6 ≤ 0  ⇔  x ∈ [−2, 3]</text>
+</svg></div><figcaption><b>El signo de una parábola.</b> La gráfica de <span class="math">y = x^2 - x - 6</span>, que corta el eje en <span class="math">-2</span> y en <span class="math">3</span>. La parte de la curva que queda debajo del eje, entre los dos cortes, está en naranja; las ramas de arriba, en azul. Debajo, la recta con el conjunto solución de <span class="math">x^2 - x - 6 \le 0</span>: el intervalo <span class="math">[-2, 3]</span> con los dos extremos rellenos.</figcaption></figure><div class="prose"><p>Las <b>racionales</b> tienen una trampa. Ante <span class="math">\frac{x - 1}{x + 2} \ge 0</span> dan ganas de multiplicar por <span class="math">x + 2</span>, pero no se sabe si <span class="math">x + 2</span> es positivo o negativo, y la regla a usar depende de eso. El método del signo evita el problema: el denominador es un factor más, con una diferencia, y es que sus ceros nunca están en la solución.</p></div><div class="enunciado enunciado-ejemplo" id="c06-ej-racional"><p class="enunciado-t"><b>Ejemplo 6.18</b> <span class="nombre">(una inecuación racional)</span></p><p>Resolver <span class="math">\frac{x - 1}{x + 2} \ge 0</span>. Los puntos críticos son <span class="math">1</span> (cero del numerador) y <span class="math">-2</span> (cero del denominador). En <span class="math">x &lt; -2</span> los dos factores son negativos y el cociente es positivo; en <span class="math">-2 &lt; x &lt; 1</span>, el numerador es negativo y el denominador positivo, y el cociente es negativo; en <span class="math">x &gt; 1</span>, los dos son positivos. En <span class="math">x = 1</span> el cociente vale 0 y se incluye; en <span class="math">x = -2</span> no está definido y se excluye. Solución: <span class="math">(-\infty, -2) \cup [1, +\infty)</span>.</p></div><figure class="fig fig-comparacion" id="06-diagrama-8"><div class="lienzo"><svg viewBox="0 0 840 430" style="min-width:680px" role="img" aria-label="Tabla de signos de (x − 2)(x + 2) dividido entre (x − 3), menor que 0. La recta queda partida por los puntos críticos menos 2, 2 y 3 en cuatro tramos. Fila de x + 2: menos, más, más, más. Fila de x − 2: menos, menos, más, más. Fila de x − 3: menos, menos, menos, más. Fila del cociente: menos, más, menos, más. Abajo, la solución: de menos infinito a menos 2, unida con de 2 a 3, con los tres extremos vacíos; en el 3 una marca dice que ahí el cociente no está definido.">
+<defs><marker id="m06-l" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-oper">TABLA DE SIGNOS DE (x − 2)(x + 2) / (x − 3) &lt; 0</text>
+<path d="M210 70 L810 70" class="ln"/>
+<path d="M350 64 L350 76" class="ln"/>
+<text x="350" y="56" class="t t-b t-mono" text-anchor="middle">−2</text>
+<path d="M530 64 L530 76" class="ln"/>
+<text x="530" y="56" class="t t-b t-mono" text-anchor="middle">2</text>
+<path d="M650 64 L650 76" class="ln"/>
+<text x="650" y="56" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="20" y="74" class="t t-s t-b t-m">puntos críticos</text>
+<rect x="14" y="92" width="802" height="40" rx="6" class="caja"/>
+<text x="26" y="117" class="t t-b t-mono">x + 2</text>
+<text x="280" y="120" class="t t-b" text-anchor="middle" style="fill:var(--warm);font-size:26px">−</text>
+<text x="440" y="120" class="t t-b" text-anchor="middle" style="fill:var(--accent);font-size:26px">+</text>
+<text x="590" y="120" class="t t-b" text-anchor="middle" style="fill:var(--accent);font-size:26px">+</text>
+<text x="730" y="120" class="t t-b" text-anchor="middle" style="fill:var(--accent);font-size:26px">+</text>
+<rect x="14" y="136" width="802" height="40" rx="6" class="caja"/>
+<text x="26" y="161" class="t t-b t-mono">x − 2</text>
+<text x="280" y="164" class="t t-b" text-anchor="middle" style="fill:var(--warm);font-size:26px">−</text>
+<text x="440" y="164" class="t t-b" text-anchor="middle" style="fill:var(--warm);font-size:26px">−</text>
+<text x="590" y="164" class="t t-b" text-anchor="middle" style="fill:var(--accent);font-size:26px">+</text>
+<text x="730" y="164" class="t t-b" text-anchor="middle" style="fill:var(--accent);font-size:26px">+</text>
+<rect x="14" y="180" width="802" height="40" rx="6" class="caja"/>
+<text x="26" y="205" class="t t-b t-mono">x − 3</text>
+<text x="280" y="208" class="t t-b" text-anchor="middle" style="fill:var(--warm);font-size:26px">−</text>
+<text x="440" y="208" class="t t-b" text-anchor="middle" style="fill:var(--warm);font-size:26px">−</text>
+<text x="590" y="208" class="t t-b" text-anchor="middle" style="fill:var(--warm);font-size:26px">−</text>
+<text x="730" y="208" class="t t-b" text-anchor="middle" style="fill:var(--accent);font-size:26px">+</text>
+<rect x="14" y="232" width="802" height="50" rx="6" class="c-tra"/>
+<text x="26" y="260" class="t t-b k-tra">cociente</text>
+<text x="280" y="262" class="t t-b" text-anchor="middle" style="fill:var(--warm);font-size:26px">−</text>
+<text x="440" y="262" class="t t-b" text-anchor="middle" style="fill:var(--accent);font-size:26px">+</text>
+<text x="590" y="262" class="t t-b" text-anchor="middle" style="fill:var(--warm);font-size:26px">−</text>
+<text x="730" y="262" class="t t-b" text-anchor="middle" style="fill:var(--accent);font-size:26px">+</text>
+<path d="M350 80 L350 282" class="ln ln-d"/>
+<path d="M530 80 L530 282" class="ln ln-d"/>
+<path d="M650 80 L650 282" class="ln ln-d"/>
+<text x="212" y="302" class="t t-s t-m">el cociente cambia de signo en cada punto crítico</text>
+<text x="20" y="350" class="t t-xs t-b k-enl">SOLUCIÓN</text>
+<path d="M210 372 L810 372" class="ln"/>
+<path d="M350 367 L350 377" class="ln"/>
+<text x="350" y="394" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M530 367 L530 377" class="ln"/>
+<text x="530" y="394" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M650 367 L650 377" class="ln"/>
+<text x="650" y="394" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M214 372 L350 372" class="ln" style="stroke:var(--good);stroke-width:6" marker-start="url(#m06-l)"/>
+<path d="M530 372 L650 372" class="ln" style="stroke:var(--good);stroke-width:6"/>
+<circle cx="350" cy="372" r="7" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<circle cx="530" cy="372" r="7" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<circle cx="650" cy="372" r="7" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<text x="662" y="358" class="t t-s t-b" style="fill:var(--warm)">no definido</text>
+<text x="650" y="370" class="t"></text>
+<text x="20" y="418" class="t t-b t-mono" style="fill:var(--good);font-size:15px">(−∞, −2) ∪ (2, 3)</text>
+</svg></div><figcaption><b>Tabla de signos de <span class="math">\frac{(x - 2)(x + 2)}{x - 3} &lt; 0</span>.</b> Tres filas de factores, <span class="math">x + 2</span>, <span class="math">x - 2</span> y <span class="math">x - 3</span>, y una fila del cociente, sobre la recta partida por los puntos críticos <span class="math">-2</span>, <span class="math">2</span> y <span class="math">3</span>. Cada casilla lleva un <span class="math">+</span> azul o un <span class="math">-</span> naranja. La fila del cociente es <span class="math">-</span>, <span class="math">+</span>, <span class="math">-</span>, <span class="math">+</span>. Abajo, la solución: <span class="math">(-\infty, -2) \cup (2, 3)</span>, con los tres extremos vacíos; el 3 lleva además una marca de que ahí el cociente no está definido.</figcaption></figure><div class="prose"><p>Las de <b>valor absoluto</b> se resuelven con las propiedades 4 y 5 del <a class="ref" href="#c06-abs-propiedades">Proposición 6.13</a>, que quitan las barras.</p></div><div class="enunciado enunciado-ejemplo" id="c06-ej-absoluto"><p class="enunciado-t"><b>Ejemplo 6.19</b> <span class="nombre">(inecuaciones con valor absoluto)</span></p><p><span class="math">|2x - 3| &lt; 5 \Leftrightarrow -5 &lt; 2x - 3 &lt; 5 \Leftrightarrow -2 &lt; 2x &lt; 8 \Leftrightarrow -1 &lt; x &lt; 4</span>: la solución es <span class="math">(-1, 4)</span>. En cambio, <span class="math">|x - 1| \ge 2 \Leftrightarrow x - 1 \le -2</span> o <span class="math">x - 1 \ge 2</span>, es decir, <span class="math">(-\infty, -1] \cup [3, +\infty)</span>. Cuando hay dos valores absolutos, como en <span class="math">|x - 1| &lt; |x + 2|</span>, se separan casos según el signo de cada uno, o se elevan al cuadrado los dos lados, que son no negativos: <span class="math">(x - 1)^2 &lt; (x + 2)^2 \Leftrightarrow -2x + 1 &lt; 4x + 4 \Leftrightarrow x &gt; -\tfrac12</span>.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inecuaciones en la recta: escribe una desigualdad y mira su conjunto solución</h3></div><p class="hint">Escribe una inecuación en <span class="math">x</span> con <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, paréntesis y <code>abs( )</code> (por ejemplo <code>(x-1)/(x+2) &gt;= 0</code> o <code>abs(2x-3) &lt; 5</code>), o elige una de la lista. El laboratorio busca los puntos críticos entre <span class="math">-100</span> y <span class="math">100</span> (ceros y puntos donde la expresión no está definida), arma la tabla de signos y pinta el conjunto solución sobre la recta, con los extremos rellenos o vacíos. Compara con tu solución a mano.</p><style>
+[id="06-lab-1"] canvas{touch-action:manipulation}
+[id="06-lab-1"] input[type=text]{font:500 1rem var(--f-mono);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="06-lab-1"] input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+[id="06-lab-1"] .c6a-tab{overflow-x:auto}
+[id="06-lab-1"] .c6a-tab table{width:100%;border-collapse:collapse;font-size:.86rem}
+[id="06-lab-1"] .c6a-tab td,[id="06-lab-1"] .c6a-tab th{padding:4px 8px;white-space:nowrap}
+[id="06-lab-1"] .c6a-tab td.c6a-si{color:var(--good);font-weight:700}
+[id="06-lab-1"] .c6a-tab td.c6a-no{color:var(--warm);font-weight:700}
+[id="06-lab-1"] .c6a-tab tr.c6a-pt td{background:var(--paper)}
+</style>
+<div class="opciones">
+  <label>Elige una de la lista
+    <select id="c6a-lista">
+      <option value="">(escribe la tuya)</option>
+      <option value="3x - 5 < 7">3x − 5 &lt; 7 (lineal)</option>
+      <option value="-2x + 1 <= 7">−2x + 1 ≤ 7 (lineal, con negativo)</option>
+      <option value="x^2 - x - 6 <= 0">x² − x − 6 ≤ 0 (cuadrática)</option>
+      <option value="x^2 + 1 > 0">x² + 1 &gt; 0 (sin raíces reales)</option>
+      <option value="(x-1)/(x+2) >= 0" selected>(x − 1)/(x + 2) ≥ 0 (racional)</option>
+      <option value="(x^2-4)/(x-3) < 0">(x² − 4)/(x − 3) &lt; 0 (racional)</option>
+      <option value="(x^2-1)/(x-1) >= 0">(x² − 1)/(x − 1) ≥ 0 (un hueco que no se ve)</option>
+      <option value="abs(2x-3) < 5">|2x − 3| &lt; 5 (valor absoluto)</option>
+      <option value="abs(x-1) >= 2">|x − 1| ≥ 2 (valor absoluto)</option>
+      <option value="abs(x-1) < abs(x+2)">|x − 1| &lt; |x + 2| (dos valores absolutos)</option>
+      <option value="(x-1)^2 <= 0">(x − 1)² ≤ 0 (un solo punto)</option>
+      <option value="x^2 > 2">x² &gt; 2 (extremos irracionales)</option>
+    </select></label>
+  <label>Tu inecuación en x
+    <input type="text" id="c6a-txt" value="(x-1)/(x+2) >= 0" autocomplete="off" spellcheck="false" aria-label="Inecuación en x"></label>
+</div>
+<canvas id="c6a-cv" role="img" aria-label="Arriba, la gráfica de la expresión izquierda menos derecha con las zonas donde la desigualdad se cumple sombreadas; abajo, la recta con los puntos críticos y el conjunto solución pintado con extremos rellenos o vacíos"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>E(x) = lado izquierdo − lado derecho</span><span><i style="background:var(--good)"></i>donde se cumple la desigualdad</span><span><i style="background:var(--warm)"></i>puntos donde no está definida</span></div>
+<div class="readout texto" id="c6a-out" aria-live="polite"></div>
+<div class="c6a-tab" id="c6a-tab"></div>
+<p class="hint">Se usan +, −, *, /, ^ con exponente entero, paréntesis y abs( ); se puede omitir el * (2x, 3(x+1)). Los puntos críticos se buscan entre −100 y 100; fuera de ese rango se supone que el signo no cambia. Resuélvela primero a mano y compara.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Inecuaciones con SymPy: comparar con la solución a mano</h3></div><p>Vas a resolver con <b>SymPy</b> las inecuaciones de esta sección y otras parecidas, y a pedirle los puntos críticos de una racional. Entra a la carpeta <code>numeros</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-naturales.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>inecuaciones.py</code> dentro de <code>numeros</code>. La función <code>solve_univariate_inequality</code> resuelve una inecuación en una variable; con <code>relational=False</code> devuelve el conjunto solución como intervalos.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Inecuaciones con SymPy: el conjunto solucion como intervalos.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python inecuaciones.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Abs, Symbol, solve_univariate_inequality, solve, denom, numer, together</span>
+<span class="ln"></span>
+<span class="ln">x = Symbol("x", real=True)</span>
+<span class="ln">casos = [</span>
+<span class="ln">    ("3x - 5 &lt; 7", 3 * x - 5 &lt; 7),</span>
+<span class="ln">    ("x^2 - x - 6 &lt;= 0", x**2 - x - 6 &lt;= 0),</span>
+<span class="ln">    ("x^2 + 1 &gt; 0", x**2 + 1 &gt; 0),</span>
+<span class="ln">    ("(x - 1)/(x + 2) &gt;= 0", (x - 1) / (x + 2) &gt;= 0),</span>
+<span class="ln">    ("(x^2 - 4)/(x - 3) &lt; 0", (x**2 - 4) / (x - 3) &lt; 0),</span>
+<span class="ln">    ("|2x - 3| &lt; 5", Abs(2 * x - 3) &lt; 5),</span>
+<span class="ln">    ("|x - 1| &gt;= 2", Abs(x - 1) &gt;= 2),</span>
+<span class="ln">]</span>
+<span class="ln">for texto, desigualdad in casos:</span>
+<span class="ln">    sol = solve_univariate_inequality(desigualdad, x, relational=False)</span>
+<span class="ln">    print(f"{texto:&gt;22}   -&gt;   {sol}")</span>
+<span class="ln"></span>
+<span class="ln"># Donde puede cambiar el signo de una fraccion: los ceros de arriba y de abajo</span>
+<span class="ln">expr = together((x**2 - 4) / (x - 3))</span>
+<span class="ln">print("Ceros del numerador:", solve(numer(expr), x), "  Ceros del denominador:", solve(denom(expr), x))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python inecuaciones.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 inecuaciones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">            3x - 5 &lt; 7   -&gt;   Interval.open(-oo, 4)</span>
+<span class="ln">      x^2 - x - 6 &lt;= 0   -&gt;   Interval(-2, 3)</span>
+<span class="ln">           x^2 + 1 &gt; 0   -&gt;   Reals</span>
+<span class="ln">  (x - 1)/(x + 2) &gt;= 0   -&gt;   Union(Interval.open(-oo, -2), Interval(1, oo))</span>
+<span class="ln"> (x^2 - 4)/(x - 3) &lt; 0   -&gt;   Union(Interval.open(-oo, -2), Interval.open(2, 3))</span>
+<span class="ln">          |2x - 3| &lt; 5   -&gt;   Interval.open(-1, 4)</span>
+<span class="ln">          |x - 1| &gt;= 2   -&gt;   Union(Interval(-oo, -1), Interval(3, oo))</span>
+<span class="ln">Ceros del numerador: [-2, 2]   Ceros del denominador: [3]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> SymPy escribe <code>Interval(a, b)</code> para <span class="math">[a, b]</span>, <code>Interval.open(a, b)</code> para <span class="math">(a, b)</span> y <code>oo</code> para <span class="math">\infty</span>; un extremo <code>oo</code> nunca se incluye, aunque SymPy no escriba <code>.open</code>, así que <code>Interval(1, oo)</code> es <span class="math">[1, +\infty)</span>. Las siete respuestas coinciden con los ejemplos de la sección y con la tabla de signos de la figura. La última línea es el método del capítulo: el signo cambia solo en los ceros del numerador (<span class="math">-2</span> y <span class="math">2</span>) y del denominador (<span class="math">3</span>), y el 3 queda siempre fuera porque ahí la expresión no está definida.</p></div></section>
+<section><h2>Distancia en la recta: |x − a| &lt; ε como un intervalo</h2><div class="prose"><p>El valor absoluto convierte la recta en un lugar donde se miden distancias. Es la idea que hace funcionar todo el cálculo: «<span class="math">x</span> está cerca de <span class="math">a</span>» se escribe con una desigualdad.</p></div><div class="enunciado enunciado-definicion" id="c06-distancia"><p class="enunciado-t"><b>Definición 6.20</b> <span class="nombre">(distancia en la recta)</span></p><p>La <b>distancia</b> (<i>distance</i>) entre dos reales <span class="math">x</span> e <span class="math">y</span> es <span class="math">d(x, y) = |x - y|</span>.</p></div><div class="enunciado enunciado-proposicion" id="c06-distancia-propiedades"><p class="enunciado-t"><b>Proposición 6.21</b> <span class="nombre">(propiedades de la distancia)</span></p><p>Para todos los reales <span class="math">x, y, z</span>: (1) <span class="math">d(x, y) \ge 0</span>, con <span class="math">d(x, y) = 0</span> si y solo si <span class="math">x = y</span>; (2) <span class="math">d(x, y) = d(y, x)</span>; (3) <span class="math">d(x, z) \le d(x, y) + d(y, z)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-distancia-propiedades">Proposición 6.21</a></summary><p>(1) y (2) son las propiedades 1 y 2 del <a class="ref" href="#c06-abs-propiedades">Proposición 6.13</a>, con <span class="math">x - y</span> en lugar de <span class="math">a</span>. (3) Es <a class="ref" href="#eq:c06-triangular">(6.1)</a> con <span class="math">a = x - y</span> y <span class="math">b = y - z</span>, porque <span class="math">a + b = x - z</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Estas tres propiedades son la definición de <b>espacio métrico</b> (<i>metric space</i>), que generaliza la distancia a planos, espacios de funciones y redes; se estudia en <a href="https://aaramirez.github.io/mate-analisis-real/temario.html" target="_blank" rel="noopener">Análisis real</a>. La tercera es la que le da nombre a la desigualdad triangular: en un triángulo, un lado nunca es más largo que la suma de los otros dos.</p><p>La letra griega <span class="math">\varepsilon</span> («épsilon») se usa en matemática para una distancia pequeña, una tolerancia. La desigualdad <span class="math">|x - a| &lt; \varepsilon</span> se lee «<span class="math">x</span> está a menos de <span class="math">\varepsilon</span> de <span class="math">a</span>», y tiene una traducción exacta.</p></div><div class="enunciado enunciado-proposicion" id="c06-entorno"><p class="enunciado-t"><b>Proposición 6.22</b> <span class="nombre">(la distancia como intervalo)</span></p><p>Para todo real <span class="math">a</span> y todo <span class="math">\varepsilon &gt; 0</span>,</p><div class="math-display">|x - a| &lt; \varepsilon \;\Leftrightarrow\; a - \varepsilon &lt; x &lt; a + \varepsilon \;\Leftrightarrow\; x \in (a - \varepsilon,\, a + \varepsilon).</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-entorno">Proposición 6.22</a></summary><p>Por la propiedad 4 del <a class="ref" href="#c06-abs-propiedades">Proposición 6.13</a>, <span class="math">|x - a| &lt; \varepsilon \Leftrightarrow -\varepsilon &lt; x - a &lt; \varepsilon</span>, y sumando <span class="math">a</span> (regla 2 del <a class="ref" href="#c06-orden-reglas">Proposición 6.9</a>) queda <span class="math">a - \varepsilon &lt; x &lt; a + \varepsilon</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El intervalo <span class="math">(a - \varepsilon, a + \varepsilon)</span> se llama <b>entorno</b> (<i>neighborhood</i>) de centro <span class="math">a</span> y radio <span class="math">\varepsilon</span>. Al revés, todo intervalo abierto acotado es un entorno: <span class="math">(c, d)</span> es el de centro <span class="math">\frac{c + d}{2}</span> y radio <span class="math">\frac{d - c}{2}</span>. Ejemplo: <span class="math">|x - 3| &lt; 0{,}5</span> es <span class="math">(2{,}5;\ 3{,}5)</span>. Con «<span class="math">\le</span>», el intervalo es cerrado: <span class="math">|x - 3| \le 0{,}5</span> es <span class="math">[2{,}5;\ 3{,}5]</span>.</p></div><figure class="fig fig-esquema" id="06-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:620px" role="img" aria-label="Arriba, la gráfica de y igual al valor absoluto de x menos 3, con a igual a 3: una V con el vértice en el punto (3, 0), cortada por la recta horizontal y igual a épsilon igual a 1. La parte de la V que queda debajo de esa recta está en verde. Abajo, su sombra sobre el eje: el intervalo (2, 4), con los extremos vacíos, centrado en 3 y de radio 1, unido a la gráfica por líneas punteadas verticales.">
+<defs><marker id="m06-rad" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-oper">|x − a| &lt; ε CON a = 3 Y ε = 1</text>
+<path d="M74 225 L704 225" class="ln"/>
+<path d="M110 225 L110 48.2" class="ln"/>
+<path d="M110 221 L110 229" class="ln"/>
+<text x="110" y="244" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M200 221 L200 229" class="ln"/>
+<text x="200" y="244" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M290 221 L290 229" class="ln"/>
+<text x="290" y="244" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M380 221 L380 229" class="ln"/>
+<text x="380" y="244" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M470 221 L470 229" class="ln"/>
+<text x="470" y="244" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M560 221 L560 229" class="ln"/>
+<text x="560" y="244" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M650 221 L650 229" class="ln"/>
+<text x="650" y="244" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M106 173 L114 173" class="ln"/>
+<text x="101" y="177" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M106 121 L114 121" class="ln"/>
+<text x="101" y="125" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<path d="M106 69 L114 69" class="ln"/>
+<text x="101" y="73" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<path d="M74 173 L704 173" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.8"/>
+<text x="704" y="165" class="t t-b t-mono" text-anchor="end" style="fill:var(--warm)">y = ε = 1</text>
+<path d="M110 69 L380 225 L650 69" class="ln" style="stroke:var(--accent);stroke-width:3.2"/>
+<path d="M290 173 L380 225 L470 173" class="ln" style="stroke:var(--good);stroke-width:5.5"/>
+<text x="560" y="89.8" class="t t-b t-mono" text-anchor="end" style="fill:var(--accent)">y = |x − a|</text>
+<path d="M74 345 L704 345" class="ln"/>
+<path d="M110 341 L110 349" class="ln"/>
+<text x="110" y="365" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M200 341 L200 349" class="ln"/>
+<text x="200" y="365" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M290 341 L290 349" class="ln"/>
+<text x="290" y="365" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M380 341 L380 349" class="ln"/>
+<text x="380" y="365" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M470 341 L470 349" class="ln"/>
+<text x="470" y="365" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M560 341 L560 349" class="ln"/>
+<text x="560" y="365" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M650 341 L650 349" class="ln"/>
+<text x="650" y="365" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M290 179 L290 222" class="ln ln-d"/>
+<path d="M290 253 L290 335" class="ln ln-d"/>
+<path d="M470 179 L470 222" class="ln ln-d"/>
+<path d="M470 253 L470 335" class="ln ln-d"/>
+<path d="M290 345 L470 345" class="ln" style="stroke:var(--good);stroke-width:6.5"/>
+<circle cx="290" cy="345" r="7" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<circle cx="470" cy="345" r="7" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<circle cx="380" cy="345" r="4.5" style="fill:var(--muted)"/>
+<text x="380" y="329" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good);font-size:15px">(2, 4)</text>
+<path d="M384 383 L467 383" class="ln" style="stroke:var(--warm);stroke-width:2.4" marker-end="url(#m06-rad)"/>
+<path d="M376 383 L293 383" class="ln" style="stroke:var(--warm);stroke-width:2.4" marker-end="url(#m06-rad)"/>
+<text x="425" y="401" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">ε = 1</text>
+<text x="335" y="401" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">ε = 1</text>
+<text x="380" y="401" class="t"></text>
+<text x="20" y="401" class="t t-s t-m">la sombra: a − ε &lt; x &lt; a + ε</text>
+</svg></div><figcaption><b><span class="math">|x - a| &lt; \varepsilon</span> en la recta y en la gráfica.</b> Arriba, la gráfica de <span class="math">y = |x - a|</span> con <span class="math">a = 3</span>, una V con el vértice en <span class="math">(3, 0)</span>, y la recta horizontal <span class="math">y = \varepsilon</span> con <span class="math">\varepsilon = 1</span>. La parte de la V que queda debajo de esa recta está en verde. Abajo, su sombra sobre el eje: el intervalo <span class="math">(2, 4)</span>, con los extremos vacíos, centrado en 3 y de radio 1.</figcaption></figure><div class="lab" id="06-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El intervalo de ε: mueve a, ε y x</h3></div><p class="hint">Mueve el centro <span class="math">a</span> y el radio <span class="math">\varepsilon</span> con los deslizadores. Arriba, la gráfica de <span class="math">y = |x - a|</span> con la franja <span class="math">y &lt; \varepsilon</span>; abajo, el intervalo <span class="math">(a - \varepsilon, a + \varepsilon)</span> pintado sobre la recta. Arrastra el punto <span class="math">x</span>: se pone verde cuando <span class="math">|x - a| &lt; \varepsilon</span> y la lectura muestra la cuenta exacta. Achica <span class="math">\varepsilon</span> hasta que tu punto quede fuera: ¿cuál es el mayor <span class="math">\varepsilon</span> que todavía lo deja afuera?</p><style>
+[id="06-lab-5"] canvas{touch-action:none;cursor:ew-resize}
+</style>
+<div class="ctls">
+  <label class="ctl">Centro a <output id="c6e-a-o"></output>
+    <input id="c6e-a" type="range" min="-5" max="5" step="0.5" value="3"></label>
+  <label class="ctl">Radio ε <output id="c6e-e-o"></output>
+    <input id="c6e-e" type="range" min="0.1" max="4" step="0.1" value="1"></label>
+  <label class="ctl">Punto x <output id="c6e-x-o"></output>
+    <input id="c6e-x" type="range" min="-8" max="8" step="0.1" value="3.7"></label>
+</div>
+<div class="btns"><button type="button" id="c6e-borde">Poner ε justo en el borde de mi x</button></div>
+<canvas id="c6e-cv" role="img" aria-label="Arriba, la gráfica de y igual al valor absoluto de x menos a, con la franja horizontal por debajo de y igual a épsilon y la parte de la V que queda dentro de ella; abajo, la recta con el intervalo de a menos épsilon a a más épsilon, con extremos vacíos, y el punto x, verde si está dentro y rojo si está fuera"></canvas>
+<p class="hint">Arrastra el punto x sobre la gráfica o sobre la recta (avanza de 0,1 en 0,1), o usa los deslizadores.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>y = |x − a|</span><span><i style="background:var(--good)"></i>|x − a| &lt; ε: el intervalo y su parte de la V</span><span><i style="background:var(--warm)"></i>el punto x cuando queda fuera</span></div>
+<div class="readout" id="c6e-out" aria-live="polite"></div></div><div class="prose"><p>Una consecuencia sencilla se usa en cada demostración de análisis: la única manera de estar más cerca que cualquier tolerancia es estar en el mismo lugar.</p></div><div class="enunciado enunciado-proposicion" id="c06-cerca-de-todo"><p class="enunciado-t"><b>Proposición 6.23</b> <span class="nombre">(más cerca que cualquier ε)</span></p><p>Si <span class="math">|x - a| &lt; \varepsilon</span> para todo <span class="math">\varepsilon &gt; 0</span>, entonces <span class="math">x = a</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-cerca-de-todo">Proposición 6.23</a></summary><p>Si <span class="math">x \ne a</span>, el número <span class="math">\varepsilon = |x - a|</span> es positivo, y para él no se cumple <span class="math">|x - a| &lt; \varepsilon</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las sucesiones que se acercan a un número, los límites y la continuidad se escriben todos con desigualdades <span class="math">|x - a| &lt; \varepsilon</span>; están en <a href="https://aaramirez.github.io/mate-sucesiones-y-series/temario.html" target="_blank" rel="noopener">Sucesiones y series</a> y en <a href="https://aaramirez.github.io/mate-analisis-real/temario.html" target="_blank" rel="noopener">Análisis real</a>. Las funciones como <span class="math">x \mapsto |x|</span>, con sus gráficas, son tema de <a href="https://aaramirez.github.io/mate-funciones/temario.html" target="_blank" rel="noopener">Funciones</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Tolerancias en la computadora.</b> Como los flotantes no cumplen los axiomas, comparar dos resultados con <code>==</code> es mala idea: <code>0.1 + 0.2 == 0.3</code> da <code>False</code>. Lo correcto es preguntar si están a menos de una tolerancia, que es exactamente <span class="math">|x - a| &lt; \varepsilon</span>. La función <code>math.isclose(a, b)</code> de Python acepta <code>rel_tol</code> y <code>abs_tol</code> y devuelve <code>True</code> si <code>abs(a - b) &lt;= max(rel_tol * max(abs(a), abs(b)), abs_tol)</code>; NumPy tiene <code>numpy.isclose</code> y los marcos de pruebas, como <code>pytest.approx</code>, hacen lo mismo. La <b>aritmética de intervalos</b> (<i>interval arithmetic</i>) va más lejos: en lugar de un número guarda un intervalo <span class="math">[a, b]</span> que seguro lo contiene, y usa las reglas del <a class="ref" href="#c06-orden-reglas">Proposición 6.9</a> para saber el intervalo de cada resultado; con un factor negativo, por ejemplo, los extremos se intercambian. Así trabajan las demostraciones asistidas por computadora que necesitan cuentas con flotantes y garantías al mismo tiempo.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c06-ejr-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra, citando el axioma de cada paso, que en un cuerpo <span class="math">a + b = a + c</span> implica <span class="math">b = c</span> (ley de cancelación), y que <span class="math">(a + b)^2 = a^2 + 2ab + b^2</span>, donde <span class="math">2 = 1 + 1</span> y <span class="math">x^2 = x \cdot x</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la cancelación, suma <span class="math">-a</span> por la izquierda en los dos lados. Para el cuadrado, usa D dos veces.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">b = 0 + b = ((-a) + a) + b = (-a) + (a + b) = (-a) + (a + c) = ((-a) + a) + c = 0 + c = c</span>, por A3 con A2, A4 con A2, A1, la hipótesis, A1, A4 con A2 y A3 con A2. Para el cuadrado: <span class="math">(a + b)(a + b) = (a + b)a + (a + b)b = a^2 + ba + ab + b^2</span> (D con M2, dos veces) <span class="math">= a^2 + (ab + ab) + b^2</span> (M2, A1) y <span class="math">ab + ab = ab \cdot 1 + ab \cdot 1 = ab(1 + 1) = 2ab</span> (M3, D, M2).</p></details><div class="ejercicio" id="c06-ejr-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que en un cuerpo ordenado la relación <span class="math">\le</span> es un orden total: reflexiva, antisimétrica, transitiva y total.</p></div><details class="pista"><summary>Pista</summary><p>Usa la regla 1 del <a class="ref" href="#c06-orden-reglas">Proposición 6.9</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Reflexiva: <span class="math">a \le a</span> porque <span class="math">a = a</span>. Antisimétrica: si <span class="math">a \le b</span> y <span class="math">b \le a</span> con <span class="math">a \ne b</span>, serían a la vez <span class="math">a &lt; b</span> y <span class="math">b &lt; a</span>, contra la tricotomía de la regla 1. Transitiva: si <span class="math">a \le b \le c</span>, o hay una igualdad y es inmediato, o <span class="math">a &lt; b &lt; c</span> y la regla 1 da <span class="math">a &lt; c</span>. Total: por la regla 1, siempre <span class="math">a &lt; b</span>, <span class="math">a = b</span> o <span class="math">b &lt; a</span>, así que <span class="math">a \le b</span> o <span class="math">b \le a</span>.</p></details><div class="ejercicio" id="c06-ejr-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Resuelve y escribe la solución como intervalos: (a) <span class="math">5 - 3x \ge 11</span>; (b) <span class="math">x^2 &gt; 4x</span>; (c) <span class="math">\frac{2x + 1}{x - 4} \le 0</span>; (d) <span class="math">|3 - x| \le 2</span>.</p></div><details class="pista"><summary>Pista</summary><p>En (b), no dividas por <span class="math">x</span>: pasa todo a un lado y factoriza.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">-3x \ge 6</span>, <span class="math">x \le -2</span>: <span class="math">(-\infty, -2]</span>. (b) <span class="math">x^2 - 4x = x(x - 4) &gt; 0</span>: positivo fuera de las raíces, <span class="math">(-\infty, 0) \cup (4, +\infty)</span>. Dividir por <span class="math">x</span> habría perdido los negativos. (c) Puntos críticos <span class="math">-\tfrac12</span> y <span class="math">4</span>; el cociente es <span class="math">\le 0</span> en <span class="math">[-\tfrac12, 4)</span>, con el <span class="math">4</span> excluido por anular el denominador. (d) <span class="math">|3 - x| = |x - 3| \le 2 \Leftrightarrow 1 \le x \le 5</span>: <span class="math">[1, 5]</span>.</p></details><div class="ejercicio" id="c06-ejr-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">0 \le a &lt; b</span>, entonces <span class="math">a^2 &lt; b^2</span>, y que si <span class="math">a, b \ge 0</span> y <span class="math">a^2 &lt; b^2</span>, entonces <span class="math">a &lt; b</span>. ¿Por qué hace falta la hipótesis <span class="math">a \ge 0</span>?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">b^2 - a^2 = (b - a)(b + a)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">0 \le a &lt; b</span>, entonces <span class="math">b - a &gt; 0</span> y <span class="math">b + a &gt; 0</span> (porque <span class="math">b &gt; 0</span> y <span class="math">a \ge 0</span>), así que <span class="math">b^2 - a^2 = (b - a)(b + a) &gt; 0</span> por O3. Para la segunda, si fuera <span class="math">b \le a</span>, la primera parte (o la igualdad) daría <span class="math">b^2 \le a^2</span>, contra la hipótesis. Sin <span class="math">a \ge 0</span> falla: <span class="math">-3 &lt; 2</span> pero <span class="math">9 &gt; 4</span>.</p></details><div class="ejercicio" id="c06-ejr-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en un cuerpo ordenado, si <span class="math">a &lt; b</span>, entonces <span class="math">a &lt; \frac{a + b}{2} &lt; b</span>. Concluye que un cuerpo ordenado no tiene dos elementos «consecutivos», y que entre dos racionales siempre hay otro (la densidad del <a href="04-racionales.html">capítulo 4</a>).</p></div><details class="pista"><summary>Pista</summary><p><span class="math">2 = 1 + 1 &gt; 0</span> por O2, así que <span class="math">\frac12 &gt; 0</span>. Suma <span class="math">a</span> a los dos lados de <span class="math">a &lt; b</span>.</p></details><details class="solucion"><summary>Solución</summary><p>De <span class="math">a &lt; b</span>, sumando <span class="math">a</span>: <span class="math">2a &lt; a + b</span>; sumando <span class="math">b</span>: <span class="math">a + b &lt; 2b</span>. Multiplicando por <span class="math">\frac12 &gt; 0</span> (regla 3 y regla 6): <span class="math">a &lt; \frac{a+b}{2} &lt; b</span>. Así, entre dos elementos distintos siempre hay un tercero, y ninguno es «el siguiente» de otro. En <span class="math">\mathbb{Q}</span>, <span class="math">\frac{a+b}{2}</span> es racional si <span class="math">a</span> y <span class="math">b</span> lo son.</p></details><div class="ejercicio" id="c06-ejr-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve <span class="math">|x - 1| + |x + 2| &lt; 5</span> separando casos según los signos de <span class="math">x - 1</span> y <span class="math">x + 2</span>. Interpreta el resultado como distancias en la recta.</p></div><details class="pista"><summary>Pista</summary><p>Los casos son <span class="math">x &lt; -2</span>, <span class="math">-2 \le x &lt; 1</span> y <span class="math">x \ge 1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">x &lt; -2</span>: <span class="math">-(x - 1) - (x + 2) = -2x - 1 &lt; 5 \Leftrightarrow x &gt; -3</span>, y queda <span class="math">(-3, -2)</span>. Si <span class="math">-2 \le x &lt; 1</span>: <span class="math">-(x - 1) + (x + 2) = 3 &lt; 5</span>, siempre, y queda <span class="math">[-2, 1)</span>. Si <span class="math">x \ge 1</span>: <span class="math">2x + 1 &lt; 5 \Leftrightarrow x &lt; 2</span>, y queda <span class="math">[1, 2)</span>. Solución: <span class="math">(-3, 2)</span>. Son los puntos cuya suma de distancias a <span class="math">1</span> y a <span class="math">-2</span> es menor que 5; entre <span class="math">-2</span> y <span class="math">1</span> esa suma es siempre 3, la distancia entre ellos.</p></details><div class="ejercicio" id="c06-ejr-7"><p class="enunciado-t"><b>Ejercicio 6.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en <span class="math">\mathbb{Z}/3 = \{0, 1, 2\}</span> no existe ningún subconjunto <span class="math">P</span> que cumpla O1, O2 y O3, revisando a mano las posibles elecciones de <span class="math">P</span> (sin usar el <a class="ref" href="#c06-finito-no-ordenado">Corolario 6.10</a>).</p></div><details class="pista"><summary>Pista</summary><p>Por O1, el 0 no está en <span class="math">P</span> y exactamente uno de <span class="math">1</span> y <span class="math">2 = -1</span> está en <span class="math">P</span>.</p></details><details class="solucion"><summary>Solución</summary><p>En <span class="math">\mathbb{Z}/3</span>, <span class="math">-1 = 2</span> y <span class="math">-2 = 1</span>. O1 obliga a <span class="math">0 \notin P</span> y a que esté exactamente uno de 1 y 2. Si <span class="math">P = \{1\}</span>, O2 exige <span class="math">1 + 1 = 2 \in P</span>: falla. Si <span class="math">P = \{2\}</span>, O2 exige <span class="math">2 + 2 = 1 \in P</span>: falla (y O3 exige <span class="math">2 \cdot 2 = 1 \in P</span>, que también falla). No hay más opciones.</p></details><div class="ejercicio" id="c06-ejr-8"><p class="enunciado-t"><b>Ejercicio 6.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra la <b>desigualdad de las medias</b> para dos números: si <span class="math">a, b \ge 0</span>, entonces <span class="math">\sqrt{ab} \le \frac{a + b}{2}</span>, con igualdad si y solo si <span class="math">a = b</span>. Puedes usar que todo <span class="math">t \ge 0</span> tiene una raíz cuadrada <span class="math">\sqrt t \ge 0</span> (se demuestra en el <a href="07-supremo.html">capítulo 7</a>).</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">a = u^2</span> y <span class="math">b = v^2</span> con <span class="math">u, v \ge 0</span> y mira <span class="math">(u - v)^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">u = \sqrt a</span> y <span class="math">v = \sqrt b</span>, por la regla 5, <span class="math">(u - v)^2 \ge 0</span>, con igualdad solo si <span class="math">u = v</span>. Desarrollando, <span class="math">u^2 - 2uv + v^2 \ge 0</span>, es decir, <span class="math">uv \le \frac{u^2 + v^2}{2}</span>. Como <span class="math">uv \ge 0</span> y <span class="math">(uv)^2 = ab</span>, <span class="math">uv = \sqrt{ab}</span>, y queda <span class="math">\sqrt{ab} \le \frac{a + b}{2}</span>. La igualdad pide <span class="math">u = v</span>, que equivale a <span class="math">a = b</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Qué axioma usé?</h3></div><div class="code-copia"><pre><code>Voy a demostrar una propiedad de los números reales (por ejemplo, $-(a + b) = -a - b$ o «si $a &lt; b$ y $c &lt; d$, entonces $a + c &lt; b + d$») usando solo los axiomas de cuerpo (A1 a A4, M1 a M4, D) y de orden (O1 a O3). Revisa mi demostración línea por línea: para cada paso, dime qué axioma lo justifica o si estoy usando algo que todavía no demostré. No me des la demostración correcta hasta que yo lo intente dos veces.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Inecuaciones con trampa</h3></div><div class="code-copia"><pre><code>Propónme cinco inecuaciones racionales y con valor absoluto, de dificultad creciente, en las que el error típico (multiplicar por un denominador de signo desconocido, olvidar excluir un cero del denominador, quitar las barras mal) cambie la respuesta. Cuando te mande mi solución, dime si es correcta y, si no, dame un valor concreto de $x$ que esté en mi respuesta y no cumpla la inecuación, o al revés.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los reales se describen con tres bloques de reglas: nueve axiomas de cuerpo para la suma y el producto, tres de orden que dicen qué números son positivos y el axioma del supremo que tapa los huecos. Desde los dos primeros salen como teoremas todas las reglas de la escuela: <span class="math">0 \cdot a = 0</span>, menos por menos es más, la desigualdad se invierte al multiplicar por un negativo, los cuadrados no son negativos y <span class="math">1 &gt; 0</span>; por eso un cuerpo finito no se puede ordenar. El valor absoluto mide distancias y cumple la desigualdad triangular, con igualdad cuando los sumandos no tienen signos opuestos. Una inecuación se resuelve mirando dónde cambia el signo, y <span class="math">|x - a| &lt; \varepsilon</span> es un intervalo centrado en <span class="math">a</span>.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué axioma de cuerpo no cumple <span class="math">\mathbb{Z}</span>?</summary><p>El inverso del producto (M4): por ejemplo, <span class="math">2</span> no tiene inverso entero.</p></details><details><summary>¿Por qué <span class="math">-1 &lt; 0</span> en cualquier cuerpo ordenado?</summary><p>Porque <span class="math">-1 &lt; 0</span> significa que <span class="math">0 - (-1) = 1</span> es positivo, y <span class="math">1 &gt; 0</span> es la regla 5.</p></details><details><summary>Si <span class="math">a &lt; b</span>, ¿qué relación hay entre <span class="math">-3a</span> y <span class="math">-3b</span>?</summary><p><span class="math">-3a &gt; -3b</span>: multiplicar por un negativo invierte la desigualdad.</p></details><details><summary>¿Cuánto vale <span class="math">|a + b|</span> si <span class="math">a = 7</span> y <span class="math">b = -2</span>, y cuánto <span class="math">|a| + |b|</span>?</summary><p><span class="math">5</span> y <span class="math">9</span>: la desigualdad triangular es estricta porque <span class="math">a</span> y <span class="math">b</span> tienen signos opuestos.</p></details><details><summary>¿Por qué el <span class="math">-2</span> no está en la solución de <span class="math">\frac{x - 1}{x + 2} \ge 0</span>?</summary><p>Porque ahí el denominador vale 0 y la expresión no está definida.</p></details><details><summary>Escribe <span class="math">|x + 1| &lt; 0{,}1</span> como intervalo.</summary><p><span class="math">(-1{,}1;\ -0{,}9)</span>, el entorno de centro <span class="math">-1</span> y radio <span class="math">0{,}1</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un cuerpo ordenado no arquimediano y por qué en él existen números «infinitamente pequeños»?<small>Pista: busca «non-Archimedean ordered field» y el cuerpo de las funciones racionales.</small></li><li>¿Qué dice el teorema de Tarski sobre la teoría de los cuerpos reales cerrados, y por qué es decidible?<small>Pista: busca «Tarski real closed fields decidability».</small></li><li>¿Qué es la eliminación de cuantificadores por descomposición algebraica cilíndrica y qué programas la usan para resolver sistemas de inecuaciones?<small>Pista: busca «cylindrical algebraic decomposition Collins».</small></li><li>¿Qué significa en Lean y Mathlib la clase de los cuerpos ordenados y cómo se declara un cuerpo ordenado completo?<small>Pista: busca «Mathlib ordered field ConditionallyCompleteLinearOrderedField».</small></li><li>¿Cómo garantiza la aritmética de intervalos que el resultado de un cálculo con flotantes contiene el valor exacto, y qué es el redondeo dirigido de la norma IEEE 754?<small>Pista: busca «interval arithmetic directed rounding IEEE 754».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://richardhammack.github.io/BookOfProof/" target="_blank" rel="noopener">Book of Proof <small>el libro gratuito de Richard Hammack, con demostraciones sobre desigualdades y valor absoluto para quien empieza, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/solvers/inequalities.html" target="_blank" rel="noopener">Inequality solvers en SymPy <small>la documentación de <code>solve_univariate_inequality</code> y de las demás funciones para inecuaciones, en inglés</small></a><a class="vid" href="https://docs.python.org/3/library/math.html#math.isclose" target="_blank" rel="noopener">math.isclose <small>la documentación de Python sobre la comparación con tolerancia, en inglés</small></a><a class="vid" href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html" target="_blank" rel="noopener">What Every Computer Scientist Should Know About Floating-Point Arithmetic <small>el artículo de David Goldberg sobre por qué los flotantes no cumplen las reglas de los reales, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const AX=[
+    ['g','Cuerpo: suma'],
+    ['A1','A1  (a + b) + c = a + (b + c)'],['A2','A2  a + b = b + a'],['A3','A3  a + 0 = a'],['A4','A4  cada a tiene opuesto −a'],
+    ['g','Cuerpo: producto y distributiva'],
+    ['M1','M1  (ab)c = a(bc)'],['M2','M2  ab = ba'],['M3','M3  a · 1 = a'],['M4','M4  si a ≠ 0, existe a⁻¹'],['D','D  a(b + c) = ab + ac'],
+    ['g','Orden'],
+    ['O1','O1  tricotomía: a ∈ P, a = 0 o −a ∈ P'],['O2','O2  a, b ∈ P ⇒ a + b ∈ P'],['O3','O3  a, b ∈ P ⇒ ab ∈ P'],
+    ['g','Completitud'],
+    ['S','S  todo conjunto acotado tiene supremo']
+  ];
+  // Sistemas infinitos: estado y contraejemplo de cada axioma. ok / no / na
+  const ok=t=>['ok',t||''],no=t=>['no',t],na=t=>['na',t];
+  const NOMBRE={N:'ℕ',Z:'ℤ',Q:'ℚ',R:'ℝ'};
+  const FIJOS={
+    N:{A1:ok(),A2:ok(),A3:ok(),A4:no('El 1 no tiene opuesto: no hay ningún natural n con 1 + n = 0.'),M1:ok(),M2:ok(),M3:ok(),
+       M4:no('El 2 no tiene inverso: no hay ningún natural n con 2 · n = 1.'),D:ok(),
+       O1:na('O1 habla de −a, y en ℕ no existe (falla A4); el orden de ℕ no encaja en esta lista.'),
+       O2:ok('Con P = los naturales distintos de 0, la suma de dos positivos es positiva.'),O3:ok('El producto de dos positivos es positivo.'),
+       S:ok('Todo subconjunto de ℕ no vacío y acotado superiormente tiene un máximo, y el máximo es el supremo.')},
+    Z:{A1:ok(),A2:ok(),A3:ok(),A4:ok(),M1:ok(),M2:ok(),M3:ok(),
+       M4:no('El 2 no tiene inverso entero: no hay ningún entero n con 2 · n = 1.'),D:ok(),
+       O1:ok('Con P = los enteros positivos, cada entero es positivo, es 0 o su opuesto es positivo.'),O2:ok(),O3:ok(),
+       S:ok('Todo conjunto de enteros no vacío y acotado superiormente tiene máximo.')},
+    Q:{A1:ok(),A2:ok(),A3:ok(),A4:ok(),M1:ok(),M2:ok(),M3:ok(),M4:ok('El inverso de p/q (con p ≠ 0) es q/p.'),D:ok(),O1:ok(),O2:ok(),O3:ok(),
+       S:no('El conjunto {x ∈ ℚ : x² < 2} está acotado superiormente (por 2) y no tiene supremo racional: la menor cota superior sería √2, que no es racional (capítulo 5).')},
+    R:{A1:ok(),A2:ok(),A3:ok(),A4:ok(),M1:ok(),M2:ok(),M3:ok(),M4:ok(),D:ok(),O1:ok(),O2:ok(),O3:ok(),S:ok('Es el axioma con el que se define ℝ: {x : x² < 2} tiene supremo, y es √2.')}
+  };
+  const GEN={N:'ℕ',Z:'ℤ',Q:'ℚ',R:'ℝ'};
+  let sis='5',P=new Set([1,2]),sel='O2',estado={};
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const mod=(a,n)=>((a%n)+n)%n;
+  // Evaluación exacta de los axiomas en ℤ/n, probando todos los casos
+  function evaluarModular(n,P){
+    const r={},rng=[...Array(n).keys()];
+    const prim=(f)=>{for(const a of rng)for(const b of rng)for(const c of rng){const t=f(a,b,c);if(t)return t;}return null;};
+    r.A1=prim((a,b,c)=>mod(mod(a+b,n)+c,n)!==mod(a+mod(b+c,n),n)?'falla con '+a+', '+b+', '+c:null);
+    r.A2=null;r.A3=null;r.M1=null;r.M2=null;r.M3=null;
+    r.A4=null;
+    r.M4=null;for(const a of rng){if(a===0)continue;if(!rng.some(b=>mod(a*b,n)===1)){r.M4='El '+a+' no tiene inverso: ningún resto b cumple '+a+' · b = 1 (módulo '+n+').'+(rng.some(b=>b>0&&mod(a*b,n)===0)?' De hecho '+a+' · '+rng.find(b=>b>0&&mod(a*b,n)===0)+' = 0, con los dos distintos de 0.':'');break;}}
+    r.D=null;
+    // Orden
+    r.O1=null;for(const a of rng){const c=(P.has(a)?1:0)+(a===0?1:0)+(P.has(mod(-a,n))?1:0);if(c!==1){r.O1=a===0?(P.has(0)?'El 0 está en P: pero O1 exige que el 0 no sea positivo.':'Con a = 0 se cumple.'):(c===0?'Con a = '+a+': ni '+a+' ni −'+a+' = '+mod(-a,n)+' están en P, y '+a+' ≠ 0. Falta uno.':'Con a = '+a+': tanto '+a+' como −'+a+' = '+mod(-a,n)+' están en P. Sobra uno: no es “exactamente una”.');if(a===0&&!P.has(0))r.O1=null;if(r.O1)break;}}
+    r.O2=null;outer2:for(const a of P)for(const b of P){if(!P.has(mod(a+b,n))){r.O2=a+' y '+b+' están en P, pero '+a+' + '+b+' = '+mod(a+b,n)+(mod(a+b,n)===0?' = 0, que no puede ser positivo.':' no está en P.');break outer2;}}
+    r.O3=null;outer3:for(const a of P)for(const b of P){if(!P.has(mod(a*b,n))){r.O3=a+' y '+b+' están en P, pero '+a+' · '+b+' = '+mod(a*b,n)+(mod(a*b,n)===0?' = 0, que no puede ser positivo.':' no está en P.');break outer3;}}
+    return r;
+  }
+  function calcular(){
+    estado={};
+    if(NOMBRE[sis]){for(const [id,v] of Object.entries(FIJOS[sis]))estado[id]=v;return;}
+    const n=+sis,r=evaluarModular(n,P);
+    for(const [id] of AX){if(id==='g')continue;
+      if(id==='S')estado[id]=na('Sin un orden que cumpla O1, O2 y O3 no se puede hablar de “cota superior”: ℤ/'+n+' no es un cuerpo ordenado, así que la pregunta ni se plantea.');
+      else if(r[id])estado[id]=no(r[id]);
+      else estado[id]=ok(id.startsWith('O')?'Con el P elegido se cumple.':(id==='M4'?'Todo resto distinto de 0 tiene inverso porque 5 es primo: '+Array.from({length:n-1},(_,i)=>(i+1)+'⁻¹ = '+[...Array(n).keys()].find(b=>mod((i+1)*b,n)===1)).join(', ')+'.':'Se comprobó con todas las combinaciones de restos.'));
+    }
+  }
+  const MARCA={ok:['✓','c6c-ok'],no:['✗','c6c-no'],na:['—','c6c-na']};
+  function tabla(){
+    let h='';
+    for(const [id,tx] of AX){
+      if(id==='g'){h+='<tr class="c6c-g"><td colspan="2">'+tx+'</td></tr>';continue;}
+      const [st]=estado[id],[m,c]=MARCA[st];
+      h+='<tr><td class="c6c-m '+c+'">'+m+'</td><td><button type="button" class="c6c-ax" data-ax="'+id+'" aria-pressed="'+(id===sel)+'">'+tx+'</button></td></tr>';
+    }
+    $('#c6c-tab').innerHTML=h;
+  }
+  function detalle(){
+    const [st,tx]=estado[sel],nombre=NOMBRE[sis]||'ℤ/'+sis,ax=AX.find(a=>a[0]===sel)[1];
+    let s='<span><b>'+ax+'</b></span>';
+    if(st==='no')s+='<span class="c6c-no"><b>No se cumple en '+nombre+'.</b> '+tx+'</span>';
+    else if(st==='ok')s+='<span class="c6c-ok"><b>Se cumple en '+nombre+'.</b> '+(tx||'')+'</span>';
+    else s+='<span class="c6c-na"><b>No se puede plantear.</b> '+tx+'</span>';
+    if(!NOMBRE[sis]&&sel.startsWith('O')){
+      const n=+sis,g=P.has(1)?1:(P.has(n-1)?n-1:0);
+      if(g){const ch=[];let v=0;for(let k=1;k<=n;k++){v=mod(v+g,n);ch.push(v);}
+        s+='<span>Suma '+(g===1?'1':'−1')+' una y otra vez alrededor del reloj: '+ch.join(' → ')+'. Si '+(g===1?'1':'−1')+' es positivo, O2 obliga a que todos esos restos estén en P; pero a los '+n+' pasos se vuelve al 0, que O1 prohíbe.</span>';}
+      else s+='<span>Ni 1 ni −1 = '+(n-1)+' están en P: O1 ya falla con a = 1.</span>';
+    }
+    const nf=Object.entries(estado).filter(([k,v])=>v[0]==='no').map(([k])=>k);
+    s+='<span>'+(nf.length?'Axiomas que fallan: <b>'+nf.join(', ')+'</b>.':'No falla ninguno.')+(!NOMBRE[sis]&&nf.some(k=>k[0]==='O')?' Elijas el P que elijas, en ℤ/'+sis+' siempre falla algún axioma de orden: sumando unos se vuelve al 0 (corolario de la sección 2).':'')+'</span>';
+    $('#c6c-out').innerHTML=s;
+  }
+  const dibujar=canvasWidget($('#c6c-cv'),w=>w<520?.95:.9,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const mu=tok('--muted'),ink=tok('--ink'),card=tok('--card');
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    if(NOMBRE[sis]){ // la recta y los puntos de cada sistema
+      const y=h/2,x0=18,x1=w-18,X=v=>(x0+x1)/2+v*(x1-x0)/20;
+      ctx.strokeStyle=mu;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+      ctx.font='11px '+tok('--f-mono');ctx.fillStyle=mu;
+      for(let v=-8;v<=8;v+=2){ctx.fillText(String(v).replace('-','−'),X(v),y+34);}
+      const col=tok('--c-tra');
+      ctx.fillStyle=col;ctx.strokeStyle=col;
+      if(sis==='N'){for(let v=0;v<=9;v++){ctx.beginPath();ctx.arc(X(v),y,6,0,7);ctx.fill();}ctx.fillStyle=mu;ctx.fillText('solo 0, 1, 2, …',X(4),y-30);}
+      if(sis==='Z'){for(let v=-9;v<=9;v++){ctx.beginPath();ctx.arc(X(v),y,6,0,7);ctx.fill();}ctx.fillStyle=mu;ctx.fillText('… −2, −1, 0, 1, 2 …',X(0),y-30);}
+      if(sis==='Q'){for(let q=1;q<=12;q++)for(let p=-9*q;p<=9*q;p++){if(gcd(Math.abs(p),q)!==1)continue;ctx.globalAlpha=Math.max(.15,1/q);ctx.beginPath();ctx.arc(X(p/q),y,Math.max(1.4,5.5/Math.sqrt(q)),0,7);ctx.fill();}ctx.globalAlpha=1;
+        ctx.fillStyle=card;ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(X(Math.SQRT2),y,6,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=tok('--warm');ctx.fillText('√2: hueco',X(Math.SQRT2),y-30);}
+      if(sis==='R'){ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.fillStyle=card;ctx.strokeStyle=tok('--good');ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(X(Math.SQRT2),y,6.5,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=tok('--good');ctx.fillText('√2 está',X(Math.SQRT2),y-30);}
+      return;
+    }
+    const n=+sis,cx=w/2,cy=h/2+4,R=Math.min(w,h)*.36,pos=k=>[cx+R*Math.sin(2*Math.PI*k/n),cy-R*Math.cos(2*Math.PI*k/n)];
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    // cadena de sumar unos, desde el generador positivo
+    const g=P.has(1)?1:(P.has(n-1)?n-1:0);
+    if(g){let v=0,roto=false;
+      for(let k=0;k<n;k++){const nx=mod(v+g,n),[x0,y0]=pos(v),[x1,y1]=pos(nx),mal=!P.has(nx);
+        const a=Math.atan2(y1-y0,x1-x0),r=17;
+        const sx=x0+r*Math.cos(a),sy=y0+r*Math.sin(a),ex=x1-r*Math.cos(a),ey=y1-r*Math.sin(a);
+        ctx.strokeStyle=mal?tok('--warm'):tok('--good');ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=mal?3:2.2;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-9*Math.cos(a-.4),ey-9*Math.sin(a-.4));ctx.lineTo(ex-9*Math.cos(a+.4),ey-9*Math.sin(a+.4));ctx.closePath();ctx.fill();
+        v=nx;if(mal)break;}
+    }
+    for(let k=0;k<n;k++){const [x,y]=pos(k),en=P.has(k);
+      ctx.fillStyle=en?tok('--good'):card;ctx.strokeStyle=en?tok('--good'):(k===0?ink:mu);ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle=en?card:ink;ctx.font='600 13px '+tok('--f-mono');ctx.fillText(k,x,y+1);}
+    ctx.fillStyle=mu;ctx.font='12px '+tok('--f-display');ctx.fillText('+'+g+' en cada paso: '+(g?'la cadena se detiene donde sale de P':'1 y −1 no están en P'),cx,h-8);
+    ctx.fillText('toca un resto para declararlo positivo',cx,12);
+  });
+  function botonesP(){
+    const box=$('#c6c-pbox');box.hidden=!!NOMBRE[sis];
+    box.querySelectorAll('button').forEach(b=>b.remove());
+    if(NOMBRE[sis])return;
+    for(let k=0;k<+sis;k++){const b=document.createElement('button');b.type='button';b.textContent=k;b.setAttribute('aria-pressed',P.has(k));b.setAttribute('aria-label','el resto '+k+' es positivo');b.addEventListener('click',()=>alternar(k));box.appendChild(b);}
+  }
+  function alternar(k){P.has(k)?P.delete(k):P.add(k);actualizar();}
+  function actualizar(){calcular();tabla();detalle();botonesP();dibujar();}
+  const cv=$('#c6c-cv');
+  cv.addEventListener('click',ev=>{if(NOMBRE[sis])return;const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,n=+sis,w=r.width,h=r.height,cx=w/2,cy=h/2+4,R=Math.min(w,h)*.36;
+    for(let k=0;k<n;k++){const px=cx+R*Math.sin(2*Math.PI*k/n),py=cy-R*Math.cos(2*Math.PI*k/n);if(Math.hypot(x-px,y-py)<20){alternar(k);return;}}});
+  $('#c6c-tab').addEventListener('click',ev=>{const b=ev.target.closest('[data-ax]');if(!b)return;sel=b.dataset.ax;tabla();detalle();});
+  $('#c6c-sis').addEventListener('change',ev=>{
+    sis=ev.target.value;
+    if(!NOMBRE[sis]){const n=+sis;P=new Set([...P].filter(k=>k<n));if(!P.size)P=new Set([1,2]);}
+    calcular();
+    sel=Object.entries(estado).find(([k,v])=>v[0]==='no')?.[0]||'A1';
+    actualizar();
+  });
+  calcular();sel=Object.entries(estado).find(([k,v])=>v[0]==='no')?.[0]||'A1';actualizar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // Lista de axiomas y resultados que una demostración puede citar
+  const AX=[
+    ['Cuerpo',[['A1','A1','(a + b) + c = a + (b + c)'],['A2','A2','a + b = b + a'],['A3','A3','a + 0 = a'],['A4','A4','a + (−a) = 0'],
+      ['M1','M1','(ab)c = a(bc)'],['M2','M2','ab = ba'],['M3','M3','a · 1 = a'],['M4','M4','a ≠ 0 ⇒ a·a⁻¹ = 1'],['D','D','a(b + c) = ab + ac'],['NC','1 ≠ 0','el 0 y el 1 son distintos']]],
+    ['Orden',[['O1','O1','tricotomía'],['O2','O2','suma de positivos'],['O3','O3','producto de positivos']]],
+    ['Resultados ya demostrados',[['R0','0·a = 0','teorema de la sección 2'],['RU','Unicidad','el opuesto es único'],['R1','(−1)a = −a','regla de los signos (1)'],['R2','−(−a) = a','regla de los signos (2)'],['R3','(−a)b = −(ab)','regla de los signos (3)'],['R4','(−a)(−b) = ab','regla de los signos (4)']]]
+  ];
+  const NOMBRE={};AX.forEach(([g,l])=>l.forEach(([id,n,d])=>NOMBRE[id]=[n,d]));
+  // Cada paso: [texto, [axiomas que lo justifican], explicación]. Si hay varios, basta acertar uno (el resto se ilumina al mostrarlo).
+  const DEM=[
+    {enun:'Teorema: en un cuerpo, 0 · a = 0 para todo a. Sea x = 0 · a.',pasos:[
+      ['x = 0·a = (0 + 0)·a',['A3'],'Como 0 + 0 = 0 (A3 con a = 0), se puede escribir 0 como 0 + 0.'],
+      ['(0 + 0)·a = 0·a + 0·a = x + x',['D','M2'],'Se reparte el producto sobre la suma (D, escrita con el factor a a la derecha, por eso interviene M2).'],
+      ['0 = x + (−x) = (x + x) + (−x)',['A4'],'x + (−x) = 0 por A4; y en el primer x se reemplaza x por x + x, que es lo mismo.'],
+      ['(x + x) + (−x) = x + (x + (−x))',['A1'],'Se cambian los paréntesis: la suma es asociativa.'],
+      ['x + (x + (−x)) = x + 0',['A4'],'La suma entre paréntesis, x + (−x), vale 0.'],
+      ['x + 0 = x',['A3'],'El 0 es el neutro de la suma. Resultado: 0 = x, es decir, 0 · a = 0.']]},
+    {enun:'Proposición: en un cuerpo, (−1)a = −a. Se prueba que (−1)a es el opuesto de a.',pasos:[
+      ['a + (−1)a = 1·a + (−1)a',['M3','M2'],'Se escribe a como 1·a (a·1 = a por M3, y 1·a = a·1 por M2).'],
+      ['1·a + (−1)a = (1 + (−1))a',['D','M2'],'Se saca factor común a (D, con M2 para poner a a la derecha).'],
+      ['(1 + (−1))a = 0·a',['A4'],'1 + (−1) = 0.'],
+      ['0·a = 0',['R0'],'Se usa el teorema anterior: cero por cualquier número da cero.'],
+      ['a + (−1)a = 0, luego (−1)a = −a',['RU'],'Como a + (−1)a = 0, (−1)a es un opuesto de a, y el opuesto es único.']]},
+    {enun:'Proposición: en un cuerpo, (−a)(−b) = ab. Se parte de las reglas (2) y (3) ya demostradas.',pasos:[
+      ['(−a)(−b) = (−b)(−a)',['M2'],'El producto es conmutativo.'],
+      ['(−b)(−a) = −(b(−a))',['R3'],'Regla (3): (−x)y = −(xy), con x = b e y = −a.'],
+      ['b(−a) = (−a)b',['M2'],'Se vuelve a conmutar dentro del paréntesis.'],
+      ['−((−a)b) = −(−(ab))',['R3'],'Regla (3) otra vez: (−a)b = −(ab).'],
+      ['−(−(ab)) = ab',['R2'],'Regla (2): el opuesto del opuesto es el mismo número.']]},
+    {enun:'Proposición: en un cuerpo ordenado, 1 > 0, es decir, 1 ∈ P. Se prueba por contradicción.',pasos:[
+      ['Como 1 ≠ 0, por O1 vale 1 ∈ P o −1 ∈ P, y solo una',['O1','NC'],'La tricotomía se aplica a a = 1, que no es 0.'],
+      ['Supón −1 ∈ P. Entonces (−1)(−1) ∈ P',['O3'],'El producto de dos positivos es positivo.'],
+      ['(−1)(−1) = 1 · 1 = 1, así que 1 ∈ P',['R4','M3'],'Regla de los signos (4): (−a)(−b) = ab con a = b = 1, y después 1 · 1 = 1 por M3.'],
+      ['Entonces 1 ∈ P y −1 ∈ P a la vez',['O1'],'Eso es justo lo que O1 prohíbe: contradicción.'],
+      ['Por tanto −1 ∉ P y, por O1, 1 ∈ P',['O1'],'Descartada una de las dos opciones de O1, queda la otra: 1 > 0.']]}
+  ];
+  let d=0,modo='ver',sel=0,hechos=[],intentos=0,aciertos=0,mal=null;
+  const pasos=()=>DEM[d].pasos;
+  function reset(){hechos=pasos().map(()=>false);intentos=0;aciertos=0;mal=null;sel=0;}
+  function pintarAxiomas(){
+    let h='';
+    AX.forEach(([g,l])=>{h+='<h4>'+g+'</h4>';l.forEach(([id,n,desc])=>{h+='<button type="button" class="c6d-ax" data-id="'+id+'" title="'+desc+'">'+n+'  <span class="hint">'+desc+'</span></button>';});});
+    $('#c6d-axs').innerHTML=h;
+  }
+  function pintar(){
+    $('#c6d-enun').textContent=DEM[d].enun;
+    $('#c6d-pasos').innerHTML=pasos().map((p,i)=>{
+      const rev=modo==='ver'||hechos[i];
+      const j=rev?p[1].map(k=>NOMBRE[k][0]).join(' + '):'¿cuál axioma?';
+      return '<button type="button" class="c6d-paso'+(hechos[i]||modo==='ver'?' c6d-hecho':'')+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><span class="c6d-n">'+(i+1)+'</span><span>'+p[0]+'</span><span class="c6d-j">'+j+'</span></button>';
+    }).join('');
+    // axiomas: se ilumina el justificante del paso elegido (modo ver o paso resuelto)
+    const p=pasos()[sel],luz=(modo==='ver'||hechos[sel])?p[1]:[];
+    document.querySelectorAll('#c6d-axs .c6d-ax').forEach(b=>{b.classList.toggle('c6d-luz',luz.includes(b.dataset.id));b.classList.toggle('c6d-fallo',mal===b.dataset.id);});
+    // barras
+    const cuenta={};pasos().forEach(q=>q[1].forEach(k=>cuenta[k]=(cuenta[k]||0)+1));
+    const ids=Object.keys(cuenta),mx=Math.max(...ids.map(k=>cuenta[k]));
+    $('#c6d-barras').innerHTML=ids.map(k=>'<div class="c6d-b'+(p[1].includes(k)&&(modo==='ver'||hechos[sel])?' c6d-sel':'')+'"><span>'+NOMBRE[k][0]+'</span><i style="width:'+(cuenta[k]/mx*100)+'%"></i><span>'+cuenta[k]+'</span></div>').join('');
+    // lectura
+    let s='';
+    if(modo==='ver'||hechos[sel]){
+      s='<span><b>Paso '+(sel+1)+':</b> '+p[0]+'</span><span>Justificación: <b>'+p[1].map(k=>NOMBRE[k][0]+' ('+NOMBRE[k][1]+')').join(' y ')+'.</b> '+p[2]+'</span>';
+    }else{
+      s='<span><b>Paso '+(sel+1)+':</b> '+p[0]+'</span><span>Elige en la lista de la derecha el axioma que justifica este paso'+(p[1].length>1?' (intervienen '+p[1].length+'; con acertar uno basta).':'.')+'</span>';
+      if(mal)s+='<span class="warn">'+NOMBRE[mal][0]+' no es lo que se usa aquí. Prueba con otro.</span>';
+    }
+    if(modo==='adivina'){const r=hechos.filter(Boolean).length;s+='<span class="'+(r===hechos.length?'ok':'big')+'">Aciertos: '+aciertos+' de '+intentos+' intentos · pasos resueltos: '+r+' de '+hechos.length+(r===hechos.length?'. ¡Demostración completa!':'')+'</span>';}
+    $('#c6d-out').innerHTML=s;
+    $('#c6d-ver').setAttribute('aria-pressed',modo==='ver');$('#c6d-adi').setAttribute('aria-pressed',modo==='adivina');
+  }
+  $('#c6d-pasos').addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(!b)return;sel=+b.dataset.i;mal=null;pintar();});
+  $('#c6d-axs').addEventListener('click',ev=>{
+    const b=ev.target.closest('[data-id]');if(!b||modo!=='adivina'||hechos[sel])return;
+    intentos++;const id=b.dataset.id;
+    if(pasos()[sel][1].includes(id)){aciertos++;hechos[sel]=true;mal=null;const sig=hechos.findIndex(x=>!x);if(sig>=0)sel=sig;}
+    else mal=id;
+    pintar();
+  });
+  $('#c6d-dem').addEventListener('change',ev=>{d=+ev.target.value;reset();pintar();});
+  $('#c6d-ver').addEventListener('click',()=>{modo='ver';mal=null;pintar();});
+  $('#c6d-adi').addEventListener('click',()=>{modo='adivina';reset();pintar();});
+  $('#c6d-reset').addEventListener('click',()=>{reset();pintar();});
+  pintarAxiomas();reset();pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  // Todo en medios (enteros): a = A/2, b = B/2. Así las comparaciones son exactas.
+  const A=()=>Math.round(+$('#c6b-a').value*2),B=()=>Math.round(+$('#c6b-b').value*2);
+  function f2(n){const s=n<0?'−':'',m=Math.abs(n);return s+Math.floor(m/2)+(m%2?',5':'');}
+  let geo=null;
+  const dibujar=canvasWidget($('#c6b-cv'),w=>w<640?1.1:.38,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A()/2,b=B()/2,s=a+b,ang=w<640;
+    const ca=tok('--accent'),cb=tok('--warm'),cs=tok('--good'),mu=tok('--muted'),ink=tok('--ink'),card=tok('--card');
+    // Panel 1: la recta (arriba o a la izquierda)
+    const p1={x:8,y:6,w:ang?w-16:w*.6-12,h:ang?h*.56:h-12};
+    const sc=(p1.w-24)/26,cx=p1.x+p1.w/2,Xr=v=>cx+v*sc;
+    const ay=p1.y+p1.h*.40;
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1.3;
+    ctx.strokeStyle=mu;ctx.fillStyle=mu;ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.beginPath();ctx.moveTo(p1.x+6,ay);ctx.lineTo(p1.x+p1.w-6,ay);ctx.stroke();
+    for(let v=-12;v<=12;v+=2){ctx.beginPath();ctx.moveTo(Xr(v),ay-4);ctx.lineTo(Xr(v),ay+4);ctx.stroke();if(v%4===0)ctx.fillText(String(v).replace('-','−'),Xr(v),ay+7);}
+    ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(Xr(0),ay-9);ctx.lineTo(Xr(0),ay+9);ctx.stroke();
+    const flecha=(x0,x1,y,color,lw)=>{const L=Math.abs(x1-x0);if(L<.5)return;const d=Math.sign(x1-x0),hd=Math.min(10,L*.5);ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1-d*hd*.6,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x1-d*hd,y-hd*.45);ctx.lineTo(x1-d*hd,y+hd*.45);ctx.closePath();ctx.fill();};
+    const ya=ay-16,opuestos=a*b<0,yb=opuestos?ay-40:ya;
+    flecha(Xr(0),Xr(a),ya,ca,4);
+    if(opuestos){ctx.strokeStyle=mu;ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(Xr(a),ya);ctx.lineTo(Xr(a),yb);ctx.stroke();ctx.setLineDash([]);}
+    flecha(Xr(a),Xr(s),yb,cb,4);
+    flecha(Xr(0),Xr(s),ay+30,cs,4);
+    ctx.font='600 11px '+tok('--f-mono');ctx.textBaseline='bottom';
+    ctx.fillStyle=ca;ctx.fillText('a',Xr(a/2),ya-4);
+    ctx.fillStyle=cb;ctx.fillText('b',Xr(a+b/2),yb-4);
+    ctx.fillStyle=cs;ctx.textBaseline='top';ctx.fillText('a + b',Xr(s/2),ay+36);
+    // asas de arrastre
+    const asa=(x,y,c)=>{ctx.fillStyle=card;ctx.strokeStyle=c;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.stroke();};
+    asa(Xr(a),ya,ca);asa(Xr(s),yb,cb);
+    // barras
+    const by=p1.y+p1.h*.74,bh=14,gap=22;
+    ctx.fillStyle=ink;ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='11px '+tok('--f-mono');
+    ctx.fillText('|a| + |b|',p1.x+4,by-gap+bh/2-12);
+    ctx.fillStyle=ca;ctx.fillRect(Xr(0),by-gap,Math.abs(a)*sc,bh);ctx.fillStyle=cb;ctx.fillRect(Xr(0)+Math.abs(a)*sc,by-gap,Math.abs(b)*sc,bh);
+    ctx.fillStyle=ink;ctx.fillText('|a + b|',p1.x+4,by+bh/2+4-0+2);
+    ctx.fillStyle=cs;ctx.fillRect(Xr(0),by+4,Math.abs(s)*sc,bh);
+    ctx.strokeStyle=mu;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(Xr(0),by-gap-4);ctx.lineTo(Xr(0),by+bh+8);ctx.stroke();
+    // Panel 2: el plano (a, b)
+    const q=ang?{x:8,y:p1.y+p1.h+8,w:w-16,h:h-p1.h-22}:{x:w*.6+4,y:6,w:w*.4-12,h:h-12};
+    const side=Math.min(q.w-30,q.h-24),qx=q.x+(q.w-side)/2+10,qy=q.y+6;
+    const PA=v=>qx+(v+6)/12*side,PB=v=>qy+side-(v+6)/12*side;
+    ctx.fillStyle=tok('--good-soft');ctx.fillRect(PA(0),qy,side/2,side/2);ctx.fillRect(qx,PB(0),side/2,side/2);
+    ctx.fillStyle=tok('--warm-soft');ctx.fillRect(qx,qy,side/2,side/2);ctx.fillRect(PA(0),PB(0),side/2,side/2);
+    ctx.strokeStyle=cs;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(qx,PB(0));ctx.lineTo(qx+side,PB(0));ctx.moveTo(PA(0),qy);ctx.lineTo(PA(0),qy+side);ctx.stroke();
+    ctx.strokeStyle=mu;ctx.lineWidth=1;ctx.strokeRect(qx,qy,side,side);
+    ctx.font='600 11px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle=cs;ctx.fillText('igualdad',PA(3),PB(4.2));ctx.fillText('igualdad',PA(-3),PB(-4.2));
+    ctx.fillStyle=cb;ctx.fillText('estricta',PA(-3),PB(4.2));ctx.fillText('estricta',PA(3),PB(-4.2));
+    ctx.fillStyle=mu;ctx.font='11px '+tok('--f-mono');ctx.textAlign='left';ctx.fillText('a →',qx+side-24,PB(0)-8);ctx.textAlign='center';ctx.fillText('b ↑',PA(0)+14,qy+9);
+    ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('ab ≥ 0: igualdad (el eje también)',qx+side/2,qy+side+5);
+    ctx.fillStyle=card;ctx.strokeStyle=ink;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(PA(a),PB(b),6.5,0,7);ctx.fill();ctx.stroke();
+    geo={Xr,ya,yb,a,b,s,qx,qy,side,PA,PB,p1,q};
+  });
+  function leer(){
+    const a=A(),b=B(),s=a+b,la=Math.abs(a),lb=Math.abs(b),ls=Math.abs(s);
+    $('#c6b-a-o').textContent=f2(a);$('#c6b-b-o').textContent=f2(b);
+    const pb=b<0?'('+f2(b)+')':f2(b);
+    let t='<span>a = '+f2(a)+' · b = '+f2(b)+' · a · b = '+fmtProd(a,b)+'</span>';
+    t+='<span class="big">|a + b| = |'+f2(a)+' + '+pb+'| = '+f2(ls)+'  ·  |a| + |b| = '+f2(la)+' + '+f2(lb)+' = '+f2(la+lb)+'</span>';
+    if(a*b>=0){
+      t+='<span class="ok">Igualdad: |a + b| = |a| + |b| = '+f2(la+lb)+'.</span>';
+      t+='<span>'+(a===0||b===0?'Uno de los dos es 0: no hay nada que deshacer.':'a y b van en la misma dirección: la flecha de b sigue a la de a sin volver atrás y los tramos se suman.')+' Pasa justo cuando a · b ≥ 0.</span>';
+    }else{
+      const m=Math.min(la,lb);
+      t+='<span class="warn">Desigualdad estricta: '+f2(ls)+' &lt; '+f2(la+lb)+'.</span>';
+      t+='<span>a y b tienen signos opuestos (a · b &lt; 0): la flecha de b vuelve atrás y deshace un tramo de '+f2(m)+'. La diferencia es '+f2(la+lb-ls)+' = 2 · '+f2(m)+', porque ese tramo se cuenta dos veces en |a| + |b| y ninguna en |a + b|.</span>';
+    }
+    $('#c6b-out').innerHTML=t;dibujar();
+  }
+  // a · b con a = A/2 y b = B/2: el producto es A·B/4, exacto con dos decimales
+  function fmtProd(A_,B_){const n=A_*B_,s=n<0?'−':'',m=Math.abs(n),e=Math.floor(m/4),r=m%4;return s+e+(r?','+['','25','5','75'][r]:'');}
+  const cv=$('#c6b-cv');let arr=null;
+  const snap=v=>Math.max(-6,Math.min(6,Math.round(v*2)/2));
+  function pos(ev){const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];}
+  function aplicar(ev){
+    const [x,y]=pos(ev),g=geo;if(!g)return;
+    if(arr==='a'){$('#c6b-a').value=snap((x-g.Xr(0))/(g.Xr(1)-g.Xr(0)));}
+    else if(arr==='b'){$('#c6b-b').value=snap((x-g.Xr(0))/(g.Xr(1)-g.Xr(0))-g.a);}
+    else if(arr==='plano'){$('#c6b-a').value=snap((x-g.qx)/g.side*12-6);$('#c6b-b').value=snap(6-(y-g.qy)/g.side*12);}
+    leer();
+  }
+  cv.addEventListener('pointerdown',ev=>{
+    const g=geo;if(!g)return;const [x,y]=pos(ev);
+    const da=Math.hypot(x-g.Xr(g.a),y-g.ya),db=Math.hypot(x-g.Xr(g.s),y-g.yb);
+    if(Math.min(da,db)<22)arr=da<=db?'a':'b';
+    else if(x>=g.qx-6&&x<=g.qx+g.side+6&&y>=g.qy-6&&y<=g.qy+g.side+6)arr='plano';
+    if(arr){cv.setPointerCapture(ev.pointerId);cv.style.cursor='grabbing';aplicar(ev);}
+  });
+  cv.addEventListener('pointermove',ev=>{if(arr)aplicar(ev);});
+  const soltar=()=>{arr=null;cv.style.cursor='grab';};cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);
+  $('#c6b-mismo').addEventListener('click',()=>{$('#c6b-a').value=2;$('#c6b-b').value=3;leer();});
+  $('#c6b-opuesto').addEventListener('click',()=>{$('#c6b-a').value=4;$('#c6b-b').value=-3;leer();});
+  ['#c6b-a','#c6b-b'].forEach(id=>$(id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+/*ENGINE*/
+const gcdB=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;};
+const Q=(n,d=1n)=>{if(d===0n)throw new Error('div0');if(d<0n){n=-n;d=-d;}const g=gcdB(n,d)||1n;return {n:n/g,d:d/g};};
+const qadd=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qsub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),qmul=(a,b)=>Q(a.n*b.n,a.d*b.d),qdiv=(a,b)=>{if(b.n===0n)throw new Error('div0');return Q(a.n*b.d,a.d*b.n);};
+const qpow=(a,k)=>{if(k<0){if(a.n===0n)throw new Error('div0');return qpow(Q(a.d,a.n),-k);}let r=Q(1n);for(let i=0;i<k;i++)r=qmul(r,a);return r;};
+const qsig=a=>a.n>0n?1:a.n<0n?-1:0;
+// Lectura de la inecuación
+function leer(txt){
+  let s=txt.toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-').replace(/[·×⋅]/g,'*').replace(/÷/g,'/').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/=</g,'<=').replace(/=>/g,'>=');
+  const m=s.match(/<=|>=|<|>/g);
+  if(!m)throw new Error('Escribe una desigualdad con <, <=, > o >= (por ejemplo x^2-x-6<=0).');
+  if(m.length>1)throw new Error('Solo una desigualdad a la vez: usa un único <, <=, > o >=.');
+  const rel=m[0],[li,ld]=s.split(rel);
+  if(!li||!ld)throw new Error('Falta un lado de la desigualdad.');
+  return {rel,izq:parse(li),der:parse(ld)};
+}
+function tokens(s){
+  const re=/\d+(?:\.\d+)?|\.\d+|[a-z]+|[-+*\/^()]/y,out=[];let i=0;
+  while(i<s.length){re.lastIndex=i;const m=re.exec(s);if(!m)throw new Error('No entiendo el símbolo «'+s[i]+'». Usa números, x, + - * / ^, paréntesis y abs( ).');out.push(m[0]);i=re.lastIndex;}
+  return out;
+}
+function decQ(t){const [e,f='']=t.split('.');return Q(BigInt((e||'0')+f),10n**BigInt(f.length));}
+function parse(s){
+  const T=tokens(s);let i=0;
+  const pk=()=>T[i],nx=()=>T[i++];
+  const esAtomo=t=>t!==undefined&&(/^[\d.]/.test(t)||t==='x'||t==='abs'||t==='(');
+  function expr(){let a=term();while(pk()==='+'||pk()==='-'){const o=nx();a={t:o==='+'?'add':'sub',a,b:term()};}return a;}
+  function term(){let a=unario();for(;;){if(pk()==='*'||pk()==='/'){const o=nx();a={t:o==='*'?'mul':'div',a,b:unario()};}else if(esAtomo(pk())){a={t:'mul',a,b:unario()};}else break;}return a;}
+  function unario(){if(pk()==='-'){nx();return {t:'neg',a:unario()};}if(pk()==='+'){nx();return unario();}return potencia();}
+  function potencia(){const b=atomo();if(pk()==='^'){nx();let par=false;if(pk()==='('){nx();par=true;}let sg=1;if(pk()==='-'){nx();sg=-1;}else if(pk()==='+')nx();
+      const t=nx();if(t===undefined||!/^\d+$/.test(t))throw new Error('El exponente debe ser un entero (por ejemplo x^2 o x^-1).');
+      if(par){if(nx()!==')')throw new Error('Falta cerrar el paréntesis del exponente.');}
+      const k=sg*parseInt(t,10);if(Math.abs(k)>12)throw new Error('El exponente debe estar entre −12 y 12.');return {t:'pow',a:b,k};}return b;}
+  function atomo(){const t=nx();
+    if(t===undefined)throw new Error('La expresión termina antes de tiempo.');
+    if(/^[\d.]/.test(t))return {t:'n',v:decQ(t)};
+    if(t==='x')return {t:'x'};
+    if(t==='abs'){if(nx()!=='(')throw new Error('Escribe abs(…) con paréntesis.');const a=expr();if(nx()!==')')throw new Error('Falta cerrar el paréntesis de abs.');return {t:'abs',a};}
+    if(t==='('){const a=expr();if(nx()!==')')throw new Error('Falta cerrar un paréntesis.');return a;}
+    throw new Error('No entiendo «'+t+'». Usa solo x, números, + - * / ^, paréntesis y abs( ).');}
+  const r=expr();if(i<T.length)throw new Error('No entiendo «'+T[i]+'» en esa posición.');return r;
+}
+const fl=q=>Number(q.n)/Number(q.d);
+function evf(n,x){switch(n.t){case'n':return fl(n.v);case'x':return x;case'neg':return -evf(n.a,x);case'add':return evf(n.a,x)+evf(n.b,x);case'sub':return evf(n.a,x)-evf(n.b,x);case'mul':return evf(n.a,x)*evf(n.b,x);case'div':return evf(n.a,x)/evf(n.b,x);case'pow':return Math.pow(evf(n.a,x),n.k);case'abs':return Math.abs(evf(n.a,x));}}
+function evq(n,x){switch(n.t){case'n':return n.v;case'x':return x;case'neg':return qsub(Q(0n),evq(n.a,x));case'add':return qadd(evq(n.a,x),evq(n.b,x));case'sub':return qsub(evq(n.a,x),evq(n.b,x));case'mul':return qmul(evq(n.a,x),evq(n.b,x));case'div':return qdiv(evq(n.a,x),evq(n.b,x));case'pow':return qpow(evq(n.a,x),n.k);case'abs':{const a=evq(n.a,x);return a.n<0n?Q(-a.n,a.d):a;}}}
+function denominadores(n,L=[]){if(n.a)denominadores(n.a,L);if(n.b)denominadores(n.b,L);if(n.t==='div')L.push(n.b);if(n.t==='pow'&&n.k<0)L.push(n.a);return L;}
+const LO=-100,HI=100,NG=40000;
+function ceros(g){
+  const h=(HI-LO)/NG,v=new Float64Array(NG+1),out=[];let todoCero=true;
+  for(let i=0;i<=NG;i++){v[i]=g(LO+i*h);if(v[i]!==0)todoCero=false;}
+  if(todoCero)return {ident:true,z:[]};
+  const bis=(a,b,fa)=>{for(let k=0;k<70;k++){const m=(a+b)/2,fm=g(m);if(fm===0)return m;if((fm<0)===(fa<0))a=m;else b=m;}return (a+b)/2;};
+  for(let i=0;i<NG;i++){const a=v[i],b=v[i+1];if(!isFinite(a)||!isFinite(b))continue;
+    if(a===0)out.push(LO+i*h);
+    else if((a<0&&b>0)||(a>0&&b<0))out.push(bis(LO+i*h,LO+(i+1)*h,a));}
+  if(v[NG]===0)out.push(HI);
+  for(let i=1;i<NG;i++){const a=v[i-1],m=v[i],b=v[i+1];if(!isFinite(a)||!isFinite(m)||!isFinite(b)||m===0||a*b<=0)continue;
+    if(Math.abs(m)<=Math.abs(a)&&Math.abs(m)<=Math.abs(b)){let x0=LO+(i-1)*h,x1=LO+(i+1)*h;
+      for(let k=0;k<100;k++){const m1=x0+(x1-x0)/3,m2=x1-(x1-x0)/3;if(Math.abs(g(m1))<Math.abs(g(m2)))x1=m2;else x0=m1;}
+      const c=(x0+x1)/2;if(Math.abs(g(c))<1e-9)out.push(c);}}
+  return {ident:false,z:out};
+}
+function racional(c){for(let q=1;q<=720;q++){const p=Math.round(c*q);if(Math.abs(c-p/q)<1e-9*Math.max(1,Math.abs(c)))return Q(BigInt(p),BigInt(q));}return null;}
+function resolver(txt){
+  const {rel,izq,der}=leer(txt);
+  const E={t:'sub',a:izq,b:der};
+  const g=x=>evf(E,x);
+  const ce=ceros(g);
+  const cumple=s=>rel==='<'?s<0:rel==='<='?s<=0:rel==='>'?s>0:s>=0;
+  const incl=rel==='<='||rel==='>=';
+  if(ce.ident)return {rel,ident:true,todo:incl,pts:[],cells:[],tramos:[],runs:incl?[{l:-Infinity,r:Infinity,lc:false,rc:false}]:[]};
+  let pts=[];
+  ce.z.forEach(c=>{if(Math.abs(g(c))<1e-6||!isFinite(g(c)))pts.push({x:c,k:'cero'});});
+  denominadores(E).forEach(D=>{const gd=x=>evf(D,x),r=ceros(gd);if(r.ident)throw new Error('Un denominador vale 0 siempre: la expresión no está definida.');r.z.forEach(c=>pts.push({x:c,k:'indef'}));});
+  pts=pts.filter(p=>p.x>=LO&&p.x<=HI).sort((a,b)=>a.x-b.x);
+  const merged=[];
+  for(const p of pts){const u=merged[merged.length-1];if(u&&Math.abs(u.x-p.x)<1e-7){if(p.k==='indef')u.k='indef';}else merged.push({...p});}
+  merged.forEach(p=>{
+    const r=racional(p.x);p.rac=null;p.val=null;
+    if(r){let v=null,ind=false;try{v=evq(E,r);}catch(e){ind=true;}
+      if(ind){p.k='indef';p.rac=r;}
+      else if(v.n===0n){p.rac=r;p.k=p.k==='indef'?'indef':'cero';p.val=v;}
+      else if(Math.abs(p.x-fl(r))<1e-12&&p.k!=='indef'){/* no era un cero exacto */}}
+  });
+  const probar=(a,b)=>{ // racional estrictamente dentro de (a,b)
+    const mid=(a+b)/2;for(let e=0;e<46;e++){const q=Math.pow(2,e),p=Math.round(mid*q),x=p/q;if(x>a+(b-a)*.1&&x<b-(b-a)*.1)return Q(BigInt(p),BigInt(q));}
+    return Q(BigInt(Math.round(mid*1e9)),1000000000n);};
+  const cuts=merged.map(p=>p.x),tramos=[];
+  for(let i=0;i<=cuts.length;i++){
+    const a=i===0?-Infinity:cuts[i-1],b=i===cuts.length?Infinity:cuts[i];
+    let xt;if(a===-Infinity&&b===Infinity)xt=Q(0n);else if(a===-Infinity)xt=Q(BigInt(Math.floor(b)-1));else if(b===Infinity)xt=Q(BigInt(Math.ceil(a)+1));else xt=probar(a,b);
+    let v=null;try{v=evq(E,xt);}catch(e){v=null;}
+    tramos.push({a,b,xt,v,s:v?qsig(v):null});
+  }
+  // celdas alternadas: tramo, punto, tramo, ...
+  const cells=[];
+  tramos.forEach((t,i)=>{cells.push({tipo:'tramo',ok:t.s!==null&&cumple(t.s),t});
+    if(i<merged.length){const p=merged[i];let ok;if(p.k==='indef')ok=false;else if(p.val)ok=cumple(qsig(p.val));else ok=incl;cells.push({tipo:'punto',ok,p});}});
+  // tramos de verdad consecutivos
+  const runs=[];let i=0;
+  while(i<cells.length){if(!cells[i].ok){i++;continue;}let j=i;while(j+1<cells.length&&cells[j+1].ok)j++;
+    const ci=cells[i],cj=cells[j];
+    const l=ci.tipo==='punto'?ci.p.x:(i===0?-Infinity:cells[i-1].p.x),lc=ci.tipo==='punto';
+    const r=cj.tipo==='punto'?cj.p.x:(j===cells.length-1?Infinity:cells[j+1].p.x),rc=cj.tipo==='punto';
+    const lp=ci.tipo==='punto'?ci.p:(i===0?null:cells[i-1].p),rp=cj.tipo==='punto'?cj.p:(j===cells.length-1?null:cells[j+1].p);
+    runs.push({l,r,lc,rc,lp,rp});i=j+1;}
+  return {rel,ident:false,pts:merged,cells,tramos,runs,incl};
+}
+/*FIN*/
+
+  // ---- Presentación ----
+  const mn=s=>s.replace(/-/g,'−');
+  function dec(r){ // decimal exacto si el denominador solo tiene factores 2 y 5
+    let d=r.d,a=0n,b=0n;while(d%2n===0n){d/=2n;a++;}while(d%5n===0n){d/=5n;b++;}
+    if(d!==1n)return null;const k=a>b?a:b,n=r.n<0n?-r.n:r.n,esc=r.n*0n+ (10n**k/r.d)*n;
+    let s=esc.toString().padStart(Number(k)+1,'0');const e=s.slice(0,s.length-Number(k)),f=s.slice(s.length-Number(k)).replace(/0+$/,'');
+    return (r.n<0n?'−':'')+e+(f?','+f:'');}
+  function fq(r){if(r.d===1n)return mn(r.n.toString());return dec(r)||mn(r.n.toString())+'/'+r.d.toString();}
+  function aprox(x){return mn((Math.round(x*10000)/10000).toString().replace('.',','));}
+  function fp(p){return p.rac?fq(p.rac):'≈ '+aprox(p.x);}
+  function fv(q){const s=q.n.toString()+q.d.toString();if(s.length<=14)return fq(q);return '≈ '+mn(Number(q.n)/Number(q.d)).toString().replace('.',',');}
+  function fnum(q){const x=Number(q.n)/Number(q.d);return mn(String(Math.round(x*10000)/10000).replace('.',','));}
+  const ext=(u,lado)=>lado==='l'?(u.l===-Infinity?'−∞':(u.lp?fp(u.lp):aprox(u.l))):(u.r===Infinity?'+∞':(u.rp?fp(u.rp):aprox(u.r)));
+  function textoSol(r){
+    if(r.ident)return r.todo?'ℝ (la expresión vale 0 siempre)':'∅ (la expresión vale 0 siempre)';
+    if(!r.runs.length)return '∅ (ningún x la cumple)';
+    return r.runs.map(u=>{
+      if(u.l===-Infinity&&u.r===Infinity)return '(−∞, +∞) = ℝ';
+      if(u.lc&&u.rc&&u.l===u.r)return '{'+ext(u,'l')+'}';
+      return (u.lc?'[':'(')+ext(u,'l')+', '+ext(u,'r')+(u.rc?']':')');}).join(' ∪ ');
+  }
+  let R=null,err=null;
+  const dibujar=canvasWidget($('#c6a-cv'),w=>w<520?.95:.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    if(!R){ctx.fillStyle=tok('--muted');ctx.font='13px '+tok('--f-display');ctx.textAlign='center';ctx.fillText('Escribe una inecuación válida',w/2,h/2);return;}
+    const E=R.E,pts=R.pts.filter(p=>isFinite(p.x));
+    let lo=-5,hi=5;
+    if(pts.length){const a=pts[0].x,b=pts[pts.length-1].x,pad=Math.max(1.2,(b-a)*.2);lo=a-pad;hi=b+pad;if(hi-lo<4){const m=(lo+hi)/2;lo=m-2;hi=m+2;}}
+    lo=Math.max(lo,-110);hi=Math.min(hi,110);
+    const pl=30,pr=14,pw=w-pl-pr,gt=10,gh=h*.6,yr=h-46,X=v=>pl+(v-lo)/(hi-lo)*pw;
+    // valores de E
+    const N=Math.max(200,Math.floor(pw)),ys=[],vals=[];
+    for(let i=0;i<=N;i++){const x=lo+(hi-lo)*i/N,y=E(x);vals.push([x,y]);if(isFinite(y))ys.push(Math.abs(y));}
+    ys.sort((a,b)=>a-b);let ym=ys.length?ys[Math.floor(ys.length*.85)]*1.8:1;ym=Math.max(ym,.5);
+    const Y=v=>gt+gh/2-Math.max(-1.3,Math.min(1.3,v/ym))*gh/2;
+    // sombreado de la solución
+    ctx.fillStyle=tok('--good-soft');
+    R.runs.forEach(u=>{const a=Math.max(X(u.l===-Infinity?lo-1:u.l),pl),b=Math.min(X(u.r===Infinity?hi+1:u.r),pl+pw);if(b>a)ctx.fillRect(a,gt,b-a,gh);});
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.strokeRect(pl,gt,pw,gh);
+    // eje x de la gráfica
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(pl,Y(0));ctx.lineTo(pl+pw,Y(0));ctx.stroke();
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText('0',pl-5,Y(0));ctx.textAlign='left';ctx.fillText('E(x)',pl+4,gt+10);
+    // curva
+    ctx.save();ctx.beginPath();ctx.rect(pl,gt,pw,gh);ctx.clip();
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.4;ctx.beginPath();let pen=false,py=0;
+    vals.forEach(([x,y])=>{if(!isFinite(y)||Math.abs(y)>ym*30){pen=false;return;}const yy=Y(y);if(pen&&Math.abs(yy-py)>gh*1.4){pen=false;}pen?ctx.lineTo(X(x),yy):ctx.moveTo(X(x),yy);pen=true;py=yy;});ctx.stroke();ctx.restore();
+    // recta de abajo
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,yr);ctx.lineTo(pl+pw,yr);ctx.stroke();
+    const raw=(hi-lo)/7,mg=Math.pow(10,Math.floor(Math.log10(raw))),nn=raw/mg,st=(nn<1.5?1:nn<3?2:nn<7?5:10)*mg;
+    ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st){const vv=Math.round(v/st)*st;ctx.beginPath();ctx.moveTo(X(vv),yr-3);ctx.lineTo(X(vv),yr+3);ctx.stroke();ctx.fillText(mn(String(Math.round(vv*1e6)/1e6).replace('.',',')),X(vv),yr+22);}
+    // solución sobre la recta
+    ctx.lineCap='butt';ctx.strokeStyle=tok('--good');ctx.lineWidth=7;
+    R.runs.forEach(u=>{const a=Math.max(X(u.l===-Infinity?lo-1:u.l),pl),b=Math.min(X(u.r===Infinity?hi+1:u.r),pl+pw);if(b>=a){ctx.beginPath();ctx.moveTo(a,yr);ctx.lineTo(b,yr);ctx.stroke();}
+      if(u.l===-Infinity||u.r===Infinity){ctx.fillStyle=tok('--good');const dir=u.l===-Infinity?-1:1,ex=dir<0?pl+2:pl+pw-2;if(u.l===-Infinity&&u.r===Infinity)return;const x0=u.l===-Infinity?pl+2:pl+pw-2;ctx.beginPath();ctx.moveTo(x0+dir*0,yr-8);ctx.lineTo(x0+dir*11,yr);ctx.lineTo(x0+dir*0,yr+8);ctx.closePath();ctx.fill();}});
+    // puntos críticos
+    pts.forEach(p=>{const x=X(p.x);if(x<pl-1||x>pl+pw+1)return;
+      ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,gt);ctx.lineTo(x,yr-8);ctx.stroke();ctx.setLineDash([]);
+      const incl=R.cells.some(c=>c.tipo==='punto'&&c.p===p&&c.ok);
+      if(p.k==='indef'){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(x-6,yr-6);ctx.lineTo(x+6,yr+6);ctx.moveTo(x+6,yr-6);ctx.lineTo(x-6,yr+6);ctx.stroke();}
+      else{ctx.fillStyle=incl?tok('--good'):tok('--card');ctx.strokeStyle=tok('--good');ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,yr,7,0,7);ctx.fill();ctx.stroke();}
+      ctx.fillStyle=p.k==='indef'?tok('--warm'):tok('--ink');ctx.font='600 11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(fp(p),Math.max(pl+16,Math.min(pl+pw-16,x)),yr-13);});
+  });
+  function tabla(r){
+    if(r.ident)return '';
+    let h='<table><thead><tr><th>Tramo o punto</th><th>x de prueba</th><th>E(x) = izq − der</th><th>signo</th><th>¿cumple?</th></tr></thead><tbody>';
+    r.cells.forEach(c=>{
+      if(c.tipo==='tramo'){const t=c.t,a=t.a===-Infinity?'−∞':fpAt(t,'a'),b=t.b===Infinity?'+∞':fpAt(t,'b');
+        h+='<tr><td>('+a+', '+b+')</td><td>'+fq(t.xt)+'</td><td>'+(t.v?fv(t.v):'—')+'</td><td>'+(t.s>0?'+':t.s<0?'−':'0')+'</td><td class="'+(c.ok?'c6a-si':'c6a-no')+'">'+(c.ok?'sí':'no')+'</td></tr>';}
+      else{const p=c.p;h+='<tr class="c6a-pt"><td>x = '+fp(p)+'</td><td>—</td><td>'+(p.k==='indef'?'no está definida':'0')+'</td><td>'+(p.k==='indef'?'—':'0')+'</td><td class="'+(c.ok?'c6a-si':'c6a-no')+'">'+(c.ok?'sí':'no')+'</td></tr>';}});
+    return h+'</tbody></table>';
+  }
+  const fpAt=(t,k)=>{const i=R.tramos.indexOf(t),p=k==='a'?R.pts[i-1]:R.pts[i];return p?fp(p):'';};
+  function resolverUI(){
+    const txt=$('#c6a-txt').value;
+    try{
+      R=resolver(txt);const {izq,der}=leer(txt);R.E=x=>evf(izq,x)-evf(der,x);err=null;
+      const lista=$('#c6a-lista');if(![...lista.options].some(o=>o.value===txt))lista.value='';
+      const rel={'<':'<','<=':'≤','>':'>','>=':'≥'}[R.rel];
+      let s='<span class="big">Conjunto solución: '+textoSol(R)+'</span>';
+      const cr=R.pts.length?R.pts.map(p=>fp(p)+(p.k==='indef'?' (no definida)':'')).join(', '):'ninguno';
+      s+='<span>Se pasa todo a un lado: E(x) = izquierda − derecha, y se pide E(x) '+rel+' 0. Puntos críticos (donde E vale 0 o no está definida): '+cr+'.</span>';
+      s+='<span>Entre dos puntos críticos consecutivos el signo no cambia, así que basta probar un x de cada tramo; la cuenta se hace con fracciones exactas.</span>';
+      if(R.pts.some(p=>!p.rac&&p.k!=='indef'))s+='<span>Los extremos con «≈» son irracionales: se dan con 4 decimales, y el laboratorio los encontró por bisección.</span>';
+      $('#c6a-out').innerHTML=s;$('#c6a-tab').innerHTML=tabla(R);
+    }catch(e){R=null;err=e.message;$('#c6a-out').innerHTML='<span class="warn">'+err+'</span>';$('#c6a-tab').innerHTML='';}
+    dibujar();
+  }
+  $('#c6a-txt').addEventListener('input',resolverUI);
+  $('#c6a-lista').addEventListener('change',ev=>{if(ev.target.value){$('#c6a-txt').value=ev.target.value;resolverUI();}});
+  resolverUI();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  // Todo en décimas (enteros) para que la comparación |x − a| < ε sea exacta.
+  const A=()=>Math.round(+$('#c6e-a').value*10),E=()=>Math.round(+$('#c6e-e').value*10),X=()=>Math.round(+$('#c6e-x').value*10);
+  function f10(n){const s=n<0?'−':'',m=Math.abs(n),e=Math.floor(m/10),d=m%10;return s+e+(d?','+d:'');}
+  const R0=-8,R1=8,YMAX=6;
+  let geo=null;
+  const dibujar=canvasWidget($('#c6e-cv'),w=>w<520?.95:.52,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A()/10,e=E()/10,x=X()/10,dentro=Math.abs(X()-A())<E();
+    const col=dentro?tok('--good'):tok('--warm');
+    const pl=34,pr=14,pw=w-pl-pr,gt=12,gh=h*.62,rt=gt+gh+34;     // panel de la gráfica y fila de la recta
+    const PX=v=>pl+(v-R0)/(R1-R0)*pw,PY=v=>gt+gh-Math.min(v,YMAX+1)/YMAX*gh;
+    const yr=h-46;
+    geo={pl,pw,yr,gt,gh,PX};
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    // rejilla y ejes de la gráfica
+    ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=R0;v<=R1;v+=2){ctx.beginPath();ctx.moveTo(PX(v),gt);ctx.lineTo(PX(v),gt+gh);ctx.stroke();ctx.fillText(String(v).replace('-','−'),PX(v),gt+gh+5);}
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=0;v<=YMAX;v++){ctx.beginPath();ctx.moveTo(pl,PY(v));ctx.lineTo(pl+pw,PY(v));ctx.stroke();ctx.fillText(v,pl-5,PY(v));}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(pl,PY(0));ctx.lineTo(pl+pw,PY(0));ctx.moveTo(PX(0),gt);ctx.lineTo(PX(0),gt+gh);ctx.stroke();
+    // franja y < ε
+    ctx.fillStyle=tok('--good-soft');ctx.fillRect(pl,PY(e),pw,PY(0)-PY(e));
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=1.6;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(pl,PY(e));ctx.lineTo(pl+pw,PY(e));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--good');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('y = ε',pl+4,PY(e)-3);
+    // la V
+    ctx.save();ctx.beginPath();ctx.rect(pl,gt,pw,gh);ctx.clip();
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.6;ctx.beginPath();const lx=Math.max(R0,a-YMAX-1),rx=Math.min(R1,a+YMAX+1);ctx.moveTo(PX(lx),PY(Math.abs(lx-a)));ctx.lineTo(PX(a),PY(0));ctx.lineTo(PX(rx),PY(Math.abs(rx-a)));ctx.stroke();
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(PX(a-e),PY(e));ctx.lineTo(PX(a),PY(0));ctx.lineTo(PX(a+e),PY(e));ctx.stroke();
+    ctx.restore();
+    // punto sobre la curva y vertical hasta la recta
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(PX(x),PY(Math.min(Math.abs(x-a),YMAX+1)));ctx.lineTo(PX(x),yr);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(PX(x),PY(Math.min(Math.abs(x-a),YMAX+1)),6,0,7);ctx.fill();
+    // recta con el intervalo
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,yr);ctx.lineTo(pl+pw,yr);ctx.stroke();
+    ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=R0;v<=R1;v+=2){ctx.beginPath();ctx.moveTo(PX(v),yr-4);ctx.lineTo(PX(v),yr+4);ctx.stroke();ctx.fillText(String(v).replace('-','−'),PX(v),yr+8);}
+    const lo=Math.max(a-e,R0),hi=Math.min(a+e,R1);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=7;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(PX(lo),yr);ctx.lineTo(PX(hi),yr);ctx.stroke();
+    [a-e,a+e].forEach(v=>{if(v<R0||v>R1)return;ctx.fillStyle=tok('--card');ctx.beginPath();ctx.arc(PX(v),yr,7,0,7);ctx.fill();ctx.strokeStyle=tok('--good');ctx.lineWidth=2.6;ctx.stroke();});
+    ctx.fillStyle=tok('--ink');ctx.beginPath();ctx.arc(PX(a),yr,3.5,0,7);ctx.fill();
+    ctx.font='600 12px '+tok('--f-mono');ctx.textBaseline='bottom';ctx.textAlign='center';ctx.fillStyle=tok('--good');
+    ctx.fillText('(a − ε, a + ε)',PX(Math.max(R0+3,Math.min(R1-3,a))),yr-14);
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(PX(x),yr,6,0,7);ctx.fill();
+    ctx.fillStyle=tok('--ink');ctx.textBaseline='top';ctx.fillText('x',PX(x),yr+26);
+  });
+  function leer(){
+    const a=A(),e=E(),x=X(),d=Math.abs(x-a),dentro=d<e;
+    $('#c6e-a-o').textContent=f10(a);$('#c6e-e-o').textContent=f10(e);$('#c6e-x-o').textContent=f10(x);
+    let s='<span>a = '+f10(a)+' · ε = '+f10(e)+'  →  (a − ε, a + ε) = ('+f10(a-e)+'; '+f10(a+e)+')</span>';
+    s+='<span class="big">|x − a| = |'+f10(x)+' − '+(a<0?'('+f10(a)+')':f10(a))+'| = '+f10(d)+(dentro?'  &lt;  ':'  ≥  ')+'ε = '+f10(e)+'</span>';
+    s+=dentro?'<span class="ok">x está dentro: '+f10(a-e)+' &lt; '+f10(x)+' &lt; '+f10(a+e)+'</span>':'<span class="warn">x está fuera del intervalo: '+(x<=a-e?f10(x)+' ≤ '+f10(a-e):f10(x)+' ≥ '+f10(a+e))+'</span>';
+    if(d===0)s+='<span>x = a: queda dentro con cualquier ε &gt; 0, por pequeño que sea. Ningún ε lo deja afuera.</span>';
+    else s+='<span>El mayor ε que deja a x afuera es ε = |x − a| = '+f10(d)+': con ese valor la desigualdad estricta |x − a| &lt; ε ya falla (el extremo no pertenece al intervalo abierto), y con cualquier ε mayor, x entra.</span>';
+    $('#c6e-out').innerHTML=s;
+    $('#c6e-borde').disabled=d===0||d<1||d>40;
+    dibujar();
+  }
+  const cv=$('#c6e-cv');let arr=false;
+  function mover(ev){if(!geo)return;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left;const v=Math.max(-8,Math.min(8,Math.round(((px-geo.pl)/geo.pw*16-8)*10)/10));$('#c6e-x').value=v;leer();}
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  const soltar=()=>{arr=false;};cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);
+  $('#c6e-borde').addEventListener('click',()=>{const d=Math.abs(X()-A());if(d>=1&&d<=40){$('#c6e-e').value=d/10;leer();}});
+  ['#c6e-a','#c6e-e','#c6e-x'].forEach(id=>$(id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Construir los reales · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="construccion-de-los-reales">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 11</span><h1>La construcción de los números reales</h1><p class="lede">El capítulo 6 describió los reales con una lista de reglas y el 7 sacó consecuencias de ella, pero falta algo: nadie ha mostrado que exista un cuerpo ordenado completo. Una lista de requisitos puede ser imposible de cumplir. Este capítulo la cumple: un número real se define como un corte de los racionales en dos mitades, y la suma, el producto y el orden salen de los de ℚ. Después se demuestra que lo construido cumple el axioma del supremo (la unión de cortaduras es su supremo), se presenta la otra construcción, con sucesiones de Cauchy, se prueba que cualquier cuerpo ordenado completo es una copia exacta del construido y se muestra que, por ser completo, no se puede poner en una lista.</p><p class="descargas"><a href="08-construccion-de-los-reales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Por qué construir lo que ya se tiene por axioma</h2><div class="prose"><p>Una oferta de trabajo dice: «Se busca persona de 25 años, con 40 años de experiencia y que hable siete idiomas». Antes de entrevistar a nadie conviene preguntarse si esa persona puede existir. Una lista de requisitos no garantiza que alguien la cumpla.</p></div><div class="analogia"><b>Imagínalo así</b><p>Los axiomas de los reales son una lista de requisitos: sumar y multiplicar con las reglas de un cuerpo, ordenar con las reglas de un cuerpo ordenado y, además, que todo conjunto acotado tenga supremo. Los capítulos <a href="06-axiomas-de-los-reales.html">6</a> y <a href="07-supremo.html">7</a> demostraron lo que se sigue de esa lista, como se estudian las propiedades de un candidato sin haberlo encontrado. Este capítulo hace la entrevista: presenta a alguien, construido con material que ya se tiene, que cumple todos los requisitos.</p></div><div class="prose"><p>Quedan dos preguntas abiertas, y cada una pesa.</p><ul><li><b>Existencia.</b> ¿Hay algún cuerpo ordenado completo? Si no lo hubiera, «para todo real…» sería una frase sobre nada, y todos los teoremas de los capítulos 6 y 7 serían ciertos de manera vacía.</li><li><b>Unicidad.</b> Si hay uno, ¿hay uno solo, salvo cambiar los nombres de los elementos? Si hubiera dos esencialmente distintos, «los reales» no designaría un objeto. El <a href="01-naturales.html">capítulo 1</a> tuvo la misma pregunta con los naturales y la respondió con el <a class="ref" href="01-naturales.html.html#c01-categoricidad">Corolario 1.6</a>: todos los sistemas de Peano son iguales.</li></ul><p>La respuesta a la existencia es una <b>construcción</b>: partir de los racionales, que ya existen, y fabricar con ellos un cuerpo ordenado completo. Es el tercer escalón de una escalera que ya conoces. Los enteros fueron clases de pares de naturales, y los racionales, clases de pares de enteros. Con los reales el material cambia: un par de racionales, o cualquier cantidad finita de ellos, solo produce una lista numerable de objetos, y la última sección de este capítulo mostrará que los reales no caben en una lista. Cada real tiene que estar hecho de <b>infinitos</b> racionales: un conjunto de racionales (una cortadura) o una sucesión infinita de racionales (una sucesión de Cauchy).</p></div><figure class="fig fig-flujo" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 820 372" style="min-width:700px" role="img" aria-label="Diagrama de flujo de la escalera de construcciones. Cinco cajas en fila con flechas: N para contar, construido con los axiomas de Peano en los capítulos 1 y 2; Z para restar, con clases de pares de naturales en el capítulo 3; Q para repartir, con clases de pares de enteros en el capítulo 4; R para medir sin huecos, hecho de infinitos racionales en el capítulo 8; C para girar, con pares de reales en el capítulo 10. De la caja de R salen dos flechas: a las cortaduras de Dedekind, donde un real es un conjunto de racionales, y a las sucesiones de Cauchy de Cantor y Méray, donde un real es una clase de sucesiones. Las dos llegan a una caja verde: un cuerpo ordenado completo, el mismo por la unicidad.">
+<defs><marker id="m08-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10.0" y="24.0" width="140.0" height="86.0" rx="10" class="c-tra"/>
+<text x="80.0" y="62.0" class="t t-b k-tra" text-anchor="middle" style="font-size:28px">ℕ</text>
+<text x="80.0" y="95.0" class="t t-s t-b" text-anchor="middle">contar</text>
+<text x="80.0" y="132.0" class="t t-s" text-anchor="middle">axiomas de Peano:</text>
+<text x="80.0" y="147.0" class="t t-s" text-anchor="middle">0 y el sucesor</text>
+<text x="80.0" y="166.0" class="t t-s t-m" text-anchor="middle">capítulos 1 y 2</text>
+<path d="M152.0 67.0 L173.0 67.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="175.0" y="24.0" width="140.0" height="86.0" rx="10" class="c-tra"/>
+<text x="245.0" y="62.0" class="t t-b k-tra" text-anchor="middle" style="font-size:28px">ℤ</text>
+<text x="245.0" y="95.0" class="t t-s t-b" text-anchor="middle">restar</text>
+<text x="245.0" y="132.0" class="t t-s" text-anchor="middle">clases de pares</text>
+<text x="245.0" y="147.0" class="t t-s" text-anchor="middle">de naturales (a, b)</text>
+<text x="245.0" y="166.0" class="t t-s t-m" text-anchor="middle">capítulo 3</text>
+<path d="M317.0 67.0 L338.0 67.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="340.0" y="24.0" width="140.0" height="86.0" rx="10" class="c-tra"/>
+<text x="410.0" y="62.0" class="t t-b k-tra" text-anchor="middle" style="font-size:28px">ℚ</text>
+<text x="410.0" y="95.0" class="t t-s t-b" text-anchor="middle">repartir</text>
+<text x="410.0" y="132.0" class="t t-s" text-anchor="middle">clases de pares</text>
+<text x="410.0" y="147.0" class="t t-s" text-anchor="middle">de enteros (a, b)</text>
+<text x="410.0" y="166.0" class="t t-s t-m" text-anchor="middle">capítulo 4</text>
+<path d="M482.0 67.0 L503.0 67.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="505.0" y="24.0" width="140.0" height="86.0" rx="10" class="c-enl"/>
+<text x="575.0" y="62.0" class="t t-b k-enl" text-anchor="middle" style="font-size:28px">ℝ</text>
+<text x="575.0" y="95.0" class="t t-s t-b" text-anchor="middle">medir sin huecos</text>
+<text x="575.0" y="132.0" class="t t-s" text-anchor="middle">objetos hechos de</text>
+<text x="575.0" y="147.0" class="t t-s" text-anchor="middle">infinitos racionales</text>
+<text x="575.0" y="166.0" class="t t-s t-m" text-anchor="middle">capítulo 8</text>
+<path d="M647.0 67.0 L668.0 67.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="670.0" y="24.0" width="140.0" height="86.0" rx="10" class="c-fis"/>
+<text x="740.0" y="62.0" class="t t-b k-fis" text-anchor="middle" style="font-size:28px">ℂ</text>
+<text x="740.0" y="95.0" class="t t-s t-b" text-anchor="middle">girar</text>
+<text x="740.0" y="132.0" class="t t-s" text-anchor="middle">pares de reales</text>
+<text x="740.0" y="147.0" class="t t-s" text-anchor="middle">(a, b) = a + bi</text>
+<text x="740.0" y="166.0" class="t t-s t-m" text-anchor="middle">capítulo 10</text>
+<path d="M575.0 176.0 L445.0 230.0" class="ln" marker-end="url(#m08-muted)"/>
+<path d="M575.0 176.0 L695.0 230.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="330.0" y="232.0" width="230.0" height="58.0" rx="10" class="c-red"/>
+<text x="445.0" y="254.0" class="t t-s t-b" text-anchor="middle">Cortaduras de Dedekind (1872)</text>
+<text x="445.0" y="271.0" class="t t-s" text-anchor="middle">un real es un conjunto de racionales</text>
+<text x="445.0" y="285.0" class="t t-xs t-m" text-anchor="middle">secciones 2 a 4</text>
+<rect x="580.0" y="232.0" width="230.0" height="58.0" rx="10" class="c-apl"/>
+<text x="695.0" y="254.0" class="t t-s t-b" text-anchor="middle">Sucesiones de Cauchy (Cantor, Méray)</text>
+<text x="695.0" y="271.0" class="t t-s" text-anchor="middle">un real es una clase de sucesiones</text>
+<text x="695.0" y="285.0" class="t t-xs t-m" text-anchor="middle">sección 5</text>
+<path d="M445.0 292.0 L520.0 318.0" class="ln" marker-end="url(#m08-muted)"/>
+<path d="M695.0 292.0 L620.0 318.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="330.0" y="320.0" width="480.0" height="40.0" rx="10" class="c-enl"/>
+<text x="570.0" y="345.0" class="t t-b" text-anchor="middle">un cuerpo ordenado completo, y es el mismo (sección 6)</text>
+<text x="10.0" y="232.0" class="t t-s t-m">Los tres primeros escalones usan</text>
+<text x="10.0" y="247.0" class="t t-s t-m">datos finitos, pares de objetos.</text>
+<text x="10.0" y="270.0" class="t t-s t-m">El cuarto necesita infinitos</text>
+<text x="10.0" y="285.0" class="t t-s t-m">datos por cada número.</text>
+</svg></div><figcaption><b>La escalera de construcciones.</b> Cinco cajas en fila, de izquierda a derecha: <span class="math">\mathbb{N}</span> (contar; axiomas de Peano), <span class="math">\mathbb{Z}</span> (restar; pares de naturales), <span class="math">\mathbb{Q}</span> (repartir; pares de enteros), <span class="math">\mathbb{R}</span> (medir sin huecos; objetos hechos de infinitos racionales) y <span class="math">\mathbb{C}</span> (girar; pares de reales). Bajo cada caja, el capítulo que la construye. De la caja de <span class="math">\mathbb{R}</span> salen dos flechas hacia dos cajas más: las cortaduras de Dedekind, que este capítulo desarrolla, y las sucesiones de Cauchy de Cantor y Méray. Debajo de las dos, la caja verde del resultado común: un cuerpo ordenado completo, y es el mismo por la sección de unicidad.</figcaption></figure><div class="prose"><p>La idea apareció a la vez por varios lados en 1869-1872 (Méray, Cantor, Heine, Dedekind; la historia está en el <a href="07-supremo.html">capítulo 7</a>). Las de Dedekind y Cantor sobreviven: aquí se hace la primera completa, se muestra la segunda y se prueba que dan el mismo cuerpo.</p></div><div class="ml"><b>En la práctica</b><p><b>¿Cómo guarda un programa un número real?</b> No puede: tiene infinitas cifras. Guarda una regla que produce las cifras que se pidan, es decir, una sucesión de Cauchy con cota de error. Así funcionan los <b>reales constructivos</b> de la calculadora de Android, y así define Lean (biblioteca Mathlib) el tipo <code>ℝ</code>. Los lenguajes comunes usan <b>punto flotante</b> (<i>floating point</i>), racionales con denominador potencia de 2: el <a href="09-decimales-y-aproximacion.html">capítulo 9</a> estudia qué se pierde.</p></div></section>
+<section><h2>Las cortaduras de Dedekind</h2><div class="prose"><p>Imagina todas las fracciones puestas en fila sobre la recta, y un cuchillo que las corta en dos montones: las que quedan a su izquierda y las que quedan a su derecha. Hay tres maneras de que el cuchillo caiga. Sobre una fracción, como <span class="math">\tfrac32</span>: esa fracción va a un lado. Entre dos fracciones que no se tocan: imposible, porque entre dos fracciones siempre hay otra. Y en un hueco, como el de <span class="math">\sqrt2</span>: todas las fracciones están ya de un lado o del otro, y en el filo no hay ninguna. Dedekind se dio cuenta de que no hace falta saber <b>dónde</b> cae el cuchillo: el corte mismo, el montón de la izquierda, ya es el número.</p></div><div class="enunciado enunciado-definicion" id="c08-cortadura"><p class="enunciado-t"><b>Definición 8.1</b> <span class="nombre">(cortadura de Dedekind)</span></p><p>Una <b>cortadura</b> (<i>Dedekind cut</i>) es un subconjunto <span class="math">\alpha\subseteq\mathbb{Q}</span> que cumple:</p><ul><li>(C1) <span class="math">\alpha\ne\varnothing</span> y <span class="math">\alpha\ne\mathbb{Q}</span>;</li><li>(C2) si <span class="math">p\in\alpha</span> y <span class="math">q\in\mathbb{Q}</span> con <span class="math">q&lt;p</span>, entonces <span class="math">q\in\alpha</span> (está cerrado hacia abajo);</li><li>(C3) <span class="math">\alpha</span> no tiene máximo: para todo <span class="math">p\in\alpha</span> hay <span class="math">p'\in\alpha</span> con <span class="math">p&lt;p'</span>.</li></ul><p>El conjunto de todas las cortaduras se llama <span class="math">\mathcal{D}</span>. El montón de la derecha es el complemento <span class="math">\mathbb{Q}\setminus\alpha</span> y no hace falta nombrarlo.</p></div><div class="prose"><p>La condición (C3) evita contar dos veces un mismo corte (sin ella, <span class="math">\{q\le 1\}</span> y <span class="math">\{q&lt;1\}</span> describirían el mismo punto).</p></div><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 820 410" style="min-width:680px" role="img" aria-label="Tres filas sobre la recta racional. Primera fila: la cortadura de la fracción 3 sobre 2. El lado izquierdo, en azul, termina en un círculo vacío en 3 sobre 2, que no le pertenece; el lado derecho, en rosa, empieza con un punto lleno en 3 sobre 2, su primer elemento. Segunda fila: la cortadura de raíz de 2. El corte cae en 1,4142 y ahí no hay ninguna fracción; un círculo punteado con una interrogación marca el hueco. Tercera fila: la barra de raíz de 2 está contenida en la barra de 3 sobre 2, y por eso raíz de 2 es menor que 3 sobre 2.">
+<text x="40.0" y="30.0" class="t t-b">α = {q : q &lt; 3/2}  el corte cae en una fracción</text>
+<path d="M40.0 90.0 L790.0 90.0" class="ln"/>
+<rect x="45.0" y="86.0" width="375.0" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<rect x="420.0" y="86.0" width="365.0" height="8" rx="3" style="fill:var(--c-apl);opacity:0.8"/>
+<circle cx="420.0" cy="90.0" r="10" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="420.0" cy="90.0" r="5" style="fill:var(--c-apl)"/>
+<text x="250.0" y="68.0" class="t t-s k-red" text-anchor="middle">lado izquierdo α: sin último elemento</text>
+<text x="610.0" y="68.0" class="t t-s k-apl" text-anchor="middle">lado derecho: su primer elemento es 3/2</text>
+<path d="M60.0 96.0 L60.0 102.0" class="ln"/>
+<text x="60.0" y="118.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M300.0 96.0 L300.0 102.0" class="ln"/>
+<text x="300.0" y="118.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M420.0 96.0 L420.0 102.0" class="ln"/>
+<text x="420.0" y="118.0" class="t t-s t-mono" text-anchor="middle">3/2</text>
+<path d="M540.0 96.0 L540.0 102.0" class="ln"/>
+<text x="540.0" y="118.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M780.0 96.0 L780.0 102.0" class="ln"/>
+<text x="780.0" y="118.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="40.0" y="160.0" class="t t-b">α = {q : q &lt; 0 o q² &lt; 2}  el corte cae en un hueco</text>
+<path d="M40.0 220.0 L790.0 220.0" class="ln"/>
+<rect x="45.0" y="216.0" width="354.4" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<rect x="399.4" y="216.0" width="385.6" height="8" rx="3" style="fill:var(--c-apl);opacity:0.8"/>
+<circle cx="399.4" cy="220.0" r="11" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2;stroke-dasharray:3 3"/>
+<text x="399.4" y="225.0" class="t t-b k-warm" text-anchor="middle">?</text>
+<text x="250.0" y="198.0" class="t t-s k-red" text-anchor="middle">lado izquierdo α</text>
+<text x="610.0" y="198.0" class="t t-s k-apl" text-anchor="middle">lado derecho</text>
+<path d="M60.0 226.0 L60.0 232.0" class="ln"/>
+<text x="60.0" y="248.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M300.0 226.0 L300.0 232.0" class="ln"/>
+<text x="300.0" y="248.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M540.0 226.0 L540.0 232.0" class="ln"/>
+<text x="540.0" y="248.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M780.0 226.0 L780.0 232.0" class="ln"/>
+<text x="780.0" y="248.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="399.4" y="248.0" class="t t-s t-mono k-warm" text-anchor="middle" style="transform:translate(0px,0px)">1,4142…</text>
+<text x="399.4" y="266.0" class="t t-s t-m" text-anchor="middle">ninguna fracción: ni último a la izquierda ni primero a la derecha</text>
+<text x="40.0" y="305.0" class="t t-b">El orden es la inclusión: √2 &lt; 3/2 porque α ⊂ β</text>
+<rect x="45.0" y="330.0" width="354.4" height="10" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<text x="52.0" y="326.0" class="t t-s t-mono t-m">α = √2</text>
+<rect x="45.0" y="357.0" width="375.0" height="10" rx="3" style="fill:var(--accent);opacity:0.45"/>
+<text x="52.0" y="353.0" class="t t-s t-mono t-m">β = 3/2</text>
+<path d="M399.4 330.0 L399.4 385.0" class="ln ln-d"/>
+<path d="M420.0 345.0 L420.0 385.0" class="ln ln-d"/>
+<text x="393.4" y="400.0" class="t t-s t-mono" text-anchor="end">1,4142</text>
+<text x="426.0" y="400.0" class="t t-s t-mono" text-anchor="start">1,5</text>
+</svg></div><figcaption><b>Tres cortes sobre la recta racional.</b> Fila de arriba, <span class="math">\alpha=\{q:q&lt;\tfrac32\}</span>: el lado izquierdo (azul) termina en un círculo vacío en <span class="math">\tfrac32</span>, que no le pertenece, y el lado derecho (rosa) empieza con un punto lleno en <span class="math">\tfrac32</span>: el corte cae en una fracción, que es el primer elemento de la derecha. Fila del medio, <span class="math">\alpha=\{q:q&lt;0\text{ o }q^2&lt;2\}</span>: el corte cae en <span class="math">1{,}4142\dots</span> y no hay ninguna fracción ahí; un círculo punteado con una interrogación marca el hueco. Abajo, el orden: la cortadura de <span class="math">\sqrt2</span> está contenida en la de <span class="math">\tfrac32</span>, y por eso <span class="math">\sqrt2&lt;\tfrac32</span>.</figcaption></figure><div class="enunciado enunciado-lema" id="c08-lema-cotas"><p class="enunciado-t"><b>Lema 8.2</b> <span class="nombre">(lo que está fuera queda arriba)</span></p><p>Sea <span class="math">\alpha</span> una cortadura. Si <span class="math">p\in\alpha</span> y <span class="math">q\notin\alpha</span>, entonces <span class="math">p&lt;q</span>. En consecuencia, si <span class="math">q\notin\alpha</span> y <span class="math">r&gt;q</span>, también <span class="math">r\notin\alpha</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-lema-cotas">Lema 8.2</a></summary><p>Si fuera <span class="math">q\le p</span>, la condición (C2) (o el hecho de que <span class="math">q=p</span>) daría <span class="math">q\in\alpha</span>. La segunda frase es la primera dicha al revés: si <span class="math">r\in\alpha</span>, entonces <span class="math">q&lt;r</span> está en <span class="math">\alpha</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c08-ej-racional"><p class="enunciado-t"><b>Ejemplo 8.3</b> <span class="nombre">(la cortadura de una fracción)</span></p><p>Para cada <span class="math">r\in\mathbb{Q}</span>, el conjunto <span class="math">r^*=\{q\in\mathbb{Q}:q&lt;r\}</span> es una cortadura. (C1): <span class="math">r-1\in r^*</span> y <span class="math">r\notin r^*</span>. (C2) es transitividad. (C3): si <span class="math">p&lt;r</span>, el promedio <span class="math">\tfrac{p+r}2</span> está entre <span class="math">p</span> y <span class="math">r</span> (densidad de los racionales, <a href="04-racionales.html">capítulo 4</a>). Así cada racional produce una cortadura; <span class="math">0^*</span> y <span class="math">1^*</span> serán el cero y el uno de <span class="math">\mathcal{D}</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-raiz2"><p class="enunciado-t"><b>Ejemplo 8.4</b> <span class="nombre">(la cortadura de √2)</span></p><p><span class="math">S=\{q\in\mathbb{Q}:q&lt;0\text{ o }q^2&lt;2\}</span> es una cortadura. (C1): <span class="math">1\in S</span> y <span class="math">2\notin S</span>. (C2): si <span class="math">p\in S</span> y <span class="math">q&lt;p</span>, o <span class="math">q&lt;0</span>, o <span class="math">0\le q&lt;p</span> y entonces <span class="math">q^2&lt;p^2&lt;2</span>. (C3): si <span class="math">p&lt;0</span>, el número <span class="math">0</span> está en <span class="math">S</span> y es mayor; si <span class="math">p\ge0</span>, el <a class="ref" href="05-irracionales.html.html#c05-funcion-mejora">Lema 5.7</a> da una fracción <span class="math">f(p)&gt;p</span> con <span class="math">f(p)^2&lt;2</span>. Y no es de la forma <span class="math">r^*</span> para ningún <span class="math">r</span>: por el <a class="ref" href="05-irracionales.html.html#c05-sin-supremo">Teorema 5.8</a>, los elementos de <span class="math">S</span> no tienen una menor cota racional. Es un corte en un hueco.</p></div><div class="prose"><p>Contraejemplos, uno por condición. <span class="math">\varnothing</span> y <span class="math">\mathbb{Q}</span> fallan (C1). <span class="math">\{q:q&gt;1\}</span> falla (C2): contiene a <span class="math">2</span> pero no a <span class="math">0</span>. <span class="math">\{q:q\le1\}</span> falla (C3): su máximo es <span class="math">1</span>.</p></div><figure class="fig fig-comparacion" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 820 400" style="min-width:680px" role="img" aria-label="Cuatro filas, cada una con un conjunto de racionales, su dibujo sobre la recta y un veredicto con las tres condiciones C1, C2 y C3. Primera fila, los q menores que 1: cumple las tres. Segunda, los q menores o iguales que 1: el punto lleno en 1 es un máximo y falla C3. Tercera, los q entre 1 y 2: contiene a 1,5 pero no al 0, no es cerrado hacia abajo y falla C2. Cuarta, todo Q: no deja nada a la derecha y falla C1; lo mismo pasa con el conjunto vacío.">
+<defs><marker id="m08-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="22.0" class="t t-xs t-b t-m">conjunto</text>
+<text x="290.0" y="22.0" class="t t-xs t-b t-m">sobre la recta</text>
+<text x="620.0" y="22.0" class="t t-xs t-b t-m">veredicto</text>
+<text x="20.0" y="85.0" class="t t-mono">{q : q &lt; 1}</text>
+<path d="M286.0 80.0 L610.0 80.0" class="ln"/>
+<path d="M290.0 85.0 L290.0 90.0" class="ln"/>
+<text x="290.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">-1</text>
+<path d="M370.0 85.0 L370.0 90.0" class="ln"/>
+<text x="370.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M450.0 85.0 L450.0 90.0" class="ln"/>
+<text x="450.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M530.0 85.0 L530.0 90.0" class="ln"/>
+<text x="530.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M610.0 85.0 L610.0 90.0" class="ln"/>
+<text x="610.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<rect x="290.0" y="76.0" width="160.0" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="450.0" cy="80.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<rect x="626.0" y="50.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="645.0" y="66.0" class="t t-s t-b k-enl" text-anchor="middle">C1</text>
+<rect x="670.0" y="50.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="689.0" y="66.0" class="t t-s t-b k-enl" text-anchor="middle">C2</text>
+<rect x="714.0" y="50.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="733.0" y="66.0" class="t t-s t-b k-enl" text-anchor="middle">C3</text>
+<text x="626.0" y="94.0" class="t t-s">cumple las tres</text>
+<path d="M14.0 124.0 L806.0 124.0" class="ln" style="opacity:.35"/>
+<text x="20.0" y="173.0" class="t t-mono">{q : q ≤ 1}</text>
+<path d="M286.0 168.0 L610.0 168.0" class="ln"/>
+<path d="M290.0 173.0 L290.0 178.0" class="ln"/>
+<text x="290.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">-1</text>
+<path d="M370.0 173.0 L370.0 178.0" class="ln"/>
+<text x="370.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M450.0 173.0 L450.0 178.0" class="ln"/>
+<text x="450.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M530.0 173.0 L530.0 178.0" class="ln"/>
+<text x="530.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M610.0 173.0 L610.0 178.0" class="ln"/>
+<text x="610.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<rect x="290.0" y="164.0" width="160.0" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="450.0" cy="168.0" r="7" style="fill:var(--accent)"/>
+<text x="450.0" y="152.0" class="t t-s k-warm" text-anchor="middle">máximo</text>
+<rect x="626.0" y="138.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="645.0" y="154.0" class="t t-s t-b k-enl" text-anchor="middle">C1</text>
+<rect x="670.0" y="138.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="689.0" y="154.0" class="t t-s t-b k-enl" text-anchor="middle">C2</text>
+<rect x="714.0" y="138.0" width="38.0" height="24.0" rx="6" class="c-fis"/>
+<text x="733.0" y="154.0" class="t t-s t-b k-fis" text-anchor="middle">C3</text>
+<text x="626.0" y="182.0" class="t t-s k-fis">falla C3: el 1 es un máximo</text>
+<path d="M14.0 212.0 L806.0 212.0" class="ln" style="opacity:.35"/>
+<text x="20.0" y="261.0" class="t t-mono">{q : 1 &lt; q &lt; 2}</text>
+<path d="M286.0 256.0 L610.0 256.0" class="ln"/>
+<path d="M290.0 261.0 L290.0 266.0" class="ln"/>
+<text x="290.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">-1</text>
+<path d="M370.0 261.0 L370.0 266.0" class="ln"/>
+<text x="370.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M450.0 261.0 L450.0 266.0" class="ln"/>
+<text x="450.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M530.0 261.0 L530.0 266.0" class="ln"/>
+<text x="530.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M610.0 261.0 L610.0 266.0" class="ln"/>
+<text x="610.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<rect x="450.0" y="252.0" width="80.0" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="450.0" cy="256.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="530.0" cy="256.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="490.0" cy="256.0" r="4" style="fill:var(--accent)"/>
+<text x="490.0" y="242.0" class="t t-s t-mono" text-anchor="middle">1,5</text>
+<text x="370.0" y="242.0" class="t t-s k-warm" text-anchor="middle">0 no está</text>
+<rect x="626.0" y="226.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="645.0" y="242.0" class="t t-s t-b k-enl" text-anchor="middle">C1</text>
+<rect x="670.0" y="226.0" width="38.0" height="24.0" rx="6" class="c-fis"/>
+<text x="689.0" y="242.0" class="t t-s t-b k-fis" text-anchor="middle">C2</text>
+<rect x="714.0" y="226.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="733.0" y="242.0" class="t t-s t-b k-enl" text-anchor="middle">C3</text>
+<text x="626.0" y="270.0" class="t t-s k-fis">falla C2: 1,5 sí está, 0 no</text>
+<path d="M14.0 300.0 L806.0 300.0" class="ln" style="opacity:.35"/>
+<text x="20.0" y="349.0" class="t t-mono">ℚ  (y también ∅)</text>
+<path d="M286.0 344.0 L610.0 344.0" class="ln"/>
+<path d="M290.0 349.0 L290.0 354.0" class="ln"/>
+<text x="290.0" y="368.0" class="t t-s t-mono t-m" text-anchor="middle">-1</text>
+<path d="M370.0 349.0 L370.0 354.0" class="ln"/>
+<text x="370.0" y="368.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M450.0 349.0 L450.0 354.0" class="ln"/>
+<text x="450.0" y="368.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M530.0 349.0 L530.0 354.0" class="ln"/>
+<text x="530.0" y="368.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M610.0 349.0 L610.0 354.0" class="ln"/>
+<text x="610.0" y="368.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<rect x="290.0" y="340.0" width="314.0" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<path d="M596.0 344.0 L612.0 344.0" class="ln" style="stroke:var(--accent);stroke-width:3" marker-end="url(#m08-acc)"/>
+<rect x="626.0" y="314.0" width="38.0" height="24.0" rx="6" class="c-fis"/>
+<text x="645.0" y="330.0" class="t t-s t-b k-fis" text-anchor="middle">C1</text>
+<rect x="670.0" y="314.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="689.0" y="330.0" class="t t-s t-b k-enl" text-anchor="middle">C2</text>
+<rect x="714.0" y="314.0" width="38.0" height="24.0" rx="6" class="c-enl"/>
+<text x="733.0" y="330.0" class="t t-s t-b k-enl" text-anchor="middle">C3</text>
+<text x="626.0" y="358.0" class="t t-s k-fis">falla C1: no hay lado derecho</text>
+</svg></div><figcaption><b>Las tres condiciones, una por fila.</b> Cuatro filas, cada una con un conjunto sobre la recta y un veredicto a la derecha. Primera fila, <span class="math">\{q:q&lt;1\}</span>: cumple las tres (tres marcas verdes). Segunda, <span class="math">\{q:q\le1\}</span>: el punto lleno en <span class="math">1</span> es un máximo y falla (C3). Tercera, <span class="math">\{q:1&lt;q&lt;2\}</span>: no es cerrado hacia abajo, porque contiene a <span class="math">1{,}5</span> y no al <span class="math">0</span>, y falla (C2). Cuarta, <span class="math">\mathbb{Q}</span> entero: falla (C1), porque no deja nada a la derecha; lo mismo pasa con <span class="math">\varnothing</span>, que no deja nada a la izquierda.</figcaption></figure><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma una cortadura: elige qué racionales van a la izquierda y mira si el corte cae en un racional o en un hueco</h3></div><p class="hint">Elige una regla para el lado izquierdo (por ejemplo «todo <span class="math">q&lt;r</span>», «<span class="math">q^2&lt;n</span>» o «<span class="math">q^3&lt;n</span>») y sus parámetros, o una regla que no sea cortadura. Cada fila del peine es un denominador: los racionales con ese denominador se pintan de azul si quedan a la izquierda y de rosa si quedan a la derecha. La lectura revisa (C1), (C2) y (C3) con aritmética exacta, y dice si el corte cae en un racional (que queda como primer elemento de la derecha) o en un hueco. Sube el denominador máximo: los puntos se amontonan alrededor del corte, pero en un hueco ninguno cae exactamente en él.</p><div class="opciones">
+  <label>Regla para el lado izquierdo
+    <select id="c8a-regla">
+      <option value="menor">todo q &lt; r (una fracción r = a/b)</option>
+      <option value="cuad" selected>q &lt; 0 o q² &lt; n</option>
+      <option value="cubo">q³ &lt; n</option>
+      <option value="menorig">todo q ≤ r (con el igual)</option>
+      <option value="mayor">todo q &gt; r (hacia el otro lado)</option>
+      <option value="todos">todos los racionales</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl" id="c8a-la">a <output id="c8a-a-o"></output><input id="c8a-a" type="range" min="1" max="20" step="1" value="2"></label>
+  <label class="ctl" id="c8a-lb">b <output id="c8a-b-o"></output><input id="c8a-b" type="range" min="1" max="8" step="1" value="2"></label>
+  <label class="ctl">Denominador máximo N <output id="c8a-n-o"></output><input id="c8a-n" type="range" min="1" max="12" step="1" value="7"></label>
+</div>
+<canvas id="c8a-cv" role="img" aria-label="Un peine de rectas alrededor del corte: cada fila es un denominador d y muestra los racionales reducidos con ese denominador, azules los del lado izquierdo y rosas los del lado derecho, con una línea punteada en el borde"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>lado izquierdo (pertenece)</span><span><i style="background:var(--c-apl)"></i>lado derecho</span><span><i style="background:var(--warm)"></i>un racional justo en el corte</span></div>
+<div class="readout texto" id="c8a-out" aria-live="polite"></div></div></section>
+<section><h2>Orden, suma y producto de cortaduras</h2><div class="prose"><p>Hay que fabricar el cuerpo <span class="math">\mathcal{D}</span> con lo único que se tiene: conjuntos de racionales. La idea es calcar las operaciones de <span class="math">\mathbb{Q}</span> <b>elemento a elemento</b>. Para el orden hay una definición que casi no necesita explicación: un número es menor que otro si su montón de la izquierda está contenido en el del otro.</p></div><div class="enunciado enunciado-definicion" id="c08-orden"><p class="enunciado-t"><b>Definición 8.5</b> <span class="nombre">(orden de las cortaduras)</span></p><p>Para <span class="math">\alpha,\beta\in\mathcal{D}</span>, se define <span class="math">\alpha&lt;\beta</span> si <span class="math">\alpha\subsetneq\beta</span>, y <span class="math">\alpha\le\beta</span> si <span class="math">\alpha\subseteq\beta</span>.</p></div><div class="enunciado enunciado-teorema" id="c08-orden-total"><p class="enunciado-t"><b>Teorema 8.6</b> <span class="nombre">(el orden de las cortaduras es total)</span></p><p>Para <span class="math">\alpha,\beta\in\mathcal{D}</span> pasa exactamente una de tres cosas: <span class="math">\alpha&lt;\beta</span>, <span class="math">\alpha=\beta</span> o <span class="math">\beta&lt;\alpha</span>. Además <span class="math">&lt;</span> es transitiva.</p></div><div class="prose"><p>La idea de la demostración: si <span class="math">\alpha</span> no cabe en <span class="math">\beta</span>, un elemento de <span class="math">\alpha</span> que <span class="math">\beta</span> no tiene deja a todo <span class="math">\beta</span> por debajo, y así <span class="math">\beta</span> cabe en <span class="math">\alpha</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-orden-total">Teorema 8.6</a></summary><p>La transitividad es la de la inclusión. Que no pasen dos cosas a la vez es inmediato. Supón <span class="math">\alpha\ne\beta</span> y <span class="math">\alpha\not\subseteq\beta</span>: hay <span class="math">p\in\alpha</span> con <span class="math">p\notin\beta</span>. Para cualquier <span class="math">q\in\beta</span>, el <a class="ref" href="#c08-lema-cotas">Lema 8.2</a> aplicado a <span class="math">\beta</span> da <span class="math">q&lt;p</span>, y por (C2) de <span class="math">\alpha</span>, <span class="math">q\in\alpha</span>. Entonces <span class="math">\beta\subseteq\alpha</span>, y como <span class="math">\alpha\ne\beta</span>, <span class="math">\beta\subsetneq\alpha</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una cortadura es <b>positiva</b> si <span class="math">0^*&lt;\alpha</span>, es decir, si contiene algún racional positivo. Ahora las operaciones. La suma toma todas las sumas posibles de un elemento de cada una.</p></div><div class="enunciado enunciado-definicion" id="c08-suma"><p class="enunciado-t"><b>Definición 8.7</b> <span class="nombre">(suma de cortaduras)</span></p><p><span class="math">\alpha+\beta=\{p+q : p\in\alpha,\ q\in\beta\}</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">r^*+s^*=(r+s)^*</span>. Un <span class="math">p+q</span> con <span class="math">p&lt;r</span> y <span class="math">q&lt;s</span> es menor que <span class="math">r+s</span>; y si <span class="math">t&lt;r+s</span>, con <span class="math">\varepsilon=\tfrac{r+s-t}2&gt;0</span>, <span class="math">t=(r-\varepsilon)+(s-\varepsilon)</span>.</p></div><div class="enunciado enunciado-proposicion" id="c08-suma-corte"><p class="enunciado-t"><b>Proposición 8.8</b> <span class="nombre">(la suma es una cortadura)</span></p><p>Si <span class="math">\alpha,\beta\in\mathcal{D}</span>, entonces <span class="math">\alpha+\beta\in\mathcal{D}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-suma-corte">Proposición 8.8</a></summary><p>(C1) No es vacío. Elige <span class="math">r\notin\alpha</span> y <span class="math">s\notin\beta</span>. Si fuera <span class="math">r+s=p+q</span> con <span class="math">p\in\alpha</span>, <span class="math">q\in\beta</span>, el <a class="ref" href="#c08-lema-cotas">Lema 8.2</a> daría <span class="math">p&lt;r</span> y <span class="math">q&lt;s</span>, así que <span class="math">p+q&lt;r+s</span>: absurdo. Luego <span class="math">r+s\notin\alpha+\beta</span>. (C2) Si <span class="math">t&lt;p+q</span>, entonces <span class="math">t-q&lt;p</span>, así que <span class="math">t-q\in\alpha</span> y <span class="math">t=(t-q)+q\in\alpha+\beta</span>. (C3) Dado <span class="math">p+q</span>, hay <span class="math">p'\in\alpha</span> con <span class="math">p'&gt;p</span>, y <span class="math">p'+q&gt;p+q</span> está en <span class="math">\alpha+\beta</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La suma es asociativa y conmutativa porque lo son los racionales: <span class="math">(\alpha+\beta)+\gamma</span> y <span class="math">\alpha+(\beta+\gamma)</span> son los dos el conjunto de los <span class="math">p+q+r</span>. El neutro es <span class="math">0^*=\{q&lt;0\}</span>.</p></div><div class="enunciado enunciado-proposicion" id="c08-neutro"><p class="enunciado-t"><b>Proposición 8.9</b> <span class="nombre">(el neutro de la suma)</span></p><p><span class="math">\alpha+0^*=\alpha</span> para toda cortadura <span class="math">\alpha</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-neutro">Proposición 8.9</a></summary><p>Si <span class="math">p\in\alpha</span> y <span class="math">q&lt;0</span>, entonces <span class="math">p+q&lt;p</span> está en <span class="math">\alpha</span> por (C2): <span class="math">\alpha+0^*\subseteq\alpha</span>. Recíprocamente, si <span class="math">p\in\alpha</span>, por (C3) hay <span class="math">r\in\alpha</span> con <span class="math">r&gt;p</span>, y <span class="math">p=r+(p-r)</span> con <span class="math">p-r&lt;0</span>: <span class="math">p\in\alpha+0^*</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para el opuesto hay que ser cuidadoso. Reflejar <span class="math">\alpha</span> da <span class="math">\{-p:p\in\alpha\}</span>, que está cerrado hacia <b>arriba</b> y no sirve. El opuesto toma los racionales cuyo reflejo queda estrictamente fuera de <span class="math">\alpha</span>:</p></div><div class="enunciado enunciado-definicion" id="c08-opuesto"><p class="enunciado-t"><b>Definición 8.10</b> <span class="nombre">(opuesto de una cortadura)</span></p><p><span class="math">-\alpha=\{p\in\mathbb{Q} : \text{existe } r&gt;0 \text{ racional con } -p-r\notin\alpha\}</span>.</p></div><div class="enunciado enunciado-proposicion" id="c08-opuesto-corte"><p class="enunciado-t"><b>Proposición 8.11</b> <span class="nombre">(el opuesto es una cortadura y suma cero)</span></p><p><span class="math">-\alpha\in\mathcal{D}</span> y <span class="math">\alpha+(-\alpha)=0^*</span>.</p></div><div class="prose"><p>La idea de la demostración: el opuesto es el reflejo de la «zona de afuera» de <span class="math">\alpha</span>, sin su primer elemento, y cada pareja <span class="math">p\in\alpha</span>, <span class="math">q\in-\alpha</span> suma menos que <span class="math">0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-opuesto-corte">Proposición 8.11</a></summary><p><i>Es cortadura.</i> (C1) Si <span class="math">s\notin\alpha</span>, el número <span class="math">-s-1</span> está en <span class="math">-\alpha</span> (con <span class="math">r=1</span>). Y si <span class="math">p\in\alpha</span>, entonces <span class="math">-p\notin-\alpha</span>: de lo contrario habría <span class="math">r&gt;0</span> con <span class="math">p-r\notin\alpha</span>, y <span class="math">p-r&lt;p\in\alpha</span> daría <span class="math">p-r\in\alpha</span>. (C2) Si <span class="math">p\in-\alpha</span> con su <span class="math">r</span> y <span class="math">q&lt;p</span>, entonces <span class="math">-q-r&gt;-p-r\notin\alpha</span>, así que <span class="math">-q-r\notin\alpha</span> por el <a class="ref" href="#c08-lema-cotas">Lema 8.2</a>: <span class="math">q\in-\alpha</span>. (C3) Si <span class="math">p\in-\alpha</span> con su <span class="math">r</span>, el número <span class="math">p'=p+\tfrac r2&gt;p</span> cumple <span class="math">-p'-\tfrac r2=-p-r\notin\alpha</span>: <span class="math">p'\in-\alpha</span>.</p><p><i>Suma cero.</i> Si <span class="math">p\in\alpha</span> y <span class="math">q\in-\alpha</span> con su <span class="math">r</span>, el <a class="ref" href="#c08-lema-cotas">Lema 8.2</a> da <span class="math">p&lt;-q-r</span>, es decir, <span class="math">p+q&lt;-r&lt;0</span>: <span class="math">\alpha+(-\alpha)\subseteq0^*</span>. Recíprocamente, sea <span class="math">v&lt;0</span> y <span class="math">w=-\tfrac v2&gt;0</span>. Los múltiplos enteros <span class="math">kw</span> salen de <span class="math">\alpha</span> al crecer <span class="math">k</span> y entran en <span class="math">\alpha</span> al decrecer (por la propiedad arquimediana de <span class="math">\mathbb{Q}</span> y por (C2)), así que hay un menor entero <span class="math">m</span> con <span class="math">mw\notin\alpha</span>. Con <span class="math">n=m-1</span> queda <span class="math">nw\in\alpha</span>. El número <span class="math">q=-(n+2)w</span> está en <span class="math">-\alpha</span>, con <span class="math">r=w</span>: <span class="math">-q-w=(n+1)w\notin\alpha</span>. Entonces <span class="math">v=-2w=nw+q\in\alpha+(-\alpha)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así <span class="math">(\mathcal{D},+)</span> cumple los cuatro axiomas A1 a A4 del <a href="06-axiomas-de-los-reales.html">capítulo 6</a>. Además la suma respeta el orden: si <span class="math">\alpha&lt;\beta</span>, entonces <span class="math">\alpha+\gamma\subseteq\beta+\gamma</span>, y no son iguales, porque si lo fueran, sumando <span class="math">-\gamma</span> en los dos lados saldría <span class="math">\alpha=\beta</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 820 340" style="min-width:680px" role="img" aria-label="Tres rectas con la misma escala, de menos 0,5 a 2,5. Arriba, la cortadura de raíz de 2, cuyo lado izquierdo termina en 1,414 con un círculo punteado de hueco. En el medio, la cortadura de 1 sobre 2, que termina en 0,5. Abajo, la suma de las dos, que termina en 1,914. En la recta de abajo hay dos flechas encadenadas: la primera, de longitud p igual a 1,2 tomada de la primera cortadura, y la segunda, de longitud q igual a 0,3 tomada de la segunda; la punta cae en p más q igual a 1,5, dentro de la suma. El círculo punteado de la recta de abajo marca la frontera de la suma, raíz de 2 más un medio, que no es racional.">
+<defs><marker id="m08-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m08-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<path d="M30.0 64.0 L800.0 64.0" class="ln"/>
+<rect x="34.0" y="60.0" width="484.6" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="518.6" cy="64.0" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2;stroke-dasharray:3 3"/>
+<text x="40.0" y="38.0" class="t t-b">α = √2  (el lado izquierdo termina en 1,414…, un hueco)</text>
+<path d="M30.0 140.0 L800.0 140.0" class="ln"/>
+<rect x="34.0" y="136.0" width="256.0" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="290.0" cy="140.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="40.0" y="114.0" class="t t-b">β = 1/2  (termina en 0,5)</text>
+<path d="M30.0 262.0 L800.0 262.0" class="ln"/>
+<rect x="34.0" y="258.0" width="609.6" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="643.6" cy="262.0" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2;stroke-dasharray:3 3"/>
+<text x="40.0" y="236.0" class="t t-b">α + β = {p + q : p ∈ α, q ∈ β}  (termina en 1,914…, otro hueco)</text>
+<circle cx="465.0" cy="64.0" r="6" style="fill:var(--c-tra)"/>
+<text x="465.0" y="46.0" class="t t-s t-mono k-tra" text-anchor="middle">p = 1,2</text>
+<circle cx="240.0" cy="140.0" r="6" style="fill:var(--c-apl)"/>
+<text x="240.0" y="122.0" class="t t-s t-mono k-apl" text-anchor="middle">q = 0,3</text>
+<path d="M165.0 236.0 L465.0 236.0" class="ln" style="stroke:var(--c-tra);stroke-width:3" marker-end="url(#m08-tra)"/>
+<path d="M465.0 220.0 L540.0 220.0" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m08-apl)"/>
+<text x="315.0" y="228.0" class="t t-s t-b k-tra" text-anchor="middle">p</text>
+<text x="516.5" y="213.0" class="t t-s t-b k-apl" text-anchor="middle">q</text>
+<circle cx="540.0" cy="262.0" r="6" style="fill:var(--good)"/>
+<text x="540.0" y="283.0" class="t t-s t-mono k-enl" text-anchor="middle">p + q = 1,5</text>
+<path d="M540.0 222.0 L540.0 254.0" class="ln ln-d"/>
+<path d="M165.0 268.0 L165.0 274.0" class="ln"/>
+<text x="165.0" y="302.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M415.0 268.0 L415.0 274.0" class="ln"/>
+<text x="415.0" y="302.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M665.0 268.0 L665.0 274.0" class="ln"/>
+<text x="665.0" y="302.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="643.6" y="323.0" class="t t-s k-warm" text-anchor="middle">frontera √2 + 1/2: no es racional</text>
+</svg></div><figcaption><b>Sumar cortaduras es sumar elementos.</b> Tres rectas con la misma escala. Arriba, <span class="math">\alpha=\sqrt2</span> (el lado izquierdo termina en <span class="math">1{,}414\dots</span>). En el medio, <span class="math">\beta=\tfrac12^*</span> (termina en <span class="math">0{,}5</span>). Abajo, <span class="math">\alpha+\beta</span>, que termina en <span class="math">1{,}914\dots</span>. En la recta de abajo, dos flechas encadenadas: la primera, de longitud <span class="math">p=1{,}2\in\alpha</span>, y la segunda, de longitud <span class="math">q=0{,}3\in\beta</span>; la punta cae en <span class="math">p+q=1{,}5</span>, dentro de <span class="math">\alpha+\beta</span>. Un círculo punteado marca la frontera de la suma, <span class="math">\sqrt2+\tfrac12</span>, que no es racional y por eso no pertenece a nadie.</figcaption></figure><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sumar cortaduras: elige dos cortaduras y mira cómo se suman elemento a elemento sus lados izquierdos</h3></div><p class="hint">Elige <span class="math">\alpha</span> y <span class="math">\beta</span> entre varias cortaduras (fracciones, <span class="math">\sqrt2</span>, <span class="math">\sqrt3</span>, el número de oro, el opuesto de otra). Con los deslizadores eliges un <span class="math">p\in\alpha</span> y un <span class="math">q\in\beta</span> y el laboratorio coloca <span class="math">p+q</span> sobre la recta de <span class="math">\alpha+\beta</span>. El botón «Muestra de sumas» dibuja cientos de sumas <span class="math">p+q</span> al azar: llenan toda la zona de la izquierda y nunca cruzan la frontera. Con el tercer deslizador eliges un racional <span class="math">t</span> y el laboratorio busca un testigo <span class="math">p\in\alpha</span> con <span class="math">t-p\in\beta</span> (si <span class="math">t\in\alpha+\beta</span>) o explica por qué no hay ninguno.</p><div class="opciones">
+  <label>Cortadura α
+    <select id="c8b-a"></select></label>
+  <label>Cortadura β
+    <select id="c8b-b"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">p ∈ α (en milésimas) <output id="c8b-p-o"></output><input id="c8b-p" type="range" min="-3000" max="1000" step="1" value="0"></label>
+  <label class="ctl">q ∈ β (en milésimas) <output id="c8b-q-o"></output><input id="c8b-q" type="range" min="-3000" max="1000" step="1" value="0"></label>
+  <label class="ctl">t, un racional a probar <output id="c8b-t-o"></output><input id="c8b-t" type="range" min="-3000" max="3000" step="1" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="c8b-muestra" class="primary">Muestra de sumas</button><button type="button" id="c8b-borrar">Borrar la muestra</button></div>
+<canvas id="c8b-cv" role="img" aria-label="Tres rectas con la misma escala: el lado izquierdo de α, el de β y el de α + β, con un p, un q y la suma p + q marcados, una muestra de sumas y un racional t a probar"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>lado izquierdo</span><span><i style="background:var(--c-tra)"></i>p y q elegidos</span><span><i style="background:var(--good)"></i>p + q</span><span><i style="background:var(--c-apl)"></i>muestra de sumas</span><span><i style="background:var(--warm)"></i>t y su testigo</span></div>
+<div class="readout texto" id="c8b-out" aria-live="polite"></div></div><div class="prose"><p>El producto se define igual, calcando el de los racionales, pero hay que cuidar los signos. Para las positivas:</p></div><div class="enunciado enunciado-definicion" id="c08-producto"><p class="enunciado-t"><b>Definición 8.12</b> <span class="nombre">(producto de cortaduras)</span></p><p>Si <span class="math">\alpha,\beta&gt;0^*</span>, <span class="math">\alpha\beta=\{p\in\mathbb{Q} : p\le rs \text{ para algunos } r\in\alpha,\ s\in\beta \text{ positivos}\}</span>. Para las demás: <span class="math">\alpha\cdot0^*=0^*\cdot\alpha=0^*</span>; si <span class="math">\alpha,\beta&lt;0^*</span>, <span class="math">\alpha\beta=(-\alpha)(-\beta)</span>; si <span class="math">\alpha&lt;0^*&lt;\beta</span>, <span class="math">\alpha\beta=-\big((-\alpha)\beta\big)</span>, y simétricamente si <span class="math">\beta&lt;0^*&lt;\alpha</span>.</p></div><div class="prose"><p>Se necesita el «<span class="math">p\le rs</span>» y no «<span class="math">p=rs</span>» para que el conjunto contenga los racionales negativos y esté cerrado hacia abajo. El producto de dos positivas es una cortadura: (C1) si <span class="math">u\notin\alpha</span> y <span class="math">v\notin\beta</span> son positivos, todo <span class="math">rs</span> cumple <span class="math">rs&lt;uv</span>, y <span class="math">uv\notin\alpha\beta</span>; (C2) se ve en la definición; (C3) si <span class="math">p\le rs</span>, un <span class="math">r'\in\alpha</span> con <span class="math">r'&gt;r</span> da <span class="math">p&lt;r's</span>. El uno es <span class="math">1^*</span>:</p></div><div class="enunciado enunciado-proposicion" id="c08-uno"><p class="enunciado-t"><b>Proposición 8.13</b> <span class="nombre">(el neutro del producto)</span></p><p>Si <span class="math">\alpha&gt;0^*</span>, entonces <span class="math">\alpha\cdot1^*=\alpha</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-uno">Proposición 8.13</a></summary><p>Si <span class="math">p\le rs</span> con <span class="math">r\in\alpha</span>, <span class="math">0&lt;s&lt;1</span> y <span class="math">r&gt;0</span>, entonces <span class="math">p\le rs&lt;r</span>, así que <span class="math">p\in\alpha</span>. Recíprocamente, sea <span class="math">p\in\alpha</span>. Si <span class="math">p\le0</span>, es <span class="math">p\le rs</span> para cualesquiera positivos <span class="math">r\in\alpha</span>, <span class="math">s\in1^*</span>. Si <span class="math">p&gt;0</span>, por (C3) hay <span class="math">r\in\alpha</span> con <span class="math">r&gt;p</span>, y <span class="math">s=\tfrac pr</span> cumple <span class="math">0&lt;s&lt;1</span> y <span class="math">p=rs</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 820 380" style="min-width:680px" role="img" aria-label="Dos paneles. A la izquierda, ejes r y s con un rectángulo de lados a igual a 1,5 y b igual a 2; dentro, un rectángulo menor con r igual a 1,2 y s igual a 1,6, de área rs igual a 1,92. A la derecha, la recta de los productos: una zona azul que llega hasta ab igual a 3 sin tocarlo, con tres áreas rs, 1,92, 2,70 y 2,95, que se acercan por la izquierda.">
+<text x="30.0" y="24.0" class="t t-b">Cada pareja r ∈ α, s ∈ β es un rectángulo de área rs</text>
+<path d="M70.0 320.0 L360.0 320.0" class="ln"/>
+<path d="M70.0 320.0 L70.0 60.0" class="ln"/>
+<text x="365.0" y="324.0" class="t t-b t-mono">r</text>
+<text x="66.0" y="54.0" class="t t-b t-mono" text-anchor="end">s</text>
+<rect x="70.0" y="120.0" width="225.0" height="200.0" rx="3" class="c-red"/>
+<rect x="70.0" y="160.0" width="180.0" height="160.0" rx="3" class="c-apl"/>
+<text x="160.0" y="250.0" class="t t-b k-apl" text-anchor="middle">rs = 1,92</text>
+<text x="160.0" y="268.0" class="t t-s t-mono" text-anchor="middle">r = 1,2  s = 1,6</text>
+<path d="M295.0 120.0 L295.0 328.0" class="ln ln-d"/>
+<text x="302.0" y="344.0" class="t t-s t-mono" text-anchor="start">a = 3/2</text>
+<path d="M62.0 120.0 L295.0 120.0" class="ln ln-d"/>
+<text x="58.0" y="124.0" class="t t-s t-mono" text-anchor="end">b = 2</text>
+<path d="M250.0 160.0 L250.0 328.0" class="ln ln-d"/>
+<text x="246.0" y="344.0" class="t t-s t-mono k-apl" text-anchor="end">r = 1,2</text>
+<path d="M62.0 160.0 L70.0 160.0" class="ln"/>
+<text x="58.0" y="164.0" class="t t-s t-mono k-apl" text-anchor="end">1,6</text>
+<text x="450.0" y="24.0" class="t t-b">Los productos p ≤ rs llenan todo (−∞, ab)</text>
+<path d="M450.0 170.0 L800.0 170.0" class="ln"/>
+<rect x="455.0" y="166.0" width="305.0" height="8" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="760.0" cy="170.0" r="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<path d="M460.0 178.0 L460.0 184.0" class="ln"/>
+<text x="460.0" y="200.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M560.0 178.0 L560.0 184.0" class="ln"/>
+<text x="560.0" y="200.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M660.0 178.0 L660.0 184.0" class="ln"/>
+<text x="660.0" y="200.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M760.0 178.0 L760.0 184.0" class="ln"/>
+<text x="760.0" y="200.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="760.0" y="148.0" class="t t-s t-mono t-b" text-anchor="middle">ab = 3</text>
+<circle cx="652.0" cy="170.0" r="5" style="fill:var(--c-apl)"/>
+<circle cx="730.0" cy="170.0" r="5" style="fill:var(--c-apl)"/>
+<circle cx="755.0" cy="170.0" r="5" style="fill:var(--c-apl)"/>
+<text x="652.0" y="156.0" class="t t-s t-mono k-apl" text-anchor="middle">1,92</text>
+<text x="715.0" y="222.0" class="t t-s t-mono k-apl" text-anchor="middle">2,70</text>
+<path d="M730.0 178.0 L720.0 208.0" class="ln" style="opacity:.5"/>
+<text x="747.0" y="240.0" class="t t-s t-mono k-apl" text-anchor="middle">2,95</text>
+<path d="M755.0 178.0 L749.0 226.0" class="ln" style="opacity:.5"/>
+<text x="450.0" y="270.0" class="t t-s">Si r y s suben hacia a y b, el área rs sube hacia ab</text>
+<text x="450.0" y="288.0" class="t t-s">sin tocarlo: ningún rs vale ab, porque r &lt; a y s &lt; b.</text>
+<text x="450.0" y="316.0" class="t t-s t-m">Por eso en la definición va p ≤ rs y no p = rs:</text>
+<text x="450.0" y="332.0" class="t t-s t-m">hacen falta también los racionales negativos y el 0.</text>
+</svg></div><figcaption><b>Multiplicar cortaduras positivas es multiplicar áreas.</b> Un rectángulo de lados <span class="math">a=1{,}5</span> (lado izquierdo de <span class="math">\alpha</span>) y <span class="math">b=2</span> (el de <span class="math">\beta</span>). Cada pareja <span class="math">r\in\alpha</span>, <span class="math">s\in\beta</span> es un rectángulo menor con la esquina en el origen, y su área es <span class="math">rs</span>: se muestra el de <span class="math">r=1{,}2</span> y <span class="math">s=1{,}6</span>, de área <span class="math">1{,}92</span>. A la derecha, la recta de los productos: la zona azul (<span class="math">p\le rs</span> para alguna pareja) llega hasta <span class="math">ab=3</span> sin tocarlo, con tres áreas <span class="math">rs</span> que se acercan por la izquierda.</figcaption></figure><div class="prose"><p>Para el inverso, si <span class="math">\alpha&gt;0^*</span>, <span class="math">\alpha^{-1}=\{p\in\mathbb{Q} : p&lt;\tfrac1u \text{ para algún } u\notin\alpha\}</span> (todo lo que queda debajo de algún <span class="math">\tfrac1u</span>; los <span class="math">u\notin\alpha</span> son positivos), y si <span class="math">\alpha&lt;0^*</span>, <span class="math">\alpha^{-1}=-\big((-\alpha)^{-1}\big)</span>. Probar que <span class="math">\alpha^{-1}</span> es una cortadura con <span class="math">\alpha\alpha^{-1}=1^*</span> es el <a class="ref" href="#c08-ejr-4">Ejercicio 8.4</a>, y la distributiva de las positivas, el <a class="ref" href="#c08-ejr-10">Ejercicio 8.7</a>: las dos se hacen elemento a elemento, y se dejan al lector. Las propiedades con signos se reducen al caso positivo con reglas como <span class="math">-(\alpha\beta)=(-\alpha)\beta</span>. Con eso:</p></div><div class="enunciado enunciado-teorema" id="c08-cuerpo"><p class="enunciado-t"><b>Teorema 8.14</b> <span class="nombre">(las cortaduras forman un cuerpo ordenado)</span></p><p><span class="math">(\mathcal{D},+,\cdot,&lt;)</span> es un cuerpo ordenado, con <span class="math">0^*</span> como cero y <span class="math">1^*</span> como uno, y su conjunto de positivos es <span class="math">P=\{\alpha:0^*&lt;\alpha\}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-cuerpo">Teorema 8.14</a></summary><p>Los axiomas A1 a A4 están probados arriba, y M3 también para las positivas (el <a class="ref" href="#c08-uno">Proposición 8.13</a>). M1 y M2 salen para las positivas de que el producto de racionales es asociativo y conmutativo. Quedan al lector las piezas que dependen del caso positivo: el inverso (M4), que es el <a class="ref" href="#c08-ejr-4">Ejercicio 8.4</a> para <span class="math">\alpha&gt;0^*</span> y, para <span class="math">\alpha&lt;0^*</span>, sale de <span class="math">\alpha\alpha^{-1}=(-\alpha)(-\alpha)^{-1}=1^*</span>; la distributiva (D), que es el <a class="ref" href="#c08-ejr-10">Ejercicio 8.7</a> para positivas; y los casos con signo de M1, M2, M3 y D, que se reducen al positivo con <span class="math">-(\alpha\beta)=(-\alpha)\beta</span>. Para el orden: (O1) por el <a class="ref" href="#c08-orden-total">Teorema 8.6</a> pasa <span class="math">\alpha&gt;0^*</span>, <span class="math">\alpha=0^*</span> o <span class="math">\alpha&lt;0^*</span>; y en el último caso, sumando <span class="math">-\alpha</span>, <span class="math">0^*&lt;-\alpha</span>, así que <span class="math">-\alpha\in P</span>. (O2) Si <span class="math">\alpha,\beta&gt;0^*</span>, entonces <span class="math">\alpha+\beta&gt;0^*+\beta=\beta&gt;0^*</span> porque la suma respeta el orden. (O3) Si <span class="math">\alpha,\beta&gt;0^*</span>, existen racionales positivos <span class="math">r\in\alpha</span> y <span class="math">s\in\beta</span>, y <span class="math">rs\in\alpha\beta</span> es positivo: <span class="math">\alpha\beta&gt;0^*</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los racionales viven dentro de <span class="math">\mathcal{D}</span>:</p></div><div class="enunciado enunciado-proposicion" id="c08-inmersion"><p class="enunciado-t"><b>Proposición 8.15</b> <span class="nombre">(ℚ dentro de las cortaduras)</span></p><p>La función <span class="math">r\mapsto r^*</span> de <span class="math">\mathbb{Q}</span> en <span class="math">\mathcal{D}</span> es inyectiva, cumple <span class="math">(r+s)^*=r^*+s^*</span> y <span class="math">(rs)^*=r^*s^*</span>, y <span class="math">r&lt;s</span> si y solo si <span class="math">r^*&lt;s^*</span>. Por eso se identifica cada racional <span class="math">r</span> con su cortadura <span class="math">r^*</span>.</p></div><div class="prose"><p>La suma ya se probó en el ejemplo de arriba. Para el orden: si <span class="math">r&lt;s</span>, el racional <span class="math">r</span> está en <span class="math">s^*</span> y no en <span class="math">r^*</span>, y <span class="math">r^*\subseteq s^*</span>. El producto se hace igual para positivas, y los signos se reducen a ese caso. Y así, los números que ya conocíamos siguen siendo los mismos; los nuevos son las cortaduras que no son de la forma <span class="math">r^*</span>, como la de <span class="math">\sqrt2</span>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cortaduras como programas: suma y opuesto con fracciones exactas</h3></div><p>Vas a representar una cortadura por su «lado izquierdo» (una función que dice si una fracción pertenece), a sumar dos cortaduras buscando un testigo <span class="math">p+q</span> y a construir el opuesto con su definición. Entra a la carpeta <code>numeros</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-naturales.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>cortaduras.py</code> dentro de <code>numeros</code>. Una cortadura es una función que recibe una <code>Fraction</code> y responde <code>True</code> si está en el lado izquierdo. La suma busca el mayor <span class="math">p</span> de <span class="math">\alpha</span> que se pueda encontrar por bisección (cuanto mayor es <span class="math">p</span>, más fácil es que <span class="math">t-p</span> caiga en <span class="math">\beta</span>), así que solo falla a menos de <span class="math">2^{-60}</span> de la frontera.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Cortaduras de Dedekind como funciones sobre Fraction: suma y opuesto.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python cortaduras.py</span>
+<span class="ln">"""</span>
+<span class="ln">from fractions import Fraction as F</span>
+<span class="ln"></span>
+<span class="ln">def raiz(n):                      # cortadura de sqrt(n): q &lt; 0 o q^2 &lt; n</span>
+<span class="ln">    return lambda q: q &lt; 0 or q * q &lt; n</span>
+<span class="ln"></span>
+<span class="ln">def mayor_miembro(a, lo=F(-100), hi=F(100), pasos=60):</span>
+<span class="ln">    """Biseccion: lo siempre esta en a, hi nunca. Devuelve lo."""</span>
+<span class="ln">    for _ in range(pasos):</span>
+<span class="ln">        m = (lo + hi) / 2</span>
+<span class="ln">        lo, hi = (m, hi) if a(m) else (lo, m)</span>
+<span class="ln">    return lo</span>
+<span class="ln"></span>
+<span class="ln">def suma(a, b):                   # t esta en a+b si t = p + q con p en a y q en b</span>
+<span class="ln">    def en_suma(t):</span>
+<span class="ln">        p = mayor_miembro(a)</span>
+<span class="ln">        return b(t - p)</span>
+<span class="ln">    return en_suma</span>
+<span class="ln"></span>
+<span class="ln">def opuesto(a):                   # p esta en -a si existe r &gt; 0 con -p - r fuera de a</span>
+<span class="ln">    return lambda p: any(not a(-p - F(1, 10**k)) for k in range(0, 40))</span>
+<span class="ln"></span>
+<span class="ln"># 1. sqrt(2) + sqrt(2) contra sqrt(8)</span>
+<span class="ln">dos = suma(raiz(2), raiz(2))</span>
+<span class="ln">ocho = raiz(8)</span>
+<span class="ln">for t in [F("2.82"), F("2.828"), F("2.8284"), F("2.82843"), F("2.83")]:</span>
+<span class="ln">    print(f"t = {float(t)}:  en sqrt2+sqrt2: {dos(t)!s:5}  en sqrt8: {ocho(t)!s:5}")</span>
+<span class="ln"></span>
+<span class="ln"># 2. a + (-a) = 0*: solo los t &lt; 0</span>
+<span class="ln">cero = suma(raiz(2), opuesto(raiz(2)))</span>
+<span class="ln">print("sqrt2 + (-sqrt2) =", {str(t): cero(F(t)) for t in ["-0.1", "-0.000001", "0", "0.000001", "0.1"]})</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 34 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cortaduras.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cortaduras.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">t = 2.82:  en sqrt2+sqrt2: True   en sqrt8: True </span>
+<span class="ln">t = 2.828:  en sqrt2+sqrt2: True   en sqrt8: True </span>
+<span class="ln">t = 2.8284:  en sqrt2+sqrt2: True   en sqrt8: True </span>
+<span class="ln">t = 2.82843:  en sqrt2+sqrt2: False  en sqrt8: False</span>
+<span class="ln">t = 2.83:  en sqrt2+sqrt2: False  en sqrt8: False</span>
+<span class="ln">sqrt2 + (-sqrt2) = {'-0.1': True, '-0.000001': True, '0': False, '0.000001': False, '0.1': False}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la suma de cortaduras sí se comporta como una suma: <span class="math">\sqrt2+\sqrt2</span> y <span class="math">\sqrt8</span> aceptan y rechazan exactamente las mismas fracciones, con la frontera en <span class="math">2{,}828427\dots</span>, que ninguna fracción alcanza. La suma de <span class="math">\sqrt2</span> con su opuesto deja pasar solo los <span class="math">t&lt;0</span>: es <span class="math">0^*</span>, aunque cada uno de los dos sumandos tiene un hueco por frontera.</p></div></section>
+<section><h2>Las cortaduras satisfacen el axioma del supremo</h2><div class="prose"><p>Falta lo esencial: que <span class="math">\mathcal{D}</span> no tiene huecos. Para los racionales, el conjunto <span class="math">\{q:q^2&lt;2\}</span> no tenía supremo. Para las cortaduras, la demostración es casi un dibujo: una pila de cortaduras tiene siempre un tope, y el tope es la unión de la pila.</p></div><div class="enunciado enunciado-teorema" id="c08-completo"><p class="enunciado-t"><b>Teorema 8.16</b> <span class="nombre">(completitud de las cortaduras (Dedekind))</span></p><p>Si <span class="math">\mathcal{A}\subseteq\mathcal{D}</span> es no vacío y está acotado superiormente en <span class="math">\mathcal{D}</span>, entonces <span class="math">\sigma=\bigcup_{\alpha\in\mathcal{A}}\alpha</span> es una cortadura y es el supremo de <span class="math">\mathcal{A}</span>.</p></div><div class="prose"><p>La idea de la demostración: la unión de conjuntos cerrados hacia abajo y sin máximo sigue siendo cerrada hacia abajo y sin máximo, y cualquier cota de la pila contiene a todos los conjuntos, así que contiene a su unión.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-completo">Teorema 8.16</a></summary><p>Sea <span class="math">\beta</span> una cota superior de <span class="math">\mathcal{A}</span>: <span class="math">\alpha\subseteq\beta</span> para todo <span class="math">\alpha\in\mathcal{A}</span>. (C1) <span class="math">\sigma\ne\varnothing</span>, porque contiene los elementos de cualquier <span class="math">\alpha\in\mathcal{A}</span>; y <span class="math">\sigma\subseteq\beta\ne\mathbb{Q}</span>. (C2) Si <span class="math">p\in\sigma</span>, está en algún <span class="math">\alpha</span>, y todo <span class="math">q&lt;p</span> también está en <span class="math">\alpha\subseteq\sigma</span>. (C3) Si <span class="math">p\in\alpha\subseteq\sigma</span>, hay <span class="math">p'\in\alpha</span> con <span class="math">p'&gt;p</span>, y <span class="math">p'\in\sigma</span>. Así <span class="math">\sigma\in\mathcal{D}</span>. Es cota superior de <span class="math">\mathcal{A}</span>, porque <span class="math">\alpha\subseteq\sigma</span> para todo <span class="math">\alpha</span>. Y si <span class="math">\gamma</span> es otra cota superior, <span class="math">\alpha\subseteq\gamma</span> para todo <span class="math">\alpha</span>, luego <span class="math">\sigma\subseteq\gamma</span>: <span class="math">\sigma\le\gamma</span>. Es la menor cota superior. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c08-existencia"><p class="enunciado-t"><b>Corolario 8.17</b> <span class="nombre">(existencia de los reales)</span></p><p>Existe un cuerpo ordenado completo: <span class="math">(\mathcal{D},+,\cdot,&lt;)</span>.</p></div><div class="prose"><p>Esa es la respuesta a la primera pregunta: los reales <b>existen</b>, construidos solo con naturales, enteros y racionales, sin ningún axioma nuevo, y todo lo demostrado en los capítulos <a href="06-axiomas-de-los-reales.html">6</a> y <a href="07-supremo.html">7</a> es verdad de algo.</p></div><figure class="fig fig-esquema" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 820 392" style="min-width:680px" role="img" aria-label="Siete barras horizontales apiladas sobre la misma escala. Arriba, en rosa, una cota superior beta igual a 7 sobre 6. Debajo, cinco barras azules, las cortaduras de uno menos uno sobre k para k de 2 a 6, que terminan cada una más a la derecha que la anterior en 0,5; 0,667; 0,75; 0,8 y 0,833, cada una con un círculo vacío en su extremo. Abajo, la barra verde de la unión, que llega hasta 1 con un círculo vacío: la unión es la cortadura de 1 aunque ninguna de las barras llegue a 1. Una línea punteada vertical marca el 1.">
+<text x="30.0" y="24.0" class="t t-b">El supremo de una pila de cortaduras es su unión</text>
+<rect x="40.0" y="57.0" width="720.0" height="10" rx="3" style="fill:var(--c-apl);opacity:0.55"/>
+<circle cx="760.0" cy="62.0" r="7" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.4"/>
+<text x="774.0" y="66.0" class="t t-s t-mono k-apl">cota β = (7/6)*</text>
+<rect x="40.0" y="105.0" width="320.0" height="10" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="360.0" cy="110.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="46.0" y="101.0" class="t t-s t-mono">α2 = (1/2)*   termina en 0,5</text>
+<rect x="40.0" y="139.0" width="420.0" height="10" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="460.0" cy="144.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="46.0" y="135.0" class="t t-s t-mono">α3 = (2/3)*   termina en 0,667</text>
+<rect x="40.0" y="173.0" width="470.0" height="10" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="510.0" cy="178.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="46.0" y="169.0" class="t t-s t-mono">α4 = (3/4)*   termina en 0,75</text>
+<rect x="40.0" y="207.0" width="500.0" height="10" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="540.0" cy="212.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="46.0" y="203.0" class="t t-s t-mono">α5 = (4/5)*   termina en 0,8</text>
+<rect x="40.0" y="241.0" width="520.0" height="10" rx="3" style="fill:var(--accent);opacity:0.8"/>
+<circle cx="560.0" cy="246.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="46.0" y="237.0" class="t t-s t-mono">α6 = (5/6)*   termina en 0,833</text>
+<rect x="40.0" y="308.0" width="620.0" height="12" rx="3" style="fill:var(--good);opacity:0.85"/>
+<circle cx="660.0" cy="314.0" r="8" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<text x="676.0" y="319.0" class="t t-b k-enl">unión = 1*</text>
+<path d="M660.0 80.0 L660.0 332.0" class="ln ln-d"/>
+<text x="660.0" y="352.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="60.0" y="352.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M60.0 336.0 L60.0 342.0" class="ln"/>
+<path d="M660.0 336.0 L660.0 342.0" class="ln"/>
+<text x="40.0" y="378.0" class="t t-s t-m">ninguna barra llega a 1, pero la unión sí cubre todo lo que está a su izquierda</text>
+</svg></div><figcaption><b>El supremo es la unión.</b> Cinco barras horizontales apiladas, una por cortadura <span class="math">\alpha_k=(1-\tfrac1k)^*</span> con <span class="math">k=2,\dots,6</span>; cada una termina en un círculo vacío más a la derecha que la anterior (<span class="math">0{,}5</span>; <span class="math">0{,}667</span>; <span class="math">0{,}75</span>; <span class="math">0{,}8</span>; <span class="math">0{,}833</span>). Debajo, la barra verde de la unión: llena todo lo que hay a la izquierda de <span class="math">1</span> y termina en un círculo vacío en <span class="math">1</span>, así que la unión es <span class="math">1^*</span> aunque ninguna <span class="math">\alpha_k</span> llegue a <span class="math">1</span>. Arriba, en rosa, una cota superior cualquiera, <span class="math">\tfrac76^*</span>: contiene a todas las barras y, por eso, a la unión.</figcaption></figure><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El supremo de cortaduras: apila varias cortaduras y mira la unión de sus lados izquierdos convertirse en la cortadura supremo</h3></div><p class="hint">Elige una familia de cortaduras (los <span class="math">1-\tfrac1k</span>, los truncamientos decimales de <span class="math">\sqrt2</span>, una familia finita o una sin cota) y con el deslizador cuántas apilas. Cada barra es el lado izquierdo de una cortadura; la barra de abajo es la unión. La lectura revisa (C1), (C2) y (C3) para la unión, dice dónde termina y si es una cortadura nueva (con los truncamientos de <span class="math">\sqrt2</span>, la unión es la cortadura de un hueco, que ninguna de las barras tenía). Con una cota <span class="math">\beta</span> que mueves tú, comprueba que la unión siempre cabe en <span class="math">\beta</span>. Con la familia sin cota, la unión es <span class="math">\mathbb{Q}</span> y deja de ser una cortadura.</p><div class="opciones">
+  <label>Familia de cortaduras
+    <select id="c8c-fam">
+      <option value="k" selected>(1 − 1/k)*, para k = 2, 3, 4…</option>
+      <option value="raiz">los truncamientos decimales de √2: 1*, (1,4)*, (1,41)*…</option>
+      <option value="fin">una familia finita: (1/3)*, (1/2)*, (1/4)*, (2/5)*</option>
+      <option value="sin">k*, para k = 1, 2, 3… (sin cota)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Cuántas cortaduras apilas, K <output id="c8c-k-o"></output><input id="c8c-k" type="range" min="1" max="30" step="1" value="5"></label>
+  <label class="ctl">Una cota superior β = r*, con r = <output id="c8c-r-o"></output><input id="c8c-r" type="range" min="0" max="300" step="1" value="115"></label>
+</div>
+<canvas id="c8c-cv" role="img" aria-label="Barras horizontales apiladas, una por cortadura de la familia, con una cota superior arriba y la unión abajo: la barra de la unión de las K primeras y la de la unión de todas"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>una cortadura de la familia</span><span><i style="background:var(--good)"></i>la unión</span><span><i style="background:var(--c-apl)"></i>la cota β</span></div>
+<div class="readout texto" id="c8c-out" aria-live="polite"></div></div><div class="prose"><p>Primera consecuencia: <b>cada real es el supremo de los racionales que tiene a su izquierda</b>.</p></div><div class="enunciado enunciado-corolario" id="c08-sup-racionales"><p class="enunciado-t"><b>Corolario 8.18</b> <span class="nombre">(cada real es un supremo de racionales)</span></p><p>Para toda <span class="math">\alpha\in\mathcal{D}</span>, <span class="math">\alpha=\sup\{r^*:r\in\alpha\}</span>. Además, para un racional <span class="math">q</span>, <span class="math">q\in\alpha</span> si y solo si <span class="math">q^*&lt;\alpha</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-sup-racionales">Corolario 8.18</a></summary><p>La unión de las cortaduras <span class="math">r^*</span> con <span class="math">r\in\alpha</span> es <span class="math">\alpha</span>: cada <span class="math">r\in\alpha</span> cumple <span class="math">r\in r'^*</span> para un <span class="math">r'\in\alpha</span> mayor (C3), y cada <span class="math">r^*\subseteq\alpha</span> por (C2). Por el <a class="ref" href="#c08-completo">Teorema 8.16</a>, es el supremo. Si <span class="math">q\in\alpha</span>, entonces <span class="math">q^*\subseteq\alpha</span> y el elemento <span class="math">q</span> de <span class="math">\alpha</span> no está en <span class="math">q^*</span>, así que <span class="math">q^*&lt;\alpha</span>. Recíprocamente, si <span class="math">q^*\subsetneq\alpha</span>, algún <span class="math">p\in\alpha</span> no está en <span class="math">q^*</span>, es decir, <span class="math">p\ge q</span>, y <span class="math">q\in\alpha</span> por (C2). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La segunda: la cortadura <span class="math">S</span> del hueco de <span class="math">\sqrt2</span> es, de verdad, la raíz de <span class="math">2</span> en <span class="math">\mathcal{D}</span>. El <a class="ref" href="07-supremo.html.html#c07-raiz2">Teorema 7.13</a> ya demostró que en un cuerpo ordenado completo existe un único <span class="math">t&gt;0</span> con <span class="math">t^2=2</span>, así que existe en <span class="math">\mathcal{D}</span>. Ese <span class="math">t</span> es la cortadura <span class="math">S</span> del <a class="ref" href="#c08-ej-raiz2">Ejemplo 8.4</a>: para un racional positivo <span class="math">q</span>, <span class="math">q\in t</span> equivale a <span class="math">q^*&lt;t</span>, que equivale a <span class="math">q^2&lt;t^2=2</span> porque elevar al cuadrado respeta el orden entre positivos; y los <span class="math">q\le0</span> están en <span class="math">t</span> porque <span class="math">t&gt;0^*</span>. El hueco ya no es un hueco: es un punto de <span class="math">\mathcal{D}</span>.</p></div><div class="enunciado enunciado-observacion" id="c08-obs-infimo"><p class="enunciado-t"><b>Observación 8.19</b> <span class="nombre">(el ínfimo no es la intersección)</span></p><p>En <span class="math">\mathcal{D}</span> hay ínfimos (el <a class="ref" href="07-supremo.html.html#c07-infimo">Corolario 7.7</a> vale en cualquier cuerpo ordenado completo), pero no son simplemente la intersección. Por ejemplo, las cortaduras <span class="math">(1+\tfrac1k)^*</span> se intersecan en <span class="math">\{q:q\le1\}</span>, que tiene máximo y no es cortadura; su ínfimo es <span class="math">1^*</span>, la intersección sin su máximo. Es una asimetría de la definición, que usa solo el lado izquierdo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El supremo es la unión: dos familias de cortaduras con fracciones exactas</h3></div><p>Vas a comprobar con fracciones exactas que la unión de una familia de cortaduras es su supremo, con la familia <span class="math">1-\tfrac1k</span> y con los truncamientos decimales de <span class="math">\sqrt2</span>. Entra a la carpeta <code>numeros</code> y activa su entorno, como en la práctica anterior.</p><ol class="steps"><li><span>Guarda este programa como <code>union.py</code> dentro de <code>numeros</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El supremo de una familia de cortaduras es su union.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python union.py</span>
+<span class="ln">"""</span>
+<span class="ln">from fractions import Fraction as F</span>
+<span class="ln">from math import isqrt</span>
+<span class="ln"></span>
+<span class="ln">def racional(r):                  # r* = {q : q &lt; r}</span>
+<span class="ln">    return lambda q: q &lt; r</span>
+<span class="ln"></span>
+<span class="ln">def raiz(n):                      # cortadura de sqrt(n): q &lt; 0 o q^2 &lt; n</span>
+<span class="ln">    return lambda q: q &lt; 0 or q * q &lt; n</span>
+<span class="ln"></span>
+<span class="ln">def union(familia):               # el supremo de una familia de cortaduras</span>
+<span class="ln">    return lambda q: any(c(q) for c in familia)</span>
+<span class="ln"></span>
+<span class="ln"># 1. La union de las cortaduras de 1 - 1/k es la cortadura de 1</span>
+<span class="ln">u = union([racional(1 - F(1, k)) for k in range(1, 100001)])</span>
+<span class="ln">print("union de {1 - 1/k}:", {t: u(F(t)) for t in ["0.5", "0.99", "0.9999", "1", "1.1"]})</span>
+<span class="ln"></span>
+<span class="ln"># 2. La union de las cortaduras de los truncamientos de sqrt(2) es la cortadura de sqrt(2)</span>
+<span class="ln">trunc = [racional(F(isqrt(2 * 10**(2 * k)), 10**k)) for k in range(0, 40)]</span>
+<span class="ln">v = union(trunc)</span>
+<span class="ln">for t in [F("1.4142"), F("1.41421356237"), F("1.41421356238"), F(3, 2)]:</span>
+<span class="ln">    print(f"t = {float(t):.11f}: en la union: {v(t)!s:5}  en la cortadura de sqrt2: {raiz(2)(t)!s:5}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 25 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python union.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 union.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">union de {1 - 1/k}: {'0.5': True, '0.99': True, '0.9999': True, '1': False, '1.1': False}</span>
+<span class="ln">t = 1.41420000000: en la union: True   en la cortadura de sqrt2: True </span>
+<span class="ln">t = 1.41421356237: en la union: True   en la cortadura de sqrt2: True </span>
+<span class="ln">t = 1.41421356238: en la union: False  en la cortadura de sqrt2: False</span>
+<span class="ln">t = 1.50000000000: en la union: False  en la cortadura de sqrt2: False</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la unión de las cortaduras de <span class="math">1-\tfrac1k</span> es la de <span class="math">1</span>, que no estaba en la familia. Y la unión de los truncamientos de <span class="math">\sqrt2</span> acepta justo las fracciones menores que <span class="math">\sqrt2</span>: es la cortadura del hueco, que ningún truncamiento tenía.</p></div></section>
+<section><h2>La otra construcción, por sucesiones de Cauchy</h2><div class="prose"><p>Un real es una lista de medidas cada vez más finas, y dos listas que se acercan entre sí cuentan como el mismo real, sin conocer el valor. Así lo definieron Cantor y Méray.</p></div><div class="enunciado enunciado-definicion" id="c08-cauchy"><p class="enunciado-t"><b>Definición 8.20</b> <span class="nombre">(sucesión de Cauchy de racionales)</span></p><p>Una sucesión <span class="math">(a_n)</span> de racionales es de <b>Cauchy</b> (<i>Cauchy sequence</i>) si para todo racional <span class="math">\varepsilon&gt;0</span> existe <span class="math">N</span> tal que <span class="math">|a_m-a_n|&lt;\varepsilon</span> para todos <span class="math">m,n\ge N</span>. Es <b>nula</b> (<i>null</i>) si para todo racional <span class="math">\varepsilon&gt;0</span> existe <span class="math">N</span> con <span class="math">|a_n|&lt;\varepsilon</span> para todo <span class="math">n\ge N</span>.</p></div><div class="prose"><p>Ejemplo: los truncamientos <span class="math">a_n=1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\dots</span> de <span class="math">\sqrt2</span> son de Cauchy, porque <span class="math">|a_m-a_n|&lt;10^{-N}</span> si <span class="math">m,n\ge N</span>. Contraejemplos: <span class="math">a_n=n</span> (los términos se separan) y <span class="math">a_n=(-1)^n</span> (salta entre <span class="math">1</span> y <span class="math">-1</span>) no lo son. La sucesión <span class="math">\tfrac1n</span> es nula, por la propiedad arquimediana. Esta sucesión de truncamientos «se acerca» a un hueco: no tiene límite en <span class="math">\mathbb{Q}</span>, pero es de Cauchy.</p></div><div class="enunciado enunciado-definicion" id="c08-equivalentes"><p class="enunciado-t"><b>Definición 8.21</b> <span class="nombre">(sucesiones equivalentes y el conjunto 𝒞)</span></p><p>Dos sucesiones de Cauchy <span class="math">(a_n)</span> y <span class="math">(b_n)</span> son <b>equivalentes</b>, <span class="math">(a_n)\sim(b_n)</span>, si <span class="math">(a_n-b_n)</span> es nula. El conjunto <span class="math">\mathcal{C}</span> tiene como elementos las clases <span class="math">[a]</span> de sucesiones de Cauchy. Se define <span class="math">[a]+[b]=[(a_n+b_n)]</span> y <span class="math">[a][b]=[(a_nb_n)]</span>, y <span class="math">[a]&gt;0</span> si existen un racional <span class="math">\varepsilon&gt;0</span> y un <span class="math">N</span> con <span class="math">a_n&gt;\varepsilon</span> para todo <span class="math">n\ge N</span>.</p></div><div class="prose"><p>Aquí aparece una relación de equivalencia, como en las construcciones de <span class="math">\mathbb{Z}</span> y <span class="math">\mathbb{Q}</span> (<a href="03-enteros.html">capítulo 3</a> y <a href="04-racionales.html">capítulo 4</a>); su teoría general está en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">capítulo de Lógica y conjuntos</a>. Dos sucesiones que se diferencian por una sucesión nula son «la misma» y representan el mismo real.</p></div><figure class="fig fig-esquema" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 820 392" style="min-width:700px" role="img" aria-label="Gráfica de dos sucesiones de racionales contra el índice n, de 1 a 6. Los truncamientos decimales de raíz de 2, en azul, valen 1,4; 1,41; 1,414; 1,4142; 1,41421 y 1,414213. Las aproximaciones de Herón, en rosa, valen 1,5; 1,41667; 1,414216; 1,41421356 y los siguientes. Una línea punteada marca raíz de 2, que no es racional, y una franja gris de ancho 0,01 a cada lado la rodea; desde n igual a 2 todos los términos de las dos sucesiones caen dentro de la franja. A la derecha, una caja con la condición de Cauchy y la de equivalencia.">
+<text x="30.0" y="24.0" class="t t-b">Dos sucesiones de racionales que se acercan entre sí</text>
+<rect x="70.0" y="268.9" width="480.0" height="41.5" rx="2" class="caja" style="fill:var(--accent-soft);stroke:none;opacity:.8"/>
+<path d="M70.0 340.0 L550.0 340.0" class="ln"/>
+<path d="M70.0 340.0 L70.0 60.0" class="ln"/>
+<path d="M66.0 319.2 L70.0 319.2" class="ln"/>
+<text x="62.0" y="323.2" class="t t-s t-mono t-m" text-anchor="end">1,40</text>
+<path d="M66.0 277.7 L70.0 277.7" class="ln"/>
+<text x="62.0" y="281.7" class="t t-s t-mono t-m" text-anchor="end">1,42</text>
+<path d="M66.0 236.2 L70.0 236.2" class="ln"/>
+<text x="62.0" y="240.2" class="t t-s t-mono t-m" text-anchor="end">1,44</text>
+<path d="M66.0 194.6 L70.0 194.6" class="ln"/>
+<text x="62.0" y="198.6" class="t t-s t-mono t-m" text-anchor="end">1,46</text>
+<path d="M66.0 153.1 L70.0 153.1" class="ln"/>
+<text x="62.0" y="157.1" class="t t-s t-mono t-m" text-anchor="end">1,48</text>
+<path d="M66.0 111.5 L70.0 111.5" class="ln"/>
+<text x="62.0" y="115.5" class="t t-s t-mono t-m" text-anchor="end">1,50</text>
+<path d="M155.0 340.0 L155.0 345.0" class="ln"/>
+<text x="155.0" y="360.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M230.0 340.0 L230.0 345.0" class="ln"/>
+<text x="230.0" y="360.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M305.0 340.0 L305.0 345.0" class="ln"/>
+<text x="305.0" y="360.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M380.0 340.0 L380.0 345.0" class="ln"/>
+<text x="380.0" y="360.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M455.0 340.0 L455.0 345.0" class="ln"/>
+<text x="455.0" y="360.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M530.0 340.0 L530.0 345.0" class="ln"/>
+<text x="530.0" y="360.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="310.0" y="380.0" class="t t-s t-mono t-b" text-anchor="middle">n</text>
+<path d="M70.0 289.7 L550.0 289.7" class="ln ln-d"/>
+<text x="556.0" y="293.7" class="t t-s t-b">√2</text>
+<text x="556.0" y="264.9" class="t t-xs t-m">+0,01</text>
+<text x="556.0" y="322.5" class="t t-xs t-m">−0,01</text>
+<circle cx="155.0" cy="319.2" r="6" style="fill:var(--accent)"/>
+<rect x="149.5" y="106.0" width="11.0" height="11.0" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<circle cx="230.0" cy="298.5" r="6" style="fill:var(--accent)"/>
+<rect x="224.5" y="279.1" width="11.0" height="11.0" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<circle cx="305.0" cy="290.2" r="6" style="fill:var(--accent)"/>
+<rect x="299.5" y="284.2" width="11.0" height="11.0" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<circle cx="380.0" cy="289.7" r="6" style="fill:var(--accent)"/>
+<rect x="374.5" y="284.2" width="11.0" height="11.0" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<circle cx="455.0" cy="289.7" r="6" style="fill:var(--accent)"/>
+<rect x="449.5" y="284.2" width="11.0" height="11.0" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<circle cx="530.0" cy="289.7" r="6" style="fill:var(--accent)"/>
+<rect x="524.5" y="284.2" width="11.0" height="11.0" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<path d="M230.0 70.0 L230.0 340.0" class="ln ln-d" style="stroke:var(--good)"/>
+<text x="236.0" y="84.0" class="t t-s k-enl">desde n = 2 todo cae</text>
+<text x="236.0" y="98.0" class="t t-s k-enl">dentro de la franja</text>
+<circle cx="110.0" cy="58.0" r="5" style="fill:var(--accent)"/>
+<text x="122.0" y="62.0" class="t t-s">truncamientos a_n</text>
+<rect x="232.0" y="52.5" width="10.0" height="10.0" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<text x="248.0" y="62.0" class="t t-s">Herón b_n</text>
+<rect x="600.0" y="60.0" width="210.0" height="262.0" rx="10" class="caja"/>
+<text x="614.0" y="84.0" class="t t-s t-b">Sucesión de Cauchy</text>
+<text x="614.0" y="103.0" class="t t-s t-mono">para todo ε &gt; 0 existe N</text>
+<text x="614.0" y="122.0" class="t t-s t-mono">con |a_m − a_n| &lt; ε</text>
+<text x="614.0" y="141.0" class="t t-s t-mono">si m, n ≥ N.</text>
+<text x="614.0" y="179.0" class="t t-s t-b">Equivalentes</text>
+<text x="614.0" y="198.0" class="t t-s t-mono">(a_n) ~ (b_n) si</text>
+<text x="614.0" y="217.0" class="t t-s t-mono">a_n − b_n → 0.</text>
+<text x="614.0" y="255.0" class="t t-s t-b">Un número real es</text>
+<text x="614.0" y="274.0" class="t t-s">una clase [a] de</text>
+<text x="614.0" y="293.0" class="t t-s">sucesiones equivalentes.</text>
+</svg></div><figcaption><b>Dos sucesiones de racionales que se acercan entre sí.</b> Los términos de dos sucesiones, en azul los truncamientos decimales (<span class="math">1{,}4</span>; <span class="math">1{,}41</span>; <span class="math">1{,}414</span>; <span class="math">1{,}4142</span>; <span class="math">1{,}41421</span>) y en rosa las aproximaciones de Herón (<span class="math">1{,}5</span>; <span class="math">1{,}41667</span>; <span class="math">1{,}414216</span>; <span class="math">1{,}41421356</span>), contra el índice <span class="math">n</span>. La línea punteada es <span class="math">\sqrt2</span>, que no es racional, y la franja gris de ancho <span class="math">\varepsilon=0{,}01</span> la rodea: desde <span class="math">n=2</span> todos los términos de las dos sucesiones están dentro, y por eso están a menos de <span class="math">0{,}02</span> entre sí. A la derecha, la condición de Cauchy y la de equivalencia, en una caja.</figcaption></figure><div class="enunciado enunciado-teorema" id="c08-cauchy-cuerpo"><p class="enunciado-t"><b>Teorema 8.22</b> <span class="nombre">(las sucesiones de Cauchy dan otro cuerpo ordenado completo)</span></p><p>Las operaciones y el orden de <span class="math">\mathcal{C}</span> están bien definidos, y <span class="math">(\mathcal{C},+,\cdot,&lt;)</span> es un cuerpo ordenado completo. Las sucesiones constantes dan una copia de <span class="math">\mathbb{Q}</span>.</p></div><div class="prose"><p>La demostración completa es larga y no se hace aquí; sigue el guion de las cortaduras con <span class="math">\varepsilon</span> y <span class="math">N</span> en lugar de inclusiones. Las ideas: una sucesión de Cauchy está acotada, y de ahí salen la suma y el producto; si <span class="math">[a]\ne0</span>, <span class="math">(1/a_n)</span> es de Cauchy, así que hay inversos; cada clase <span class="math">[a]</span> es el límite de las constantes <span class="math">[a_N]</span>; y un conjunto acotado se encierra por bisección entre una cota y una no-cota, cuyas cotas forman una sucesión de Cauchy que es el supremo.</p><p>Ejemplo: la clase <span class="math">[a]</span> de los truncamientos de <span class="math">\sqrt2</span> cumple <span class="math">[a][a]=2</span>, porque <span class="math">a_n^2-2\to0</span>. Es la misma <span class="math">\sqrt2</span> que la cortadura <span class="math">S</span>; la sección siguiente dice por qué.</p></div><div class="lab" id="08-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dos caminos al mismo real: elige dos sucesiones de racionales que se acercan a √2 y mira que su diferencia tiende a cero</h3></div><p class="hint">Elige dos sucesiones entre varias, todas de racionales exactos: truncamientos decimales de <span class="math">\sqrt2</span> por defecto y por exceso, las aproximaciones de Herón, los convergentes de la fracción continua, una versión «lenta» con un ruido de <span class="math">\tfrac{(-1)^n}{n+1}</span> y, para contrastar, una que se acerca a <span class="math">\tfrac75</span>. Con <span class="math">n</span> ves los términos sobre la recta (con lupa) y con <span class="math">\varepsilon=10^{-k}</span> ves la gráfica de <span class="math">\log_{10}|a_n-b_n|</span>. La lectura dice desde qué <span class="math">n</span> la diferencia baja de <span class="math">\varepsilon</span> y si las dos sucesiones representan el mismo real. Con la de <span class="math">\tfrac75</span>, la diferencia no baja de <span class="math">0{,}014</span>: representa otro real.</p><div class="opciones">
+  <label>Sucesión a
+    <select id="c8d-a"></select></label>
+  <label>Sucesión b
+    <select id="c8d-b"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Hasta el término n <output id="c8d-n-o"></output><input id="c8d-n" type="range" min="0" max="13" step="1" value="4"></label>
+  <label class="ctl">Tolerancia ε = 10^−k, con k = <output id="c8d-k-o"></output><input id="c8d-k" type="range" min="1" max="12" step="1" value="4"></label>
+</div>
+<canvas id="c8d-cv" role="img" aria-label="Arriba, los términos de las dos sucesiones sobre la recta, con una lupa alrededor de raíz de 2; abajo, la gráfica del logaritmo de la distancia entre a y b contra el índice, con una línea horizontal en la tolerancia elegida"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>términos de a</span><span><i style="background:var(--c-apl)"></i>términos de b</span><span><i style="background:var(--good)"></i>log₁₀ |aₙ − bₙ|</span><span><i style="background:var(--warm)"></i>la tolerancia ε</span></div>
+<div class="readout texto" id="c8d-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Dos sucesiones de racionales, un solo real</h3></div><p>Vas a comparar, con fracciones exactas, los truncamientos decimales de <span class="math">\sqrt2</span> con las aproximaciones de Herón, y a medir qué tan cerca están entre sí y de <span class="math">\sqrt2</span>. Entra a la carpeta <code>numeros</code> y activa su entorno, como en las prácticas anteriores.</p><ol class="steps"><li><span>Guarda este programa como <code>cauchy.py</code> dentro de <code>numeros</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Dos sucesiones de racionales con el mismo limite sqrt(2): su diferencia tiende a cero.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python cauchy.py</span>
+<span class="ln">"""</span>
+<span class="ln">from fractions import Fraction as F</span>
+<span class="ln">from math import isqrt</span>
+<span class="ln"></span>
+<span class="ln">def truncamiento(n):              # floor(sqrt(2) * 10^n) / 10^n, exacto con enteros</span>
+<span class="ln">    return F(isqrt(2 * 10**(2 * n)), 10**n)</span>
+<span class="ln"></span>
+<span class="ln">def heron(n):                     # x0 = 1, x_{k+1} = (x_k + 2/x_k) / 2</span>
+<span class="ln">    x = F(1)</span>
+<span class="ln">    for _ in range(n):</span>
+<span class="ln">        x = (x + 2 / x) / 2</span>
+<span class="ln">    return x</span>
+<span class="ln"></span>
+<span class="ln">print(" n   a_n (truncamiento)   b_n (Heron)           |a_n - b_n|")</span>
+<span class="ln">for n in range(0, 9):</span>
+<span class="ln">    a, b = truncamiento(n), heron(n)</span>
+<span class="ln">    print(f"{n:2}   {float(a):&lt;18.12f}  {float(b):&lt;20.15f}  {float(abs(a - b)):.3e}")</span>
+<span class="ln"></span>
+<span class="ln"># Ninguna de las dos llega a sqrt(2): los cuadrados nunca valen 2, pero se acercan</span>
+<span class="ln">for n in (4, 8):</span>
+<span class="ln">    print(f"n={n}: a^2 - 2 = {float(truncamiento(n)**2 - 2):.3e}   b^2 - 2 = {float(heron(n)**2 - 2):.3e}")</span>
+<span class="ln"></span>
+<span class="ln"># Cauchy: dos terminos lejanos de la cola se parecen entre si</span>
+<span class="ln">for N in (2, 4, 6):</span>
+<span class="ln">    cola = [truncamiento(n) for n in range(N, 12)]</span>
+<span class="ln">    print(f"desde N={N}: max |a_m - a_n| = {float(max(cola) - min(cola)):.3e}  (&lt; 10^-{N})")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 29 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cauchy.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cauchy.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"> n   a_n (truncamiento)   b_n (Heron)           |a_n - b_n|</span>
+<span class="ln"> 0   1.000000000000      1.000000000000000     0.000e+00</span>
+<span class="ln"> 1   1.400000000000      1.500000000000000     1.000e-01</span>
+<span class="ln"> 2   1.410000000000      1.416666666666667     6.667e-03</span>
+<span class="ln"> 3   1.414000000000      1.414215686274510     2.157e-04</span>
+<span class="ln"> 4   1.414200000000      1.414213562374690     1.356e-05</span>
+<span class="ln"> 5   1.414210000000      1.414213562373095     3.562e-06</span>
+<span class="ln"> 6   1.414213000000      1.414213562373095     5.624e-07</span>
+<span class="ln"> 7   1.414213500000      1.414213562373095     6.237e-08</span>
+<span class="ln"> 8   1.414213560000      1.414213562373095     2.373e-09</span>
+<span class="ln">n=4: a^2 - 2 = -3.836e-05   b^2 - 2 = 4.511e-12</span>
+<span class="ln">n=8: a^2 - 2 = -6.712e-09   b^2 - 2 = 8.355e-196</span>
+<span class="ln">desde N=2: max |a_m - a_n| = 4.214e-03  (&lt; 10^-2)</span>
+<span class="ln">desde N=4: max |a_m - a_n| = 1.356e-05  (&lt; 10^-4)</span>
+<span class="ln">desde N=6: max |a_m - a_n| = 5.624e-07  (&lt; 10^-6)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la distancia entre los dos caminos cae como una potencia de <span class="math">10</span> y los cuadrados se acercan a <span class="math">2</span> sin llegar. Herón es mucho más rápido (<span class="math">b_8^2-2\sim10^{-196}</span>), pero para que representen el mismo real solo importa que <span class="math">a_n-b_n\to0</span>. Las tres últimas líneas son la definición de Cauchy.</p></div></section>
+<section><h2>Unicidad: dos cuerpos ordenados completos son isomorfos</h2><div class="prose"><p>Hay dos construcciones, cortaduras y sucesiones, y una definición axiomática. Si <span class="math">\mathbb{R}</span> es «cualquier cuerpo ordenado completo», hay que probar que las tres opciones no son números distintos. Un <b>isomorfismo de cuerpos ordenados</b> (<i>ordered field isomorphism</i>) es una biyección <span class="math">\varphi\colon K\to L</span> que cumple <span class="math">\varphi(x+y)=\varphi(x)+\varphi(y)</span>, <span class="math">\varphi(xy)=\varphi(x)\varphi(y)</span> y <span class="math">x&lt;y\Rightarrow\varphi(x)&lt;\varphi(y)</span>: un cambio de nombres que respeta todo lo que se puede hacer con los números.</p></div><div class="enunciado enunciado-teorema" id="c08-unicidad"><p class="enunciado-t"><b>Teorema 8.23</b> <span class="nombre">(unicidad de los reales)</span></p><p>Si <span class="math">K</span> y <span class="math">L</span> son cuerpos ordenados completos, existe un único isomorfismo de cuerpos ordenados <span class="math">\varphi\colon K\to L</span>.</p></div><div class="prose"><p>La idea: un cuerpo ordenado completo <span class="math">K</span> contiene una copia de <span class="math">\mathbb{Q}</span>, y cada elemento <span class="math">x</span> queda determinado por qué racionales hay a su izquierda. Eso lo manda a una cortadura, y a todo <span class="math">K</span> en <span class="math">\mathcal{D}</span>, así que dos cuerpos completos son copias de <span class="math">\mathcal{D}</span> y por tanto uno del otro.</p><p>Lo que hace falta primero. En un cuerpo ordenado <span class="math">K</span>, los elementos <span class="math">1,1+1,1+1+1,\dots</span> son todos distintos (<a class="ref" href="06-axiomas-de-los-reales.html.html#c06-finito-no-ordenado">Corolario 6.10</a>), así que <span class="math">K</span> contiene una copia de <span class="math">\mathbb{Z}</span> y de <span class="math">\mathbb{Q}</span>: <span class="math">\tfrac mn</span> es <span class="math">(m\cdot1)(n\cdot1)^{-1}</span>, y se escribe <span class="math">r</span> en lugar de <span class="math">r\cdot1</span>. Si <span class="math">K</span> es completo, es arquimediano (<a class="ref" href="07-supremo.html.html#c07-arquimedes">Teorema 7.8</a>) y <span class="math">\mathbb{Q}</span> es denso en <span class="math">K</span> (<a class="ref" href="07-supremo.html.html#c07-densidad">Teorema 7.11</a>); ambos resultados se demostraron desde los axiomas de cuerpo ordenado completo, así que valen en <span class="math">K</span>.</p></div><div class="enunciado enunciado-proposicion" id="c08-psi"><p class="enunciado-t"><b>Proposición 8.24</b> <span class="nombre">(un cuerpo completo es el de las cortaduras)</span></p><p>Sea <span class="math">K</span> un cuerpo ordenado completo. La función <span class="math">\psi\colon K\to\mathcal{D}</span> dada por <span class="math">\psi(x)=\{r\in\mathbb{Q}:r&lt;x\}</span> es una biyección que cumple <span class="math">x&lt;y\Leftrightarrow\psi(x)&lt;\psi(y)</span>, <span class="math">\psi(x+y)=\psi(x)+\psi(y)</span> y <span class="math">\psi(xy)=\psi(x)\psi(y)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-psi">Proposición 8.24</a></summary><p><i>Es una cortadura.</i> (C1) Por Arquímedes hay enteros <span class="math">n</span> con <span class="math">-n&lt;x&lt;n</span>; así <span class="math">-n\in\psi(x)</span> y <span class="math">n\notin\psi(x)</span>. (C2) es transitividad. (C3) Si <span class="math">r&lt;x</span>, la densidad da un racional <span class="math">r'</span> con <span class="math">r&lt;r'&lt;x</span>.</p><p><i>Orden e inyectividad.</i> Si <span class="math">x&lt;y</span>, la densidad da un racional <span class="math">r</span> con <span class="math">x&lt;r&lt;y</span>: <span class="math">r\in\psi(y)\setminus\psi(x)</span> y <span class="math">\psi(x)\subseteq\psi(y)</span>. Así <span class="math">\psi(x)&lt;\psi(y)</span>, y <span class="math">\psi</span> es inyectiva.</p><p><i>Sobreyectividad.</i> Sea <span class="math">\alpha\in\mathcal{D}</span>. El conjunto de las copias en <span class="math">K</span> de los racionales de <span class="math">\alpha</span> no es vacío y está acotado por cualquier <span class="math">s\notin\alpha</span> (el <a class="ref" href="#c08-lema-cotas">Lema 8.2</a>); sea <span class="math">x</span> su supremo en <span class="math">K</span>. Si <span class="math">r\in\alpha</span>, hay <span class="math">r'\in\alpha</span> con <span class="math">r&lt;r'\le x</span> y <span class="math">r\in\psi(x)</span>. Si <span class="math">r&lt;x</span>, <span class="math">r</span> no es cota de <span class="math">\alpha</span>, hay <span class="math">r'\in\alpha</span> con <span class="math">r&lt;r'</span> y <span class="math">r\in\alpha</span>. Entonces <span class="math">\psi(x)=\alpha</span>.</p><p><i>Suma.</i> Si <span class="math">r&lt;x</span> y <span class="math">s&lt;y</span>, entonces <span class="math">r+s&lt;x+y</span>: <span class="math">\psi(x)+\psi(y)\subseteq\psi(x+y)</span>. Recíprocamente, sea <span class="math">t&lt;x+y</span> racional y <span class="math">\varepsilon=\tfrac{x+y-t}2&gt;0</span>. Por la densidad hay un racional <span class="math">r</span> con <span class="math">x-\varepsilon&lt;r&lt;x</span>, y <span class="math">s=t-r&lt;t-x+\varepsilon=y-\varepsilon&lt;y</span>. Así <span class="math">t=r+s\in\psi(x)+\psi(y)</span>.</p><p><i>Producto.</i> Si <span class="math">x,y&gt;0</span>: un <span class="math">p\le rs</span> con <span class="math">0&lt;r&lt;x</span>, <span class="math">0&lt;s&lt;y</span> cumple <span class="math">p&lt;xy</span>, así <span class="math">\psi(x)\psi(y)\subseteq\psi(xy)</span>. Recíprocamente, sea <span class="math">t&lt;xy</span> racional. Si <span class="math">t\le0</span>, es <span class="math">t\le rs</span> para cualesquiera racionales positivos <span class="math">r&lt;x</span>, <span class="math">s&lt;y</span>. Si <span class="math">t&gt;0</span>, entonces <span class="math">\tfrac ty&lt;x</span> y hay un racional <span class="math">r</span> con <span class="math">\tfrac ty&lt;r&lt;x</span>; entonces <span class="math">\tfrac tr&lt;y</span> y hay un racional <span class="math">s</span> con <span class="math">\tfrac tr&lt;s&lt;y</span>, y <span class="math">t&lt;rs</span>. Para otros signos, <span class="math">\psi(0)=0^*</span> y la suma dan <span class="math">\psi(-x)=-\psi(x)</span>, y las reglas de los signos (<a class="ref" href="06-axiomas-de-los-reales.html.html#c06-signos">Proposición 6.7</a>) reducen todo al caso positivo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-unicidad">Teorema 8.23</a></summary><p><i>Existencia.</i> Con <span class="math">\psi_K\colon K\to\mathcal{D}</span> y <span class="math">\psi_L\colon L\to\mathcal{D}</span> de la proposición, <span class="math">\varphi=\psi_L^{-1}\circ\psi_K</span> es una biyección que respeta suma, producto y orden.</p><p><i>Unicidad.</i> Sea <span class="math">\theta\colon K\to L</span> un isomorfismo cualquiera. Cumple <span class="math">\theta(1)=1</span>: de <span class="math">\theta(1)=\theta(1\cdot1)=\theta(1)^2</span> sale <span class="math">\theta(1)\in\{0,1\}</span>, y <span class="math">\theta(1)=0</span> contradice que sea inyectiva. Por la suma, <span class="math">\theta(n)=n</span>, y por el producto, <span class="math">\theta(\tfrac mn)=\tfrac mn</span>: <span class="math">\theta</span> fija los racionales. Como respeta el orden, <span class="math">r&lt;x\Leftrightarrow r&lt;\theta(x)</span> para todo racional <span class="math">r</span>, es decir, <span class="math">\psi_L(\theta(x))=\psi_K(x)</span> y <span class="math">\theta(x)=\psi_L^{-1}(\psi_K(x))=\varphi(x)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="08-diagrama-8"><div class="lienzo"><svg viewBox="0 0 820 410" style="min-width:700px" role="img" aria-label="Diagrama de flujo. Arriba, dos rectas, K y L, con flechas verticales de una a otra: 0 va a 0, 1 va a 1, 2 va a 2, 3 va a 3, un medio va a un medio, raíz de 2 va a raíz de 2 y cinco medios va a cinco medios, es decir, cada punto queda en el mismo lugar. Abajo, cuatro cajas encadenadas que explican por qué: paso 1, la imagen de 1 es 1 porque la imagen de 1 es su propio cuadrado y no es 0; paso 2, la imagen de n es n, sumando unos; paso 3, la imagen de m sobre n es m sobre n, por el producto y el inverso; paso 4, la imagen de x es el supremo de las imágenes de los racionales menores que x, por el orden y la completitud.">
+<defs><marker id="m08-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="80.0" class="t t-b" style="font-size:24px">K</text>
+<text x="20.0" y="190.0" class="t t-b" style="font-size:24px">L</text>
+<path d="M80.0 74.0 L790.0 74.0" class="ln"/>
+<path d="M80.0 184.0 L790.0 184.0" class="ln"/>
+<circle cx="100.0" cy="74.0" r="6" style="fill:var(--c-tra)"/>
+<circle cx="100.0" cy="184.0" r="6" style="fill:var(--c-tra)"/>
+<text x="100.0" y="52.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="100.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">φ(0)</text>
+<path d="M100.0 84.0 L100.0 170.0" class="ln" style="opacity:.8" marker-end="url(#m08-muted)"/>
+<circle cx="185.0" cy="74.0" r="6" style="fill:var(--good)"/>
+<circle cx="185.0" cy="184.0" r="6" style="fill:var(--good)"/>
+<text x="185.0" y="52.0" class="t t-s t-mono" text-anchor="middle">1/2</text>
+<text x="185.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">φ(1/2)</text>
+<path d="M185.0 84.0 L185.0 170.0" class="ln" style="opacity:.8" marker-end="url(#m08-muted)"/>
+<circle cx="270.0" cy="74.0" r="6" style="fill:var(--c-tra)"/>
+<circle cx="270.0" cy="184.0" r="6" style="fill:var(--c-tra)"/>
+<text x="270.0" y="52.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="270.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">φ(1)</text>
+<path d="M270.0 84.0 L270.0 170.0" class="ln" style="opacity:.8" marker-end="url(#m08-muted)"/>
+<circle cx="340.4" cy="74.0" r="6" style="fill:var(--warm)"/>
+<circle cx="340.4" cy="184.0" r="6" style="fill:var(--warm)"/>
+<text x="340.4" y="52.0" class="t t-s t-mono" text-anchor="middle">√2</text>
+<text x="340.4" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">φ(√2)</text>
+<path d="M340.4 84.0 L340.4 170.0" class="ln" style="opacity:.8" marker-end="url(#m08-muted)"/>
+<circle cx="440.0" cy="74.0" r="6" style="fill:var(--c-tra)"/>
+<circle cx="440.0" cy="184.0" r="6" style="fill:var(--c-tra)"/>
+<text x="440.0" y="52.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="440.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">φ(2)</text>
+<path d="M440.0 84.0 L440.0 170.0" class="ln" style="opacity:.8" marker-end="url(#m08-muted)"/>
+<circle cx="525.0" cy="74.0" r="6" style="fill:var(--good)"/>
+<circle cx="525.0" cy="184.0" r="6" style="fill:var(--good)"/>
+<text x="525.0" y="52.0" class="t t-s t-mono" text-anchor="middle">5/2</text>
+<text x="525.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">φ(5/2)</text>
+<path d="M525.0 84.0 L525.0 170.0" class="ln" style="opacity:.8" marker-end="url(#m08-muted)"/>
+<circle cx="610.0" cy="74.0" r="6" style="fill:var(--c-tra)"/>
+<circle cx="610.0" cy="184.0" r="6" style="fill:var(--c-tra)"/>
+<text x="610.0" y="52.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="610.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">φ(3)</text>
+<path d="M610.0 84.0 L610.0 170.0" class="ln" style="opacity:.8" marker-end="url(#m08-muted)"/>
+<rect x="20.0" y="270.0" width="180.0" height="112.0" rx="10" class="c-tra"/>
+<text x="110.0" y="294.0" class="t t-xs t-b k-tra" text-anchor="middle">paso 1</text>
+<text x="110.0" y="324.0" class="t t-b" text-anchor="middle" style="font-size:14px">φ(1) = 1</text>
+<text x="110.0" y="348.0" class="t t-s" text-anchor="middle">porque φ(1) = φ(1)²</text>
+<text x="110.0" y="364.0" class="t t-s" text-anchor="middle">y φ(1) ≠ 0</text>
+<path d="M202.0 326.0 L223.0 326.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="225.0" y="270.0" width="180.0" height="112.0" rx="10" class="c-tra"/>
+<text x="315.0" y="294.0" class="t t-xs t-b k-tra" text-anchor="middle">paso 2</text>
+<text x="315.0" y="324.0" class="t t-b" text-anchor="middle" style="font-size:14px">φ(n) = n</text>
+<text x="315.0" y="348.0" class="t t-s" text-anchor="middle">sumando unos:</text>
+<text x="315.0" y="364.0" class="t t-s" text-anchor="middle">φ(n) = 1 + … + 1</text>
+<path d="M407.0 326.0 L428.0 326.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="430.0" y="270.0" width="180.0" height="112.0" rx="10" class="c-tra"/>
+<text x="520.0" y="294.0" class="t t-xs t-b k-tra" text-anchor="middle">paso 3</text>
+<text x="520.0" y="324.0" class="t t-b" text-anchor="middle" style="font-size:14px">φ(m/n) = m/n</text>
+<text x="520.0" y="348.0" class="t t-s" text-anchor="middle">por el producto y</text>
+<text x="520.0" y="364.0" class="t t-s" text-anchor="middle">el inverso</text>
+<path d="M612.0 326.0 L633.0 326.0" class="ln" marker-end="url(#m08-muted)"/>
+<rect x="635.0" y="270.0" width="180.0" height="112.0" rx="10" class="c-enl"/>
+<text x="725.0" y="294.0" class="t t-xs t-b k-enl" text-anchor="middle">paso 4</text>
+<text x="725.0" y="324.0" class="t t-b" text-anchor="middle" style="font-size:14px">φ(x) = sup φ(r)</text>
+<text x="725.0" y="348.0" class="t t-s" text-anchor="middle">con r racional, r &lt; x:</text>
+<text x="725.0" y="364.0" class="t t-s" text-anchor="middle">orden y completitud</text>
+<text x="400.0" y="250.0" class="t t-s t-b t-m" text-anchor="middle">por qué está obligado</text>
+</svg></div><figcaption><b>El isomorfismo está obligado, paso a paso.</b> Arriba, dos rectas, <span class="math">K</span> y <span class="math">L</span>, con flechas verticales de una a otra: <span class="math">0\mapsto0</span>, <span class="math">1\mapsto1</span>, <span class="math">2\mapsto2</span> y también <span class="math">\tfrac12\mapsto\tfrac12</span>, <span class="math">\tfrac32\mapsto\tfrac32</span> y un punto <span class="math">x</span> (con círculo) que se queda en el mismo lugar. Abajo, cuatro cajas encadenadas que dicen por qué: (1) <span class="math">\varphi(1)=1</span> porque <span class="math">\varphi(1)=\varphi(1)^2</span> y no es <span class="math">0</span>; (2) <span class="math">\varphi(n)=n</span>, sumando unos; (3) <span class="math">\varphi(\tfrac mn)=\tfrac mn</span>, por el producto; (4) <span class="math">\varphi(x)=\sup\{\varphi(r):r&lt;x\}</span>, por el orden y la completitud.</figcaption></figure><div class="lab" id="08-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un isomorfismo obligado: manda 1 a 1 y mira cómo quedan forzados los enteros, los racionales y, por supremos, todos los reales</h3></div><p class="hint">Elige a qué número mandas el <span class="math">1</span> (prueba con <span class="math">2</span>, con <span class="math">0</span> y con <span class="math">-1</span>: el laboratorio dice qué falla). Con <span class="math">1\mapsto1</span>, avanza por las etapas: los enteros <span class="math">n=1+\dots+1</span>, los racionales <span class="math">\tfrac mq</span> (con un deslizador para el denominador <span class="math">q</span>) y un real <span class="math">x</span> que eliges (como <span class="math">\tfrac13</span>, <span class="math">\sqrt2</span>, el número de oro, <span class="math">\pi</span> o <span class="math">e</span>), cuya imagen es el supremo de las imágenes de los racionales de su izquierda. Las dos rectas, <span class="math">K</span> y <span class="math">L</span>, quedan unidas por flechas verticales: no hay ninguna otra manera de dibujarlas.</p><div class="opciones">
+  <label>Mandar el 1 a…
+    <select id="c8e-uno"><option value="1" selected>1</option><option value="2">2</option><option value="0">0</option><option value="-1">−1</option></select></label>
+  <label>Un real x para seguir
+    <select id="c8e-x">
+      <option value="tercio">1/3</option>
+      <option value="r2" selected>√2</option>
+      <option value="r3">√3</option>
+      <option value="phi">el número de oro (1 + √5)/2</option>
+      <option value="pi">π</option>
+      <option value="e">e</option>
+    </select></label>
+</div>
+<div class="btns" id="c8e-etapas" role="group" aria-label="Etapas">
+  <button type="button" data-e="1" aria-pressed="true">1. El uno</button>
+  <button type="button" data-e="2" aria-pressed="false">2. Los enteros</button>
+  <button type="button" data-e="3" aria-pressed="false">3. Los racionales</button>
+  <button type="button" data-e="4" aria-pressed="false">4. Los reales</button>
+</div>
+<div class="ctls">
+  <label class="ctl">Denominador q (para las etapas 3 y 4) <output id="c8e-q-o"></output><input id="c8e-q" type="range" min="1" max="30" step="1" value="4"></label>
+</div>
+<canvas id="c8e-cv" role="img" aria-label="Dos rectas, K arriba y L abajo, unidas por flechas verticales: cada punto de K, los enteros, los racionales con denominador q y el real x elegido, va al mismo lugar de L"></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>enteros</span><span><i style="background:var(--good)"></i>racionales m/q</span><span><i style="background:var(--c-apl)"></i>racionales debajo de x</span><span><i style="background:var(--warm)"></i>el real x, o una elección que falla</span></div>
+<div class="readout texto" id="c8e-out" aria-live="polite"></div></div><div class="enunciado enunciado-corolario" id="c08-rigidez"><p class="enunciado-t"><b>Corolario 8.25</b> <span class="nombre">(los reales no tienen simetrías)</span></p><p>El único isomorfismo de cuerpos ordenados de <span class="math">\mathbb{R}</span> en sí mismo es la identidad.</p></div><div class="prose"><p>La demostración es la unicidad del teorema con <span class="math">K=L=\mathbb{R}</span>: <span class="math">\theta</span> fija los racionales y cada real queda fijo por el orden. El orden es en realidad consecuencia de las operaciones: si <span class="math">x=y^2</span>, entonces <span class="math">\varphi(x)=\varphi(y)^2\ge0</span>, así que todo homomorfismo de cuerpos <span class="math">\mathbb{R}\to\mathbb{R}</span> es creciente, y es la identidad. En cambio, <span class="math">\mathbb{C}</span> sí tiene un <b>automorfismo</b> (<i>automorphism</i>, un isomorfismo de un cuerpo consigo mismo) no trivial, la conjugación <span class="math">z\mapsto\bar z</span> del <a href="10-complejos.html">capítulo 10</a>, porque en <span class="math">\mathbb{C}</span> no hay un orden que respetar. Da igual construir los reales con cortaduras, con sucesiones o de otro modo: todo lo que se dice con operaciones y orden es lo mismo. Es el fenómeno del <a class="ref" href="01-naturales.html.html#c01-categoricidad">Corolario 1.6</a> para los naturales.</p></div></section>
+<section><h2>Los reales no son numerables</h2><div class="prose"><p>Un libro de invitados con una línea por persona siempre se puede numerar: invitado 1, invitado 2, invitado 3… Un conjunto <b>numerable</b> (<i>countable</i>) es uno que se puede poner así en una lista infinita; <span class="math">\mathbb{N}</span>, <span class="math">\mathbb{Z}</span> y <span class="math">\mathbb{Q}</span> lo son (<a href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">capítulo 9 de Lógica y conjuntos</a> y el <a href="04-racionales.html">capítulo 4</a>). Los reales, que se construyeron con infinitos racionales por cada número, no. La demostración de aquí es la de Cantor (1874) y muestra de dónde viene la no numerabilidad: de la completitud. Hay otra más corta, el <b>argumento diagonal</b> (1891), en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">capítulo 9 de Lógica y conjuntos</a>.</p></div><div class="enunciado enunciado-lema" id="c08-encajados"><p class="enunciado-t"><b>Lema 8.26</b> <span class="nombre">(intervalos encajados)</span></p><p>Si <span class="math">[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots</span> son intervalos cerrados de <span class="math">\mathbb{R}</span>, existe un real <span class="math">z</span> que está en todos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-encajados">Lema 8.26</a></summary><p>Las <span class="math">a_n</span> crecen y las <span class="math">b_n</span> decrecen, y para cualesquiera <span class="math">n,m</span>, con <span class="math">p=\max(n,m)</span>, <span class="math">a_n\le a_p\le b_p\le b_m</span>. Así <span class="math">\{a_n\}</span> es no vacío y acotado por cada <span class="math">b_m</span>, y por el axioma del supremo tiene supremo <span class="math">z</span>. Entonces <span class="math">a_n\le z</span> para todo <span class="math">n</span> y <span class="math">z\le b_m</span> para todo <span class="math">m</span> (porque <span class="math">b_m</span> es una cota y <span class="math">z</span> es la menor): <span class="math">z\in[a_n,b_n]</span> para todo <span class="math">n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El lema es falso en <span class="math">\mathbb{Q}</span>. Los intervalos <span class="math">[a_n,a_n+10^{-n}]</span>, con <span class="math">a_n</span> el truncamiento decimal de <span class="math">\sqrt2</span>, tienen intersección vacía en <span class="math">\mathbb{Q}</span>.</p></div><div class="enunciado enunciado-teorema" id="c08-no-numerable"><p class="enunciado-t"><b>Teorema 8.27</b> <span class="nombre">(los reales no son numerables (Cantor, 1874))</span></p><p>Ninguna sucesión <span class="math">x_1,x_2,x_3,\dots</span> de números reales contiene a todos los reales.</p></div><div class="prose"><p>La idea de la demostración: se construye una cadena de intervalos cada vez más chicos, de modo que el <span class="math">n</span>-ésimo esquive al <span class="math">x_n</span>; el real que está en todos los intervalos no es ninguno de la lista.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-no-numerable">Teorema 8.27</a></summary><p>Dada la sucesión, sea <span class="math">I_1=[x_1+1,x_1+2]</span>, que no contiene a <span class="math">x_1</span>. Si ya se tiene <span class="math">I_n=[a,b]</span> con <span class="math">a&lt;b</span>, se divide en tres intervalos cerrados iguales de largo <span class="math">h=\tfrac{b-a}3</span>: <span class="math">[a,a+h]</span>, <span class="math">[a+h,a+2h]</span> y <span class="math">[a+2h,b]</span>. El número <span class="math">x_{n+1}</span> está a lo sumo en dos de ellos (en dos solo si es un extremo común), así que alguno no lo contiene: ese es <span class="math">I_{n+1}</span>. Resulta <span class="math">I_1\supseteq I_2\supseteq\cdots</span> y <span class="math">x_n\notin I_n</span> para todo <span class="math">n</span>. Por el <a class="ref" href="#c08-encajados">Lema 8.26</a> hay un real <span class="math">z</span> en todos los <span class="math">I_n</span>; como <span class="math">z\in I_n</span> y <span class="math">x_n\notin I_n</span>, <span class="math">z\ne x_n</span> para todo <span class="math">n</span>: <span class="math">z</span> no aparece en la lista. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-9"><div class="lienzo"><svg viewBox="0 0 820 410" style="min-width:680px" role="img" aria-label="Cuatro rectas, una debajo de otra, con la misma escala de 0 a 1,1. Primera: el intervalo I1 igual a 0 a 1, con una cruz en x1 igual a 1,1, afuera. Segunda: I2 igual a 0 a un tercio, con una cruz en x2 igual a 0,5, afuera. Tercera: I3 igual a un noveno a dos novenos, con una cruz en x3 igual a 0,05, afuera. Cuarta: I4 igual a un noveno a cuatro veintisieteavos, con una cruz en x4 igual a 0,16, afuera. Líneas punteadas muestran cómo cada intervalo es un tercio del anterior. Una línea vertical punteada verde cruza los cuatro intervalos por z, cerca de 0,13, que ninguna cruz toca.">
+<text x="20.0" y="26.0" class="t t-b">Un real que esquiva toda la lista: z está en todos los intervalos</text>
+<path d="M50.0 70.0 L800.0 70.0" class="ln" style="opacity:.4"/>
+<rect x="60.0" y="64.0" width="640.0" height="12" rx="3" style="fill:var(--accent);opacity:0.85"/>
+<text x="20.0" y="50.0" class="t t-s t-mono">I₁ = [0, 1]</text>
+<path d="M758.0 64.0 L770.0 76.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<path d="M758.0 76.0 L770.0 64.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<text x="764.0" y="96.0" class="t t-s t-mono k-warm" text-anchor="middle">x₁ = 1,1</text>
+<path d="M60.0 77.0 L60.0 143.0" class="ln ln-d" style="opacity:.6"/>
+<path d="M273.3 77.0 L273.3 143.0" class="ln ln-d" style="opacity:.6"/>
+<path d="M50.0 150.0 L800.0 150.0" class="ln" style="opacity:.4"/>
+<rect x="60.0" y="144.0" width="213.3" height="12" rx="3" style="fill:var(--accent);opacity:0.85"/>
+<text x="20.0" y="130.0" class="t t-s t-mono">I₂ = [0, 1/3]</text>
+<path d="M374.0 144.0 L386.0 156.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<path d="M374.0 156.0 L386.0 144.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<text x="380.0" y="176.0" class="t t-s t-mono k-warm" text-anchor="middle">x₂ = 0,5</text>
+<path d="M131.1 157.0 L131.1 223.0" class="ln ln-d" style="opacity:.6"/>
+<path d="M202.2 157.0 L202.2 223.0" class="ln ln-d" style="opacity:.6"/>
+<path d="M50.0 230.0 L800.0 230.0" class="ln" style="opacity:.4"/>
+<rect x="131.1" y="224.0" width="71.1" height="12" rx="3" style="fill:var(--accent);opacity:0.85"/>
+<text x="20.0" y="210.0" class="t t-s t-mono">I₃ = [1/9, 2/9]</text>
+<path d="M86.0 224.0 L98.0 236.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<path d="M86.0 236.0 L98.0 224.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<text x="92.0" y="256.0" class="t t-s t-mono k-warm" text-anchor="middle">x₃ = 0,05</text>
+<path d="M131.1 237.0 L131.1 303.0" class="ln ln-d" style="opacity:.6"/>
+<path d="M154.8 237.0 L154.8 303.0" class="ln ln-d" style="opacity:.6"/>
+<path d="M50.0 310.0 L800.0 310.0" class="ln" style="opacity:.4"/>
+<rect x="131.1" y="304.0" width="23.7" height="12" rx="3" style="fill:var(--accent);opacity:0.85"/>
+<text x="20.0" y="290.0" class="t t-s t-mono">I₄ = [1/9, 4/27]</text>
+<path d="M156.4 304.0 L168.4 316.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<path d="M156.4 316.0 L168.4 304.0" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<text x="174.4" y="336.0" class="t t-s t-mono k-warm" text-anchor="start">x₄ = 0,16</text>
+<path d="M143.2 50.0 L143.2 345.0" class="ln ln-d" style="stroke:var(--good);stroke-width:2"/>
+<circle cx="143.2" cy="345.0" r="6" style="fill:var(--good)"/>
+<text x="155.2" y="366.0" class="t t-s t-b k-enl">z ≈ 0,13: está en todos los I_n</text>
+<text x="20.0" y="396.0" class="t t-s t-m">cada I_(n+1) es un tercio de I_n que no contiene a x_(n+1), así que I_n mide 3^(1−n)</text>
+</svg></div><figcaption><b>Una cadena de intervalos que esquiva cada número de la lista</b> (un ejemplo, con otra elección del primer intervalo). Cuatro rectas, una debajo de otra, con la misma escala. <span class="math">I_1=[0,1]</span> (el <span class="math">x_1=1{,}1</span> queda afuera, marcado con una cruz). <span class="math">I_2=[0,\tfrac13]</span> (el <span class="math">x_2=0{,}5</span> queda afuera). <span class="math">I_3=[\tfrac19,\tfrac29]</span> (el <span class="math">x_3=0{,}05</span> queda afuera). <span class="math">I_4=[\tfrac1{9},\tfrac4{27}]</span> (el <span class="math">x_4=0{,}16</span> queda afuera). Una línea vertical punteada cruza los cuatro intervalos por el punto <span class="math">z\approx0{,}13</span>, que ninguna cruz toca. Debajo, la cuenta: cada intervalo mide un tercio del anterior, así que el <span class="math">n</span>-ésimo mide <span class="math">3^{1-n}</span>.</figcaption></figure><div class="prose"><p>Dos consecuencias. La primera: lo único que usó la demostración fueron los axiomas de cuerpo ordenado completo (dividir en tres partes iguales y el supremo), así que <b>ningún cuerpo ordenado completo es numerable</b>. Como <span class="math">\mathbb{Q}</span> sí lo es, <span class="math">\mathbb{Q}</span> no puede ser completo: es una segunda demostración de que tiene huecos, que no exhibe ninguno. La segunda: los irracionales no son numerables, porque <span class="math">\mathbb{R}=\mathbb{Q}\cup(\mathbb{R}\setminus\mathbb{Q})</span> y la unión de dos numerables sería numerable. Y los algebraicos del <a href="05-irracionales.html">capítulo 5</a> no los agotan: existen reales trascendentes. El <b>cardinal del continuo</b> es tema del <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/10-cardinales.html" target="_blank" rel="noopener">capítulo 10 de Lógica y conjuntos</a>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c08-ejr-1"><p class="enunciado-t"><b>Ejercicio 8.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide cuáles son cortaduras y, en las que lo sean, di si el corte cae en un racional o en un hueco: (a) <span class="math">\{q:q&lt;-2\}</span>; (b) <span class="math">\{q:q\le5\}</span>; (c) <span class="math">\{q:q&lt;0\text{ o }q^3&lt;4\}</span>; (d) <span class="math">\{q:q^2&lt;4\text{ o }q&lt;0\}</span>; (e) <span class="math">\{q:q\ne1\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Revisa (C1), (C2) y (C3) una por una. Para (c), ¿qué número real tiene cubo <span class="math">4</span> y es racional? Para (d), ¿cuál es el supremo?</p></details><details class="solucion"><summary>Solución</summary><p>(a) Es <span class="math">(-2)^*</span>: cortadura, corte en el racional <span class="math">-2</span>. (b) Tiene máximo <span class="math">5</span>: no cumple (C3). (c) Cortadura (positivos con <span class="math">q^3&lt;4</span> y los negativos), corte en <span class="math">\sqrt[3]{4}</span>, que es irracional: hueco. (d) Son <span class="math">\{q&lt;2\}</span> (si <span class="math">q^2&lt;4</span> y <span class="math">q\ge0</span>, <span class="math">q&lt;2</span>): la cortadura <span class="math">2^*</span>, corte en el racional <span class="math">2</span>. (e) No es cerrado hacia abajo: contiene a <span class="math">2</span> y no a <span class="math">1</span>, y falla (C2).</p></details><div class="ejercicio" id="c08-ejr-2"><p class="enunciado-t"><b>Ejercicio 8.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que <span class="math">-(r^*)=(-r)^*</span> para todo racional <span class="math">r</span>, y que <span class="math">\tfrac12^*&lt;\sqrt2&lt;\tfrac32^*</span> en <span class="math">\mathcal{D}</span> (donde <span class="math">\sqrt2</span> es la cortadura <span class="math">S</span> del <a class="ref" href="#c08-ej-raiz2">Ejemplo 8.4</a>), dando en cada caso un racional que esté en una y no en la otra.</p></div><details class="pista"><summary>Pista</summary><p>Para el opuesto usa la definición con un <span class="math">\rho&gt;0</span> y, para la inclusión de <span class="math">(-r)^*</span>, elige <span class="math">\rho</span> como la mitad de la distancia. Para el orden, un racional entre <span class="math">\tfrac12</span> y <span class="math">\sqrt2</span> es <span class="math">1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">p\in-(r^*)</span>, hay <span class="math">\rho&gt;0</span> con <span class="math">-p-\rho\notin r^*</span>, es decir, <span class="math">-p-\rho\ge r</span>, y entonces <span class="math">p\le-r-\rho&lt;-r</span>. Si <span class="math">p&lt;-r</span>, con <span class="math">\rho=\tfrac{-r-p}2&gt;0</span> se tiene <span class="math">-p-\rho=\tfrac{r-p}2=r+\rho\ge r</span>, así que <span class="math">-p-\rho\notin r^*</span> y <span class="math">p\in-(r^*)</span>. Para el orden: si <span class="math">q&lt;\tfrac12</span> y <span class="math">q\ge0</span>, <span class="math">q^2&lt;\tfrac14&lt;2</span>, así que <span class="math">\tfrac12^*\subseteq S</span>, y <span class="math">1\in S\setminus\tfrac12^*</span>. Si <span class="math">q\in S</span> y <span class="math">q\ge\tfrac32</span>, sería <span class="math">q^2\ge\tfrac94&gt;2</span>: absurdo; así <span class="math">S\subseteq\tfrac32^*</span>, y <span class="math">1{,}45\in\tfrac32^*\setminus S</span> porque <span class="math">1{,}45^2=2{,}1025&gt;2</span>.</p></details><div class="ejercicio" id="c08-ejr-3"><p class="enunciado-t"><b>Ejercicio 8.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Si <span class="math">\alpha=\sqrt2</span> y <span class="math">\beta=\sqrt3</span> (las cortaduras de los huecos), da dos racionales <span class="math">p\in\alpha</span> y <span class="math">q\in\beta</span> cuya suma sea mayor que <span class="math">3</span>, y explica por qué ninguna suma <span class="math">p+q</span> llega a <span class="math">\sqrt2+\sqrt3\approx3{,}146</span>.</p></div><details class="pista"><summary>Pista</summary><p>Prueba con <span class="math">p=1{,}41</span> y <span class="math">q=1{,}73</span>. Usa el <a class="ref" href="#c08-lema-cotas">Lema 8.2</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">1{,}41^2=1{,}9881&lt;2</span> y <span class="math">1{,}73^2=2{,}9929&lt;3</span>, así que <span class="math">p+q=3{,}14&gt;3</span>. Ninguna suma llega a <span class="math">\sqrt2+\sqrt3</span>, porque todo <span class="math">p\in\alpha</span> cumple <span class="math">p&lt;\sqrt2</span> y todo <span class="math">q\in\beta</span> cumple <span class="math">q&lt;\sqrt3</span> (el lema de las cortaduras), y se suman las desigualdades; de hecho la frontera de <span class="math">\alpha+\beta</span> es <span class="math">\sqrt2+\sqrt3</span>, que no pertenece a <span class="math">\alpha+\beta</span>.</p></details><div class="ejercicio" id="c08-ejr-4"><p class="enunciado-t"><b>Ejercicio 8.4</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\alpha&gt;0^*</span> y <span class="math">\alpha^{-1}=\{p\in\mathbb{Q}:p&lt;\tfrac1u\text{ para algún }u\notin\alpha\}</span>. Demuestra que es una cortadura, que contiene racionales positivos (así <span class="math">\alpha^{-1}&gt;0^*</span>) y que <span class="math">\alpha\cdot\alpha^{-1}=1^*</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los <span class="math">u\notin\alpha</span> son positivos y mayores que todo elemento de <span class="math">\alpha</span>. Para <span class="math">1^*\subseteq\alpha\alpha^{-1}</span> necesitas un <span class="math">r\in\alpha</span> y un <span class="math">u\notin\alpha</span> tan cercanos que <span class="math">\tfrac ru</span> pase de un <span class="math">w&lt;1</span> dado: busca, con denominador <span class="math">n</span> grande, el mayor <span class="math">\tfrac kn</span> que está en <span class="math">\alpha</span>.</p></details><details class="solucion"><summary>Solución</summary><p><i>Cortadura.</i> (C1) Hay algún <span class="math">u\notin\alpha</span>, y <span class="math">\tfrac1u-1\in\alpha^{-1}</span> es un elemento; también lo es <span class="math">\tfrac1{2u}&gt;0</span>, así que contiene racionales positivos y <span class="math">\alpha^{-1}&gt;0^*</span>. Si <span class="math">r\in\alpha</span> es positivo, <span class="math">\tfrac1r\notin\alpha^{-1}</span>: sería <span class="math">\tfrac1r&lt;\tfrac1u</span> con <span class="math">u\notin\alpha</span>, es decir <span class="math">u&lt;r</span>, contra el <a class="ref" href="#c08-lema-cotas">Lema 8.2</a>. (C2) es inmediato. (C3) Si <span class="math">p&lt;\tfrac1u</span>, el promedio <span class="math">\tfrac12(p+\tfrac1u)</span> sigue siendo menor que <span class="math">\tfrac1u</span> y mayor que <span class="math">p</span>. <i>Producto, <span class="math">\subseteq</span>.</i> Si <span class="math">p\le rs</span> con <span class="math">r\in\alpha</span>, <span class="math">s\in\alpha^{-1}</span> positivos y <span class="math">s&lt;\tfrac1u</span>, el lema da <span class="math">r&lt;u</span>, y <span class="math">rs&lt;us&lt;1</span>: <span class="math">p\in1^*</span>. <i>Producto, <span class="math">\supseteq</span>.</i> Sea <span class="math">w\in1^*</span>. Si <span class="math">w\le0</span>, ya es <span class="math">\le rs</span> para cualesquiera positivos. Si <span class="math">0&lt;w&lt;1</span>: sea <span class="math">c&gt;0</span> en <span class="math">\alpha</span> y <span class="math">n</span> con <span class="math">\tfrac1n&lt;(1-w)c</span> y <span class="math">\tfrac1n&lt;c</span>. Entre los <span class="math">\tfrac kn\in\alpha</span> hay un mayor <span class="math">r=\tfrac kn</span> (los múltiplos <span class="math">\tfrac kn</span> de <span class="math">\alpha</span> están acotados) y <span class="math">u=\tfrac{k+1}n\notin\alpha</span>. Como <span class="math">\alpha</span> contiene un múltiplo de <span class="math">\tfrac1n</span> en <span class="math">(c-\tfrac1n,c]</span> y <span class="math">\tfrac1n&lt;c</span>, es <span class="math">r&gt;0</span>; y <span class="math">u-r=\tfrac1n&lt;(1-w)c&lt;(1-w)u</span>, es decir, <span class="math">\tfrac ru&gt;w</span>. El racional <span class="math">s=\tfrac wr</span> cumple <span class="math">s&lt;\tfrac1u</span>, así que <span class="math">s\in\alpha^{-1}</span>, y <span class="math">w=rs</span>.</p></details><div class="ejercicio" id="c08-ejr-6"><p class="enunciado-t"><b>Ejercicio 8.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que toda sucesión de Cauchy de racionales está acotada, y que si <span class="math">(a_n)</span> y <span class="math">(b_n)</span> son de Cauchy, también lo es <span class="math">(a_nb_n)</span>. ¿Es de Cauchy <span class="math">\left(\tfrac{(-1)^n}n\right)</span>? ¿Y <span class="math">(n^2)</span>?</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">\varepsilon=1</span> la cola entra en <span class="math">(a_N-1,a_N+1)</span>. Para el producto: <span class="math">a_mb_m-a_nb_n=a_m(b_m-b_n)+b_n(a_m-a_n)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">\varepsilon=1</span> y su <span class="math">N</span>, <span class="math">|a_n|\le\max(|a_1|,\dots,|a_N|)+1</span> para todo <span class="math">n</span>. Si <span class="math">|a_n|,|b_n|\le M</span>, <span class="math">|a_mb_m-a_nb_n|\le M(|b_m-b_n|+|a_m-a_n|)</span>, y se elige <span class="math">N</span> para que cada diferencia sea menor que <span class="math">\tfrac\varepsilon{2M}</span>. La sucesión <span class="math">\tfrac{(-1)^n}n</span> sí es de Cauchy (tiende a <span class="math">0</span>: es nula). <span class="math">(n^2)</span> no lo es: no está acotada.</p></details><div class="ejercicio" id="c08-ejr-7"><p class="enunciado-t"><b>Ejercicio 8.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sean <span class="math">(a_n)</span> y <span class="math">(b_n)</span> sucesiones de Cauchy de racionales positivos, con <span class="math">a_n^2-2\to0</span> y <span class="math">b_n^2-2\to0</span> y con <span class="math">a_n,b_n\ge1</span>. Demuestra que <span class="math">(a_n-b_n)</span> es nula, es decir, que las dos representan el mismo real.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">a_n-b_n=\dfrac{a_n^2-b_n^2}{a_n+b_n}</span> y <span class="math">a_n+b_n\ge2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">|a_n-b_n|=\dfrac{|a_n^2-2-(b_n^2-2)|}{a_n+b_n}\le\tfrac12\left(|a_n^2-2|+|b_n^2-2|\right)</span>, que tiende a <span class="math">0</span>. Así los truncamientos decimales y las aproximaciones de Herón son equivalentes: ambas tienen <span class="math">a_n^2\to2</span> y términos mayores o iguales que <span class="math">1</span>.</p></details><div class="ejercicio" id="c08-ejr-10"><p class="enunciado-t"><b>Ejercicio 8.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sean <span class="math">\alpha,\beta,\gamma&gt;0^*</span>. Demuestra que <span class="math">\alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma</span>. ¿Cómo se pasa de aquí a cortaduras con signo?</p></div><details class="pista"><summary>Pista</summary><p>Para «<span class="math">\subseteq</span>» usa <span class="math">r(s+t)=rs+rt</span>. Para «<span class="math">\supseteq</span>», un elemento de la suma es <span class="math">\le r_1s+r_2t</span>; acótalo por <span class="math">r(s+t)</span> con <span class="math">r=\max(r_1,r_2)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><i><span class="math">\subseteq</span>.</i> Un <span class="math">p\in\alpha(\beta+\gamma)</span> cumple <span class="math">p\le rw</span> con <span class="math">r\in\alpha</span> y <span class="math">w\in\beta+\gamma</span> positivos, y <span class="math">w=s+t</span> con <span class="math">s\in\beta</span>, <span class="math">t\in\gamma</span>. Si <span class="math">s\le0</span>, se cambia <span class="math">s</span> por un positivo de <span class="math">\beta</span>: la suma crece, así que se puede suponer <span class="math">s,t&gt;0</span> (igual con <span class="math">t</span>). Entonces <span class="math">p\le rs+rt</span>, con <span class="math">rs\in\alpha\beta</span> y <span class="math">rt\in\alpha\gamma</span>: <span class="math">p\in\alpha\beta+\alpha\gamma</span> (que es cerrado hacia abajo). <i><span class="math">\supseteq</span>.</i> Un elemento de <span class="math">\alpha\beta+\alpha\gamma</span> es <span class="math">p_1+p_2</span> con <span class="math">p_1\le r_1s</span> y <span class="math">p_2\le r_2t</span> (<span class="math">r_i\in\alpha</span>, <span class="math">s\in\beta</span>, <span class="math">t\in\gamma</span>, positivos). Con <span class="math">r=\max(r_1,r_2)\in\alpha</span>, <span class="math">p_1+p_2\le r_1s+r_2t\le r(s+t)</span>, y <span class="math">s+t\in\beta+\gamma</span> es positivo: <span class="math">p_1+p_2\in\alpha(\beta+\gamma)</span>. <i>Con signo.</i> Los demás casos se reducen a este con <span class="math">-(\alpha\beta)=(-\alpha)\beta</span> y con la suma de opuestos: por ejemplo, si <span class="math">\alpha&gt;0^*&gt;\beta</span> y <span class="math">\beta+\gamma&gt;0^*</span>, se aplica el caso positivo a <span class="math">\beta+\gamma</span> y <span class="math">-\beta</span> (que suman <span class="math">\gamma</span>) y se pasa <span class="math">\alpha\beta</span> al otro lado.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración de una cortadura</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que cierto conjunto $\alpha\subseteq\mathbb{Q}$ es una cortadura de Dedekind (por ejemplo $\{q: q&lt;0\text{ o }q^3&lt;5\}$). No la reescribas: dime si probé las tres condiciones (C1), (C2) y (C3), cuál usé sin darme cuenta y qué ejemplo concreto de racional rompería la que me falta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Dos construcciones, una pregunta</h3></div><div class="code-copia"><pre><code>Explícame con un ejemplo numérico concreto cómo el mismo real $\sqrt3$ aparece como una cortadura y como una clase de sucesiones de Cauchy de racionales, y por qué el teorema de unicidad dice que son «el mismo». Después dame tres ejercicios, de fácil a difícil, para comprobar que lo entendí, y no me des las soluciones hasta que te las pida.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una lista de requisitos no prueba que alguien la cumpla. Dedekind lo resolvió con material ya conocido: un número real es una cortadura, un conjunto de racionales cerrado hacia abajo y sin máximo. El orden es la inclusión, la suma y el producto se calculan elemento a elemento y el supremo de una familia es su unión, así que no queda ningún hueco. Cantor y Méray lo hicieron con sucesiones de Cauchy, y dos cuerpos ordenados completos cualesquiera se corresponden de una sola manera, porque cada elemento queda determinado por los racionales a su izquierda. Y como cada número exige infinitos racionales, el resultado no cabe en una lista.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué <span class="math">\{q:q\le1\}</span> no es una cortadura?</summary><p>Porque tiene máximo, <span class="math">1</span>, y (C3) lo prohíbe. La cortadura del <span class="math">1</span> es <span class="math">\{q:q&lt;1\}</span>.</p></details><details><summary>¿Cuándo el corte de una cortadura cae en un racional y cuándo en un hueco?</summary><p>Cae en un racional cuando el lado derecho tiene primer elemento, como en <span class="math">\tfrac32^*</span>; cae en un hueco cuando no lo tiene, como en <span class="math">\sqrt2</span>.</p></details><details><summary>¿Cuál es el supremo de <span class="math">\{(1-\tfrac1k)^*:k\ge1\}</span>?</summary><p>Su unión, que es <span class="math">\{q:q&lt;1\}=1^*</span>.</p></details><details><summary>¿Por qué no se puede construir <span class="math">\mathbb{R}</span> con pares de racionales?</summary><p>Porque eso daría solo una cantidad numerable de números, y <span class="math">\mathbb{R}</span> no es numerable.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los números <span class="math">p</span>-ádicos y qué dice el teorema de Ostrowski sobre las maneras de completar <span class="math">\mathbb{Q}</span>?<small>Pista: busca «Ostrowski theorem p-adic numbers completion of Q».</small></li><li>¿Qué son los números surreales de Conway y cómo generalizan las cortaduras de Dedekind?<small>Pista: busca «surreal numbers Conway construction».</small></li><li>¿Qué es la compleción de Dedekind–MacNeille de un conjunto ordenado y qué sale si se empieza con un orden distinto de <span class="math">\mathbb{Q}</span>?<small>Pista: busca «Dedekind–MacNeille completion».</small></li><li>¿Por qué en la matemática constructiva no se puede decidir en general si un real es cero o no?<small>Pista: busca «constructive real numbers decidable equality».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Dedekind_cut" target="_blank" rel="noopener">Dedekind cut <small>la definición y las variantes de la cortadura, con sus propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Construction_of_the_real_numbers" target="_blank" rel="noopener">Construction of the real numbers <small>las construcciones por cortaduras, sucesiones de Cauchy y otras, comparadas, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(x,d)=>x.toFixed(d).replace('.',',').replace('-','−');
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+  const entero=(n,k)=>{const r=Math.round(Math.pow(Math.abs(n),1/k));return Math.pow(r,k)===Math.abs(n)?(n<0?-r:r):null;};
+  const frac=(p,d)=>{const g=gcd(p,d)||1;p/=g;d/=g;return d===1?String(p).replace('-','−'):String(p).replace('-','−')+'/'+d;};
+  // Cada regla: sliders, mem(p,d) exacto con enteros (d>0), borde (float), rb = borde racional [num,den] o null, max = máximo si lo tiene
+  const R={
+    menor:{ta:'numerador a',tb:'denominador b',a:[-12,12,3],b:[1,8,2],txt:(a,b)=>'{q : q < '+frac(a,b)+'}',
+      mem:(p,d,a,b)=>p*b<a*d,x:(a,b)=>a/b,rb:(a,b)=>[a,b],max:()=>null},
+    menorig:{ta:'numerador a',tb:'denominador b',a:[-12,12,3],b:[1,8,2],txt:(a,b)=>'{q : q ≤ '+frac(a,b)+'}',
+      mem:(p,d,a,b)=>p*b<=a*d,x:(a,b)=>a/b,rb:(a,b)=>[a,b],max:(a,b)=>[a,b]},
+    mayor:{ta:'numerador a',tb:'denominador b',a:[-12,12,1],b:[1,8,1],txt:(a,b)=>'{q : q > '+frac(a,b)+'}',
+      mem:(p,d,a,b)=>p*b>a*d,x:(a,b)=>a/b,rb:(a,b)=>[a,b],max:()=>null},
+    cuad:{ta:'n',tb:null,a:[1,20,2],b:null,txt:n=>'{q : q < 0 o q² < '+n+'}',
+      mem:(p,d,n)=>p<0||p*p<n*d*d,x:n=>Math.sqrt(n),rb:n=>{const r=entero(n,2);return r===null?null:[r,1];},max:()=>null},
+    cubo:{ta:'n',tb:null,a:[-20,20,2],b:null,txt:n=>'{q : q³ < '+String(n).replace('-','−')+'}',
+      mem:(p,d,n)=>p*p*p<n*d*d*d,x:n=>Math.cbrt(n),rb:n=>{const r=entero(n,3);return r===null?null:[r,1];},max:()=>null},
+    todos:{ta:'(sin parámetros)',tb:null,a:[0,0,0],b:null,txt:()=>'ℚ',
+      mem:()=>true,x:()=>0,rb:()=>null,max:()=>null,nobound:true}
+  };
+  const A=()=>+$('#c8a-a').value,B=()=>+$('#c8a-b').value;
+  const rule=()=>R[$('#c8a-regla').value];
+  function config(){
+    const r=rule(),sa=$('#c8a-a'),sb=$('#c8a-b');
+    $('#c8a-la').style.display=r.nobound?'none':'';
+    $('#c8a-lb').style.display=r.tb?'':'none';
+    if(!r.nobound){sa.min=r.a[0];sa.max=r.a[1];sa.value=r.a[2];$('#c8a-la').firstChild.textContent=r.ta+' ';}
+    if(r.tb){sb.min=r.b[0];sb.max=r.b[1];sb.value=r.b[2];$('#c8a-lb').firstChild.textContent=r.tb+' ';}
+    leer();
+  }
+  function revisar(r){
+    const a=A(),b=B(),mem=(p,d)=>r.mem(p,d,a,b);
+    // C1
+    let hay=false,fuera=false;for(let k=-60;k<=60;k++){if(mem(k,1))hay=true;else fuera=true;}
+    // C2: sobre una malla de racionales con denominador <= 12
+    const g=[];for(let d=1;d<=12;d++)for(let p=-30*d;p<=30*d;p++)if(gcd(p,d)===1)g.push([p,d,p/d]);
+    g.sort((u,v)=>u[2]-v[2]);let f=null,viol=null;
+    for(const [p,d] of g){const m=mem(p,d);if(!m&&!f)f=[p,d];if(m&&f){viol={q:f,p:[p,d]};break;}}
+    // C3: solo la regla «≤» tiene máximo
+    const mx=r.max(a,b);
+    return {c1:hay&&fuera,hay,fuera,c2:!viol,viol,c3:!mx,mx};
+  }
+  const dibujar=canvasWidget($('#c8a-cv'),w=>w<520?.8:.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const r=rule(),a=A(),b=B(),N=+$('#c8a-n').value,mem=(p,d)=>r.mem(p,d,a,b);
+    const cx=r.nobound?0:r.x(a,b),W=1.5,pl=26,pr=12,pt=18,pb=30,ancho=w-pl-pr;
+    const X=v=>pl+(v-(cx-W))/(2*W)*ancho,dy=(h-pt-pb)/N;
+    ctx.font='10px '+tok('--f-mono');ctx.textBaseline='middle';
+    // ejes
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.fillStyle=tok('--muted');ctx.textAlign='center';
+    for(let t=Math.ceil((cx-W)*2)/2;t<=cx+W+1e-9;t+=.5){ctx.beginPath();ctx.moveTo(X(t),pt-6);ctx.lineTo(X(t),h-pb+4);ctx.stroke();ctx.fillText(coma(t,1),X(t),h-pb+14);}
+    const azul=tok('--accent'),rosa=tok('--c-apl'),warm=tok('--warm'),rb=r.nobound?null:r.rb(a,b);
+    for(let d=1;d<=N;d++){
+      const y=pt+(d-.5)*dy;ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText(String(d),4,y);
+      for(let p=Math.ceil((cx-W)*d);p<=Math.floor((cx+W)*d);p++){
+        if(gcd(p,d)!==1)continue;
+        const en=mem(p,d);ctx.beginPath();ctx.arc(X(p/d),y,Math.min(3.6,dy*.36),0,7);ctx.fillStyle=en?azul:rosa;ctx.fill();
+        if(rb&&p*rb[1]===rb[0]*d){ctx.beginPath();ctx.arc(X(p/d),y,Math.min(7,dy*.62),0,7);ctx.lineWidth=2;ctx.strokeStyle=warm;ctx.stroke();}
+      }
+    }
+    if(!r.nobound){ctx.setLineDash([4,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(X(cx),pt-8);ctx.lineTo(X(cx),h-pb+2);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.fillText('corte ≈ '+coma(cx,5),Math.min(Math.max(X(cx),80),w-80),8);}
+  });
+  function leer(){
+    const r=rule(),a=A(),b=B(),c=revisar(r);
+    $('#c8a-a-o').textContent=String(a).replace('-','−');$('#c8a-b-o').textContent=b;$('#c8a-n-o').textContent=$('#c8a-n').value;
+    dibujar();
+    let s='<span><b>'+r.txt(a,b)+'</b></span>';
+    s+=c.c1?'<span class="ok">(C1) no es vacío y no es todo ℚ.</span>':'<span class="warn">(C1) falla: '+(c.hay?'es todo ℚ, no deja nada a la derecha.':'es vacío.')+'</span>';
+    s+=c.c2?'<span class="ok">(C2) cerrado hacia abajo (revisado en una malla de fracciones de denominador ≤ 12).</span>':'<span class="warn">(C2) falla: '+frac(...c.viol.p)+' está, '+frac(...c.viol.q)+' &lt; '+frac(...c.viol.p)+' no está.</span>';
+    s+=c.c3?'<span class="ok">(C3) no tiene máximo.</span>':'<span class="warn">(C3) falla: tiene máximo, '+frac(...c.mx)+'. Se arregla quitándolo: queda {q : q &lt; '+frac(...c.mx)+'}.</span>';
+    if(c.c1&&c.c2&&c.c3){
+      const rb=r.rb(a,b),x=r.x(a,b);
+      if(rb)s+='<span class="big">Es una cortadura: el corte cae en el racional '+frac(...rb)+', que es el primer elemento del lado derecho. Es la cortadura de la fracción '+frac(...rb)+'.</span>';
+      else s+='<span class="big">Es una cortadura: el corte cae en un hueco, en '+coma(x,8)+'… No hay ninguna fracción ahí, ni último elemento a la izquierda ni primero a la derecha: es un número irracional.</span>';
+      s+='<span>Sube N: los puntos se amontonan alrededor del corte, pero '+(rb?'solo uno cae exactamente en él (el círculo naranja).':'ninguno cae exactamente en él.')+'</span>';
+    }else s+='<span>No es una cortadura: no define ningún número real.</span>';
+    $('#c8a-out').innerHTML=s;
+  }
+  ['a','b','n'].forEach(k=>$('#c8a-'+k).addEventListener('input',leer));
+  $('#c8a-regla').addEventListener('change',config);
+  config();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(x,d)=>x.toFixed(d).replace('.',',').replace('-','−');
+  const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;};
+  const dec=(p,q,d)=>{const neg=p<0n;if(neg)p=-p;const e=p/q;let r=p%q,s='';for(let i=0;i<d;i++){r*=10n;s+=(r/q).toString();r%=q;}return (neg?'−':'')+e.toString()+','+s;};
+  // Una cortadura: mem(p,d) con BigInt exactos (d > 0), x = frontera (float), rb = frontera racional [n,m] o null
+  const rac=(n,m,nom)=>({id:nom,nombre:'('+(n<0?'−'+(-n):n)+(m===1?'':'/'+m)+')*  (la fracción '+(n<0?'−'+(-n):n)+(m===1?'':'/'+m)+')',mem:(p,d)=>p*BigInt(m)<BigInt(n)*d,x:n/m,rb:[BigInt(n),BigInt(m)]});
+  const neg=(c,nom,nombre)=>({id:nom,nombre,opDe:c.id,mem:(p,d)=>!c.mem(-p,d)&&!(c.rb&&-p*c.rb[1]===c.rb[0]*d),x:-c.x,rb:c.rb?[-c.rb[0],c.rb[1]]:null});
+  const s2={id:'s2',nombre:'√2  (q < 0 o q² < 2)',mem:(p,d)=>p<0n||p*p<2n*d*d,x:Math.SQRT2,rb:null};
+  const s3={id:'s3',nombre:'√3  (q < 0 o q² < 3)',mem:(p,d)=>p<0n||p*p<3n*d*d,x:Math.sqrt(3),rb:null};
+  const phi={id:'phi',nombre:'el número de oro  (q ≤ 0 o q² < q + 1)',mem:(p,d)=>p<=0n||p*p<p*d+d*d,x:(1+Math.sqrt(5))/2,rb:null};
+  const LISTA=[rac(0,1,'r0'),rac(1,2,'r1'),rac(-1,3,'r2'),rac(5,4,'r3'),rac(1,1,'r4'),s2,s3,phi,neg(s2,'ns2','−√2  (el opuesto de √2)'),neg(rac(1,2,'tmp'),'nr1','el opuesto de 1/2')];
+  LISTA[1].nombre='(1/2)*  (la fracción 1/2)';
+  const por=id=>LISTA.find(c=>c.id===id);
+  LISTA.forEach(c=>{for(const s of ['#c8b-a','#c8b-b']){const o=document.createElement('option');o.value=c.id;o.textContent=c.nombre;$(s).appendChild(o);}});
+  $('#c8b-a').value='s2';$('#c8b-b').value='r1';
+  const A=()=>por($('#c8b-a').value),B=()=>por($('#c8b-b').value);
+  const E9=1000000000n;
+  // mayor P/1e9 que pertenece a c
+  function mayor9(c){let P=BigInt(Math.floor(c.x*1e9));while(c.mem(P+1n,E9))P++;while(!c.mem(P,E9))P--;return P;}
+  // frontera de la suma: racional si las dos lo son, o si una es el opuesto de la otra
+  function fronteraSuma(a,b){
+    if(a.rb&&b.rb){const n=a.rb[0]*b.rb[1]+b.rb[0]*a.rb[1],d=a.rb[1]*b.rb[1],g=gcd(n,d)||1n;return [n/g,d/g];}
+    if(a.opDe===b.id||b.opDe===a.id)return [0n,1n];
+    return null;
+  }
+  const milesimas=c=>{let k=Math.floor(c.x*1000);while(c.mem(BigInt(k+1),1000n))k++;while(!c.mem(BigInt(k),1000n))k--;return k;};
+  let muestra=[];
+  function ajustar(inicial){
+    const a=A(),b=B(),ma=milesimas(a),mb=milesimas(b);
+    const sp=$('#c8b-p'),sq=$('#c8b-q'),st=$('#c8b-t');
+    sp.min=Math.max(ma-3000,-1500);sp.max=ma;sq.min=Math.max(mb-3000,-1500);sq.max=mb;
+    if(inicial){sp.value=ma-150;sq.value=mb-150;}
+    const xs=a.x+b.x,c=Math.round(xs*1000);st.min=Math.max(c-2000,-2900);st.max=Math.min(c+2000,3900);if(inicial)st.value=c-300;
+    muestra=[];leer();
+  }
+  const X0=-3,X1=4;
+  let ult=null;
+  const dibujar=canvasWidget($('#c8b-cv'),w=>w<520?.9:.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A(),b=B(),pl=14,pr=14,X=v=>pl+(v-X0)/(X1-X0)*(w-pl-pr);
+    const ys=[h*.2,h*.5,h*.8],azul=tok('--accent'),mut=tok('--muted');
+    const xs=a.x+b.x,P=+$('#c8b-p').value/1000,Q=+$('#c8b-q').value/1000;
+    ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';
+    const fila=(y,x,rb,etq)=>{
+      ctx.strokeStyle=mut;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(w-pr,y);ctx.stroke();
+      ctx.fillStyle=azul;ctx.globalAlpha=.75;ctx.fillRect(pl,y-4,X(x)-pl,8);ctx.globalAlpha=1;
+      ctx.beginPath();ctx.arc(X(x),y,7,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2.2;
+      if(rb){ctx.strokeStyle=azul;ctx.setLineDash([]);}else{ctx.strokeStyle=tok('--warm');ctx.setLineDash([3,3]);}
+      ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=mut;ctx.textAlign='left';ctx.fillText(etq,pl+2,y-18);
+    };
+    const fs=fronteraSuma(a,b);
+    fila(ys[0],a.x,!!a.rb,'α');fila(ys[1],b.x,!!b.rb,'β');fila(ys[2],xs,!!fs,'α + β');
+    ctx.textAlign='center';ctx.fillStyle=mut;
+    for(let t=-3;t<=4;t++){ctx.beginPath();ctx.moveTo(X(t),ys[2]+8);ctx.lineTo(X(t),ys[2]+13);ctx.strokeStyle=mut;ctx.lineWidth=1;ctx.stroke();ctx.fillText(String(t).replace('-','−'),X(t),ys[2]+24);}
+    // muestra de sumas
+    ctx.fillStyle=tok('--c-apl');ctx.globalAlpha=.55;
+    muestra.forEach(s=>{ctx.beginPath();ctx.arc(X(s),ys[2],2.6,0,7);ctx.fill();});ctx.globalAlpha=1;
+    const dot=(x,y,c,r)=>{ctx.beginPath();ctx.arc(X(x),y,r||5.5,0,7);ctx.fillStyle=c;ctx.fill();};
+    dot(P,ys[0],tok('--c-tra'));dot(Q,ys[1],tok('--c-tra'));dot(P+Q,ys[2],tok('--good'),6.5);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=1.4;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(X(P+Q),ys[2]-6);ctx.lineTo(X(P+Q),ys[1]+8);ctx.stroke();ctx.setLineDash([]);
+    if(ult){const t=ult.t;ctx.strokeStyle=ult.ok?tok('--good'):tok('--warm');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(t),ys[2]-16);ctx.lineTo(X(t),ys[2]+16);ctx.stroke();
+      ctx.fillStyle=ctx.strokeStyle;ctx.textAlign='center';ctx.fillText('t',X(t),ys[2]-24);
+      if(ult.ok){dot(ult.pw,ys[0],tok('--warm'),4.5);dot(t-ult.pw,ys[1],tok('--warm'),4.5);}}
+  });
+  function leer(){
+    const a=A(),b=B(),Pk=+$('#c8b-p').value,Qk=+$('#c8b-q').value,Tk=+$('#c8b-t').value;
+    const P=BigInt(Pk),Q=BigInt(Qk);
+    $('#c8b-p-o').textContent=coma(Pk/1000,3);$('#c8b-q-o').textContent=coma(Qk/1000,3);$('#c8b-t-o').textContent=coma(Tk/1000,3);
+    const xs=a.x+b.x,fs=fronteraSuma(a,b);
+    // test de t: testigo con p = mayor P/1e9 de α
+    const T9=BigInt(Tk)*1000000n,Pw=mayor9(a),q9=T9-Pw,ok=b.mem(q9,E9);
+    ult={t:Tk/1000,ok,pw:Number(Pw)/1e9};
+    dibujar();
+    let s='<span>α: '+a.nombre+'. Frontera ≈ '+coma(a.x,6)+(a.rb?' (una fracción)':' (un hueco)')+'.</span>';
+    s+='<span>β: '+b.nombre+'. Frontera ≈ '+coma(b.x,6)+(b.rb?' (una fracción)':' (un hueco)')+'.</span>';
+    const gap=xs-(Pk+Qk)/1000;
+    s+='<span class="big">p = '+coma(Pk/1000,3)+' ∈ α y q = '+coma(Qk/1000,3)+' ∈ β  ⟹  p + q = '+coma((Pk+Qk)/1000,3)+' ∈ α + β</span>';
+    s+='<span>Falta '+coma(gap,3)+' para la frontera de α + β: sumando elementos nunca se llega a ella.</span>';
+    s+='<span>α + β termina en ≈ '+coma(xs,6)+(fs?': es la fracción '+(fs[1]===1n?fs[0].toString().replace('-','−'):fs[0].toString().replace('-','−')+'/'+fs[1])+', y α + β es su cortadura.':': ahí no hay ninguna fracción (un hueco).')+'</span>';
+    s+='<span>Racional a probar, t = '+coma(Tk/1000,3)+':</span>';
+    if(ok)s+='<span class="ok">sí está en α + β. Testigo: p = '+dec(Pw,E9,9)+' ∈ α y q = t − p = '+dec(q9,E9,9)+' ∈ β.</span>';
+    else if(Tk/1000>=xs-1e-7)s+='<span class="warn">no está en α + β: es mayor o igual que la frontera '+coma(xs,6)+', y toda suma p + q cumple p &lt; α, q &lt; β.</span>';
+    else s+='<span class="warn">no se encontró testigo con 9 cifras: t está a menos de 10⁻⁷ de la frontera; harían falta más cifras.</span>';
+    $('#c8b-out').innerHTML=s;
+  }
+  ['p','q','t'].forEach(k=>$('#c8b-'+k).addEventListener('input',leer));
+  ['a','b'].forEach(k=>$('#c8b-'+k).addEventListener('change',()=>ajustar(true)));
+  $('#c8b-muestra').addEventListener('click',()=>{
+    const a=A(),b=B(),ma=milesimas(a),mb=milesimas(b);
+    for(let i=0;i<300;i++){const P=ma-Math.floor(Math.random()*(ma-Math.max(ma-3000,-1500)+1)),Q=mb-Math.floor(Math.random()*(mb-Math.max(mb-3000,-1500)+1));muestra.push((P+Q)/1000);}
+    leer();
+  });
+  $('#c8b-borrar').addEventListener('click',()=>{muestra=[];leer();});
+  ajustar(true);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(x,d)=>x.toFixed(d).replace('.',',').replace('-','−');
+  const isqrt=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y;}};
+  const dec=(p,q,d)=>{const e=p/q;if(!d)return e.toString();let r=p%q,s='';for(let i=0;i<d;i++){r*=10n;s+=(r/q).toString();r%=q;}return e.toString()+','+s;};
+  // r_k = [numerador, denominador] de la fracción que corta la cortadura k-ésima (todas son de la forma r*)
+  const FAM={
+    k:{lim:1,limtxt:'1',win:[0,1.25],rb:true,n:30,r:k=>[BigInt(k),BigInt(k+1)],nom:k=>'(1 − 1/'+(k+1)+')*'},
+    raiz:{lim:Math.SQRT2,limtxt:'√2 = 1,41421356…',win:[1.3,1.45],rb:false,n:30,r:k=>{const e=BigInt(k-1);return [isqrt(2n*10n**(2n*e)),10n**e];},nom:k=>'('+dec(isqrt(2n*10n**(2n*BigInt(k-1))),10n**BigInt(k-1),k-1)+')*'},
+    fin:{lim:.5,limtxt:'1/2',win:[0,.6],rb:true,n:4,r:k=>[[1n,3n],[1n,2n],[1n,4n],[2n,5n]][k-1],nom:k=>['(1/3)*','(1/2)*','(1/4)*','(2/5)*'][k-1]},
+    sin:{lim:Infinity,limtxt:'∞',win:[0,32],rb:true,n:30,r:k=>[BigInt(k),1n],nom:k=>k+'*'}
+  };
+  const F=()=>FAM[$('#c8c-fam').value];
+  const val=([a,b])=>Number(a*1000000000000n/b)/1e12;
+  function ajustar(){
+    const f=F(),sk=$('#c8c-k');sk.max=f.n;if(+sk.value>f.n)sk.value=f.n;
+    const sr=$('#c8c-r');sr.max=300;
+    sr.value=({k:115,raiz:150,fin:45,sin:150})[$('#c8c-fam').value];
+    leer();
+  }
+  const dibujar=canvasWidget($('#c8c-cv'),w=>w<520?.95:.55,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const f=F(),K=+$('#c8c-k').value,Rr=+$('#c8c-r').value/ (($('#c8c-fam').value==='sin')?10:100);
+    const [x0,x1]=f.win,pl=12,pr=14,X=v=>pl+(v-x0)/(x1-x0)*(w-pl-pr);
+    const azul=tok('--accent'),verde=tok('--good'),rosa=tok('--c-apl'),mut=tok('--muted');
+    const top=34,bot=h-48,esp=Math.min(26,(bot-top-100)/Math.max(K,1)),gr=Math.max(2.5,Math.min(10,esp*.55));
+    ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';
+    const barra=(y,v,color,g,alfa)=>{const xe=Math.min(Math.max(X(v),pl),w-pr);ctx.globalAlpha=alfa;ctx.fillStyle=color;ctx.fillRect(pl,y-g/2,xe-pl,g);ctx.globalAlpha=1;
+      ctx.beginPath();ctx.arc(xe,y,Math.max(3,g*.55),0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=1.8;ctx.strokeStyle=color;ctx.stroke();};
+    barra(top-8,Rr,rosa,8,.6);ctx.fillStyle=rosa;ctx.textAlign='left';ctx.fillText('cota β = '+coma(Rr,2)+'*',pl+2,top-24);
+    let max=null;
+    for(let k=1;k<=K;k++){const r=f.r(k),v=val(r),y=top+28+(k-1)*esp;barra(y,v,azul,gr,.8);if(max===null||v>max)max=v;}
+    const yu=top+28+K*esp+24;
+    barra(yu,max,verde,10,.85);ctx.fillStyle=verde;ctx.textAlign='left';ctx.fillText('unión de las K primeras',pl+2,yu-16);
+    const yt=yu+44;
+    if(f.lim===Infinity){ctx.fillStyle=verde;ctx.globalAlpha=.35;ctx.fillRect(pl,yt-5,w-pl-pr,10);ctx.globalAlpha=1;ctx.fillStyle=tok('--warm');ctx.textAlign='right';ctx.fillText('toda la recta: sin supremo',w-pr,yt-18);}
+    else{barra(yt,f.lim,verde,10,1);ctx.fillStyle=verde;ctx.textAlign='left';ctx.fillText('unión de TODAS (k → ∞)',pl+2,yt-16);
+      ctx.setLineDash([3,4]);ctx.strokeStyle=mut;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X(f.lim),top-4);ctx.lineTo(X(f.lim),yt+10);ctx.stroke();ctx.setLineDash([]);}
+    ctx.fillStyle=mut;ctx.textAlign='center';
+    const paso=(x1-x0)>20?5:(x1-x0)>1?.25:(x1-x0)>.3?.1:.05;
+    for(let t=Math.ceil(x0/paso)*paso;t<=x1+1e-9;t+=paso){ctx.fillText(coma(t,paso>=1?0:2),X(t),h-26);}
+  });
+  function leer(){
+    const fam=$('#c8c-fam').value,f=F(),K=+$('#c8c-k').value,esSin=fam==='sin';
+    const R=+$('#c8c-r').value,den=esSin?10:100,Rr=R/den;
+    $('#c8c-k-o').textContent=K;$('#c8c-r-o').textContent=coma(Rr,esSin?1:2);
+    dibujar();
+    const rK=f.r(K);let max=f.r(1),kmax=1;for(let k=1;k<=K;k++){const r=f.r(k);if(r[0]*max[1]>max[0]*r[1]){max=r;kmax=k;}}
+    let s='<span>Familia: '+f.nom(1)+', '+f.nom(Math.min(2,f.n))+(f.n>2?', '+f.nom(3):'')+(f.n>3?'…':'')+' — cada una contiene a la anterior.</span>';
+    s+='<span>Con las '+K+' primeras, la última es '+f.nom(K)+' (termina en ≈ '+coma(val(rK),8)+') y la unión es la mayor de las K: '+f.nom(kmax)+'. Con un número finito, la unión es una de las barras.</span>';
+    if(fam==='k')s+='<span class="big">Con todas, la unión es (1)* = {q : q &lt; 1}: llena todo lo que hay a la izquierda de 1, y ninguna barra llegó nunca a 1. El supremo no está en la familia.</span>';
+    else if(fam==='raiz')s+='<span class="big">Con todas, la unión es la cortadura de √2: termina en 1,41421356…, un hueco. Ninguna de las barras lo tenía: el supremo de cortaduras de racionales puede ser un irracional.</span>';
+    else if(fam==='fin')s+='<span class="big">La unión es (1/2)*, la mayor de las cuatro: el supremo de una familia finita es su máximo.</span>';
+    else s+='<span class="warn">Con todas, la unión sería ℚ completo, porque cada q cae bajo algún k*. Falla (C1): no es una cortadura. La familia no tiene cota superior, y el axioma solo pide supremo para conjuntos acotados.</span>';
+    if(fam!=='sin'){
+      s+='<span class="ok">(C1), (C2) y (C3) para la unión: no es vacía y está dentro de β; todo p de la unión está en una barra, que ya es cerrada hacia abajo y tiene un elemento mayor.</span>';
+      let k0=0;for(let k=1;k<=f.n&&!k0;k++){const r=f.r(k);if(r[0]*BigInt(den)>BigInt(R)*r[1])k0=k;}
+      if(R/den>=f.lim)s+='<span>β = '+coma(Rr,2)+'* es cota superior de toda la familia: contiene a cada barra y por eso a la unión. La unión es la menor de todas las cotas.</span>';
+      else if(k0)s+='<span class="warn">β = '+coma(Rr,2)+'* no es cota: la barra k = '+k0+' ('+f.nom(k0)+') se sale de ella.</span>';
+      else s+='<span class="warn">β = '+coma(Rr,2)+'* no es cota: las primeras barras caben, pero el límite '+f.limtxt+' es mayor que '+coma(Rr,2)+' y más adelante alguna se sale.</span>';
+    }else s+='<span class="warn">Ninguna β es cota de la familia: siempre hay un k mayor.</span>';
+    $('#c8c-out').innerHTML=s;
+  }
+  $('#c8c-k').addEventListener('input',leer);$('#c8c-r').addEventListener('input',leer);$('#c8c-fam').addEventListener('change',ajustar);
+  ajustar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(x,d)=>x.toFixed(d).replace('.',',').replace('-','−');
+  const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;};
+  const isqrt=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y;}};
+  const red=(p,q)=>{const g=gcd(p,q)||1n;return [p/g,q/g];};
+  const dec=(p,q,d)=>{const neg=p<0n;if(neg)p=-p;const e=p/q;let r=p%q,s='';for(let i=0;i<d;i++){r*=10n;s+=(r/q).toString();r%=q;}return (neg?'−':'')+e.toString()+','+s;};
+  const lg=n=>{const s=n.toString();const m=s.length>15?+('0.'+s.slice(0,15)):+('0.'+s);return s.length+Math.log10(m<1?m*10:m)-1;};
+  const lgf=(p,q)=>lg(p)-lg(q);
+  const sci=(p,q)=>{if(p===0n)return '0';const L=lgf(p,q),e=Math.floor(L),m=Math.pow(10,L-e);return coma(m,2)+' × 10^'+String(e).replace('-','−');};
+  const M=40;
+  function gen(f,n){const v=[];for(let i=0;i<n;i++)v.push(f(i));return v;}
+  const trunc=i=>[isqrt(2n*10n**(2n*BigInt(i))),10n**BigInt(i)];
+  const SEQ={
+    trunc:{nom:'truncamientos decimales de √2 (por defecto)',lim:'√2',v:gen(trunc,M+1)},
+    exceso:{nom:'aproximaciones decimales de √2 por exceso',lim:'√2',v:gen(i=>{const [a,b]=trunc(i);return [a+1n,b];},M+1)},
+    heron:{nom:'aproximaciones de Herón: x₀ = 1, xₙ₊₁ = (xₙ + 2/xₙ)/2',lim:'√2',v:(()=>{let p=1n,q=1n;const v=[[p,q]];for(let i=0;i<13;i++){[p,q]=red(p*p+2n*q*q,2n*p*q);v.push([p,q]);}return v;})()},
+    cf:{nom:'convergentes de la fracción continua de √2: 1, 3/2, 7/5, 17/12…',lim:'√2',v:(()=>{let p=1n,q=1n;const v=[[p,q]];for(let i=0;i<M;i++){[p,q]=[p+2n*q,p+q];v.push([p,q]);}return v;})()},
+    lenta:{nom:'truncamientos más un ruido: tₙ + (−1)ⁿ/(n + 1)',lim:'√2',lenta:true,v:gen(i=>{const [a,b]=trunc(i);const k=BigInt(i+1),sg=i%2?-1n:1n;return red(a*k+sg*b,b*k);},M+1)},
+    otro:{nom:'una que se acerca a otro número: 7/5 + 1/(n + 1)',lim:'7/5',v:gen(i=>red(BigInt(7*(i+1)+5),BigInt(5*(i+1))),M+1)}
+  };
+  Object.keys(SEQ).forEach(k=>{for(const s of ['#c8d-a','#c8d-b']){const o=document.createElement('option');o.value=k;o.textContent=SEQ[k].nom;$(s).appendChild(o);}});
+  $('#c8d-a').value='trunc';$('#c8d-b').value='heron';
+  const A=()=>SEQ[$('#c8d-a').value],B=()=>SEQ[$('#c8d-b').value];
+  const dist=(x,y)=>{let n=x[0]*y[1]-y[0]*x[1];if(n<0n)n=-n;return [n,x[1]*y[1]];};
+  const menor=(d,k)=>d[0]*10n**BigInt(k)<d[1];   // d < 10^-k, exacto
+  function largo(){return Math.min(A().v.length,B().v.length)-1;}
+  function ajustar(){const sn=$('#c8d-n'),L=Math.min(largo(),13);sn.max=L;if(+sn.value>L)sn.value=L;leer();}
+  const R2=Math.SQRT2;
+  const dibujar=canvasWidget($('#c8d-cv'),w=>w<520?1:.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A(),b=B(),n=+$('#c8d-n').value,K=+$('#c8d-k').value;
+    const pl=18,pr=14,W=w-pl-pr,mut=tok('--muted'),azul=tok('--accent'),rosa=tok('--c-apl'),verde=tok('--good'),warm=tok('--warm');
+    const val=([p,q])=>Number(p*1000000000000000n/q)/1e15;
+    ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';
+    const fila=(y,x0,x1,etq,ntk)=>{
+      const X=x=>pl+(x-x0)/(x1-x0)*W;
+      ctx.strokeStyle=mut;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(w-pr,y);ctx.stroke();
+      ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(X(R2),y-26);ctx.lineTo(X(R2),y+26);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=mut;ctx.textAlign='left';ctx.fillText(etq,pl,y-36);
+      for(let i=0;i<=n;i++){
+        const va=val(a.v[i]),vb=val(b.v[i]),ult=i===n;
+        if(va>=x0&&va<=x1){ctx.beginPath();ctx.arc(X(va),y-8,ult?6:3.5,0,7);ctx.fillStyle=azul;ctx.fill();}
+        if(vb>=x0&&vb<=x1){ctx.beginPath();ctx.arc(X(vb),y+8,ult?6:3.5,0,7);ctx.fillStyle=rosa;ctx.fill();}
+      }
+      ctx.fillStyle=mut;ctx.textAlign='center';ctx.fillText('√2',X(R2),y+38);
+      return X;
+    };
+    const vh=h*.2;
+    fila(vh,1.3,1.6,'la recta alrededor de √2 (de 1,3 a 1,6)');
+    const da=Math.abs(val(a.v[n])-R2),db=Math.abs(val(b.v[n])-R2);let wz=Math.max(1.8*Math.max(da,db),1e-13);
+    fila(h*.42,R2-wz,R2+wz,'lupa alrededor de √2 (ancho '+(2*wz).toExponential(1).replace('.',',')+')');
+    // grafica de log10 |a_i - b_i|
+    const L=Math.min(largo(),13),gx0=pl+34,gx1=w-pr,gy0=h*.62,gy1=h-24,ymin=-13.5,ymax=0.5;
+    const GX=i=>gx0+(i/(L||1))*(gx1-gx0),GY=v=>gy0+(ymax-v)/(ymax-ymin)*(gy1-gy0);
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.fillStyle=mut;ctx.textAlign='right';
+    for(let e=0;e>=-12;e-=3){ctx.beginPath();ctx.moveTo(gx0,GY(e));ctx.lineTo(gx1,GY(e));ctx.stroke();ctx.fillText('10^'+String(e).replace('-','−'),gx0-4,GY(e));}
+    ctx.textAlign='center';for(let i=0;i<=L;i+=(L>8?2:1)){ctx.fillText(String(i),GX(i),gy1+12);}
+    ctx.textAlign='left';ctx.fillText('log de la distancia |aₙ − bₙ|, contra n',gx0,gy0-12);
+    ctx.setLineDash([5,4]);ctx.strokeStyle=warm;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(gx0,GY(-K));ctx.lineTo(gx1,GY(-K));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=warm;ctx.textAlign='right';ctx.fillText('ε',gx1,GY(-K)-8);
+    ctx.strokeStyle=verde;ctx.lineWidth=2;ctx.beginPath();
+    const yv=i=>{const d=dist(a.v[i],b.v[i]);return d[0]===0n?ymin:Math.max(ymin,lgf(d[0],d[1]));};
+    for(let i=0;i<=L;i++){const x=GX(i),y=GY(yv(i));i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+    for(let i=0;i<=L;i++){ctx.beginPath();ctx.arc(GX(i),GY(yv(i)),i===n?6:3.2,0,7);ctx.fillStyle=i<=n?verde:tok('--muted');ctx.globalAlpha=i<=n?1:.45;ctx.fill();ctx.globalAlpha=1;}
+  });
+  // la menor N desde la que toda la cola calculada cumple f
+  function desde(L,ok){let N=L+1;for(let i=L;i>=0;i--){if(ok(i))N=i;else break;}return N;}
+  function leer(){
+    const a=A(),b=B(),n=+$('#c8d-n').value,K=+$('#c8d-k').value,L=Math.min(largo(),13);
+    $('#c8d-n-o').textContent=n;$('#c8d-k-o').textContent=K;dibujar();
+    const an=a.v[n],bn=b.v[n],d=dist(an,bn);
+    let s='<span>a'+'<sub>'+n+'</sub> = '+dec(an[0],an[1],15)+'</span>';
+    s+='<span>b'+'<sub>'+n+'</sub> = '+dec(bn[0],bn[1],15)+'</span>';
+    s+='<span class="big">|aₙ − bₙ| = '+sci(d[0],d[1])+(menor(d,K)?'   &lt; ε = 10^−'+K:'   ≥ ε = 10^−'+K)+'</span>';
+    const N=desde(L,i=>{const x=dist(a.v[i],b.v[i]);return menor(x,K);});
+    if(N<=L)s+='<span class="ok">Desde n = '+N+' hasta n = '+L+' (lo calculado), la distancia entre a y b es menor que ε.</span>';
+    else s+='<span class="warn">Con los términos calculados (hasta n = '+L+') la distancia todavía no baja de ε para siempre.</span>';
+    const cauchy=(sq,nm)=>{let Nn=L+1;for(let i=L;i>=0;i--){let ok=true;for(let m=i;m<=L&&ok;m++)for(let k=m+1;k<=L;k++){const x=dist(sq.v[m],sq.v[k]);if(!menor(x,K)){ok=false;break;}}if(ok)Nn=i;else break;}
+      return Nn<=L?'<span>'+nm+' es de Cauchy a esta escala: desde n = '+Nn+', dos términos cualesquiera distan menos que ε.</span>':'<span>'+nm+': hasta n = '+L+' todavía hay términos de la cola que distan más que ε entre sí.</span>';};
+    s+=cauchy(a,'a')+cauchy(b,'b');
+    if(a.lim===b.lim){
+      s+='<span class="ok">Las dos se acercan a '+a.lim+', así que aₙ − bₙ tiende a 0: son equivalentes y representan el mismo real, aunque ninguna de las dos llegue a ser '+a.lim+'.</span>';
+      if(a.lenta||b.lenta)s+='<span>La sucesión «con ruido» se acerca como 1/(n + 1): para ε = 10^−'+K+' haría falta n ≥ 10^'+K+' (más de '+(10**K).toLocaleString('es')+' términos). Es más lenta, pero la diferencia tiende a 0 igual.</span>';
+    }else s+='<span class="warn">Una se acerca a '+a.lim+' y la otra a '+b.lim+': aₙ − bₙ se estabiliza cerca de '+coma(Math.abs(Math.SQRT2-1.4),4)+' y no tiende a 0. Son sucesiones de Cauchy no equivalentes: representan reales distintos.</span>';
+    $('#c8d-out').innerHTML=s;
+  }
+  ['n','k'].forEach(k=>$('#c8d-'+k).addEventListener('input',leer));
+  ['a','b'].forEach(k=>$('#c8d-'+k).addEventListener('change',ajustar));
+  ajustar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(x,d)=>x.toFixed(d).replace('.',',').replace('-','−');
+  const gcd=(a,b)=>{a=a<0?-a:a;b=b<0?-b:b;while(b){[a,b]=[b,a%b];}return a;};
+  const PI40=31415926535897932384626433832795028841971n,E40=27182818284590452353602874713526624977572n,D40=10n**40n; // π y e con 40 decimales
+  const XS={
+    tercio:{nom:'1/3',v:1/3,lt:(p,d)=>3n*p<d},
+    r2:{nom:'√2',v:Math.SQRT2,lt:(p,d)=>p<0n||p*p<2n*d*d},
+    r3:{nom:'√3',v:Math.sqrt(3),lt:(p,d)=>p<0n||p*p<3n*d*d},
+    phi:{nom:'el número de oro',v:(1+Math.sqrt(5))/2,lt:(p,d)=>p<=0n||p*p<p*d+d*d},
+    pi:{nom:'π',v:Math.PI,lt:(p,d)=>p*D40<PI40*d},
+    e:{nom:'e',v:Math.E,lt:(p,d)=>p*D40<E40*d}
+  };
+  let etapa=1;
+  const uno=()=>+$('#c8e-uno').value,X=()=>XS[$('#c8e-x').value],Q=()=>+$('#c8e-q').value;
+  // mayor m con m/q < x, exacto
+  function mayorBajo(q){const x=X();let m=Math.floor(x.v*q);while(x.lt(BigInt(m+1),BigInt(q)))m++;while(!x.lt(BigInt(m),BigInt(q)))m--;return m;}
+  const dibujar=canvasWidget($('#c8e-cv'),w=>w<520?.7:.4,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const u=uno(),x=X(),q=Q(),pl=44,pr=14,X0=-1,X1=4.2,P=v=>pl+(v-X0)/(X1-X0)*(w-pl-pr);
+    const yK=h*.26,yL=h*.74,mut=tok('--muted'),tra=tok('--c-tra'),verde=tok('--good'),rosa=tok('--c-apl'),warm=tok('--warm');
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';
+    ctx.strokeStyle=mut;ctx.lineWidth=1.3;[yK,yL].forEach(y=>{ctx.beginPath();ctx.moveTo(pl-6,y);ctx.lineTo(w-pr,y);ctx.stroke();});
+    ctx.fillStyle=tok('--ink');ctx.font='600 15px '+tok('--f-display');ctx.textAlign='left';ctx.fillText('K',8,yK);ctx.fillText('L',8,yL);ctx.font='12px '+tok('--f-mono');
+    const sq=(px,y,c,r)=>{ctx.fillStyle=c;ctx.fillRect(px-r,y-r,2*r,2*r);};
+    const cr=(px,y,c,r)=>{ctx.beginPath();ctx.arc(px,y,r,0,7);ctx.fillStyle=c;ctx.fill();};
+    const par=(v,vl,c,r,ok)=>{sq(P(v),yK,c,r);cr(P(vl),yL,c,r);ctx.strokeStyle=ok?c:warm;ctx.lineWidth=ok?1.2:2.2;ctx.globalAlpha=ok?.6:1;ctx.setLineDash(ok?[]:[5,4]);ctx.beginPath();ctx.moveTo(P(v),yK+r+1);ctx.lineTo(P(vl),yL-r-1);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;};
+    ctx.fillStyle=mut;ctx.textAlign='center';
+    // etiquetas de enteros
+    for(let t=-1;t<=4;t++){ctx.fillText(String(t).replace('-','−'),P(t),yK-18);}
+    const bien=u===1;
+    // etapa 1: el 0 y el 1
+    par(0,0,tra,6,true);
+    par(1,bien?1:u,bien?tra:warm,6,bien);
+    if(!bien){ctx.fillStyle=warm;ctx.textAlign='center';ctx.fillText('φ(1) = '+String(u).replace('-','−')+' ✗',P(u),yL+20);return;}
+    if(etapa>=2){for(let n=-1;n<=4;n++)if(n!==0&&n!==1)par(n,n,tra,5.5,true);}
+    if(etapa>=3){for(let m=Math.ceil(X0*q);m<=Math.floor(X1*q);m++){if(gcd(m,q)!==1||(m%q===0))continue;par(m/q,m/q,verde,3.5,true);}}
+    if(etapa>=4){
+      const mm=mayorBajo(q);
+      for(let m=Math.ceil(X0*q);m<=mm;m++){if(m%q===0)continue;cr(P(m/q),yL,rosa,3.2);}
+      // barra del supremo en L
+      ctx.fillStyle=rosa;ctx.globalAlpha=.35;ctx.fillRect(P(X0),yL-3,P(mm/q)-P(X0),6);ctx.globalAlpha=1;
+      par(x.v,x.v,warm,7,true);
+      ctx.fillStyle=warm;ctx.textAlign='center';ctx.fillText(x.nom,P(x.v),yL+22);
+      ctx.fillStyle=rosa;ctx.fillText('m/q = '+mm+'/'+q,P(mm/q),yL-20);
+    }
+  });
+  function leer(){
+    const u=uno(),x=X(),q=Q();
+    $('#c8e-q-o').textContent=q;dibujar();
+    let s='';
+    if(u===1){
+      s+='<span class="ok">Etapa 1. φ(1) = φ(1·1) = φ(1)², así que φ(1) vale 0 o 1. El 0 no puede ser, porque φ es inyectiva y ya φ(0) = 0. Queda φ(1) = 1.</span>';
+      if(etapa>=2)s+='<span>Etapa 2. φ(2) = φ(1 + 1) = φ(1) + φ(1) = 2, φ(3) = 3, y así cada natural n = 1 + … + 1. Para los negativos, φ(−n) + φ(n) = φ(0) = 0 obliga a φ(−n) = −n. Los enteros quedan todos fijos.</span>';
+      if(etapa>=3)s+='<span>Etapa 3. Para m/q: φ(q)·φ(m/q) = φ(m), así que φ(m/q) = m/q. Con q = '+q+', los racionales m/'+q+' (puntos verdes) quedan fijos. Todos los racionales, con cualquier q, también.</span>';
+      if(etapa>=4){
+        const mm=mayorBajo(q),dif=x.v-mm/q;
+        s+='<span class="big">Etapa 4. x = '+x.nom+' ≈ '+coma(x.v,8)+'. El mayor racional m/'+q+' que queda a su izquierda es '+mm+'/'+q+' ≈ '+coma(mm/q,6)+', a '+coma(dif,6)+' de x (menos que 1/'+q+').</span>';
+        s+='<span>φ(x) tiene que ser el supremo de las imágenes φ(r) = r de los racionales r &lt; x, que sube hasta x al crecer q. Si φ(x) fuera otro número, la densidad pondría un racional entre φ(x) y x, y el orden se rompería. Por eso φ(x) = x: no hay ninguna otra opción.</span>';
+      }
+    }else if(u===2)s+='<span class="warn">Con φ(1) = 2: φ(1) = φ(1·1) = φ(1)² = 4, pero φ(1) = 2. Contradicción: el producto no se respeta. No hay isomorfismo que mande el 1 al 2.</span>';
+    else if(u===0)s+='<span class="warn">Con φ(1) = 0: φ(1) = φ(0) = 0, pero 1 ≠ 0 y un isomorfismo es inyectivo. Contradicción.</span>';
+    else s+='<span class="warn">Con φ(1) = −1: φ(1) = φ(1)² = 1, pero φ(1) = −1. Contradicción. (Además, 0 &lt; 1 exigiría φ(0) &lt; φ(1), es decir, 0 &lt; −1.)</span>';
+    if(u!==1)s+='<span>El único valor posible para φ(1) es 1. Elige 1 para seguir con las etapas.</span>';
+    $('#c8e-out').innerHTML=s;
+  }
+  document.querySelectorAll('#c8e-etapas button').forEach(b=>b.addEventListener('click',()=>{
+    etapa=+b.dataset.e;document.querySelectorAll('#c8e-etapas button').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));leer();}));
+  ['uno','x'].forEach(k=>$('#c8e-'+k).addEventListener('change',leer));
+  $('#c8e-q').addEventListener('input',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

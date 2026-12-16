@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los naturales · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="naturales">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 11</span><h1>Los números naturales y los axiomas de Peano</h1><p class="lede">Un niño cuenta con los dedos mucho antes de saber qué es un número, y aun así nunca se equivoca en que después del tres viene el cuatro. ¿Qué sabe, exactamente? Giuseppe Peano lo escribió en cinco axiomas: un primer número, una regla para pasar al siguiente y un principio que impide que se cuele nada más. De ahí salen la suma, el producto, el orden y todas sus propiedades, sin suponer ninguna.</p><p class="descargas"><a href="01-naturales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Contar antes de saber qué es un número</h2><div class="prose"><p>Pon tres piedras sobre la mesa. Ahora tres manzanas, tres dedos levantados, tres golpes en la puerta. Las piedras y los golpes no se parecen en nada, y sin embargo todos dicen «tres». Lo que comparten no es el material ni la forma: es que se pueden emparejar uno a uno, piedra con golpe, sin que sobre ni falte nadie. Un número natural es lo que tienen en común todas las colecciones que se emparejan así.</p><p>Esa respuesta, la de la cardinalidad, ya la conoces del <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">capítulo 9 de Lógica y conjuntos</a>. Este capítulo toma otro camino, más cercano a cómo aprendimos a contar: no pregunta qué es el tres, sino cómo se llega a él. Se empieza en un primer número y se avanza de uno en uno: cero, uno, dos, tres. Contar es repetir una sola operación, pasar al siguiente.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una fila de casillas pintadas en el piso, como la de un juego de rayuela que no termina. Hay una casilla de salida y, desde cada casilla, un solo salto lleva a la siguiente. Nunca se vuelve a la salida saltando hacia adelante, dos casillas distintas no caen en la misma, y toda casilla se alcanza desde la salida con suficientes saltos. Esas cuatro reglas son, casi palabra por palabra, los axiomas de Peano.</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 250" style="min-width:640px" role="img" aria-label="Tres paneles. A la izquierda, tres piedras y tres golpes unidos por líneas, uno con uno. En el centro, las marcas de conteo: una, dos y tres rayas, cada una con una raya más que la anterior. A la derecha, la cadena 0, 1, 2, 3 con tres flechas S: el tres se alcanza desde el cero con tres saltos">
+<defs><marker id="c1d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-fis">EMPAREJAR</text>
+<text x="285.0" y="26.0" class="t t-xs t-b k-enl">AGREGAR UNA MARCA</text>
+<text x="540.0" y="26.0" class="t t-xs t-b k-tra">SALTAR AL SIGUIENTE</text>
+<circle cx="50.0" cy="70.0" r="14" class="c-fis"/>
+<rect x="170.0" y="56.0" width="64.0" height="28.0" rx="14" class="c-apl"/>
+<text x="202.0" y="74.0" class="t t-s t-b k-apl" text-anchor="middle">toc</text>
+<path d="M66.0 70.0 L168.0 70.0" class="ln s-fis" style="stroke-width:1.6"/>
+<circle cx="50.0" cy="120.0" r="14" class="c-fis"/>
+<rect x="170.0" y="106.0" width="64.0" height="28.0" rx="14" class="c-apl"/>
+<text x="202.0" y="124.0" class="t t-s t-b k-apl" text-anchor="middle">toc</text>
+<path d="M66.0 120.0 L168.0 120.0" class="ln s-fis" style="stroke-width:1.6"/>
+<circle cx="50.0" cy="170.0" r="14" class="c-fis"/>
+<rect x="170.0" y="156.0" width="64.0" height="28.0" rx="14" class="c-apl"/>
+<text x="202.0" y="174.0" class="t t-s t-b k-apl" text-anchor="middle">toc</text>
+<path d="M66.0 170.0 L168.0 170.0" class="ln s-fis" style="stroke-width:1.6"/>
+<text x="50.0" y="232.0" class="t t-s t-m" text-anchor="middle">piedras</text>
+<text x="202.0" y="232.0" class="t t-s t-m" text-anchor="middle">golpes</text>
+<path d="M262.0 44.0 L262.0 236.0" class="ln ln-d"/>
+<path d="M320.0 46.0 L320.0 82.0" class="ln s-enl" style="stroke-width:3"/>
+<text x="420.0" y="69.0" class="t t-b k-enl">uno</text>
+<path d="M320.0 102.0 L320.0 138.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M336.0 102.0 L336.0 138.0" class="ln s-enl" style="stroke-width:3"/>
+<text x="420.0" y="125.0" class="t t-b k-enl">dos</text>
+<path d="M320.0 158.0 L320.0 194.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M336.0 158.0 L336.0 194.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M352.0 158.0 L352.0 194.0" class="ln s-enl" style="stroke-width:3"/>
+<text x="420.0" y="181.0" class="t t-b k-enl">tres</text>
+<path d="M515.0 44.0 L515.0 236.0" class="ln ln-d"/>
+<circle cx="555.0" cy="130.0" r="18" class="caja"/>
+<text x="555.0" y="135.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<path d="M569.0 116.0 Q 586.0 90.0 603.0 116.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d2-tra)"/>
+<text x="586.0" y="92.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<circle cx="617.0" cy="130.0" r="18" class="caja"/>
+<text x="617.0" y="135.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M631.0 116.0 Q 648.0 90.0 665.0 116.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d2-tra)"/>
+<text x="648.0" y="92.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<circle cx="679.0" cy="130.0" r="18" class="caja"/>
+<text x="679.0" y="135.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<path d="M693.0 116.0 Q 710.0 90.0 727.0 116.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d2-tra)"/>
+<text x="710.0" y="92.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<circle cx="741.0" cy="130.0" r="18" class="c-tra"/>
+<text x="741.0" y="135.0" class="t t-b t-mono k-tra" text-anchor="middle">3</text>
+<text x="648.0" y="190.0" class="t t-s t-mono" text-anchor="middle">3 = S(S(S(0)))</text>
+<text x="648.0" y="210.0" class="t t-s t-m" text-anchor="middle">tres saltos desde el 0</text>
+</svg></div><figcaption><b>Tres maneras de llegar al tres.</b> A la izquierda, tres piedras y tres golpes emparejados con líneas: el tres como lo que comparten dos colecciones que se emparejan sin que sobre nada. En el centro, las marcas de conteo |, ||, |||: cada número se obtiene del anterior agregando una marca. A la derecha, la cadena <span class="math">0 \to 1 \to 2 \to 3</span> del sucesor: el tres es lo que se alcanza desde el cero con tres saltos. El capítulo sigue la manera del centro y de la derecha.</figcaption></figure><div class="prose"><p>En este curso, como en Lógica y conjuntos, los naturales empiezan en cero: <span class="math">\mathbb{N} = \{0, 1, 2, \dots\}</span>, y escribimos <span class="math">\mathbb{N}_{\ge 1}</span> para los positivos. Empezar en 0 es la costumbre de la teoría de conjuntos y de la computación; Peano empezaba en 1, y nada cambia salvo dónde está la salida.</p><p>La pregunta de fondo del curso es qué números hacen falta y por qué. En los naturales se puede sumar y multiplicar, pero no siempre restar: <span class="math">3 - 5</span> no tiene respuesta. Cada capítulo agrega lo que falta, y la recta numérica se va llenando.</p></div><figure class="fig fig-mapa" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 310" style="min-width:620px" role="img" aria-label="Recta de menos 4 a 6 con los naturales 0 a 6 como puntos morados aislados y el resto apagado. Debajo, una escalera de cinco peldaños: N para contar en los capítulos 1 y 2, Z para restar en el 3, Q para repartir en los capítulos 4 y 5, R para medir en los capítulos 6 a 9 y C para girar en el 10 y el 11; el primer peldaño está encendido">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">LA RECTA AL EMPEZAR: SOLO PUNTOS AISLADOS</text>
+<path d="M30.0 92.0 L730.0 92.0" class="ln apagado"/>
+<g class="apagado"><circle cx="40.0" cy="92" r="5" class="caja"/></g>
+<text x="40.0" y="120.0" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<g class="apagado"><circle cx="108.0" cy="92" r="5" class="caja"/></g>
+<text x="108.0" y="120.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<g class="apagado"><circle cx="176.0" cy="92" r="5" class="caja"/></g>
+<text x="176.0" y="120.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<g class="apagado"><circle cx="244.0" cy="92" r="5" class="caja"/></g>
+<text x="244.0" y="120.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<circle cx="312.0" cy="92.0" r="8" class="c-tra"/>
+<text x="312.0" y="120.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<circle cx="380.0" cy="92.0" r="8" class="c-tra"/>
+<text x="380.0" y="120.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="448.0" cy="92.0" r="8" class="c-tra"/>
+<text x="448.0" y="120.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="516.0" cy="92.0" r="8" class="c-tra"/>
+<text x="516.0" y="120.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="584.0" cy="92.0" r="8" class="c-tra"/>
+<text x="584.0" y="120.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="652.0" cy="92.0" r="8" class="c-tra"/>
+<text x="652.0" y="120.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<circle cx="720.0" cy="92.0" r="8" class="c-tra"/>
+<text x="720.0" y="120.0" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="734.0" y="96.0" class="t t-b k-tra">…</text>
+
+<rect x="40.0" y="238.0" width="130.0" height="52.0" rx="6" class="c-tra"/>
+<text x="54.0" y="266.0" class="t t-b k-tra" style="font-size:22px">ℕ</text>
+<text x="84.0" y="260.0" class="t t-b k-tra">contar</text>
+<text x="84.0" y="278.0" class="t t-s t-m">cap. 1 y 2</text>
+<g class="apagado">
+<rect x="180.0" y="216.0" width="130.0" height="74.0" rx="6" class="caja"/>
+<text x="194.0" y="244.0" class="t t-b" style="font-size:22px">ℤ</text>
+<text x="224.0" y="238.0" class="t t-b">restar</text>
+<text x="224.0" y="256.0" class="t t-s t-m">cap. 3</text>
+</g>
+<g class="apagado">
+<rect x="320.0" y="194.0" width="130.0" height="96.0" rx="6" class="caja"/>
+<text x="334.0" y="222.0" class="t t-b" style="font-size:22px">ℚ</text>
+<text x="364.0" y="216.0" class="t t-b">repartir</text>
+<text x="364.0" y="234.0" class="t t-s t-m">cap. 4 y 5</text>
+</g>
+<g class="apagado">
+<rect x="460.0" y="172.0" width="130.0" height="118.0" rx="6" class="caja"/>
+<text x="474.0" y="200.0" class="t t-b" style="font-size:22px">ℝ</text>
+<text x="504.0" y="194.0" class="t t-b">medir</text>
+<text x="504.0" y="212.0" class="t t-s t-m">cap. 6 a 9</text>
+</g>
+<g class="apagado">
+<rect x="600.0" y="150.0" width="130.0" height="140.0" rx="6" class="caja"/>
+<text x="614.0" y="178.0" class="t t-b" style="font-size:22px">ℂ</text>
+<text x="644.0" y="172.0" class="t t-b">girar</text>
+<text x="644.0" y="190.0" class="t t-s t-m">cap. 10 y 11</text>
+</g>
+<text x="720.0" y="152.0" class="t t-s t-m" text-anchor="end">cada peldaño contiene al anterior →</text>
+</svg></div><figcaption><b>La recta del curso, al empezar.</b> Una recta de <span class="math">-4</span> a <span class="math">6</span> con los naturales <span class="math">0, 1, 2, \dots, 6</span> marcados como puntos aislados (en morado) y el resto apagado. Debajo, la escalera de ampliaciones que recorre el curso: <span class="math">\mathbb{N}</span> (contar, capítulos 1 y 2), <span class="math">\mathbb{Z}</span> (restar, capítulo 3), <span class="math">\mathbb{Q}</span> (repartir, capítulos 4 y 5), <span class="math">\mathbb{R}</span> (medir, capítulos 6 a 9) y <span class="math">\mathbb{C}</span> (girar, capítulos 10 y 11). Cada peldaño contiene al anterior.</figcaption></figure></section>
+<section><h2>Los axiomas de Peano: cero, sucesor e inducción</h2><div class="prose"><p>En 1888 Richard Dedekind publicó <i>¿Qué son y para qué sirven los números?</i> (<i>Was sind und was sollen die Zahlen?</i>), con un análisis de los naturales a partir de una sola función, el paso al siguiente. Un año después Giuseppe Peano, en Turín, publicó en latín <i>Arithmetices principia, nova methodo exposita</i> (1889), con una lista de axiomas escrita en símbolos. Hoy se los conoce como axiomas de Peano, aunque las ideas de los dos coinciden en lo esencial.</p></div><div class="enunciado enunciado-definicion" id="c01-peano"><p class="enunciado-t"><b>Definición 1.1</b> <span class="nombre">(axiomas de Peano)</span></p><p>Un <b>sistema de Peano</b> (<i>Peano system</i>) es un conjunto <span class="math">\mathbb{N}</span> con un elemento <span class="math">0</span> y una función <span class="math">S\colon \mathbb{N} \to \mathbb{N}</span>, la <b>función sucesor</b> (<i>successor function</i>), que cumplen:</p><ol class="steps"><li><span><span class="math">0 \in \mathbb{N}</span>.</span></li><li><span>Todo <span class="math">n \in \mathbb{N}</span> tiene un sucesor <span class="math">S(n) \in \mathbb{N}</span> (es decir, <span class="math">S</span> es una función de <span class="math">\mathbb{N}</span> en <span class="math">\mathbb{N}</span>).</span></li><li><span>El <span class="math">0</span> no es sucesor de nadie: <span class="math">S(n) \ne 0</span> para todo <span class="math">n</span>.</span></li><li><span>Números distintos tienen sucesores distintos: si <span class="math">S(m) = S(n)</span>, entonces <span class="math">m = n</span>.</span></li><li><span><b>Axioma de inducción</b> (<i>induction axiom</i>): si <span class="math">A \subseteq \mathbb{N}</span> cumple <span class="math">0 \in A</span> y <span class="math">n \in A \Rightarrow S(n) \in A</span> para todo <span class="math">n</span>, entonces <span class="math">A = \mathbb{N}</span>.</span></li></ol></div><div class="prose"><p>Los nombres de siempre son abreviaturas: <span class="math">1 = S(0)</span>, <span class="math">2 = S(1) = S(S(0))</span>, <span class="math">3 = S(2)</span>, y así. Un ejemplo de sistema de Peano son los naturales de siempre con <span class="math">S(n) = n + 1</span>. Otro, menos obvio, son los pares <span class="math">\{0, 2, 4, \dots\}</span> con <span class="math">S(n) = n + 2</span>: cumplen los cinco axiomas, con el <span class="math">0</span> como salida. Un contraejemplo es <span class="math">\mathbb{Z}</span> con <span class="math">S(n) = n + 1</span>: falla el axioma 3, porque <span class="math">0 = S(-1)</span>.</p></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 330" style="min-width:640px" role="img" aria-label="La cadena 0, 1, 2, 3, 4, 5 seguida de puntos suspensivos, con una flecha S de cada punto al siguiente. Tres prohibiciones en naranja, tachadas: el axioma 3 prohíbe una flecha que entre al 0; el axioma 4 prohíbe dos flechas que lleguen al mismo punto; el axioma 5 prohíbe una isla de puntos grises fuera de la cadena">
+<defs><marker id="c1d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="c1d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c1d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">LO QUE QUEDA: UNA FILA QUE EMPIEZA EN 0 Y NO TERMINA</text>
+<circle cx="90.0" cy="150.0" r="20" class="c-tra"/>
+<text x="90.0" y="155.0" class="t t-b t-mono k-tra" text-anchor="middle">0</text>
+<path d="M111.0 150.0 L172.0 150.0" class="ln s-tra" style="stroke-width:1.8" marker-end="url(#c1d3-tra)"/>
+<text x="142.5" y="140.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<circle cx="195.0" cy="150.0" r="20" class="c-tra"/>
+<text x="195.0" y="155.0" class="t t-b t-mono k-tra" text-anchor="middle">1</text>
+<path d="M216.0 150.0 L277.0 150.0" class="ln s-tra" style="stroke-width:1.8" marker-end="url(#c1d3-tra)"/>
+<text x="247.5" y="140.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<circle cx="300.0" cy="150.0" r="20" class="c-tra"/>
+<text x="300.0" y="155.0" class="t t-b t-mono k-tra" text-anchor="middle">2</text>
+<path d="M321.0 150.0 L382.0 150.0" class="ln s-tra" style="stroke-width:1.8" marker-end="url(#c1d3-tra)"/>
+<text x="352.5" y="140.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<circle cx="405.0" cy="150.0" r="20" class="c-tra"/>
+<text x="405.0" y="155.0" class="t t-b t-mono k-tra" text-anchor="middle">3</text>
+<path d="M426.0 150.0 L487.0 150.0" class="ln s-tra" style="stroke-width:1.8" marker-end="url(#c1d3-tra)"/>
+<text x="457.5" y="140.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<circle cx="510.0" cy="150.0" r="20" class="c-tra"/>
+<text x="510.0" y="155.0" class="t t-b t-mono k-tra" text-anchor="middle">4</text>
+<path d="M531.0 150.0 L592.0 150.0" class="ln s-tra" style="stroke-width:1.8" marker-end="url(#c1d3-tra)"/>
+<text x="562.5" y="140.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<circle cx="615.0" cy="150.0" r="20" class="c-tra"/>
+<text x="615.0" y="155.0" class="t t-b t-mono k-tra" text-anchor="middle">5</text>
+<path d="M636.0 150.0 L675.0 150.0" class="ln s-tra" style="stroke-width:1.8"/>
+<text x="681.0" y="155.0" class="t t-b k-tra">…</text>
+<path d="M30 80 Q 40 120 72 140" class="ln s-warm" style="stroke-width:2;stroke-dasharray:5 4" marker-end="url(#c1d3-warm)"/>
+<text x="26.0" y="72.0" class="t t-s t-b k-warm">axioma 3: nada entra al 0</text>
+<text x="46.0" y="114.0" class="t t-b k-warm" style="font-size:20px">✗</text>
+<path d="M300 172 Q 375 220 399 172" class="ln s-warm" style="stroke-width:2;stroke-dasharray:5 4" marker-end="url(#c1d3-warm)"/>
+<text x="310.0" y="246.0" class="t t-s t-b k-warm">axioma 4: dos flechas no llegan al mismo punto</text>
+<text x="365.0" y="218.0" class="t t-b k-warm" style="font-size:20px">✗</text>
+<circle cx="640.0" cy="270.0" r="13" class="caja" style="stroke-dasharray:3 3"/>
+<text x="640.0" y="274.0" class="t t-s t-b t-m" text-anchor="middle">?</text>
+<path d="M654.0 270.0 L666.0 270.0" class="ln" marker-end="url(#c1d3-m)"/>
+<circle cx="680.0" cy="270.0" r="13" class="caja" style="stroke-dasharray:3 3"/>
+<text x="680.0" y="274.0" class="t t-s t-b t-m" text-anchor="middle">?</text>
+<path d="M694.0 270.0 L706.0 270.0" class="ln" marker-end="url(#c1d3-m)"/>
+<circle cx="720.0" cy="270.0" r="13" class="caja" style="stroke-dasharray:3 3"/>
+<text x="720.0" y="274.0" class="t t-s t-b t-m" text-anchor="middle">?</text>
+<text x="680.0" y="304.0" class="t t-s t-b k-warm" text-anchor="middle">axioma 5: no hay islas</text>
+<text x="614.0" y="276.0" class="t t-b k-warm" style="font-size:20px">✗</text>
+<text x="20.0" y="300.0" class="t t-s t-m">Axiomas 1 y 2: hay un 0 y todo punto tiene su flecha S.</text>
+</svg></div><figcaption><b>La cadena de Peano.</b> Los puntos <span class="math">0, 1, 2, 3, 4, \dots</span> unidos por flechas <span class="math">S</span>, cada una de un punto al siguiente. Sobre la cadena, cada axioma señala lo que prohíbe: el 3, ninguna flecha que entre al <span class="math">0</span>; el 4, dos flechas que lleguen al mismo punto; el 5, puntos sueltos fuera de la cadena (una isla gris con una pregunta). Lo que queda es exactamente una fila que empieza en <span class="math">0</span> y no termina.</figcaption></figure><div class="prose"><p>Cada axioma está ahí para descartar un <b>impostor</b>: una estructura que cumple los demás y no es <span class="math">\mathbb{N}</span>.</p><ul><li>Sin el axioma 3, un <b>ciclo</b> sirve: <span class="math">\{0, 1, 2, 3\}</span> con <span class="math">S(3) = 0</span>, como las horas de un reloj de cuatro horas. Es inyectivo, y la inducción vale (desde <span class="math">0</span> se recorre todo), pero contar vuelve al principio.</li><li>Sin el axioma 4, sirve una <b>cadena con cola</b>: <span class="math">0 \to 1 \to 2 \to 3 \to 4</span> y <span class="math">S(4) = 2</span>, con la forma de la letra griega <span class="math">\rho</span>. El <span class="math">0</span> no es sucesor de nadie y todo se alcanza desde el <span class="math">0</span>, pero el <span class="math">2</span> es sucesor de dos números.</li><li>Sin el axioma 5, sirven <b>dos cadenas</b>: <span class="math">\mathbb{N}</span> y, al lado, una copia <span class="math">0', 1', 2', \dots</span> El conjunto <span class="math">A = \mathbb{N}</span> contiene al <span class="math">0</span> y es cerrado por <span class="math">S</span>, pero no es todo: la segunda cadena se coló.</li></ul></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Peano y sus impostores: quita un axioma y mira un modelo que cumple los demás y no es ℕ</h3></div><p class="hint">Elige un modelo (los naturales, un ciclo, una cadena con cola, dos cadenas o una cadena que se corta) y su tamaño. El laboratorio dibuja los puntos y las flechas del sucesor y marca qué axiomas cumple. Toca los puntos para armar un conjunto <span class="math">A</span> (en verde) y mira si cumple las hipótesis de la inducción: en las dos cadenas puedes armar un <span class="math">A</span> que las cumple sin ser todo el conjunto.</p><style>
+[id="01-lab-2"] .c1b-ax{display:grid;gap:3px;font-size:.88rem}
+[id="01-lab-2"] .c1b-ax span b{display:inline-block;min-width:1.4em;text-align:center;border-radius:4px;margin-right:6px;color:var(--card)}
+[id="01-lab-2"] .c1b-ax .v b{background:var(--good)} [id="01-lab-2"] .c1b-ax .f b{background:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Modelo
+    <select id="c1b-m">
+      <option value="nat">los naturales ℕ</option>
+      <option value="ciclo" selected>un ciclo</option>
+      <option value="cola">una cadena con cola</option>
+      <option value="dos">dos cadenas</option>
+      <option value="corta">una cadena que se corta</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Puntos dibujados <output id="c1b-k-o"></output><input id="c1b-k" type="range" min="3" max="8" step="1" value="5"></label>
+</div>
+<div class="opciones"><label>Punto <select id="c1b-sel"></select></label><label>&nbsp;<button type="button" id="c1b-tog">Agregar a A o quitar</button></label></div>
+<div class="btns"><button type="button" id="c1b-alc">A = lo que se alcanza desde 0</button><button type="button" id="c1b-todo">A = todo</button><button type="button" id="c1b-vac">Vaciar A</button></div>
+<canvas id="c1b-c" role="img" aria-label="Puntos del modelo elegido unidos por las flechas del sucesor; los puntos del conjunto A están en verde y las flechas que rompen un axioma, en naranja"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>punto en A</span><span><i style="background:var(--line)"></i>punto fuera de A</span><span><i style="background:var(--warm)"></i>lo que rompe un axioma</span></div>
+<div class="readout texto" id="c1b-out" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 300" style="min-width:660px" role="img" aria-label="Cuatro recuadros. Un ciclo de cuatro puntos 0, 1, 2, 3 con la flecha de 3 a 0 en naranja: rompe el axioma 3. Una cadena con cola de cinco puntos, 0 a 4, con la flecha de 4 a 2 en naranja: rompe el axioma 4. Dos cadenas paralelas, 0, 1, 2 y 0 prima, 1 prima, 2 prima, con la de abajo en naranja: rompe el axioma 5. Una cadena 0, 1, 2, 3 que se corta en el 3: rompe el axioma 2">
+<defs><marker id="c1d4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c1d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10.0" y="14.0" width="187.0" height="272.0" rx="10" class="caja"/>
+<text x="103.0" y="40.0" class="t t-xs t-b" text-anchor="middle">UN CICLO</text>
+<text x="103.0" y="268.0" class="t t-s t-b k-warm" text-anchor="middle">rompe el axioma 3</text>
+<rect x="207.0" y="14.0" width="187.0" height="272.0" rx="10" class="caja"/>
+<text x="300.0" y="40.0" class="t t-xs t-b" text-anchor="middle">CADENA CON COLA</text>
+<text x="300.0" y="268.0" class="t t-s t-b k-warm" text-anchor="middle">rompe el axioma 4</text>
+<rect x="404.0" y="14.0" width="187.0" height="272.0" rx="10" class="caja"/>
+<text x="497.0" y="40.0" class="t t-xs t-b" text-anchor="middle">DOS CADENAS</text>
+<text x="497.0" y="268.0" class="t t-s t-b k-warm" text-anchor="middle">rompe el axioma 5</text>
+<rect x="601.0" y="14.0" width="187.0" height="272.0" rx="10" class="caja"/>
+<text x="694.0" y="40.0" class="t t-xs t-b" text-anchor="middle">SE CORTA</text>
+<text x="694.0" y="268.0" class="t t-s t-b k-warm" text-anchor="middle">rompe el axioma 2</text>
+<path d="M113.6 102.6 L149.0 138.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<path d="M150.4 160.6 L115.0 196.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<path d="M92.4 197.4 L57.0 162.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<path d="M55.6 139.4 L91.0 104.0" class="ln s-warm" style="stroke-width:2.2" marker-end="url(#c1d4-warm)"/>
+<circle cx="103.0" cy="92.0" r="14" class="c-tra"/>
+<text x="103.0" y="96.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">0</text>
+<circle cx="161.0" cy="150.0" r="14" class="c-tra"/>
+<text x="161.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">1</text>
+<circle cx="103.0" cy="208.0" r="14" class="c-tra"/>
+<text x="103.0" y="212.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">2</text>
+<circle cx="45.0" cy="150.0" r="14" class="c-tra"/>
+<text x="45.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">3</text>
+<path d="M244.0 150.0 L256.0 150.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<path d="M284.0 150.0 L276.0 150.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<path d="M302.3 143.5 L344.0 119.4" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<path d="M357.0 124.9 L357.0 173.1" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<path d="M345.7 181.6 L304.0 157.5" class="ln s-warm" style="stroke-width:2.2" marker-end="url(#c1d4-warm)"/>
+<circle cx="231.0" cy="150.0" r="12" class="c-tra"/>
+<text x="231.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">0</text>
+<circle cx="271.0" cy="150.0" r="12" class="c-tra"/>
+<text x="271.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">1</text>
+<circle cx="291.0" cy="150.0" r="12" class="c-tra" style="stroke-width:2.5"/>
+<text x="291.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">2</text>
+<circle cx="357.0" cy="111.9" r="12" class="c-tra"/>
+<text x="357.0" y="115.9" class="t t-s t-b t-mono k-tra" text-anchor="middle">3</text>
+<circle cx="357.0" cy="188.1" r="12" class="c-tra"/>
+<text x="357.0" y="192.1" class="t t-s t-b t-mono k-tra" text-anchor="middle">4</text>
+<text x="291.0" y="210.0" class="t t-xs t-m" text-anchor="middle">el 2 tiene dos flechas</text>
+<circle cx="434.0" cy="115.0" r="13" class="c-tra"/>
+<text x="434.0" y="119.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">0</text>
+<path d="M448.0 115.0 L468.0 115.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<circle cx="484.0" cy="115.0" r="13" class="c-tra"/>
+<text x="484.0" y="119.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">1</text>
+<path d="M498.0 115.0 L518.0 115.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<circle cx="534.0" cy="115.0" r="13" class="c-tra"/>
+<text x="534.0" y="119.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">2</text>
+<path d="M548.0 115.0 L568.0 115.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<text x="576.0" y="120.0" class="t t-b k-tra">…</text>
+<circle cx="434.0" cy="185.0" r="13" class="caja" style="stroke:var(--warm)"/>
+<text x="434.0" y="189.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">0′</text>
+<path d="M448.0 185.0 L468.0 185.0" class="ln s-warm" style="stroke-width:1.6" marker-end="url(#c1d4-warm)"/>
+<circle cx="484.0" cy="185.0" r="13" class="caja" style="stroke:var(--warm)"/>
+<text x="484.0" y="189.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">1′</text>
+<path d="M498.0 185.0 L518.0 185.0" class="ln s-warm" style="stroke-width:1.6" marker-end="url(#c1d4-warm)"/>
+<circle cx="534.0" cy="185.0" r="13" class="caja" style="stroke:var(--warm)"/>
+<text x="534.0" y="189.0" class="t t-s t-b t-mono k-warm" text-anchor="middle">2′</text>
+<path d="M548.0 185.0 L568.0 185.0" class="ln s-warm" style="stroke-width:1.6" marker-end="url(#c1d4-warm)"/>
+<text x="576.0" y="190.0" class="t t-b k-warm">…</text>
+<text x="497.0" y="228.0" class="t t-xs t-m" text-anchor="middle">desde 0 no se llega abajo</text>
+<circle cx="627.0" cy="150.0" r="13" class="c-tra"/>
+<text x="627.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">0</text>
+<path d="M641.0 150.0 L655.0 150.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<circle cx="671.0" cy="150.0" r="13" class="c-tra"/>
+<text x="671.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">1</text>
+<path d="M685.0 150.0 L699.0 150.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<circle cx="715.0" cy="150.0" r="13" class="c-tra"/>
+<text x="715.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">2</text>
+<path d="M729.0 150.0 L743.0 150.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d4-tra)"/>
+<circle cx="759.0" cy="150.0" r="13" class="c-tra"/>
+<text x="759.0" y="154.0" class="t t-s t-b t-mono k-tra" text-anchor="middle">3</text>
+<path d="M773.0 150.0 L773.0 150.0" class="ln"/>
+<text x="759.0" y="186.0" class="t t-s t-b k-warm" text-anchor="middle">S(3) = ?</text>
+</svg></div><figcaption><b>Cuatro impostores y el axioma que cada uno rompe.</b> Cuatro recuadros, uno por modelo: un ciclo de cuatro puntos (rompe el axioma 3: una flecha entra al <span class="math">0</span>), una cadena con cola de cinco puntos que vuelve al <span class="math">2</span> (rompe el 4: dos flechas llegan al <span class="math">2</span>), dos cadenas paralelas (rompe el 5: la cadena de abajo no se alcanza desde el <span class="math">0</span>) y una cadena que se corta en el <span class="math">3</span> (rompe el 2: el <span class="math">3</span> no tiene sucesor). En cada recuadro, la pieza que falla está en naranja.</figcaption></figure><div class="prose"><p>El axioma 5 es distinto de los demás: habla de <b>todos</b> los subconjuntos de <span class="math">\mathbb{N}</span>. Dice que <span class="math">\mathbb{N}</span> es lo más chico posible, nada más que lo que se alcanza desde el <span class="math">0</span>. De él sale el método de demostración más usado sobre los naturales, que el <a href="02-induccion.html">capítulo 2</a> estudia a fondo. Aquí va su primer uso.</p></div><div class="enunciado enunciado-proposicion" id="c01-sucesor"><p class="enunciado-t"><b>Proposición 1.2</b> <span class="nombre">(todo natural distinto de cero es un sucesor)</span></p><p>Para todo <span class="math">n \in \mathbb{N}</span>: si <span class="math">n \ne 0</span>, existe <span class="math">m \in \mathbb{N}</span> con <span class="math">n = S(m)</span>. Además, <span class="math">S(n) \ne n</span>.</p></div><div class="prose"><p>La idea: el conjunto de los naturales que son <span class="math">0</span> o un sucesor contiene al <span class="math">0</span> y, trivialmente, a cada sucesor; por inducción es todo <span class="math">\mathbb{N}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-sucesor">Proposición 1.2</a></summary><p>Sea <span class="math">A = \{n \in \mathbb{N} : n = 0 \text{ o } n = S(m) \text{ para algún } m\}</span>. Entonces <span class="math">0 \in A</span>, y si <span class="math">n \in A</span>, el número <span class="math">S(n)</span> es un sucesor, así que <span class="math">S(n) \in A</span>. Por el axioma 5, <span class="math">A = \mathbb{N}</span>.</p><p>Para la segunda parte, sea <span class="math">B = \{n : S(n) \ne n\}</span>. Por el axioma 3, <span class="math">S(0) \ne 0</span>, así que <span class="math">0 \in B</span>. Si <span class="math">n \in B</span> y fuera <span class="math">S(S(n)) = S(n)</span>, por el axioma 4 sería <span class="math">S(n) = n</span>, contra <span class="math">n \in B</span>; luego <span class="math">S(n) \in B</span>. Por el axioma 5, <span class="math">B = \mathbb{N}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>¿Hay muchos sistemas de Peano distintos? Los pares con <span class="math">n \mapsto n+2</span> lo son, pero solo cambian los nombres: <span class="math">0 \mapsto 0</span>, <span class="math">1 \mapsto 2</span>, <span class="math">2 \mapsto 4</span>. Dedekind demostró en 1888 que siempre es así: dos sistemas de Peano cualesquiera son copias uno del otro (lo veremos al final de la próxima sección). Por eso tiene sentido decir «los» naturales.</p></div></section>
+<section><h2>Definir la suma y el producto por recursión</h2><div class="prose"><p>Los axiomas no mencionan la suma. ¿Cómo se define <span class="math">2 + 3</span> si solo se sabe pasar al siguiente? Como lo hace un niño que cuenta con los dedos: «dos… y tres más: tres, cuatro, cinco». Sumar <span class="math">3</span> es avanzar tres veces. Sumar <span class="math">0</span> es no moverse, y sumar el sucesor de <span class="math">b</span> es sumar <span class="math">b</span> y avanzar una vez más.</p></div><div class="enunciado enunciado-definicion" id="c01-suma"><p class="enunciado-t"><b>Definición 1.3</b> <span class="nombre">(suma)</span></p><p>La <b>suma</b> (<i>addition</i>) de naturales es la operación <span class="math">+</span> definida, para todo <span class="math">a</span>, por las dos reglas</p><div class="math-display" id="eq:c01-suma">a + 0 = a, \qquad a + S(b) = S(a + b).\tag{1.1}</div></div><div class="prose"><p>La definición es <b>recursiva</b> (<i>recursive</i>): la segunda regla define la suma con <span class="math">S(b)</span> usando la suma con <span class="math">b</span>, un caso más chico. Con ella:</p><div class="math-display">\begin{aligned}
+2 + 3 &amp;= 2 + S(2) = S(2 + 2) = S(2 + S(1)) = S(S(2 + 1)) \\
+&amp;= S(S(2 + S(0))) = S(S(S(2 + 0))) = S(S(S(2))) = 5.
+\end{aligned}</div><p>En particular, <span class="math">a + 1 = a + S(0) = S(a + 0) = S(a)</span>: el sucesor es «sumar uno», y desde ahora escribimos <span class="math">n + 1</span> y <span class="math">S(n)</span> indistintamente.</p></div><figure class="fig fig-flujo" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 790 340" style="min-width:660px" role="img" aria-label="Una escalera de siete renglones que despliega 2 + 3: tres veces la regla a + S(b) = S(a + b) en morado, una vez la regla a + 0 = a en verde y la lectura final de S(S(S(2))) como 5. A la derecha, la recta de 0 a 6 con el 2 marcado y tres saltos hasta el 5">
+<defs><marker id="c1d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="30.0" y="30.0" width="170.0" height="30.0" rx="6" class="caja"/>
+<text x="42.0" y="50.0" class="t t-b t-mono">2 + 3</text>
+<rect x="52.0" y="76.0" width="170.0" height="30.0" rx="6" class="caja"/>
+<text x="64.0" y="96.0" class="t t-b t-mono">= S(2 + 2)</text>
+<text x="234.0" y="96.0" class="t t-s k-tra">a + S(b) = S(a + b)</text>
+<rect x="74.0" y="122.0" width="170.0" height="30.0" rx="6" class="caja"/>
+<text x="86.0" y="142.0" class="t t-b t-mono">= S(S(2 + 1))</text>
+<text x="256.0" y="142.0" class="t t-s k-tra">a + S(b) = S(a + b)</text>
+<rect x="96.0" y="168.0" width="170.0" height="30.0" rx="6" class="caja"/>
+<text x="108.0" y="188.0" class="t t-b t-mono">= S(S(S(2 + 0)))</text>
+<text x="278.0" y="188.0" class="t t-s k-tra">a + S(b) = S(a + b)</text>
+<rect x="118.0" y="214.0" width="170.0" height="30.0" rx="6" class="caja"/>
+<text x="130.0" y="234.0" class="t t-b t-mono">= S(S(S(2)))</text>
+<text x="300.0" y="234.0" class="t t-s k-enl">a + 0 = a</text>
+<rect x="140.0" y="260.0" width="170.0" height="30.0" rx="6" class="c-enl"/>
+<text x="152.0" y="280.0" class="t t-b t-mono k-enl">= 5</text>
+<text x="322.0" y="280.0" class="t t-s k-enl">S(S(S(2))) se lee 5</text>
+<text x="30.0" y="325.0" class="t t-s t-m">Cada regla morada saca una S hacia afuera y baja el segundo sumando en 1.</text>
+<path d="M492.0 190.0 L778.0 190.0" class="ln"/>
+<circle cx="500.0" cy="190.0" r="4" class="caja"/>
+<text x="500.0" y="216.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<circle cx="545.0" cy="190.0" r="4" class="caja"/>
+<text x="545.0" y="216.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="590.0" cy="190.0" r="9" class="c-red"/>
+<text x="590.0" y="216.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="635.0" cy="190.0" r="4" class="caja"/>
+<text x="635.0" y="216.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="680.0" cy="190.0" r="4" class="caja"/>
+<text x="680.0" y="216.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="725.0" cy="190.0" r="9" class="c-enl"/>
+<text x="725.0" y="216.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<circle cx="770.0" cy="190.0" r="4" class="caja"/>
+<text x="770.0" y="216.0" class="t t-s t-mono" text-anchor="middle">6</text>
+<path d="M593.0 182.0 Q 612.5 142.0 632.0 182.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d5-tra)"/>
+<text x="612.5" y="156.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<path d="M638.0 182.0 Q 657.5 142.0 677.0 182.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d5-tra)"/>
+<text x="657.5" y="156.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<path d="M683.0 182.0 Q 702.5 142.0 722.0 182.0" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c1d5-tra)"/>
+<text x="702.5" y="156.0" class="t t-s t-b k-tra" text-anchor="middle">S</text>
+<text x="590.0" y="236.0" class="t t-s t-b k-red" text-anchor="middle">a = 2</text>
+<text x="725.0" y="236.0" class="t t-s t-b k-enl" text-anchor="middle">2 + 3</text>
+<text x="635.0" y="120.0" class="t t-s t-m" text-anchor="middle">tres saltos: uno por cada S de 3</text>
+</svg></div><figcaption><b>Desplegar <span class="math">2 + 3</span> con las dos reglas.</b> Una escalera de siete renglones. Cada renglón aplica una regla a la expresión del anterior: tres veces la regla <span class="math">a + S(b) = S(a + b)</span> (en morado), que saca una <span class="math">S</span> hacia afuera y baja el segundo sumando en uno, una vez la regla <span class="math">a + 0 = a</span> (en verde) y, al final, la lectura de <span class="math">S(S(S(2)))</span> como <span class="math">5</span>. A la derecha, la recta con el <span class="math">2</span> y tres saltos hasta el <span class="math">5</span>.</figcaption></figure><div class="enunciado enunciado-definicion" id="c01-producto"><p class="enunciado-t"><b>Definición 1.4</b> <span class="nombre">(producto)</span></p><p>El <b>producto</b> (<i>multiplication</i>) de naturales se define, para todo <span class="math">a</span>, por</p><div class="math-display" id="eq:c01-producto">a \cdot 0 = 0, \qquad a \cdot S(b) = a \cdot b + a.\tag{1.2}</div></div><div class="prose"><p>Multiplicar por <span class="math">b + 1</span> es multiplicar por <span class="math">b</span> y sumar una vez más <span class="math">a</span>: el producto es suma repetida. Por ejemplo, <span class="math">2 \cdot 3 = 2 \cdot 2 + 2 = (2 \cdot 1 + 2) + 2 = ((2 \cdot 0 + 2) + 2) + 2 = 6</span>. De la misma forma se define la potencia, <span class="math">a^0 = 1</span> y <span class="math">a^{S(b)} = a^b \cdot a</span>: es producto repetido.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La máquina de Peano: arma 2 + 3 y 2 · 3 aplicando solo la regla del sucesor, paso a paso</h3></div><p class="hint">Elige la operación y los números <span class="math">a</span> y <span class="math">b</span>, y pulsa «Un paso» para aplicar una regla. Cada renglón muestra qué regla se usó y la recta marca dónde va la cuenta. El contador dice cuántas reglas aplicaste. Prueba <span class="math">2 + 3</span> y <span class="math">3 + 2</span>: dan lo mismo, pero no por el mismo camino.</p><style>
+[id="01-lab-1"] .c1a-traza{font-family:var(--f-mono);font-size:.86rem;background:var(--paper);border-radius:8px;padding:8px 10px;max-height:260px;overflow:auto;display:grid;gap:2px}
+[id="01-lab-1"] .c1a-traza div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px;align-items:baseline}
+[id="01-lab-1"] .c1a-traza .c1a-n{color:var(--muted);text-align:right}
+[id="01-lab-1"] .c1a-traza .c1a-r{display:block;color:var(--muted);font-family:var(--f-body);font-size:.8rem}
+[id="01-lab-1"] .c1a-traza .c1a-ult{color:var(--accent);font-weight:600}
+[id="01-lab-1"] .c1a-e{word-break:break-all}
+</style>
+<div class="opciones">
+  <label>Operación
+    <select id="c1a-op"><option value="+" selected>suma a + b</option><option value="*">producto a · b</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">a <output id="c1a-a-o"></output><input id="c1a-a" type="range" min="0" max="5" step="1" value="2"></label>
+  <label class="ctl">b <output id="c1a-b-o"></output><input id="c1a-b" type="range" min="0" max="5" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" id="c1a-paso" class="primary">Un paso</button><button type="button" id="c1a-todo">Hasta el final</button><button type="button" id="c1a-reset">Empezar de nuevo</button></div>
+<canvas id="c1a-c" role="img" aria-label="Recta de los naturales con el punto donde va la cuenta y los saltos del sucesor ya aplicados en la suma actual"></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>regla a + S(b) = S(a + b): un salto</span><span><i style="background:var(--good)"></i>resultado</span></div>
+<div class="c1a-traza" id="c1a-traza" aria-live="polite"></div>
+<div class="readout texto" id="c1a-out" aria-live="polite"></div></div><div class="prose"><p>¿Por qué estas reglas definen de verdad una operación, una sola, en todo <span class="math">\mathbb{N}</span>? Que la definición se refiera a sí misma parece un círculo. No lo es, y la razón es el axioma de inducción.</p></div><div class="enunciado enunciado-teorema" id="c01-recursion"><p class="enunciado-t"><b>Teorema 1.5</b> <span class="nombre">(teorema de recursión)</span></p><p>Sean <span class="math">X</span> un conjunto, <span class="math">x_0 \in X</span> y <span class="math">g\colon X \to X</span> una función. Existe una única función <span class="math">f\colon \mathbb{N} \to X</span> con</p><div class="math-display">f(0) = x_0, \qquad f(S(n)) = g(f(n)) \text{ para todo } n.</div></div><div class="prose"><p>Es el <b>teorema de recursión</b> (<i>recursion theorem</i>). La idea: la función buscada es la menor relación que contiene a <span class="math">(0, x_0)</span> y pasa de <span class="math">(n, x)</span> a <span class="math">(S(n), g(x))</span>; la inducción muestra que a cada <span class="math">n</span> le toca un solo valor.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-recursion">Teorema 1.5</a></summary><p><i>Unicidad.</i> Si <span class="math">f</span> y <span class="math">f'</span> cumplen las dos ecuaciones, sea <span class="math">A = \{n : f(n) = f'(n)\}</span>. Está el <span class="math">0</span>, porque <span class="math">f(0) = x_0 = f'(0)</span>, y si <span class="math">n \in A</span>, <span class="math">f(S(n)) = g(f(n)) = g(f'(n)) = f'(S(n))</span>. Por el axioma 5, <span class="math">A = \mathbb{N}</span>.</p><p><i>Existencia.</i> Llamemos <b>admisible</b> a una relación <span class="math">R \subseteq \mathbb{N} \times X</span> con <span class="math">(0, x_0) \in R</span> y tal que <span class="math">(n, x) \in R \Rightarrow (S(n), g(x)) \in R</span>. <span class="math">\mathbb{N} \times X</span> es admisible; sea <span class="math">F</span> la intersección de todas las admisibles, que también lo es. Probamos por inducción que para cada <span class="math">n</span> hay exactamente un <span class="math">x</span> con <span class="math">(n, x) \in F</span>. Hay al menos uno: el conjunto de los <span class="math">n</span> que tienen alguno contiene al <span class="math">0</span> y es cerrado por <span class="math">S</span>. Para <span class="math">n = 0</span> hay uno solo: si <span class="math">(0, y) \in F</span> con <span class="math">y \ne x_0</span>, quitar el par <span class="math">(0, y)</span> deja una relación admisible, porque ningún par de la forma <span class="math">(S(n), g(x))</span> es <span class="math">(0, y)</span> (axioma 3); eso contradice que <span class="math">F</span> es la menor. Si para <span class="math">n</span> hay un único <span class="math">x</span>, y <span class="math">(S(n), y) \in F</span> con <span class="math">y \ne g(x)</span>, quitar <span class="math">(S(n), y)</span> deja una relación admisible: el único par que la admisibilidad exige con primera coordenada <span class="math">S(n)</span> es <span class="math">(S(n), g(x))</span>, porque si <span class="math">S(m) = S(n)</span> entonces <span class="math">m = n</span> (axioma 4). Otra vez contradice que <span class="math">F</span> es la menor. Así <span class="math">F</span> es una función, y cumple las dos ecuaciones por ser admisible. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para la suma, se fija <span class="math">a</span> y se aplica el teorema con <span class="math">X = \mathbb{N}</span>, <span class="math">x_0 = a</span> y <span class="math">g = S</span>: sale la función <span class="math">b \mapsto a + b</span>. Para el producto, <span class="math">x_0 = 0</span> y <span class="math">g(x) = x + a</span>. La demostración usa los axiomas 3, 4 y 5: en un ciclo no se puede definir así la suma, porque al volver al <span class="math">0</span> la regla le pediría otro valor.</p></div><div class="enunciado enunciado-corolario" id="c01-categoricidad"><p class="enunciado-t"><b>Corolario 1.6</b> <span class="nombre">(Dedekind: todos los sistemas de Peano son iguales)</span></p><p>Si <span class="math">(\mathbb{N}, 0, S)</span> y <span class="math">(N', 0', S')</span> son sistemas de Peano, existe una biyección <span class="math">h\colon \mathbb{N} \to N'</span> con <span class="math">h(0) = 0'</span> y <span class="math">h(S(n)) = S'(h(n))</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-categoricidad">Corolario 1.6</a></summary><p>El teorema de recursión da <span class="math">h\colon \mathbb{N} \to N'</span> con <span class="math">h(0) = 0'</span> y <span class="math">h(S(n)) = S'(h(n))</span>, y aplicado a <span class="math">N'</span> da <span class="math">k\colon N' \to \mathbb{N}</span> con <span class="math">k(0') = 0</span> y <span class="math">k(S'(m)) = S(k(m))</span>. La composición <span class="math">k \circ h</span> cumple <span class="math">k(h(0)) = 0</span> y <span class="math">k(h(S(n))) = S(k(h(n)))</span>, igual que la identidad de <span class="math">\mathbb{N}</span>; por la unicidad del teorema, <span class="math">k \circ h = \mathrm{id}</span>. Del mismo modo <span class="math">h \circ k = \mathrm{id}</span>, así que <span class="math">h</span> es biyectiva. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Contador de sucesores: compara cuántas veces se aplica S para calcular a + b, a · b y aᵇ y mira la gráfica de pasos crecer</h3></div><p class="hint">Mueve <span class="math">a</span> y <span class="math">b</span>. El laboratorio cuenta cuántas veces se aplica <span class="math">S</span> si se calcula todo con las reglas recursivas: <span class="math">a + b</span>, <span class="math">a \cdot b</span> y <span class="math">a^b</span> (contando también la <span class="math">S</span> de <span class="math">1 = S(0)</span>). Las barras usan escala logarítmica: cada raya es diez veces la anterior. La lectura da la cifra exacta y cuánto tardaría una computadora que aplica mil millones de <span class="math">S</span> por segundo.</p><div class="ctls">
+  <label class="ctl">a <output id="c1c-a-o"></output><input id="c1c-a" type="range" min="0" max="12" step="1" value="3"></label>
+  <label class="ctl">b <output id="c1c-b-o"></output><input id="c1c-b" type="range" min="0" max="20" step="1" value="4"></label>
+</div>
+<canvas id="c1c-c" role="img" aria-label="A la izquierda, tres barras en escala logarítmica con la cantidad de sucesores que cuestan a + b, a · b y a elevado a b; a la derecha, cómo crece cada cantidad cuando b va de 0 al valor elegido"></canvas>
+<div class="legend"><span><i style="background:var(--c-enl)"></i>a + b</span><span><i style="background:var(--c-tra)"></i>a · b</span><span><i style="background:var(--warm)"></i>aᵇ</span></div>
+<div class="readout texto" id="c1c-out" aria-live="polite"></div></div><div class="prose"><p>Contar sucesores no es una curiosidad: muestra por qué nadie calcula así. Para <span class="math">a + b</span> se aplican <span class="math">b</span> sucesores; para <span class="math">a \cdot b</span>, <span class="math">a \cdot b</span>; para <span class="math">a^b</span>, más de <span class="math">a^b</span>. Con <span class="math">a = 10</span> y <span class="math">b = 20</span>, la potencia exige más de <span class="math">10^{20}</span> pasos, más de tres mil años a mil millones por segundo. Las computadoras representan los números en base 2 y suman cifra por cifra, con un costo proporcional a la cantidad de cifras, no al tamaño del número. La definición de Peano dice <b>qué</b> es la suma; la escritura posicional, <b>cómo</b> calcularla rápido.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los naturales de Peano en Python: una clase Nat con suma y producto por recursión</h3></div><p>Vas a crear la carpeta del curso, <code>numeros</code>, con un entorno virtual de Python y la biblioteca de álgebra simbólica <b>SymPy</b>, que usarán los capítulos siguientes junto con los módulos <code>fractions</code> y <code>decimal</code>. Necesitas Python 3.10 o más reciente. Las prácticas de todo el curso usan esta misma carpeta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>peano.py</code> dentro de <code>numeros</code>. Un <code>Nat</code> guarda solo a su anterior: el cero no tiene, y <code>S()</code> crea un número nuevo que apunta al actual. La suma y el producto son las dos reglas de <a class="ref" href="#eq:c01-suma">(1.1)</a> y <a class="ref" href="#eq:c01-producto">(1.2)</a>, escritas tal cual.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Los naturales de Peano como cadenas de sucesores: suma y producto por recursión.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python peano.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Nat:</span>
+<span class="ln">    """Un natural es CERO o el sucesor S(n) de otro natural."""</span>
+<span class="ln"></span>
+<span class="ln">    def __init__(self, anterior=None):</span>
+<span class="ln">        self.anterior = anterior          # None solo para el cero</span>
+<span class="ln"></span>
+<span class="ln">    def S(self):</span>
+<span class="ln">        return Nat(self)</span>
+<span class="ln"></span>
+<span class="ln">    def es_cero(self):</span>
+<span class="ln">        return self.anterior is None</span>
+<span class="ln"></span>
+<span class="ln">    def __add__(self, otro):              # a + 0 = a ;  a + S(b) = S(a + b)</span>
+<span class="ln">        if otro.es_cero():</span>
+<span class="ln">            return self</span>
+<span class="ln">        return (self + otro.anterior).S()</span>
+<span class="ln"></span>
+<span class="ln">    def __mul__(self, otro):              # a · 0 = 0 ;  a · S(b) = a · b + a</span>
+<span class="ln">        if otro.es_cero():</span>
+<span class="ln">            return CERO</span>
+<span class="ln">        return self * otro.anterior + self</span>
+<span class="ln"></span>
+<span class="ln">    def __eq__(self, otro):               # iguales si tienen la misma cantidad de S</span>
+<span class="ln">        if self.es_cero() or otro.es_cero():</span>
+<span class="ln">            return self.es_cero() and otro.es_cero()</span>
+<span class="ln">        return self.anterior == otro.anterior</span>
+<span class="ln"></span>
+<span class="ln">    def __int__(self):                    # contar las S (solo para mostrar)</span>
+<span class="ln">        return 0 if self.es_cero() else 1 + int(self.anterior)</span>
+<span class="ln"></span>
+<span class="ln">    def __repr__(self):</span>
+<span class="ln">        k = int(self)</span>
+<span class="ln">        return "0" if k == 0 else "S(" * k + "0" + ")" * k</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">CERO = Nat()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def nat(k):</span>
+<span class="ln">    """El natural S(S(...S(0)...)) con k sucesores."""</span>
+<span class="ln">    n = CERO</span>
+<span class="ln">    for _ in range(k):</span>
+<span class="ln">        n = n.S()</span>
+<span class="ln">    return n</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">dos, tres = nat(2), nat(3)</span>
+<span class="ln">print("2 =", dos, " 3 =", tres)</span>
+<span class="ln">print("2 + 3 =", dos + tres, "=", int(dos + tres))</span>
+<span class="ln">print("2 · 3 =", int(dos * tres), " 3 · 2 =", int(tres * dos))</span>
+<span class="ln"></span>
+<span class="ln"># Ninguna de estas propiedades está programada: solo hay dos reglas por operación</span>
+<span class="ln">N = [nat(k) for k in range(8)]</span>
+<span class="ln">conm_suma = all(a + b == b + a for a, b in product(N, repeat=2))</span>
+<span class="ln">asoc_suma = all((a + b) + c == a + (b + c) for a, b, c in product(N, repeat=3))</span>
+<span class="ln">conm_prod = all(a * b == b * a for a, b in product(N, repeat=2))</span>
+<span class="ln">distrib = all(a * (b + c) == a * b + a * c for a, b, c in product(N, repeat=3))</span>
+<span class="ln">print("Probado en 0..7: conmutativa +", conm_suma, "| asociativa +", asoc_suma,</span>
+<span class="ln">      "| conmutativa ·", conm_prod, "| distributiva", distrib)</span>
+<span class="ln"></span>
+<span class="ln"># Contar cuántas veces se aplica S en a + b y en a · b</span>
+<span class="ln">cuenta = 0</span>
+<span class="ln">_S = Nat.S</span>
+<span class="ln">def S_contado(self):</span>
+<span class="ln">    global cuenta</span>
+<span class="ln">    cuenta += 1</span>
+<span class="ln">    return _S(self)</span>
+<span class="ln">Nat.S = S_contado</span>
+<span class="ln">for a, b in [(2, 3), (3, 2), (5, 4), (4, 5)]:</span>
+<span class="ln">    x, y = nat(a), nat(b)</span>
+<span class="ln">    cuenta = 0; x + y; s = cuenta</span>
+<span class="ln">    cuenta = 0; x * y; p = cuenta</span>
+<span class="ln">    print(f"a = {a}, b = {b}: S se aplica {s} veces en a + b y {p} veces en a · b")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 80 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python peano.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 peano.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">2 = S(S(0))  3 = S(S(S(0)))</span>
+<span class="ln">2 + 3 = S(S(S(S(S(0))))) = 5</span>
+<span class="ln">2 · 3 = 6  3 · 2 = 6</span>
+<span class="ln">Probado en 0..7: conmutativa + True | asociativa + True | conmutativa · True | distributiva True</span>
+<span class="ln">a = 2, b = 3: S se aplica 3 veces en a + b y 6 veces en a · b</span>
+<span class="ln">a = 3, b = 2: S se aplica 2 veces en a + b y 6 veces en a · b</span>
+<span class="ln">a = 5, b = 4: S se aplica 4 veces en a + b y 20 veces en a · b</span>
+<span class="ln">a = 4, b = 5: S se aplica 5 veces en a + b y 20 veces en a · b</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el programa nunca dice que la suma sea conmutativa ni asociativa, y sin embargo las cuatro propiedades salen <code>True</code> en todos los casos de 0 a 7: salen de la recursión. Comprobar 512 casos no es demostrarlas para todos los naturales; eso lo hace la sección siguiente. Fíjate también en el costo: <span class="math">2 + 3</span> aplica 3 sucesores y <span class="math">3 + 2</span> solo 2, porque la recursión baja por el segundo sumando, aunque el resultado sea el mismo; el producto aplica exactamente <span class="math">a \cdot b</span>.</p></div></section>
+<section><h2>Demostrar las propiedades: asociativa, conmutativa y distributiva</h2><div class="prose"><p>Que <span class="math">2 + 3 = 3 + 2</span> se comprueba con la máquina. Que <span class="math">a + b = b + a</span> para <b>todos</b> los naturales hay que demostrarlo, y la única herramienta es el axioma 5. El esquema es siempre el mismo: se fija lo que no interesa, se forma el conjunto de los <span class="math">b</span> para los que vale la propiedad y se ve que contiene al <span class="math">0</span> y es cerrado por <span class="math">S</span>. Las propiedades que vamos a demostrar son la <b>asociativa</b> (<i>associative</i>, <span class="math">(a+b)+c = a+(b+c)</span>), la <b>conmutativa</b> (<i>commutative</i>, <span class="math">a+b = b+a</span>) y la <b>distributiva</b> (<i>distributive</i>, <span class="math">a(b+c) = ab+ac</span>). Al razonar así, «supongamos que vale para <span class="math">b</span>» se llama <b>hipótesis inductiva</b> (<i>inductive hypothesis</i>).</p></div><div class="enunciado enunciado-proposicion" id="c01-asociativa"><p class="enunciado-t"><b>Proposición 1.7</b> <span class="nombre">(la suma es asociativa)</span></p><p>Para todos <span class="math">a, b, c \in \mathbb{N}</span>, <span class="math">(a + b) + c = a + (b + c)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-asociativa">Proposición 1.7</a></summary><p>Fijamos <span class="math">a</span> y <span class="math">b</span>, e inducimos sobre <span class="math">c</span>. Para <span class="math">c = 0</span>: <span class="math">(a + b) + 0 = a + b = a + (b + 0)</span>, usando dos veces <span class="math">x + 0 = x</span>. Si vale para <span class="math">c</span>:</p><div class="math-display">(a + b) + S(c) = S((a + b) + c) = S(a + (b + c)) = a + S(b + c) = a + (b + S(c)),</div><p>donde la primera, la tercera y la cuarta igualdad son la segunda regla de <a class="ref" href="#eq:c01-suma">(1.1)</a> y la segunda es la hipótesis inductiva. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La conmutativa es más delicada, porque la definición no trata igual a los dos sumandos: la recursión baja por el de la derecha. Hacen falta dos lemas que dicen cómo se porta el sumando de la izquierda.</p></div><div class="enunciado enunciado-lema" id="c01-lemas-suma"><p class="enunciado-t"><b>Lema 1.8</b> <span class="nombre">(el cero y el sucesor a la izquierda)</span></p><p>Para todos <span class="math">a, b \in \mathbb{N}</span>: (1) <span class="math">0 + b = b</span>; (2) <span class="math">S(a) + b = S(a + b)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-lemas-suma">Lema 1.8</a></summary><p>(1) Por inducción sobre <span class="math">b</span>: <span class="math">0 + 0 = 0</span>, y si <span class="math">0 + b = b</span>, entonces <span class="math">0 + S(b) = S(0 + b) = S(b)</span>.</p><p>(2) Fijamos <span class="math">a</span> e inducimos sobre <span class="math">b</span>. Para <span class="math">b = 0</span>: <span class="math">S(a) + 0 = S(a) = S(a + 0)</span>. Si <span class="math">S(a) + b = S(a + b)</span>, entonces <span class="math">S(a) + S(b) = S(S(a) + b) = S(S(a + b)) = S(a + S(b))</span>, usando la definición, la hipótesis inductiva y otra vez la definición. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c01-conmutativa"><p class="enunciado-t"><b>Teorema 1.9</b> <span class="nombre">(la suma es conmutativa)</span></p><p>Para todos <span class="math">a, b \in \mathbb{N}</span>, <span class="math">a + b = b + a</span>.</p></div><div class="prose"><p>La idea: inducción sobre <span class="math">b</span>; el lema (1) da el caso base y el lema (2) permite pasar la <span class="math">S</span> del otro lado.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-conmutativa">Teorema 1.9</a></summary><p>Fijamos <span class="math">a</span>. Para <span class="math">b = 0</span>: <span class="math">a + 0 = a = 0 + a</span>, por la definición y el lema (1). Si <span class="math">a + b = b + a</span>, entonces</p><div class="math-display">a + S(b) = S(a + b) = S(b + a) = S(b) + a,</div><p>por la definición, la hipótesis inductiva y el lema (2). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La conmutativa por inducción, animada: sigue la demostración de a + b = b + a con la hipótesis inductiva resaltada en cada línea</h3></div><p class="hint">Elige <span class="math">a</span> y <span class="math">b</span> y avanza con «Siguiente línea». La demostración de <span class="math">a + b = b + a</span> se apoya en la de <span class="math">a + (b-1) = (b-1) + a</span>, que se apoya en la anterior, hasta llegar al caso base <span class="math">a + 0 = 0 + a</span>. Cada renglón muestra la igualdad general y la misma igualdad con tus números; la hipótesis inductiva que se usa está resaltada y su flecha apunta al renglón donde se demostró.</p><style>
+[id="01-lab-4"] .c1d-pr{display:grid;gap:4px;font-size:.9rem}
+[id="01-lab-4"] .c1d-pr>div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);display:grid;gap:2px}
+[id="01-lab-4"] .c1d-pr>div.c1d-oc{display:none}
+[id="01-lab-4"] .c1d-pr>div.c1d-act{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+[id="01-lab-4"] .c1d-pr>div.c1d-usa{border-color:var(--good);background:var(--good-soft)}
+[id="01-lab-4"] .c1d-g{font-family:var(--f-mono);font-size:.85rem}
+[id="01-lab-4"] .c1d-num{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+[id="01-lab-4"] .c1d-hi{background:var(--good-soft);color:var(--good);font-weight:700;border-radius:4px;padding:0 3px}
+[id="01-lab-4"] .c1d-et{font:600 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+</style>
+<div class="ctls">
+  <label class="ctl">a <output id="c1d-a-o"></output><input id="c1d-a" type="range" min="0" max="6" step="1" value="2"></label>
+  <label class="ctl">b <output id="c1d-b-o"></output><input id="c1d-b" type="range" min="0" max="6" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" id="c1d-ant">Línea anterior</button><button type="button" id="c1d-sig" class="primary">Siguiente línea</button><button type="button" id="c1d-todo">Toda la demostración</button></div>
+<canvas id="c1d-c" role="img" aria-label="Dos tiras sobre la recta: a seguido de b arriba y b seguido de a abajo; las dos terminan en el mismo punto. Los tramos ya demostrados están pintados"></canvas>
+<div class="c1d-pr" id="c1d-pr"></div>
+<div class="readout texto" id="c1d-out" aria-live="polite"></div></div><figure class="fig fig-esquema" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:680px" role="img" aria-label="Grafo de dependencias. Arriba, la definición de la suma, el axioma 5 y la definición del producto. De la suma y el axioma 5 salen la asociativa de la suma y los lemas del cero y del sucesor a la izquierda; los lemas llevan a la conmutativa de la suma. La asociativa y la conmutativa de la suma, con el producto, llevan a la distributiva; la distributiva lleva a la asociativa del producto y, con los lemas del producto, a la conmutativa del producto">
+<defs><marker id="c1d7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40.0" y="30.0" width="200.0" height="40.0" rx="8" class="c-red"/>
+<text x="140.0" y="55.0" class="t t-b" text-anchor="middle">Definición de +</text>
+<rect x="300.0" y="30.0" width="200.0" height="40.0" rx="8" class="c-tra"/>
+<text x="400.0" y="55.0" class="t t-b" text-anchor="middle">Axioma 5 (inducción)</text>
+<rect x="560.0" y="30.0" width="200.0" height="40.0" rx="8" class="c-red"/>
+<text x="660.0" y="55.0" class="t t-b" text-anchor="middle">Definición de ·</text>
+<rect x="40.0" y="130.0" width="200.0" height="40.0" rx="8" class="caja"/>
+<text x="140.0" y="155.0" class="t t-b" text-anchor="middle">Asociativa de +</text>
+<rect x="300.0" y="130.0" width="200.0" height="40.0" rx="8" class="caja"/>
+<text x="400.0" y="155.0" class="t t-b" text-anchor="middle">Lemas 0 + b, S(a) + b</text>
+<rect x="300.0" y="220.0" width="200.0" height="40.0" rx="8" class="caja"/>
+<text x="400.0" y="245.0" class="t t-b" text-anchor="middle">Conmutativa de +</text>
+<rect x="40.0" y="310.0" width="200.0" height="40.0" rx="8" class="c-enl"/>
+<text x="140.0" y="335.0" class="t t-b" text-anchor="middle">Distributiva</text>
+<rect x="300.0" y="310.0" width="200.0" height="40.0" rx="8" class="caja"/>
+<text x="400.0" y="335.0" class="t t-b" text-anchor="middle">Asociativa de ·</text>
+<rect x="560.0" y="220.0" width="200.0" height="40.0" rx="8" class="caja"/>
+<text x="660.0" y="245.0" class="t t-b" text-anchor="middle">Lemas 0 · b, S(a) · b</text>
+<rect x="560.0" y="310.0" width="200.0" height="40.0" rx="8" class="caja"/>
+<text x="660.0" y="335.0" class="t t-b" text-anchor="middle">Conmutativa de ·</text>
+<path d="M140.0 70.0 L140.0 130.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M400.0 70.0 L400.0 130.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M240.0 60.0 L310.0 130.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M330.0 70.0 L240.0 150.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M400.0 170.0 L400.0 220.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M140.0 170.0 L140.0 310.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M300.0 240.0 L240.0 330.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M660.0 70.0 L660.0 220.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M240.0 330.0 L300.0 330.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M660.0 260.0 L660.0 310.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M500.0 330.0 L560.0 330.0" class="ln" style="stroke-width:1.5" marker-end="url(#c1d7-m)"/>
+<path d="M660 70 Q 700 160 640 220" class="ln ln-d" style="stroke-width:1.2"/>
+<text x="700.0" y="150.0" class="t t-xs t-m">y la distributiva</text>
+<text x="400.0" y="390.0" class="t t-s t-m" text-anchor="middle">cada flecha: «se usa para demostrar»</text>
+</svg></div><figcaption><b>Qué propiedad se demuestra con cuál.</b> Un grafo de dependencias. Arriba, las definiciones de la suma y del producto y el axioma 5. De ahí salen la asociativa de la suma y los dos lemas del cero y del sucesor a la izquierda; los lemas llevan a la conmutativa de la suma. La conmutativa y la asociativa de la suma llevan a la distributiva; la distributiva, a la asociativa del producto y, con dos lemas parecidos para el producto, a la conmutativa del producto. Cada flecha es un «se usa en».</figcaption></figure><div class="prose"><p>Las otras propiedades siguen el mismo esquema. Las demostramos una y dejamos las demás como ejercicios, porque son el mejor entrenamiento para el capítulo 2.</p></div><div class="enunciado enunciado-proposicion" id="c01-distributiva"><p class="enunciado-t"><b>Proposición 1.10</b> <span class="nombre">(propiedad distributiva)</span></p><p>Para todos <span class="math">a, b, c \in \mathbb{N}</span>, <span class="math">a \cdot (b + c) = a \cdot b + a \cdot c</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-distributiva">Proposición 1.10</a></summary><p>Fijamos <span class="math">a</span> y <span class="math">b</span>, e inducimos sobre <span class="math">c</span>. Para <span class="math">c = 0</span>: <span class="math">a \cdot (b + 0) = a \cdot b = a \cdot b + 0 = a \cdot b + a \cdot 0</span>. Si vale para <span class="math">c</span>:</p><div class="math-display">a \cdot (b + S(c)) = a \cdot S(b + c) = a \cdot (b + c) + a = (a \cdot b + a \cdot c) + a = a \cdot b + (a \cdot c + a) = a \cdot b + a \cdot S(c),</div><p>usando la definición de la suma, la del producto, la hipótesis inductiva, la asociativa de la suma y otra vez la definición del producto. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la distributiva salen la asociativa del producto, <span class="math">(a \cdot b) \cdot c = a \cdot (b \cdot c)</span>, y la conmutativa, <span class="math">a \cdot b = b \cdot a</span> (ejercicios 1.4 y 1.5). La distributiva por la derecha, <span class="math">(a + b) \cdot c = a \cdot c + b \cdot c</span>, se deduce de la conmutativa del producto. Dos propiedades más completan la lista, con la misma técnica; la primera es la <b>cancelación</b> (<i>cancellation</i>):</p></div><div class="enunciado enunciado-proposicion" id="c01-cancelacion"><p class="enunciado-t"><b>Proposición 1.11</b> <span class="nombre">(cancelación)</span></p><p>Para todos <span class="math">a, b, c \in \mathbb{N}</span>: si <span class="math">a + c = b + c</span>, entonces <span class="math">a = b</span>. Si <span class="math">a + b = 0</span>, entonces <span class="math">a = b = 0</span>. Si <span class="math">a \cdot b = 0</span>, entonces <span class="math">a = 0</span> o <span class="math">b = 0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-cancelacion">Proposición 1.11</a></summary><p>La primera, por inducción sobre <span class="math">c</span>: con <span class="math">c = 0</span> no hay nada que probar, y si <span class="math">a + S(c) = b + S(c)</span>, entonces <span class="math">S(a + c) = S(b + c)</span> y, por el axioma 4, <span class="math">a + c = b + c</span>; la hipótesis inductiva da <span class="math">a = b</span>. Para la segunda, si <span class="math">b \ne 0</span>, por la <a class="ref" href="#c01-sucesor">Proposición 1.2</a> es <span class="math">b = S(m)</span> y <span class="math">a + b = S(a + m) \ne 0</span> por el axioma 3; así <span class="math">b = 0</span>, y entonces <span class="math">a = a + 0 = 0</span>. Para la tercera, si <span class="math">b = S(m)</span> y <span class="math">a \ne 0</span>, entonces <span class="math">a \cdot b = a \cdot m + a</span>, que no es <span class="math">0</span> por la segunda parte. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 660 270" style="min-width:560px" role="img" aria-label="A la izquierda, 2 por 3 como un rectángulo de 2 filas y 3 columnas de cuadritos, cada columna de un color: la recursión agrega una columna de 2 cuadritos por vez. A la derecha, el mismo rectángulo girado, de 3 filas y 2 columnas, con los mismos 6 cuadritos y los mismos colores ahora por filas">
+<defs><marker id="c1d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="30.0" y="30.0" class="t t-xs t-b">2 · 3: TRES COLUMNAS DE 2</text>
+<rect x="40.0" y="70.0" width="36.0" height="36.0" rx="4" class="c-red"/>
+<rect x="40.0" y="110.0" width="36.0" height="36.0" rx="4" class="c-red"/>
+<text x="58.0" y="170.0" class="t t-s t-mono" text-anchor="middle">2·1</text>
+<rect x="80.0" y="70.0" width="36.0" height="36.0" rx="4" class="c-tra"/>
+<rect x="80.0" y="110.0" width="36.0" height="36.0" rx="4" class="c-tra"/>
+<text x="98.0" y="170.0" class="t t-s t-mono" text-anchor="middle">2·2</text>
+<rect x="120.0" y="70.0" width="36.0" height="36.0" rx="4" class="c-enl"/>
+<rect x="120.0" y="110.0" width="36.0" height="36.0" rx="4" class="c-enl"/>
+<text x="138.0" y="170.0" class="t t-s t-mono" text-anchor="middle">2·3</text>
+<text x="40.0" y="205.0" class="t t-s t-m">2 · S(b) = 2 · b + 2:</text>
+<text x="40.0" y="223.0" class="t t-s t-m">cada paso agrega una columna</text>
+<path d="M230 120 Q 300 70 370 120" class="ln" style="stroke-width:1.6" marker-end="url(#c1d6-m)"/>
+<text x="300.0" y="78.0" class="t t-s t-b t-m" text-anchor="middle">girar</text>
+<text x="410.0" y="30.0" class="t t-xs t-b">3 · 2: LOS MISMOS 6 CUADRITOS</text>
+<rect x="420.0" y="50.0" width="36.0" height="36.0" rx="4" class="c-red"/>
+<rect x="460.0" y="50.0" width="36.0" height="36.0" rx="4" class="c-red"/>
+<rect x="420.0" y="90.0" width="36.0" height="36.0" rx="4" class="c-tra"/>
+<rect x="460.0" y="90.0" width="36.0" height="36.0" rx="4" class="c-tra"/>
+<rect x="420.0" y="130.0" width="36.0" height="36.0" rx="4" class="c-enl"/>
+<rect x="460.0" y="130.0" width="36.0" height="36.0" rx="4" class="c-enl"/>
+<text x="420.0" y="205.0" class="t t-b t-mono">2 · 3 = 6 = 3 · 2</text>
+<text x="420.0" y="228.0" class="t t-s t-m">la inducción lo garantiza para todos</text>
+</svg></div><figcaption><b>El producto como rectángulo.</b> A la izquierda, <span class="math">2 \cdot 3</span> como un rectángulo de 2 filas y 3 columnas de cuadritos: la recursión <span class="math">a \cdot S(b) = a \cdot b + a</span> agrega una columna de <span class="math">a</span> cuadritos cada vez (las tres columnas en tonos distintos). A la derecha, el mismo rectángulo girado: 3 filas y 2 columnas, los mismos 6 cuadritos. El giro sugiere que <span class="math">2 \cdot 3 = 3 \cdot 2</span>; la demostración por inducción lo garantiza para todos los naturales, aun los que no se pueden dibujar.</figcaption></figure></section>
+<section><h2>El orden de los naturales</h2><div class="prose"><p>¿Cuándo un natural es menor que otro? Cuando para llegar al segundo hay que avanzar desde el primero. En la rayuela, la casilla 3 está antes de la 7 porque desde la 3 se llega a la 7 con cuatro saltos. Dar <span class="math">c</span> saltos desde <span class="math">a</span> es sumarle <span class="math">c</span>.</p></div><div class="enunciado enunciado-definicion" id="c01-orden"><p class="enunciado-t"><b>Definición 1.12</b> <span class="nombre">(orden de los naturales)</span></p><p>Para <span class="math">a, b \in \mathbb{N}</span>, <span class="math">a \le b</span> si existe <span class="math">c \in \mathbb{N}</span> con <span class="math">a + c = b</span>. Escribimos <span class="math">a &lt; b</span> si <span class="math">a \le b</span> y <span class="math">a \ne b</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">3 \le 7</span> con <span class="math">c = 4</span>, y <span class="math">0 \le b</span> para todo <span class="math">b</span>, con <span class="math">c = b</span> (lema (1)). Contraejemplo: <span class="math">7 \le 3</span> es falso. Si fuera <span class="math">7 + c = 3</span>, entonces <span class="math">3 + (4 + c) = 3 = 3 + 0</span>, y la cancelación daría <span class="math">4 + c = 0</span>, que obliga a <span class="math">4 = 0</span>. El número <span class="math">c</span> es único cuando existe, por la cancelación, y es la <b>diferencia</b> <span class="math">b - a</span>: en <span class="math">\mathbb{N}</span>, restar solo tiene sentido cuando <span class="math">a \le b</span>.</p></div><div class="enunciado enunciado-teorema" id="c01-orden-total"><p class="enunciado-t"><b>Teorema 1.13</b> <span class="nombre">(el orden de los naturales es total)</span></p><p>La relación <span class="math">\le</span> es un <b>orden total</b> (<i>total order</i>) en <span class="math">\mathbb{N}</span>: para todos <span class="math">a, b, c</span>,</p><ol class="steps"><li><span><span class="math">a \le a</span> (reflexiva);</span></li><li><span>si <span class="math">a \le b</span> y <span class="math">b \le a</span>, entonces <span class="math">a = b</span> (antisimétrica);</span></li><li><span>si <span class="math">a \le b</span> y <span class="math">b \le c</span>, entonces <span class="math">a \le c</span> (transitiva);</span></li><li><span><span class="math">a \le b</span> o <span class="math">b \le a</span> (total).</span></li></ol></div><div class="prose"><p>La idea: las tres primeras son cuentas con la definición; la cuarta es una inducción sobre <span class="math">b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-orden-total">Teorema 1.13</a></summary><p>(1) <span class="math">a + 0 = a</span>. (2) Si <span class="math">a + c = b</span> y <span class="math">b + d = a</span>, entonces <span class="math">a + (c + d) = a = a + 0</span>, y por la cancelación <span class="math">c + d = 0</span>, así que <span class="math">c = d = 0</span> y <span class="math">a = b</span>. (3) Si <span class="math">a + u = b</span> y <span class="math">b + v = c</span>, entonces <span class="math">a + (u + v) = (a + u) + v = c</span> por la asociativa. (4) Fijamos <span class="math">a</span> e inducimos sobre <span class="math">b</span>. Para <span class="math">b = 0</span>, <span class="math">0 \le a</span>. Si <span class="math">a \le b</span> o <span class="math">b \le a</span>: en el primer caso <span class="math">a + c = b</span> y <span class="math">a + S(c) = S(b)</span>, así que <span class="math">a \le S(b)</span>. En el segundo, <span class="math">b + c = a</span>; si <span class="math">c = 0</span>, entonces <span class="math">a = b</span> y <span class="math">a \le S(b)</span> con <span class="math">1</span>; si <span class="math">c = S(d)</span>, entonces <span class="math">S(b) + d = S(b + d) = b + S(d) = a</span> por el lema (2), así que <span class="math">S(b) \le a</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los órdenes totales y sus propiedades se estudian en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/08-ordenes.html" target="_blank" rel="noopener">capítulo 8 de Lógica y conjuntos</a>; aquí basta saber que <span class="math">\le</span> es uno. Además, el orden se lleva bien con las operaciones y no deja huecos entre un número y su sucesor:</p></div><div class="enunciado enunciado-proposicion" id="c01-compatible"><p class="enunciado-t"><b>Proposición 1.14</b> <span class="nombre">(compatibilidad y sucesor inmediato)</span></p><p>Para todos <span class="math">a, b, d \in \mathbb{N}</span>: (1) si <span class="math">a \le b</span>, entonces <span class="math">a + d \le b + d</span> y <span class="math">a \cdot d \le b \cdot d</span>; (2) <span class="math">a &lt; b</span> si y solo si <span class="math">S(a) \le b</span>; en particular, no hay ningún natural <span class="math">x</span> con <span class="math">a &lt; x &lt; S(a)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-compatible">Proposición 1.14</a></summary><p>(1) Si <span class="math">a + c = b</span>, entonces <span class="math">(a + d) + c = b + d</span> por la asociativa y la conmutativa, y <span class="math">a \cdot d + c \cdot d = b \cdot d</span> por la distributiva por la derecha (que sale de la conmutativa del producto). (2) Si <span class="math">a &lt; b</span>, hay <span class="math">c</span> con <span class="math">a + c = b</span> y <span class="math">c \ne 0</span>, porque <span class="math">a \ne b</span>; por la <a class="ref" href="#c01-sucesor">Proposición 1.2</a>, <span class="math">c = S(d)</span> y <span class="math">S(a) + d = S(a + d) = a + S(d) = b</span>, así que <span class="math">S(a) \le b</span>. Al revés, si <span class="math">S(a) + d = b</span>, entonces <span class="math">a + S(d) = b</span>, y <span class="math">a \ne b</span> porque <span class="math">S(d) \ne 0</span> y la cancelación impide <span class="math">a + S(d) = a + 0</span>. Si fuera <span class="math">a &lt; x &lt; S(a)</span>, por (2) sería <span class="math">S(a) \le x</span> y <span class="math">x &lt; S(a)</span>, contra la antisimetría. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="01-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El orden por la suma: a ≤ b si existe c con a + c = b; arrastra a y b y mira la barra c que los separa aparecer o desaparecer</h3></div><p class="hint">Arrastra los puntos <span class="math">a</span> y <span class="math">b</span> sobre la recta (o usa los deslizadores). Si <span class="math">a \le b</span>, aparece la barra verde de largo <span class="math">c</span> con <span class="math">a + c = b</span>; si no, la barra se dibuja del otro lado, de <span class="math">b</span> a <span class="math">a</span>, y la lectura explica por qué no hay <span class="math">c</span> para <span class="math">a \le b</span>. Mueve <span class="math">d</span> para trasladar los dos puntos a la vez: la barra <span class="math">c</span> no cambia de largo.</p><div class="ctls">
+  <label class="ctl">a <output id="c1e-a-o"></output><input id="c1e-a" type="range" min="0" max="15" step="1" value="3"></label>
+  <label class="ctl">b <output id="c1e-b-o"></output><input id="c1e-b" type="range" min="0" max="15" step="1" value="7"></label>
+  <label class="ctl">trasladar en d <output id="c1e-d-o"></output><input id="c1e-d" type="range" min="0" max="5" step="1" value="0"></label>
+</div>
+<canvas id="c1e-c" role="img" aria-label="Recta de 0 a 20 con los puntos a y b, que se pueden arrastrar, y la barra c entre ellos; debajo, los mismos puntos trasladados en d con su barra" style="touch-action:none;cursor:grab"></canvas>
+<div class="legend"><span><i style="background:var(--c-red)"></i>a</span><span><i style="background:var(--c-apl)"></i>b</span><span><i style="background:var(--good)"></i>c con a + c = b</span><span><i style="background:var(--warm)"></i>a > b: la barra va de b a a</span></div>
+<div class="readout texto" id="c1e-out" aria-live="polite"></div></div><figure class="fig fig-esquema" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 320" style="min-width:620px" role="img" aria-label="Tres rectas. Arriba, de 0 a 10, a = 3 y b = 7 con una barra verde de largo 4 entre ellos: 3 + 4 = 7, así que 3 es menor o igual que 7. En el medio, los mismos puntos trasladados en 2: 5 y 9, con la misma barra de largo 4. Abajo, el 4 y su sucesor 5, sin ningún natural entre ellos; el punto 4,5 está tachado">
+<text x="20.0" y="24.0" class="t t-xs t-b">3 ≤ 7 PORQUE 3 + 4 = 7</text>
+<path d="M30.0 70.0 L730.0 70.0" class="ln"/>
+<circle cx="40.0" cy="70.0" r="3" class="caja"/>
+<text x="40.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<circle cx="108.0" cy="70.0" r="3" class="caja"/>
+<text x="108.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<circle cx="176.0" cy="70.0" r="3" class="caja"/>
+<text x="176.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<circle cx="244.0" cy="70.0" r="3" class="caja"/>
+<text x="244.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<circle cx="312.0" cy="70.0" r="3" class="caja"/>
+<text x="312.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<circle cx="380.0" cy="70.0" r="3" class="caja"/>
+<text x="380.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<circle cx="448.0" cy="70.0" r="3" class="caja"/>
+<text x="448.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<circle cx="516.0" cy="70.0" r="3" class="caja"/>
+<text x="516.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">7</text>
+<circle cx="584.0" cy="70.0" r="3" class="caja"/>
+<text x="584.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<circle cx="652.0" cy="70.0" r="3" class="caja"/>
+<text x="652.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">9</text>
+<circle cx="720.0" cy="70.0" r="3" class="caja"/>
+<text x="720.0" y="92.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<rect x="244.0" y="50.0" width="272.0" height="9.0" rx="3" class="c-enl"/>
+<text x="380.0" y="44.0" class="t t-s t-b k-enl" text-anchor="middle">c = 4</text>
+<circle cx="244.0" cy="70.0" r="9" class="c-red"/>
+<circle cx="516.0" cy="70.0" r="9" class="c-apl"/>
+<text x="20.0" y="124.0" class="t t-xs t-b">TRASLADAR EN d = 2: 5 ≤ 9 CON LA MISMA c = 4</text>
+<path d="M30.0 170.0 L730.0 170.0" class="ln"/>
+<circle cx="40.0" cy="170.0" r="3" class="caja"/>
+<text x="40.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<circle cx="108.0" cy="170.0" r="3" class="caja"/>
+<text x="108.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<circle cx="176.0" cy="170.0" r="3" class="caja"/>
+<text x="176.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<circle cx="244.0" cy="170.0" r="3" class="caja"/>
+<text x="244.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<circle cx="312.0" cy="170.0" r="3" class="caja"/>
+<text x="312.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<circle cx="380.0" cy="170.0" r="3" class="caja"/>
+<text x="380.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<circle cx="448.0" cy="170.0" r="3" class="caja"/>
+<text x="448.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<circle cx="516.0" cy="170.0" r="3" class="caja"/>
+<text x="516.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">7</text>
+<circle cx="584.0" cy="170.0" r="3" class="caja"/>
+<text x="584.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<circle cx="652.0" cy="170.0" r="3" class="caja"/>
+<text x="652.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">9</text>
+<circle cx="720.0" cy="170.0" r="3" class="caja"/>
+<text x="720.0" y="192.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<rect x="380.0" y="150.0" width="272.0" height="9.0" rx="3" class="c-enl"/>
+<text x="516.0" y="144.0" class="t t-s t-b k-enl" text-anchor="middle">c = 4</text>
+<circle cx="380.0" cy="170.0" r="9" class="c-red"/>
+<circle cx="652.0" cy="170.0" r="9" class="c-apl"/>
+<text x="20.0" y="224.0" class="t t-xs t-b">ENTRE 4 Y S(4) = 5 NO HAY NINGÚN NATURAL</text>
+<path d="M30.0 270.0 L730.0 270.0" class="ln"/>
+<circle cx="40.0" cy="270.0" r="3" class="caja"/>
+<text x="40.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<circle cx="108.0" cy="270.0" r="3" class="caja"/>
+<text x="108.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<circle cx="176.0" cy="270.0" r="3" class="caja"/>
+<text x="176.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<circle cx="244.0" cy="270.0" r="3" class="caja"/>
+<text x="244.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<circle cx="312.0" cy="270.0" r="3" class="caja"/>
+<text x="312.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<circle cx="380.0" cy="270.0" r="3" class="caja"/>
+<text x="380.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<circle cx="448.0" cy="270.0" r="3" class="caja"/>
+<text x="448.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<circle cx="516.0" cy="270.0" r="3" class="caja"/>
+<text x="516.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">7</text>
+<circle cx="584.0" cy="270.0" r="3" class="caja"/>
+<text x="584.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<circle cx="652.0" cy="270.0" r="3" class="caja"/>
+<text x="652.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">9</text>
+<circle cx="720.0" cy="270.0" r="3" class="caja"/>
+<text x="720.0" y="292.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<circle cx="312.0" cy="270.0" r="9" class="c-red"/>
+<circle cx="380.0" cy="270.0" r="9" class="c-apl"/>
+<path d="M339.0 249.0 L353.0 263.0" class="ln s-warm" style="stroke-width:2.2"/>
+<path d="M339.0 263.0 L353.0 249.0" class="ln s-warm" style="stroke-width:2.2"/>
+<text x="360.0" y="248.0" class="t t-s t-b k-warm">4,5 no es natural</text>
+</svg></div><figcaption><b>El orden se lee como una barra.</b> Arriba, la recta de <span class="math">0</span> a <span class="math">10</span> con <span class="math">a = 3</span> y <span class="math">b = 7</span> y una barra verde de largo <span class="math">c = 4</span> entre ellos: <span class="math">3 + 4 = 7</span>, así que <span class="math">3 \le 7</span>. En el medio, los mismos puntos trasladados en <span class="math">d = 2</span>: <span class="math">5</span> y <span class="math">9</span>, con la misma barra de largo 4 (compatibilidad con la suma). Abajo, <span class="math">a = 4</span> y su sucesor <span class="math">5</span>, sin ningún natural entre ellos: el punto <span class="math">4{,}5</span> tachado no es un natural.</figcaption></figure><div class="prose"><p>Este orden tiene una propiedad que <span class="math">\mathbb{Z}</span> y los racionales no tienen: todo subconjunto no vacío de <span class="math">\mathbb{N}</span> tiene un elemento mínimo. Es el <b>principio del buen orden</b> (<i>well-ordering principle</i>), y el <a href="02-induccion.html">capítulo 2</a> demuestra que, junto con lo que ya sabemos, equivale al axioma de inducción.</p></div></section>
+<section><h2>Un modelo con conjuntos: los naturales de von Neumann (en Lógica y conjuntos)</h2><div class="prose"><p>Los axiomas de Peano dicen cómo se portan los naturales, pero no dicen qué son. ¿Existe siquiera un sistema de Peano? Si todo en matemática es un conjunto, debería poder construirse uno con conjuntos. John von Neumann dio en 1923 la construcción que se usa hoy: cada natural es el conjunto de los anteriores,</p><div class="math-display">0 = \varnothing,\quad 1 = \{0\},\quad 2 = \{0, 1\},\quad 3 = \{0, 1, 2\},\quad S(n) = n \cup \{n\}.</div><p>El axioma del infinito de la teoría de conjuntos garantiza que existe un conjunto que contiene al <span class="math">\varnothing</span> y es cerrado por <span class="math">S</span>; el menor de ellos, <span class="math">\omega</span>, cumple los cinco axiomas, y el orden resulta ser la pertenencia: <span class="math">m &lt; n</span> si y solo si <span class="math">m \in n</span>. Todo eso está construido y demostrado en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/11-paradojas-y-zfc.html" target="_blank" rel="noopener">capítulo 11 de Lógica y conjuntos</a>, y no lo repetimos. Lo que importa aquí es la consecuencia: por la <a class="ref" href="#c01-categoricidad">Corolario 1.6</a>, <span class="math">\omega</span> es una copia de cualquier otro sistema de Peano. Desde ahora, <span class="math">\mathbb{N}</span> es ese sistema, y los capítulos siguientes construirán los demás números a partir de él.</p></div><figure class="fig fig-mapa" id="01-diagrama-9"><div class="lienzo"><svg viewBox="0 0 800 290" style="min-width:680px" role="img" aria-label="Línea de tiempo: 1861, Grassmann define la suma y el producto por recursión en su Lehrbuch der Arithmetik; 1881, Peirce da una axiomática de la aritmética; 1888, Dedekind publica Was sind und was sollen die Zahlen?; 1889, Peano publica Arithmetices principia; 1923, von Neumann define los naturales como conjuntos; 1933, Skolem construye un modelo no estándar. Abajo, una franja gris con dónde vive hoy cada idea: Lean, Python y Lógica matemática avanzada">
+<defs><marker id="c1d9-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M40.0 120.0 L760.0 120.0" class="ln" style="stroke-width:2" marker-end="url(#c1d9-m)"/>
+<circle cx="60.0" cy="120.0" r="7" class="c-tra"/>
+<text x="60.0" y="104.0" class="t t-b t-mono k-tra" text-anchor="middle">1861</text>
+<text x="60.0" y="46.0" class="t t-b" text-anchor="middle">Grassmann</text>
+<text x="60.0" y="62.0" class="t t-s t-m" text-anchor="middle">suma y producto</text>
+<text x="60.0" y="76.0" class="t t-s t-m" text-anchor="middle">por recursión</text>
+<circle cx="190.0" cy="120.0" r="7" class="c-tra"/>
+<text x="190.0" y="148.0" class="t t-b t-mono k-tra" text-anchor="middle">1881</text>
+<text x="190.0" y="172.0" class="t t-b" text-anchor="middle">Peirce</text>
+<text x="190.0" y="188.0" class="t t-s t-m" text-anchor="middle">una axiomática</text>
+<text x="190.0" y="202.0" class="t t-s t-m" text-anchor="middle">de la aritmética</text>
+<circle cx="320.0" cy="120.0" r="7" class="c-tra"/>
+<text x="320.0" y="104.0" class="t t-b t-mono k-tra" text-anchor="middle">1888</text>
+<text x="320.0" y="46.0" class="t t-b" text-anchor="middle">Dedekind</text>
+<text x="320.0" y="62.0" class="t t-s t-m" text-anchor="middle">Was sind und was</text>
+<text x="320.0" y="76.0" class="t t-s t-m" text-anchor="middle">sollen die Zahlen?</text>
+<circle cx="450.0" cy="120.0" r="7" class="c-tra"/>
+<text x="450.0" y="148.0" class="t t-b t-mono k-tra" text-anchor="middle">1889</text>
+<text x="450.0" y="172.0" class="t t-b" text-anchor="middle">Peano</text>
+<text x="450.0" y="188.0" class="t t-s t-m" text-anchor="middle">Arithmetices</text>
+<text x="450.0" y="202.0" class="t t-s t-m" text-anchor="middle">principia</text>
+<circle cx="600.0" cy="120.0" r="7" class="c-tra"/>
+<text x="600.0" y="104.0" class="t t-b t-mono k-tra" text-anchor="middle">1923</text>
+<text x="600.0" y="46.0" class="t t-b" text-anchor="middle">von Neumann</text>
+<text x="600.0" y="62.0" class="t t-s t-m" text-anchor="middle">los naturales</text>
+<text x="600.0" y="76.0" class="t t-s t-m" text-anchor="middle">como conjuntos</text>
+<circle cx="740.0" cy="120.0" r="7" class="c-tra"/>
+<text x="740.0" y="148.0" class="t t-b t-mono k-tra" text-anchor="middle">1933</text>
+<text x="740.0" y="172.0" class="t t-b" text-anchor="middle">Skolem</text>
+<text x="740.0" y="188.0" class="t t-s t-m" text-anchor="middle">un modelo</text>
+<text x="740.0" y="202.0" class="t t-s t-m" text-anchor="middle">no estándar</text>
+<rect x="20.0" y="222.0" width="760.0" height="56.0" rx="8" class="caja" style="fill:var(--paper)"/>
+<text x="36.0" y="244.0" class="t t-xs t-b t-m">HOY</text>
+<text x="36.0" y="264.0" class="t t-s">Lean: Nat con zero y succ · Python: int sin tope · Lógica matemática avanzada: Gödel y los modelos no estándar</text>
+</svg></div><figcaption><b>De contar a demostrar: una línea de tiempo.</b> Grassmann define la suma y el producto por recursión en su <i>Lehrbuch der Arithmetik</i> (1861); Peirce da una axiomática de la aritmética (1881); Dedekind publica <i>Was sind und was sollen die Zahlen?</i> (1888); Peano, <i>Arithmetices principia</i> (1889); von Neumann, los naturales como conjuntos (1923); Skolem, un modelo no estándar de la aritmética de primer orden (1933). Abajo, en una franja gris, dónde vive hoy cada idea: los naturales recursivos de Lean, los enteros sin límite de Python y el curso de Lógica matemática avanzada.</figcaption></figure><div class="prose"><p>Queda un detalle sutil. El axioma 5 habla de todos los subconjuntos de <span class="math">\mathbb{N}</span>. Si se lo debilita a los subconjuntos que se pueden describir con una fórmula de la lógica de primer orden, la <b>aritmética de Peano</b> (<i>Peano arithmetic</i>) resultante admite <b>modelos no estándar</b> (<i>non-standard models</i>): estructuras que cumplen todos los axiomas así escritos y tienen, además de <span class="math">0, 1, 2, \dots</span>, números «infinitamente grandes». Thoralf Skolem construyó uno en 1933. Eso, y los teoremas de incompletitud de Gödel sobre la aritmética, se estudian en <a href="https://aaramirez.github.io/mate-logica-matematica-avanzada/temario.html" target="_blank" rel="noopener">Lógica matemática avanzada</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Los naturales dentro de una computadora.</b> En Python, <code>int</code> no tiene tope: <code>2**1000</code> da un número de 302 cifras exacto, porque el intérprete guarda los enteros grandes como una lista de bloques de bits y la alarga cuando hace falta. En C o en Java, un entero sin signo de 64 bits es otra cosa: llega hasta <span class="math">2^{64} - 1</span> y el sucesor del último vuelve al <span class="math">0</span>. Es el ciclo de los impostores, el que rompe el axioma 3, y causa errores reales de <b>desbordamiento</b> (<i>overflow</i>). En los asistentes de demostración la definición es la de este capítulo, letra por letra: en Lean, <code>Nat</code> es un tipo inductivo con dos constructores, <code>zero</code> y <code>succ</code>, y <code>Nat.add</code> está definida por las reglas <code>a + 0 = a</code> y <code>a + succ b = succ (a + b)</code>. Teoremas como <code>Nat.add_comm</code> se demuestran por inducción, y el «Natural Number Game» enseña a escribirlos uno por uno.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c01-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">3 + 2</span> y <span class="math">3 \cdot 2</span> desplegando solo las reglas <a class="ref" href="#eq:c01-suma">(1.1)</a> y <a class="ref" href="#eq:c01-producto">(1.2)</a>, escribiendo cada paso. ¿Cuántas veces aplicaste la regla <span class="math">a + S(b) = S(a + b)</span> en cada cuenta?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">2 = S(1)</span> y <span class="math">1 = S(0)</span>. En el producto aparecen sumas que también hay que desplegar.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">3 + 2 = 3 + S(1) = S(3 + 1) = S(3 + S(0)) = S(S(3 + 0)) = S(S(3)) = 5</span>: dos veces. <span class="math">3 \cdot 2 = 3 \cdot S(1) = 3 \cdot 1 + 3 = (3 \cdot 0 + 3) + 3 = (0 + 3) + 3</span>. La suma <span class="math">0 + 3</span> aplica la regla tres veces y da <span class="math">3</span>; la suma <span class="math">3 + 3</span> la aplica otras tres y da <span class="math">6</span>. En total, seis veces, como <span class="math">a \cdot b = 3 \cdot 2</span>.</p></details><div class="ejercicio" id="c01-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Di cuáles de los axiomas de Peano cumple cada estructura: (a) <span class="math">\{0, 1, 2\}</span> con <span class="math">S(0) = 1</span>, <span class="math">S(1) = 2</span>, <span class="math">S(2) = 2</span>; (b) los naturales con <span class="math">S(n) = n + 2</span>; (c) los enteros <span class="math">\{\dots, -1, 0, 1, \dots\}</span> con <span class="math">S(n) = n + 1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para el axioma 5, pregúntate qué se alcanza desde el <span class="math">0</span> aplicando <span class="math">S</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Cumple 1, 2, 3 y 5 (desde el <span class="math">0</span> se alcanzan los tres), y falla el 4: <span class="math">S(1) = S(2)</span> con <span class="math">1 \ne 2</span>. (b) Cumple 1 a 4 y falla el 5: el conjunto de los pares contiene al <span class="math">0</span> y es cerrado por <span class="math">S</span>, pero no es todo. (c) Cumple 1, 2 y 4; falla el 3, porque <span class="math">S(-1) = 0</span>, y falla el 5: los naturales contienen al <span class="math">0</span> y son cerrados por <span class="math">S</span> sin ser todos los enteros.</p></details><div class="ejercicio" id="c01-ejr-3"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que <span class="math">a \cdot 1 = a</span> y <span class="math">1 \cdot a = a</span> para todo natural <span class="math">a</span>.</p></div><details class="pista"><summary>Pista</summary><p>La primera sale directo de la definición. Para la segunda, induce sobre <span class="math">a</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a \cdot 1 = a \cdot S(0) = a \cdot 0 + a = 0 + a = a</span>, por el lema (1). Para <span class="math">1 \cdot a = a</span>, inducción sobre <span class="math">a</span>: <span class="math">1 \cdot 0 = 0</span>, y si <span class="math">1 \cdot a = a</span>, entonces <span class="math">1 \cdot S(a) = 1 \cdot a + 1 = a + 1 = S(a)</span>.</p></details><div class="ejercicio" id="c01-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el producto es asociativo: <span class="math">(a \cdot b) \cdot c = a \cdot (b \cdot c)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Induce sobre <span class="math">c</span>. En el paso usarás la distributiva <a class="ref" href="#c01-distributiva">Proposición 1.10</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">c = 0</span> los dos lados valen <span class="math">0</span>. Si vale para <span class="math">c</span>: <span class="math">(a \cdot b) \cdot S(c) = (a \cdot b) \cdot c + a \cdot b = a \cdot (b \cdot c) + a \cdot b = a \cdot (b \cdot c + b) = a \cdot (b \cdot S(c))</span>, usando la definición, la hipótesis inductiva, la distributiva y otra vez la definición.</p></details><div class="ejercicio" id="c01-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el producto es conmutativo. Primero prueba los lemas <span class="math">0 \cdot b = 0</span> y <span class="math">S(a) \cdot b = a \cdot b + b</span>.</p></div><details class="pista"><summary>Pista</summary><p>Son los análogos de los lemas de la suma. El segundo se prueba por inducción sobre <span class="math">b</span> y usa la asociativa y la conmutativa de la suma.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">0 \cdot b = 0</span>: <span class="math">0 \cdot 0 = 0</span> y <span class="math">0 \cdot S(b) = 0 \cdot b + 0 = 0</span>. Para <span class="math">S(a) \cdot b = a \cdot b + b</span>, inducción sobre <span class="math">b</span>: con <span class="math">b = 0</span> los dos lados son <span class="math">0</span>. Si vale para <span class="math">b</span>, <span class="math">S(a) \cdot S(b) = S(a) \cdot b + S(a) = (a \cdot b + b) + S(a) = a \cdot b + S(b + a) = a \cdot b + S(a + b) = (a \cdot b + a) + S(b) = a \cdot S(b) + S(b)</span>, reordenando con la asociativa, la conmutativa y la definición de la suma. Ahora la conmutativa, por inducción sobre <span class="math">b</span>: <span class="math">a \cdot 0 = 0 = 0 \cdot a</span>, y si <span class="math">a \cdot b = b \cdot a</span>, entonces <span class="math">a \cdot S(b) = a \cdot b + a = b \cdot a + a = S(b) \cdot a</span>.</p></details><div class="ejercicio" id="c01-ejr-6"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">a \le b</span> y <span class="math">c \le d</span>, entonces <span class="math">a + c \le b + d</span>, y que si <span class="math">a \cdot c = b \cdot c</span> con <span class="math">c \ne 0</span>, entonces <span class="math">a = b</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la segunda, usa que el orden es total y escribe <span class="math">b = a + e</span> (o <span class="math">a = b + e</span>) con la cancelación.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">a + u = b</span> y <span class="math">c + v = d</span>, entonces <span class="math">(a + c) + (u + v) = b + d</span>, reordenando. Para la segunda, por el orden total podemos suponer <span class="math">a \le b</span>, con <span class="math">a + e = b</span>. Entonces <span class="math">a \cdot c + e \cdot c = b \cdot c = a \cdot c = a \cdot c + 0</span>, y por la cancelación de la suma <span class="math">e \cdot c = 0</span>. Como <span class="math">c \ne 0</span>, por la <a class="ref" href="#c01-cancelacion">Proposición 1.11</a> <span class="math">e = 0</span> y <span class="math">a = b</span>.</p></details><div class="ejercicio" id="c01-ejr-7"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>El teorema de recursión necesita el axioma 3. En el ciclo <span class="math">\{0, 1\}</span> con <span class="math">S(0) = 1</span> y <span class="math">S(1) = 0</span>, que cumple los axiomas 1, 2, 4 y 5, intenta definir <span class="math">f\colon \{0, 1\} \to \mathbb{N}</span> por <span class="math">f(0) = 0</span> y <span class="math">f(S(n)) = f(n) + 1</span> («cuántos saltos llevo»). ¿Qué pasa? ¿Existe alguna función que cumpla esas dos ecuaciones?</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">f(1) = f(S(0))</span> y después <span class="math">f(0) = f(S(1))</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f(1) = f(S(0)) = f(0) + 1 = 1</span>, y entonces <span class="math">f(0) = f(S(1)) = f(1) + 1 = 2</span>, pero también <span class="math">f(0) = 0</span>. Ninguna función cumple las dos ecuaciones: el teorema de recursión falla. En la demostración del teorema, el paso que usa el axioma 3 es justo el que asegura que el <span class="math">0</span> recibe un solo valor; en el ciclo, el <span class="math">0</span> es también un sucesor y recibe un segundo valor. Por eso en un ciclo no se puede definir la suma con las reglas <a class="ref" href="#eq:c01-suma">(1.1)</a> sin contradicciones como esta.</p></details><div class="ejercicio" id="c01-ejr-8"><p class="enunciado-t"><b>Ejercicio 1.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">a^{b + c} = a^b \cdot a^c</span> y <span class="math">(a^b)^c = a^{b \cdot c}</span>, con la potencia definida por <span class="math">a^0 = 1</span> y <span class="math">a^{S(b)} = a^b \cdot a</span>.</p></div><details class="pista"><summary>Pista</summary><p>Las dos por inducción sobre <span class="math">c</span>, usando la asociativa y la conmutativa del producto.</p></details><details class="solucion"><summary>Solución</summary><p>Para la primera, con <span class="math">c = 0</span>: <span class="math">a^{b+0} = a^b = a^b \cdot 1 = a^b \cdot a^0</span>. Si vale para <span class="math">c</span>, <span class="math">a^{b + S(c)} = a^{S(b + c)} = a^{b + c} \cdot a = (a^b \cdot a^c) \cdot a = a^b \cdot (a^c \cdot a) = a^b \cdot a^{S(c)}</span>. Para la segunda, con <span class="math">c = 0</span> los dos lados valen <span class="math">1</span>. Si vale para <span class="math">c</span>, <span class="math">(a^b)^{S(c)} = (a^b)^c \cdot a^b = a^{b \cdot c} \cdot a^b = a^{b \cdot c + b} = a^{b \cdot S(c)}</span>, por la primera parte.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi inducción</h3></div><div class="code-copia"><pre><code>Voy a demostrar por inducción una propiedad de la suma o del producto de naturales usando solo las reglas $a + 0 = a$, $a + S(b) = S(a + b)$, $a \cdot 0 = 0$, $a \cdot S(b) = a \cdot b + a$ y lo que ya haya demostrado. Revisa cada igualdad y dime qué regla, qué lema o qué hipótesis inductiva justifica cada una. Si uso algo que todavía no está demostrado (por ejemplo, la conmutativa antes de probarla), señálalo, pero no me des la corrección hasta que lo intente de nuevo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Inventa impostores</h3></div><div class="code-copia"><pre><code>Propónme estructuras con un punto de partida y una flecha «siguiente» (ciclos, ramas, cadenas que se cortan, copias de los naturales con cosas agregadas) y pídeme que diga cuáles de los cinco axiomas de Peano cumple cada una. Después de cada respuesta, dime si acerté y muéstrame el conjunto que rompe la inducción cuando corresponda.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los naturales no se definen diciendo qué son, sino cómo se portan: un primer número, una función sucesor inyectiva que nunca vuelve al cero y el axioma de inducción, que deja fuera todo lo que no se alcanza desde el cero. Cada axioma descarta un impostor: el ciclo, la cadena con cola, las dos cadenas. El teorema de recursión convierte esos axiomas en definiciones: la suma es sucesor repetido, el producto es suma repetida y la potencia es producto repetido, y el mismo teorema muestra que todos los sistemas de Peano son copias uno del otro. La asociativa, la conmutativa, la distributiva y el orden total no se suponen: se demuestran, una por una, con inducción. Todo lo que se sabe de los naturales sale de cinco axiomas y de definir por recursión.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué axioma de Peano falla en un reloj de doce horas, donde después del 11 viene el 0?</summary><p>El 3: el <span class="math">0</span> es sucesor del <span class="math">11</span>.</p></details><details><summary>¿Cuánto vale <span class="math">a + 1</span> según la definición?</summary><p><span class="math">a + S(0) = S(a + 0) = S(a)</span>: sumar uno es aplicar el sucesor.</p></details><details><summary>¿Por qué hacen falta los lemas <span class="math">0 + b = b</span> y <span class="math">S(a) + b = S(a + b)</span> para la conmutativa?</summary><p>Porque la definición solo dice cómo se porta el sumando de la derecha; los lemas dicen cómo se porta el de la izquierda.</p></details><details><summary>¿Cuándo vale <span class="math">a \le b</span>?</summary><p>Cuando existe un natural <span class="math">c</span> con <span class="math">a + c = b</span>; ese <span class="math">c</span> es único y es <span class="math">b - a</span>.</p></details><details><summary>¿Cuántas veces se aplica el sucesor al calcular <span class="math">4 \cdot 5</span> con las reglas recursivas?</summary><p><span class="math">4 \cdot 5 = 20</span> veces.</p></details><details><summary>¿Qué natural hay entre <span class="math">6</span> y <span class="math">7</span>?</summary><p>Ninguno: <span class="math">a &lt; x</span> implica <span class="math">S(a) \le x</span>, así que no hay naturales entre un número y su sucesor.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la aritmética de Presburger, que tiene solo la suma, y por qué es decidible mientras que la aritmética con suma y producto no lo es?<small>Pista: busca «Presburger arithmetic decidable».</small></li><li>¿Qué afirma el teorema de Goodstein y por qué no se puede demostrar en la aritmética de Peano de primer orden?<small>Pista: busca «Goodstein's theorem Kirby Paris».</small></li><li>¿Cómo representa CPython un <code>int</code> muy grande en memoria, y qué algoritmo usa para multiplicar números de miles de cifras?<small>Pista: busca «CPython long integer implementation Karatsuba».</small></li><li>¿Qué son los numerales de Church y cómo definen la suma y el producto sin números, solo con funciones?<small>Pista: busca «Church numerals lambda calculus».</small></li><li>¿Qué es el logicismo de Frege y qué es el «principio de Hume» con el que intentó definir los números?<small>Pista: busca «Frege's theorem Hume's principle».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Peano/" target="_blank" rel="noopener">Giuseppe Peano en MacTutor <small>su vida, los <i>Arithmetices principia</i> de 1889 y el <i>Formulario</i>, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/" target="_blank" rel="noopener">Richard Dedekind en MacTutor <small>el autor de <i>Was sind und was sollen die Zahlen?</i>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Peano_axioms" target="_blank" rel="noopener">Peano axioms <small>los axiomas, su historia y los modelos no estándar, en inglés</small></a><a class="vid" href="https://adam.math.hhu.de/" target="_blank" rel="noopener">Natural Number Game <small>un juego en el navegador para demostrar en Lean las propiedades de la suma y el producto, desde los axiomas, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/frege-theorem/" target="_blank" rel="noopener">Frege's Theorem and Foundations for Arithmetic <small>otra manera de fundar los naturales, en la Stanford Encyclopedia of Philosophy, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let enA=new Set(),geo=[];
+  const M=()=>$('#c1b-m').value,K=()=>+$('#c1b-k').value;
+  // Cada modelo: nodos [{id, et}], suc: id -> id o null (sin sucesor) o 'mas' (sigue fuera del dibujo)
+  function modelo(){
+    const k=K(),m=M(),nodos=[],suc={};
+    if(m==='nat'){for(let i=0;i<k;i++){nodos.push({id:'n'+i,et:String(i)});suc['n'+i]=i<k-1?'n'+(i+1):'mas';}}
+    else if(m==='ciclo'){for(let i=0;i<k;i++){nodos.push({id:'n'+i,et:String(i)});suc['n'+i]='n'+((i+1)%k);}}
+    else if(m==='cola'){const k=Math.max(4,K());for(let i=0;i<k;i++){nodos.push({id:'n'+i,et:String(i)});suc['n'+i]=i<k-1?'n'+(i+1):'n2';}}
+    else if(m==='dos'){const h=Math.max(3,k);for(let i=0;i<h;i++){nodos.push({id:'n'+i,et:String(i)});suc['n'+i]=i<h-1?'n'+(i+1):'mas';}
+      for(let i=0;i<h;i++){nodos.push({id:'p'+i,et:i+'′',fila:1});suc['p'+i]=i<h-1?'p'+(i+1):'mas';}}
+    else {for(let i=0;i<k;i++){nodos.push({id:'n'+i,et:String(i)});suc['n'+i]=i<k-1?'n'+(i+1):null;}}
+    return {nodos,suc};
+  }
+  function analizar(){
+    const {nodos,suc}=modelo();
+    const pre={};nodos.forEach(n=>pre[n.id]=[]);
+    nodos.forEach(n=>{const s=suc[n.id];if(s&&s!=='mas')pre[s].push(n.id);});
+    const ax2=nodos.every(n=>suc[n.id]!==null);
+    const ax3=pre['n0'].length===0;
+    const doble=nodos.filter(n=>pre[n.id].length>1).map(n=>n.id);
+    const ax4=doble.length===0;
+    const alc=new Set(['n0']);let x='n0';while(true){const s=suc[x];if(!s||s==='mas'||alc.has(s))break;alc.add(s);x=s;}
+    const ax5=alc.size===nodos.length;
+    return {nodos,suc,pre,ax2,ax3,ax4,ax5,doble,alc};
+  }
+  const dibujar=canvasWidget($('#c1b-c'),w=>w<520?.62:.36,(ctx,w,h)=>{
+    const D=analizar(),m=M(),k=K();ctx.clearRect(0,0,w,h);geo=[];
+    const pos={};const r=Math.min(17,w/26);
+    if(m==='ciclo'){const cx=w/2,cy=h/2,R=Math.min(w*.32,h*.36);D.nodos.forEach((n,i)=>{const a=-Math.PI/2+2*Math.PI*i/k;pos[n.id]=[cx+R*Math.cos(a),cy+R*Math.sin(a)];});}
+    else if(m==='cola'){const k=Math.max(4,K()),lazo=k-2,cx=w*.62,cy=h/2,R=Math.min(w*.2,h*.34);
+      pos.n0=[w*.1,cy];pos.n1=[w*.1+(cx-R-w*.1)/2,cy];
+      for(let i=2;i<k;i++){const a=Math.PI+2*Math.PI*(i-2)/lazo;pos['n'+i]=[cx+R*Math.cos(a),cy+R*Math.sin(a)];}}
+    else{const filas=m==='dos'?2:1,cols=D.nodos.filter(n=>!n.fila).length;
+      D.nodos.forEach(n=>{const i=+n.id.slice(1),fila=n.fila||0;const x=w*.07+(w*.8)*i/Math.max(1,cols-1)*(cols>1?1:0);pos[n.id]=[x,filas===2?(fila?h*.72:h*.3):h/2];});}
+    // flechas
+    D.nodos.forEach(n=>{const s=D.suc[n.id];const [x0,y0]=pos[n.id];
+      if(s===null){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x0+r,y0);ctx.lineTo(x0+r+28,y0);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle=tok('--warm');ctx.font='600 12px '+tok('--f-display');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('sin sucesor',Math.min(x0+r+4,w-72),y0-r-2);return;}
+      if(s==='mas'){ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x0+r,y0);ctx.lineTo(Math.min(w-14,x0+r+22),y0);ctx.stroke();ctx.fillStyle=tok('--muted');ctx.font='600 14px '+tok('--f-mono');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('…',Math.min(w-12,x0+r+24),y0);return;}
+      const [x1,y1]=pos[s];const mala=(s==='n0')||(D.doble.includes(s)&&!(m==='cola'&&n.id==='n1'));
+      const a=Math.atan2(y1-y0,x1-x0),sx=x0+r*Math.cos(a),sy=y0+r*Math.sin(a),ex=x1-r*Math.cos(a),ey=y1-r*Math.sin(a);
+      ctx.strokeStyle=mala?tok('--warm'):tok('--muted');ctx.lineWidth=mala?2.6:1.6;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();
+      ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-9*Math.cos(a-.4),ey-9*Math.sin(a-.4));ctx.lineTo(ex-9*Math.cos(a+.4),ey-9*Math.sin(a+.4));ctx.fill();});
+    D.nodos.forEach(n=>{const [x,y]=pos[n.id];const dentro=enA.has(n.id);
+      ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=dentro?tok('--good'):tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=dentro?tok('--good'):tok('--muted');ctx.stroke();
+      ctx.fillStyle=dentro?tok('--card'):tok('--ink');ctx.font='600 13px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.et,x,y+.5);
+      geo.push({id:n.id,x,y,r});});
+  });
+  function leer(){
+    $('#c1b-k-o').textContent=K();
+    const D=analizar(),m=M();
+    const nom=id=>{const n=D.nodos.find(z=>z.id===id);return n?n.et:id;};
+    const fila=(ok,t,por)=>'<span class="'+(ok?'v':'f')+'"><b>'+(ok?'V':'F')+'</b>'+t+(ok?'':' <i>'+por+'</i>')+'</span>';
+    let ax='<div class="c1b-ax">'+fila(true,'1. El 0 está en el conjunto.','')+
+      fila(D.ax2,'2. Todo punto tiene sucesor.','El '+nom(D.nodos[D.nodos.length-1].id)+' no tiene.')+
+      fila(D.ax3,'3. El 0 no es sucesor de nadie.','El 0 es sucesor de '+D.pre.n0.map(nom).join(', ')+'.')+
+      fila(D.ax4,'4. Puntos distintos tienen sucesores distintos.',D.doble.map(id=>'El '+nom(id)+' es sucesor de '+D.pre[id].map(nom).join(' y de ')).join('; ')+'.')+
+      fila(D.ax5,'5. Inducción: todo se alcanza desde el 0.','Desde el 0 no se llega a '+D.nodos.filter(n=>!D.alc.has(n.id)).map(n=>n.et).slice(0,4).join(', ')+(m==='dos'?', …':'')+'.')+'</div>';
+    // hipótesis de la inducción sobre A
+    const tiene0=enA.has('n0');
+    const rotas=[...enA].filter(id=>{const s=D.suc[id];return s&&s!=='mas'&&!enA.has(s);});
+    const cerrado=rotas.length===0;const todo=enA.size===D.nodos.length;
+    let s='<span>A = {'+D.nodos.filter(n=>enA.has(n.id)).map(n=>n.et).join(', ')+'}'+(m==='nat'||m==='dos'?' (si A tiene el último punto dibujado de una cadena, suponemos que sigue con toda esa cadena)':'')+'.</span>';
+    s+='<span>¿0 ∈ A? '+(tiene0?'sí':'no')+'. ¿A es cerrado por S? '+(cerrado?'sí':'no: '+rotas.map(id=>nom(id)+' está y S('+nom(id)+') = '+nom(D.suc[id])+' no').join('; '))+'. ¿A es todo? '+(todo?'sí':'no')+'.</span>';
+    if(tiene0&&cerrado&&!todo)s+='<span class="warn">Este A cumple las hipótesis de la inducción y no es todo el conjunto: el axioma 5 falla en este modelo.</span>';
+    else if(tiene0&&cerrado&&todo)s+='<span class="ok">A cumple las hipótesis y es todo, como exige el axioma 5. '+(D.ax5?'En este modelo no hay manera de armar un A que las cumpla sin ser todo: pruébalo.':'')+'</span>';
+    else s+='<span>A todavía no cumple las hipótesis de la inducción (contener al 0 y ser cerrado por S).</span>';
+    const fallan=[D.ax2,D.ax3,D.ax4,D.ax5].filter(x=>!x).length;
+    s+='<span>'+(fallan?'Este modelo no es ℕ: cumple todos los axiomas menos uno.':'Este modelo cumple los cinco axiomas.')+'</span>';
+    $('#c1b-out').innerHTML=ax+s;
+    const sel=$('#c1b-sel'),prev=sel.value;sel.innerHTML=D.nodos.map(n=>'<option value="'+n.id+'">'+n.et+'</option>').join('');if(D.nodos.some(n=>n.id===prev))sel.value=prev;
+    dibujar();
+  }
+  $('#c1b-c').addEventListener('click',ev=>{const b=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;
+    const g=geo.find(p=>Math.hypot(p.x-x,p.y-y)<p.r+6);if(!g)return;enA.has(g.id)?enA.delete(g.id):enA.add(g.id);leer();});
+  $('#c1b-tog').addEventListener('click',()=>{const id=$('#c1b-sel').value;enA.has(id)?enA.delete(id):enA.add(id);leer();});
+  $('#c1b-alc').addEventListener('click',()=>{enA=new Set(analizar().alc);leer();});
+  $('#c1b-todo').addEventListener('click',()=>{enA=new Set(analizar().nodos.map(n=>n.id));leer();});
+  $('#c1b-vac').addEventListener('click',()=>{enA=new Set();leer();});
+  $('#c1b-m').addEventListener('change',()=>{enA=new Set();leer();});
+  $('#c1b-k').addEventListener('input',()=>{enA=new Set();leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  // Términos: {t:'n',v} numeral, {t:'S',a}, {t:'+',a,b}, {t:'*',a,b}
+  const N=v=>({t:'n',v}),S=a=>({t:'S',a}),SUM=(a,b)=>({t:'+',a,b}),MUL=(a,b)=>({t:'*',a,b});
+  function txt(t){
+    if(t.t==='n')return String(t.v);
+    if(t.t==='S')return 'S('+txt(t.a)+')';
+    const f=x=>(x.t==='+'||x.t==='*')&&x.t!==t.t?'('+txt(x)+')':txt(x);
+    if(t.t==='+')return f(t.a)+' + '+(t.b.t==='+'?'('+txt(t.b)+')':txt(t.b));
+    return f(t.a)+' · '+(t.b.t==='n'?txt(t.b):'('+txt(t.b)+')');
+  }
+  function cadena(t){let m=0;while(t.t==='S'){m++;t=t.a;}return t.t==='n'?{m,v:t.v}:null;}
+  // Un paso: devuelve {t, regla, info} o null si ya es un numeral
+  function paso(t){
+    if(t.t==='n')return null;
+    if(t.t==='S'){const c=cadena(t);if(c)return {t:N(c.v+c.m),regla:'lec',info:txt(t)+' se lee '+(c.v+c.m)};
+      const r=paso(t.a);return r&&{t:S(r.t),regla:r.regla,info:r.info,x:r.x,n:r.n};}
+    const ra=paso(t.a);if(ra)return {t:{t:t.t,a:ra.t,b:t.b},regla:ra.regla,info:ra.info,x:ra.x,n:ra.n};
+    const rb=paso(t.b);if(rb)return {t:{t:t.t,a:t.a,b:rb.t},regla:rb.regla,info:rb.info,x:rb.x,n:rb.n};
+    const x=t.a.v,n=t.b.v;
+    if(t.t==='+'){
+      if(n===0)return {t:N(x),regla:'s0',info:x+' + 0 = '+x};
+      return {t:S(SUM(N(x),N(n-1))),regla:'sS',info:x+' + '+n+' = '+x+' + S('+(n-1)+') → S('+x+' + '+(n-1)+')',x,n};
+    }
+    if(n===0)return {t:N(0),regla:'p0',info:x+' · 0 = 0'};
+    return {t:SUM(MUL(N(x),N(n-1)),N(x)),regla:'pS',info:x+' · '+n+' = '+x+' · S('+(n-1)+') → '+x+' · '+(n-1)+' + '+x};
+  }
+  const NOMBRE={s0:'regla a + 0 = a',sS:'regla a + S(b) = S(a + b)',p0:'regla a · 0 = 0',pS:'regla a · S(b) = a · b + a',lec:'lectura del numeral: S(k) es k + 1'};
+  let term,hist,nRegla,nSalto,pos,inicio,saltos,ultimo;
+  const A=()=>+$('#c1a-a').value,B=()=>+$('#c1a-b').value,OP=()=>$('#c1a-op').value;
+  function reset(){
+    term=OP()==='+'?SUM(N(A()),N(B())):MUL(N(A()),N(B()));
+    hist=[{e:txt(term),r:'la cuenta que hay que hacer'}];nRegla=0;nSalto=0;pos=OP()==='+'?A():0;inicio=pos;saltos=0;ultimo=null;
+    render();
+  }
+  function avanzar(){
+    const r=paso(term);if(!r)return false;
+    term=r.t;
+    if(r.regla!=='lec')nRegla++;
+    if(r.regla==='sS'){nSalto++;
+      if(ultimo&&ultimo.x===r.x&&ultimo.n===r.n+1){saltos++;}else{saltos=1;inicio=r.x;}
+      pos=inicio+saltos;ultimo={x:r.x,n:r.n};}
+    else if(r.regla==='lec'){ultimo=null;saltos=0;pos=valorLeido(r.info);inicio=pos;}
+    else if(r.regla==='s0'){if(!ultimo){pos=+r.info.split(' ')[0];inicio=pos;}}
+    else if(r.regla==='p0'){pos=0;inicio=0;}
+    hist.push({e:txt(term),r:NOMBRE[r.regla]+(r.regla==='lec'?'':'') ,i:r.info});
+    return true;
+  }
+  function valorLeido(info){const m=info.match(/se lee (\d+)$/);return m?+m[1]:pos;}
+  const MAX=()=>Math.max(10,A()+B(),A()*B());
+  const dibujar=canvasWidget($('#c1a-c'),w=>w<520?.42:.2,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    if(!term)return;
+    const M=MAX(),L=18,R=w-18,y=h*.66,X=v=>L+(R-L)*v/M;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+    const paso=M>20?5:1;
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=0;v<=M;v++){ctx.fillStyle=tok('--line');ctx.beginPath();ctx.arc(X(v),y,3,0,7);ctx.fill();if(v%paso===0){ctx.fillStyle=tok('--muted');ctx.fillText(v,X(v),y+8);}}
+    // saltos de la suma actual
+    ctx.strokeStyle=tok('--c-tra');ctx.lineWidth=2;
+    for(let k=0;k<saltos;k++){const x0=X(inicio+k),x1=X(inicio+k+1),xm=(x0+x1)/2,hh=Math.min(h*.4,(x1-x0)*.7+8);
+      ctx.beginPath();ctx.moveTo(x0,y-4);ctx.quadraticCurveTo(xm,y-hh,x1,y-5);ctx.stroke();
+      ctx.fillStyle=tok('--c-tra');ctx.beginPath();ctx.moveTo(x1,y-4);ctx.lineTo(x1-6,y-11);ctx.lineTo(x1+1,y-12);ctx.fill();}
+    const fin=term.t==='n';
+    ctx.fillStyle=fin?tok('--good'):tok('--accent');ctx.beginPath();ctx.arc(X(Math.min(pos,M)),y,7,0,7);ctx.fill();
+    ctx.font='600 12px '+tok('--f-display');ctx.textBaseline='bottom';ctx.fillStyle=fin?tok('--good'):tok('--accent');
+    ctx.fillText(fin?'resultado':'aquí va',X(Math.min(pos,M)),y-14-(saltos?Math.min(h*.4,(X(1)-X(0))*.7+8):0));
+  });
+  function render(){
+    $('#c1a-a-o').textContent=A();$('#c1a-b-o').textContent=B();
+    const tz=$('#c1a-traza');
+    tz.innerHTML=hist.map((p,i)=>'<div><span class="c1a-n">'+i+'</span><span class="c1a-e'+(i===hist.length-1?' c1a-ult':'')+'">'+p.e+'<span class="c1a-r">'+(i?p.r+': '+p.i:p.r)+'</span></span></div>').join('');
+    tz.scrollTop=tz.scrollHeight;
+    dibujar();
+    const fin=term.t==='n',op=OP()==='+'?'+':'·';
+    let s='<span>Reglas aplicadas: <b>'+nRegla+'</b>. Veces que se aplicó la regla del sucesor (saltos): <b>'+nSalto+'</b>.</span>';
+    if(fin){s+='<span class="ok">'+A()+' '+op+' '+B()+' = '+term.v+'.</span>';
+      s+=OP()==='+'?'<span>La suma dio '+B()+' saltos: la recursión baja por el segundo sumando. Cambia a '+B()+' + '+A()+' y mira que el resultado es el mismo con '+A()+' saltos.</span>'
+        :'<span>El producto usó '+(B()+1)+' reglas del producto y '+(A()*B())+' saltos: '+B()+' sumas de '+A()+'.</span>';}
+    else s+='<span>Pulsa «Un paso» para aplicar la siguiente regla a la parte más interna de la cuenta.</span>';
+    $('#c1a-out').innerHTML=s;
+    $('#c1a-paso').disabled=fin;$('#c1a-todo').disabled=fin;
+  }
+  $('#c1a-paso').addEventListener('click',()=>{avanzar();render();});
+  $('#c1a-todo').addEventListener('click',()=>{let g=0;while(avanzar()&&g<500)g++;render();});
+  $('#c1a-reset').addEventListener('click',reset);
+  ['#c1a-a','#c1a-b','#c1a-op'].forEach(id=>$(id).addEventListener(id==='#c1a-op'?'change':'input',reset));
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const A=()=>BigInt($('#c1c-a').value),B=()=>+$('#c1c-b').value;
+  // Sucesores que se aplican con las reglas recursivas:
+  // a + b: b.  a · b: a·b (b sumas de a).  a^b: a^0 = S(0) cuesta 1, y a^(j) = a^(j-1) · a cuesta a^j más.
+  const cSum=(a,b)=>BigInt(b),cMul=(a,b)=>a*BigInt(b);
+  function cPow(a,b){let t=1n,p=1n;for(let j=1;j<=b;j++){p*=a;t+=p;}return t;}
+  const sep=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const log10=n=>{if(n<=0n)return -1;const s=n.toString();return s.length-1+Math.log10(+('0.'+s.slice(0,15))*10);};
+  function cient(n){const s=n.toString();if(s.length<=7)return sep(n);const m=(+(s[0]+'.'+s.slice(1,4))).toFixed(2).replace('.',',');return m+' × 10^'+(s.length-1);}
+  function tiempo(n){ // a mil millones de S por segundo
+    const seg=n/1000000000n;const segF=Number(n)/1e9;
+    if(segF<1e-3)return 'menos de un milisegundo';
+    if(segF<1)return (segF*1000).toFixed(1).replace('.',',')+' milisegundos';
+    if(segF<60)return segF.toFixed(1).replace('.',',')+' segundos';
+    if(segF<3600)return (segF/60).toFixed(1).replace('.',',')+' minutos';
+    if(segF<86400*2)return (segF/3600).toFixed(1).replace('.',',')+' horas';
+    const anios=seg/31557600n;if(anios<2n)return (segF/86400).toFixed(1).replace('.',',')+' días';
+    return cient(anios)+' años';
+  }
+  const dibujar=canvasWidget($('#c1c-c'),w=>w<520?.9:.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A(),b=B(),vals=[cSum(a,b),cMul(a,b),cPow(a,b)],cols=[tok('--c-enl'),tok('--c-tra'),tok('--warm')];
+    const top=Math.max(3,Math.ceil(log10(vals[2])+.01));
+    const angosto=w<520,bw=angosto?w:w*.42,pt=14,pb=26,ph=(angosto?h*.48:h)-pt-pb,pl=34;
+    const Y=v=>pt+ph-(v<=0n?0:(log10(v)+1)/(top+1))*ph;
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let e=0;e<=top;e+=top>12?2:1){const y=pt+ph-(e+1)/(top+1)*ph;ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(bw-8,y);ctx.stroke();ctx.fillStyle=tok('--muted');ctx.fillText(e===0?'1':'10'+(e>1?'^'+e:''),pl-4,y);}
+    const nb=['a + b','a · b','aᵇ'],gw=(bw-pl-10)/3;
+    vals.forEach((v,i)=>{const x=pl+gw*i+gw*.18,y=Y(v);ctx.fillStyle=cols[i];ctx.fillRect(x,y,gw*.64,pt+ph-y);
+      ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='top';ctx.font='600 12px '+tok('--f-display');ctx.fillText(nb[i],x+gw*.32,pt+ph+6);});
+    // crecimiento con b
+    const x0=angosto?pl:w*.5+pl,y0=angosto?h*.52+pt:pt,ancho=(angosto?w:w*.5)-pl-10,alto=(angosto?h*.48:h)-pt-pb;
+    const X=k=>x0+ancho*k/Math.max(1,b),Y2=v=>y0+alto-(v<=0n?0:(log10(v)+1)/(top+1))*alto;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0,y0+alto);ctx.lineTo(x0+ancho,y0+alto);ctx.stroke();
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    const pasoX=b>10?5:1;for(let k=0;k<=b;k+=pasoX)ctx.fillText(k,X(k),y0+alto+5);
+    ctx.textAlign='left';ctx.fillText('b →',x0+ancho-26,y0+alto+5);
+    [cSum,cMul,cPow].forEach((f,i)=>{ctx.strokeStyle=cols[i];ctx.lineWidth=2.4;ctx.beginPath();for(let k=0;k<=b;k++){const v=f(a,k),y=Y2(v>0n?v:0n);k?ctx.lineTo(X(k),y):ctx.moveTo(X(k),y);}ctx.stroke();});
+  });
+  function leer(){
+    const a=A(),b=B();$('#c1c-a-o').textContent=a;$('#c1c-b-o').textContent=b;
+    const s=cSum(a,b),m=cMul(a,b),p=cPow(a,b),pot=a**BigInt(b);
+    let t='<span>a + b = '+sep(a+BigInt(b))+' cuesta <b>'+sep(s)+'</b> sucesores.</span>'+
+      '<span>a · b = '+sep(a*BigInt(b))+' cuesta <b>'+sep(m)+'</b> sucesores ('+b+' sumas de '+a+').</span>'+
+      '<span>aᵇ = '+cient(pot)+' cuesta <b>'+cient(p)+'</b> sucesores (1 + a + a² + … + aᵇ).</span>'+
+      '<span>A mil millones de sucesores por segundo, la potencia tardaría '+tiempo(p)+'.</span>';
+    if(a>=2n&&b>=2)t+='<span>Cada vez que b sube en 1, la suma cuesta un sucesor más, el producto '+a+' más y la potencia se multiplica casi por '+a+'.</span>';
+    else if(a===0n)t+='<span>Con a = 0 todo es casi gratis: el producto suma ceros y la potencia vale 0 desde b = 1 (solo cuesta el 1 = S(0) del principio).</span>';
+    else if(a===1n)t+='<span>Con a = 1 la potencia vale 1 y cuesta b + 1 sucesores: crece como la suma.</span>';
+    $('#c1c-out').innerHTML=t;dibujar();
+  }
+  ['#c1c-a','#c1c-b'].forEach(id=>$(id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let linea=0;
+  const A=()=>+$('#c1d-a').value,B=()=>+$('#c1d-b').value;
+  function lineas(){
+    const a=A(),b=B(),L=[];
+    L.push({k:0,et:'Caso base, b = 0',g:'a + 0 = a = 0 + a',n:a+' + 0 = '+a+' = 0 + '+a,por:'definición a + 0 = a, y el lema (1): 0 + a = a. No hay hipótesis inductiva.'});
+    for(let k=0;k<b;k++){
+      L.push({k:k+1,et:'Paso, de b = '+k+' a b = '+(k+1),
+        g:'a + S(k) = S(a + k) = <span class="c1d-hi">S(k + a)</span> = S(k) + a',
+        n:a+' + '+(k+1)+' = S('+a+' + '+k+') = <span class="c1d-hi">S('+k+' + '+a+')</span> = '+(k+1)+' + '+a,
+        por:'la primera igualdad es la definición de la suma; la segunda es la hipótesis inductiva '+a+' + '+k+' = '+k+' + '+a+', demostrada en el renglón '+k+'; la tercera es el lema (2): S(k) + a = S(k + a).',usa:k});
+    }
+    return L;
+  }
+  const dibujar=canvasWidget($('#c1d-c'),w=>w<520?.36:.18,(ctx,w,h)=>{
+    const a=A(),b=B(),M=Math.max(12,a+b),L=16,R=w-16,X=v=>L+(R-L)*v/M;ctx.clearRect(0,0,w,h);
+    const k=Math.max(0,linea);// tramos de b demostrados
+    const fila=(y,primero,segundo,etq1,etq2,c1,c2)=>{
+      ctx.fillStyle=c1;ctx.fillRect(X(0),y,X(primero)-X(0),16);
+      for(let i=0;i<segundo;i++){const hecho=etq2==='b'?i<k:true;ctx.fillStyle=hecho?c2:tok('--line');ctx.fillRect(X(primero+i)+1,y,X(1)-X(0)-2,16);}
+      ctx.fillStyle=tok('--ink');ctx.font='600 11px '+tok('--f-display');ctx.textBaseline='bottom';ctx.textAlign='center';
+      if(primero)ctx.fillText(etq1+' = '+primero,(X(0)+X(primero))/2,y-2);if(segundo)ctx.fillText(etq2+' = '+segundo,(X(primero)+X(primero+segundo))/2,y-2);};
+    const y1=h*.22,y2=h*.62;
+    fila(y1,a,b,'a','b',tok('--c-red'),tok('--c-tra'));
+    // abajo: b + a, con los primeros k tramos de b resaltados
+    ctx.fillStyle=tok('--line');ctx.fillRect(X(0),y2,X(b)-X(0),16);
+    for(let i=0;i<b;i++){ctx.fillStyle=i<k?tok('--c-tra'):tok('--line');ctx.fillRect(X(i)+1,y2,X(1)-X(0)-2,16);}
+    ctx.fillStyle=tok('--c-red');ctx.fillRect(X(b),y2,X(a+b)-X(b),16);
+    ctx.fillStyle=tok('--ink');ctx.font='600 11px '+tok('--f-display');ctx.textBaseline='bottom';ctx.textAlign='center';
+    if(b)ctx.fillText('b = '+b,(X(0)+X(b))/2,y2-2);if(a)ctx.fillText('a = '+a,(X(b)+X(a+b))/2,y2-2);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(X(a+b),y1-6);ctx.lineTo(X(a+b),y2+24);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textBaseline='top';
+    for(let v=0;v<=M;v+=M>20?5:1)ctx.fillText(v,X(v),y2+22);
+  });
+  function render(){
+    const L=lineas();linea=Math.max(0,Math.min(linea,L.length-1));
+    $('#c1d-a-o').textContent=A();$('#c1d-b-o').textContent=B();
+    const act=L[linea];
+    $('#c1d-pr').innerHTML=L.map((l,i)=>'<div class="'+(i>linea?'c1d-oc':'')+(i===linea?' c1d-act':'')+(act.usa!==undefined&&i===act.usa?' c1d-usa':'')+'"><span class="c1d-et">Renglón '+i+' · '+l.et+(i===linea&&l.usa!==undefined?' · usa el renglón '+l.usa+' ↑':'')+'</span><span class="c1d-g">'+l.g+'</span><span class="c1d-num">'+l.n+'</span></div>').join('');
+    let s='<span>'+act.por+'</span>';
+    if(linea===L.length-1)s+='<span class="ok">Demostrado para b = '+B()+': '+A()+' + '+B()+' = '+B()+' + '+A()+' = '+(A()+B())+'. La demostración general hace lo mismo para cualquier b, sin escribir los renglones uno por uno: el axioma de inducción los garantiza a todos.</span>';
+    else s+='<span>Faltan '+(L.length-1-linea)+' renglones para llegar a b = '+B()+'.</span>';
+    $('#c1d-out').innerHTML=s;
+    $('#c1d-ant').disabled=linea===0;$('#c1d-sig').disabled=linea===L.length-1;$('#c1d-todo').disabled=linea===L.length-1;
+    dibujar();
+  }
+  $('#c1d-sig').addEventListener('click',()=>{linea++;render();});
+  $('#c1d-ant').addEventListener('click',()=>{linea--;render();});
+  $('#c1d-todo').addEventListener('click',()=>{linea=B();render();});
+  ['#c1d-a','#c1d-b'].forEach(id=>$(id).addEventListener('input',()=>{linea=0;render();}));
+  render();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const MAXV=20;let geo=null,arrastre=null;
+  const A=()=>+$('#c1e-a').value,B=()=>+$('#c1e-b').value,D=()=>+$('#c1e-d').value;
+  const dibujar=canvasWidget($('#c1e-c'),w=>w<520?.5:.26,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const L=18,R=w-18,X=v=>L+(R-L)*v/MAXV;geo={X,L,R,y1:h*.36,y2:h*.8};
+    const a=A(),b=B(),d=D();
+    const recta=(y,pa,pb,et)=>{
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+      ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+      for(let v=0;v<=MAXV;v++){ctx.fillStyle=tok('--line');ctx.beginPath();ctx.arc(X(v),y,2.5,0,7);ctx.fill();if(v%(w<520?5:1)===0){ctx.fillStyle=tok('--muted');ctx.fillText(v,X(v),y+9);}}
+      const ok=pa<=pb,lo=Math.min(pa,pb),hi=Math.max(pa,pb);
+      if(hi>lo){ctx.fillStyle=ok?tok('--good'):tok('--warm');ctx.globalAlpha=.85;ctx.fillRect(X(lo),y-15,X(hi)-X(lo),8);ctx.globalAlpha=1;
+        ctx.fillStyle=ok?tok('--good'):tok('--warm');ctx.font='600 12px '+tok('--f-display');ctx.textBaseline='bottom';ctx.fillText((ok?'c = ':'')+(hi-lo),(X(lo)+X(hi))/2,y-18);}
+      ctx.textBaseline='middle';ctx.font='600 11px '+tok('--f-display');
+      [[pa,tok('--c-red'),'a'+et],[pb,tok('--c-apl'),'b'+et]].forEach(([v,c,t],i)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(X(v),y,8,0,7);ctx.fill();
+        ctx.fillStyle=c;ctx.textBaseline='top';ctx.fillText(t,X(v)+(pa===pb?(i?14:-14):0),y+22);});
+    };
+    recta(geo.y1,a,b,'');
+    recta(geo.y2,a+d,b+d,' + d');
+  });
+  function leer(){
+    const a=A(),b=B(),d=D();$('#c1e-a-o').textContent=a;$('#c1e-b-o').textContent=b;$('#c1e-d-o').textContent=d;
+    let s;
+    if(a<=b){const c=b-a;s='<span class="ok">'+a+' ≤ '+b+': existe c = '+c+' con '+a+' + '+c+' = '+b+'.</span>';
+      s+=a===b?'<span>c = 0: a = b. Como a ≤ b y b ≤ a, la antisimetría dice que son iguales.</span>':'<span>Como c ≠ 0, a < b, y entonces S(a) = '+(a+1)+' ≤ '+b+' (con '+(a+1)+' + '+(c-1)+' = '+b+'): entre a y su sucesor no hay ningún natural.</span>';}
+    else{s='<span class="warn">'+a+' ≤ '+b+' es falso: no hay ningún natural c con '+a+' + c = '+b+', porque '+a+' + c ≥ '+a+' > '+b+'.</span><span>Pero el orden es total: '+b+' ≤ '+a+' con c = '+(a-b)+', la barra naranja.</span>';}
+    s+='<span>Trasladados: '+(a+d)+' y '+(b+d)+'. '+(a<=b?'La barra sigue midiendo '+(b-a)+': si a + c = b, entonces (a + d) + c = b + d.':'Sigue siendo '+(b+d)+' < '+(a+d)+': trasladar no cambia el orden.')+'</span>';
+    $('#c1e-out').innerHTML=s;dibujar();
+  }
+  const c=$('#c1e-c');
+  function valor(ev){const r=c.getBoundingClientRect(),x=ev.clientX-r.left;return Math.max(0,Math.min(15,Math.round((x-geo.L)/(geo.R-geo.L)*MAXV)));}
+  c.addEventListener('pointerdown',ev=>{if(!geo)return;const r=c.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+    if(Math.abs(y-geo.y1)>34)return;const da=Math.abs(x-geo.X(A())),db=Math.abs(x-geo.X(B()));if(Math.min(da,db)>26)return;
+    arrastre=da<=db?'#c1e-a':'#c1e-b';c.setPointerCapture(ev.pointerId);c.style.cursor='grabbing';});
+  c.addEventListener('pointermove',ev=>{if(!arrastre)return;$(arrastre).value=valor(ev);leer();});
+  const soltar=()=>{arrastre=null;c.style.cursor='grab';};
+  c.addEventListener('pointerup',soltar);c.addEventListener('pointercancel',soltar);
+  ['#c1e-a','#c1e-b','#c1e-d'].forEach(id=>$(id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>

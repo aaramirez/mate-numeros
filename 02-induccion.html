@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inducción · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="induccion">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 11</span><h1>El buen orden y el principio de inducción</h1><p class="lede">Una fila de personas con número de turno siempre tiene un primero, por larga que sea: ese es el buen orden de los naturales. Una fila de fichas de dominó alcanza para tirarlas todas si cae la primera y cada una empuja a la siguiente: eso es la inducción. Parecen ideas distintas y son la misma. Este capítulo las enuncia, las demuestra una desde la otra, las pule en variantes (fuerte, con base desplazada) y las usa para demostrar sumas, una desigualdad de Bernoulli y el binomio de Newton.</p><p class="descargas"><a href="02-induccion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>El principio del buen orden</h2><div class="prose"><p>En una ventanilla reparten turnos numerados. Aunque la fila sea larga, si hay alguien esperando hay un primero: el que tiene el número más chico. No importa cuántas personas lleguen ni en qué orden: nunca ocurre que la fila exista y nadie sea el primero. Con las fracciones entre <span class="math">0</span> y <span class="math">1</span> pasa lo contrario. Si alguien reclama ser el primero con <span class="math">\tfrac1{100}</span>, siempre llega <span class="math">\tfrac1{101}</span>, que es más chico. El <a href="01-naturales.html">capítulo 1</a> ya anunció que los naturales tienen la primera propiedad; aquí se demuestra y se usa.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una escalera que baja hacia un sótano. Si te sueltan en cualquier escalón de una escalera de los naturales, bajas y bajas, pero <b>no puedes bajar para siempre</b>: tarde o temprano llegas a un escalón del que no se puede bajar más. En una escalera que bajara por los enteros, o por las fracciones, sí podrías.</p></div><div class="enunciado enunciado-definicion" id="c02-minimo"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(elemento mínimo)</span></p><p>Sea <span class="math">C \subseteq \mathbb{N}</span>. Un natural <span class="math">m</span> es el <b>mínimo</b> (<i>minimum</i>, <i>least element</i>) de <span class="math">C</span> si <span class="math">m \in C</span> y <span class="math">m \le c</span> para todo <span class="math">c \in C</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">\min\{3, 5, 8, 11\} = 3</span>. Si existe, el mínimo es único: dos mínimos <span class="math">m</span> y <span class="math">m'</span> cumplen <span class="math">m \le m'</span> y <span class="math">m' \le m</span>, y por la antisimetría son iguales. Contraejemplos: <span class="math">\mathbb{Z}</span> no tiene mínimo, el conjunto de los racionales positivos tampoco, y <span class="math">\{1, \tfrac12, \tfrac13, \dots\}</span> no tiene un primero, aunque sus elementos sean todos positivos.</p></div><figure class="fig fig-comparacion" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 340" style="min-width:640px" role="img" aria-label="Tres rectas. Arriba, los naturales con el subconjunto 3, 5, 8, 11 en morado: su primer elemento, el 3, está marcado como mínimo. En el medio, los enteros con el subconjunto de los no positivos: hay una flecha hacia la izquierda y ningún primero. Abajo, los números 1, 1 medio, 1 tercio, 1 cuarto y así sucesivamente dentro de los racionales positivos, que se amontonan contra el 0, que no pertenece al conjunto: tras cada uno viene uno más chico y no hay primero.">
+<defs><marker id="m02-1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-1-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">TRES CONJUNTOS ORDENADOS, TRES RESPUESTAS A «¿QUIÉN ES EL PRIMERO?»</text>
+<text x="20.0" y="48.0" class="t t-s t-b">ℕ con el subconjunto {3, 5, 8, 11}: tiene primero</text>
+<path d="M30 78 L740 78" class="ln apagado"/>
+<circle cx="60.0" cy="78.0" r="4" class="caja"/>
+<text x="60.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<circle cx="110.0" cy="78.0" r="4" class="caja"/>
+<text x="110.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<circle cx="160.0" cy="78.0" r="4" class="caja"/>
+<text x="160.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<circle cx="210.0" cy="78.0" r="9" class="c-tra"/>
+<text x="210.0" y="104.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="260.0" cy="78.0" r="4" class="caja"/>
+<text x="260.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<circle cx="310.0" cy="78.0" r="9" class="c-tra"/>
+<text x="310.0" y="104.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<circle cx="360.0" cy="78.0" r="4" class="caja"/>
+<text x="360.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<circle cx="410.0" cy="78.0" r="4" class="caja"/>
+<text x="410.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">7</text>
+<circle cx="460.0" cy="78.0" r="9" class="c-tra"/>
+<text x="460.0" y="104.0" class="t t-s t-mono" text-anchor="middle">8</text>
+<circle cx="510.0" cy="78.0" r="4" class="caja"/>
+<text x="510.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">9</text>
+<circle cx="560.0" cy="78.0" r="4" class="caja"/>
+<text x="560.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<circle cx="610.0" cy="78.0" r="9" class="c-tra"/>
+<text x="610.0" y="104.0" class="t t-s t-mono" text-anchor="middle">11</text>
+<circle cx="660.0" cy="78.0" r="4" class="caja"/>
+<text x="660.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">12</text>
+<circle cx="710.0" cy="78.0" r="4" class="caja"/>
+<text x="710.0" y="104.0" class="t t-s t-mono t-m" text-anchor="middle">13</text>
+<path d="M210 128 L210 114" class="ln" marker-end="url(#m02-1-f)"/>
+<text x="224.0" y="132.0" class="t t-s t-b k-tra">mínimo: el 3</text>
+<text x="20.0" y="152.0" class="t t-s t-b">ℤ con el subconjunto {…, −2, −1, 0}: no tiene primero</text>
+<path d="M30 186 L740 186" class="ln apagado"/>
+<circle cx="60.0" cy="186.0" r="9" class="c-apl"/>
+<text x="60.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−9</text>
+<circle cx="110.0" cy="186.0" r="9" class="c-apl"/>
+<text x="110.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−8</text>
+<circle cx="160.0" cy="186.0" r="9" class="c-apl"/>
+<text x="160.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−7</text>
+<circle cx="210.0" cy="186.0" r="9" class="c-apl"/>
+<text x="210.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−6</text>
+<circle cx="260.0" cy="186.0" r="9" class="c-apl"/>
+<text x="260.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−5</text>
+<circle cx="310.0" cy="186.0" r="9" class="c-apl"/>
+<text x="310.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−4</text>
+<circle cx="360.0" cy="186.0" r="9" class="c-apl"/>
+<text x="360.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−3</text>
+<circle cx="410.0" cy="186.0" r="9" class="c-apl"/>
+<text x="410.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−2</text>
+<circle cx="460.0" cy="186.0" r="9" class="c-apl"/>
+<text x="460.0" y="212.0" class="t t-s t-mono" text-anchor="middle">−1</text>
+<circle cx="510.0" cy="186.0" r="9" class="c-apl"/>
+<text x="510.0" y="212.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<circle cx="560.0" cy="186.0" r="4" class="caja"/>
+<text x="560.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<circle cx="610.0" cy="186.0" r="4" class="caja"/>
+<text x="610.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<circle cx="660.0" cy="186.0" r="4" class="caja"/>
+<text x="660.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<circle cx="710.0" cy="186.0" r="4" class="caja"/>
+<text x="710.0" y="212.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M120 164 L40 164" class="ln" marker-end="url(#m02-1-f)"/>
+<text x="130.0" y="168.0" class="t t-s t-b k-apl">siempre hay uno más a la izquierda</text>
+<text x="20.0" y="246.0" class="t t-s t-b">los racionales positivos 1, 1/2, 1/3, 1/4, …: tampoco tiene primero</text>
+<path d="M40 290 L740 290" class="ln apagado"/>
+<circle cx="60.0" cy="290.0" r="7" class="caja" stroke-dasharray="3 2"/>
+<text x="60.0" y="316.0" class="t t-s t-mono t-m" text-anchor="middle">0 (no está)</text>
+<circle cx="700.0" cy="290.0" r="8" class="c-enl"/>
+<text x="700.0" y="316.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="380.0" cy="290.0" r="8" class="c-enl"/>
+<text x="380.0" y="316.0" class="t t-s t-mono" text-anchor="middle">1/2</text>
+<circle cx="273.3" cy="290.0" r="8" class="c-enl"/>
+<text x="273.3" y="316.0" class="t t-s t-mono" text-anchor="middle">1/3</text>
+<circle cx="220.0" cy="290.0" r="8" class="c-enl"/>
+<text x="220.0" y="316.0" class="t t-s t-mono" text-anchor="middle">1/4</text>
+<circle cx="188.0" cy="290.0" r="8" class="c-enl"/>
+<text x="188.0" y="316.0" class="t t-s t-mono" text-anchor="middle">1/5</text>
+<circle cx="166.7" cy="290.0" r="4.5" class="c-enl"/>
+<circle cx="151.4" cy="290.0" r="4.5" class="c-enl"/>
+<circle cx="140.0" cy="290.0" r="4.5" class="c-enl"/>
+<circle cx="131.1" cy="290.0" r="4.5" class="c-enl"/>
+<circle cx="124.0" cy="290.0" r="4.5" class="c-enl"/>
+<circle cx="118.2" cy="290.0" r="4.5" class="c-enl"/>
+<circle cx="113.3" cy="290.0" r="4.5" class="c-enl"/>
+<circle cx="109.2" cy="290.0" r="4.5" class="c-enl"/>
+<circle cx="105.7" cy="290.0" r="4.5" class="c-enl"/>
+<path d="M273.3333333333333 268 L140.0 268" class="ln" marker-end="url(#m02-1-f)"/>
+<text x="273.3" y="262.0" class="t t-s t-b k-enl">tras cada 1/n viene un 1/(n+1) más chico</text>
+</svg></div><figcaption><b>Tres conjuntos ordenados y la pregunta «¿quién es el primero?».</b> Arriba, <span class="math">\mathbb{N}</span> con el subconjunto <span class="math">\{3, 5, 8, 11\}</span> en morado: su mínimo es el <span class="math">3</span>. En el medio, <span class="math">\mathbb{Z}</span> con el subconjunto de los enteros no positivos: una flecha hacia la izquierda dice que siempre hay uno más chico, y no hay primero. Abajo, <span class="math">1, \tfrac12, \tfrac13, \tfrac14, \dots</span> entre los racionales positivos: se amontonan contra el <span class="math">0</span>, que no pertenece al conjunto, y tras cada <span class="math">\tfrac1n</span> viene un <span class="math">\tfrac1{n+1}</span> más chico.</figcaption></figure><div class="enunciado enunciado-teorema" id="c02-buen-orden"><p class="enunciado-t"><b>Teorema 2.2</b> <span class="nombre">(principio del buen orden)</span></p><p>Todo subconjunto no vacío de <span class="math">\mathbb{N}</span> tiene un elemento mínimo. Es el <b>principio del buen orden</b> (<i>well-ordering principle</i>).</p></div><div class="prose"><p>La idea: si un conjunto no tuviera primero, podríamos ir descartando números sin parar, y la inducción mostraría que ningún natural está en el conjunto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-buen-orden">Teorema 2.2</a></summary><p>Sea <span class="math">C \subseteq \mathbb{N}</span> no vacío y supongamos que no tiene mínimo. Sea</p><div class="math-display">A = \{n \in \mathbb{N} : \text{ningún } k \le n \text{ pertenece a } C\}.</div><p>El <span class="math">0 \in A</span>: si <span class="math">0 \in C</span>, sería el mínimo, porque <span class="math">0 \le c</span> para todo <span class="math">c</span>. Supongamos <span class="math">n \in A</span>. Un <span class="math">k \le S(n)</span> cumple <span class="math">k \le n</span> o <span class="math">k = S(n)</span>: si fuera <span class="math">n &lt; k</span>, por la <a class="ref" href="01-naturales.html.html#c01-compatible">Proposición 1.14</a> sería <span class="math">S(n) \le k</span> y, junto con <span class="math">k \le S(n)</span>, <span class="math">k = S(n)</span>. Entonces los únicos candidatos nuevos son <span class="math">S(n)</span> mismo, y si <span class="math">S(n)</span> estuviera en <span class="math">C</span> sería su mínimo (todo lo menor que él es <span class="math">\le n</span> y está fuera de <span class="math">C</span>). Luego <span class="math">S(n) \notin C</span> y <span class="math">S(n) \in A</span>. Por el axioma 5, <span class="math">A = \mathbb{N}</span>. Pero <span class="math">C</span> no es vacío: si <span class="math">c \in C</span>, entonces <span class="math">c \in A</span> y <span class="math">c \le c</span> es un elemento de <span class="math">C</span> menor o igual que <span class="math">c</span>, contra la definición de <span class="math">A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Este principio es, en la práctica, una herramienta para demostrar: el <b>método del menor contraejemplo</b> (<i>minimal counterexample</i>). Para probar que algo vale para todo <span class="math">n</span>, se supone que falla para alguno; entonces el conjunto de los <span class="math">n</span> donde falla no es vacío, tiene un mínimo <span class="math">m</span>, y se busca una contradicción usando que la afirmación <b>sí</b> vale para todo lo menor que <span class="math">m</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-2n"><p class="enunciado-t"><b>Ejemplo 2.3</b> <span class="nombre">(n &lt; 2ⁿ por el menor contraejemplo)</span></p><p>Para todo natural <span class="math">n</span>, <span class="math">n &lt; 2^n</span>. Si no, sea <span class="math">m</span> el menor natural con <span class="math">2^m \le m</span>. No es <span class="math">0</span>, porque <span class="math">2^0 = 1 &gt; 0</span>. Entonces <span class="math">m = k + 1</span> con <span class="math">k &lt; m</span>, así que <span class="math">k &lt; 2^k</span>, es decir <span class="math">k + 1 \le 2^k</span>. Multiplicando por <span class="math">2</span>: <span class="math">2^m = 2 \cdot 2^k \ge 2k + 2 \ge k + 2 &gt; m</span>. Esto contradice <span class="math">2^m \le m</span>. <span class="math">\blacksquare</span></p></div><div class="prose"><p>Una consecuencia que se usa mucho más adelante: no se puede bajar para siempre en los naturales.</p></div><div class="enunciado enunciado-corolario" id="c02-descenso"><p class="enunciado-t"><b>Corolario 2.4</b> <span class="nombre">(descenso infinito imposible)</span></p><p>No existe una sucesión infinita estrictamente decreciente de naturales <span class="math">a_0 &gt; a_1 &gt; a_2 &gt; \cdots</span> (el <b>descenso infinito</b>, <i>infinite descent</i>, es imposible).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-descenso">Corolario 2.4</a></summary><p>El conjunto <span class="math">\{a_0, a_1, a_2, \dots\}</span> no es vacío, así que tiene un mínimo <span class="math">a_j</span>. Pero <span class="math">a_{j+1} &lt; a_j</span> también está en el conjunto: contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con este corolario se prueba que un proceso de restas sucesivas, como el de <a href="05-irracionales.html">lado y diagonal</a> o el algoritmo de Euclides (en <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>), termina siempre: si cada paso deja un natural más chico, no puede haber infinitos pasos. Fíjate en qué se usa y qué no: no se supuso nada de la suma ni del producto, solo el orden. Por eso otros conjuntos con un orden así, los <b>órdenes bien fundados</b> (<i>well-founded orders</i>), también permiten razonar por inducción.</p></div></section>
+<section><h2>Deducir la inducción del buen orden (y al revés)</h2><div class="prose"><p>El axioma 5 de Peano ya dio un método de demostración en el capítulo 1. Escrito para propiedades en lugar de conjuntos, es el principio que se usa todos los días.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una fila de fichas de dominó, puestas lo bastante juntas, cae entera si se cumplen dos cosas: <b>la primera cae</b> y <b>cada ficha, al caer, tira a la siguiente</b>. No hace falta mirar las fichas una por una. Si una de las dos condiciones falla, no hay garantía: sin primera ficha caída nada empieza, y con una ficha demasiado lejos la cadena se corta ahí.</p></div><div class="enunciado enunciado-teorema" id="c02-induccion"><p class="enunciado-t"><b>Teorema 2.5</b> <span class="nombre">(principio de inducción)</span></p><p>Sea <span class="math">P(n)</span> una propiedad de los naturales. Si <span class="math">P(0)</span> es cierta (<b>paso base</b>, <i>base case</i>) y, para todo <span class="math">n</span>, <span class="math">P(n) \Rightarrow P(n+1)</span> (<b>paso inductivo</b>, <i>inductive step</i>), entonces <span class="math">P(n)</span> es cierta para todo <span class="math">n \in \mathbb{N}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-induccion">Teorema 2.5</a></summary><p>Sea <span class="math">A = \{n \in \mathbb{N} : P(n)\}</span>. El paso base dice <span class="math">0 \in A</span> y el paso inductivo dice que <span class="math">n \in A</span> implica <span class="math">S(n) \in A</span>. Por el axioma 5, <span class="math">A = \mathbb{N}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el paso inductivo, «<span class="math">P(n)</span> es cierta» es la <b>hipótesis inductiva</b> (<i>inductive hypothesis</i>): no se demuestra, se supone para ver que arrastra a <span class="math">P(n+1)</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:660px" role="img" aria-label="Una escalera de seis escalones, cada vez más altos, rotulados P de 0 a P de 5, y un séptimo apagado con puntos suspensivos. El primer escalón, P de 0, está en verde: es el paso base. Las flechas curvas llevan de cada escalón al siguiente: es el paso inductivo, si P de n entonces P de n más 1. Los escalones alcanzados desde el primero están en morado.">
+<defs><marker id="m02-2-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-2-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="30.0" y="26.0" class="t t-xs t-b k-tra">LA ESCALERA: EL PRIMER ESCALÓN Y UN PASO QUE SIEMPRE SUBE</text>
+<rect x="30.0" y="215.0" width="95.0" height="70.0" rx="6" class="c-enl"/>
+<text x="77.5" y="241.0" class="t t-b" text-anchor="middle">P(0)</text>
+<text x="77.5" y="261.0" class="t t-s t-m" text-anchor="middle">cierta</text>
+<path d="M78 210 Q135 170 192 183" class="ln" marker-end="url(#m02-2-fa)"/>
+<rect x="145.0" y="189.0" width="95.0" height="96.0" rx="6" class="c-tra"/>
+<text x="192.5" y="215.0" class="t t-b" text-anchor="middle">P(1)</text>
+<path d="M192 184 Q250 144 308 157" class="ln" marker-end="url(#m02-2-fa)"/>
+<rect x="260.0" y="163.0" width="95.0" height="122.0" rx="6" class="c-tra"/>
+<text x="307.5" y="189.0" class="t t-b" text-anchor="middle">P(2)</text>
+<path d="M308 158 Q365 118 422 131" class="ln" marker-end="url(#m02-2-fa)"/>
+<rect x="375.0" y="137.0" width="95.0" height="148.0" rx="6" class="c-tra"/>
+<text x="422.5" y="163.0" class="t t-b" text-anchor="middle">P(3)</text>
+<path d="M422 132 Q480 92 538 105" class="ln" marker-end="url(#m02-2-fa)"/>
+<rect x="490.0" y="111.0" width="95.0" height="174.0" rx="6" class="c-tra"/>
+<text x="537.5" y="137.0" class="t t-b" text-anchor="middle">P(4)</text>
+<path d="M538 106 Q595 66 652 79" class="ln" marker-end="url(#m02-2-fa)"/>
+<rect x="605.0" y="85.0" width="95.0" height="200.0" rx="6" class="c-tra"/>
+<text x="652.5" y="111.0" class="t t-b" text-anchor="middle">P(5)</text>
+<text x="745.0" y="160.0" class="t t-b t-m" text-anchor="middle">…</text>
+<rect x="715.0" y="175.0" width="60.0" height="110.0" rx="6" class="caja" style="stroke-dasharray:4 3;opacity:.5"/>
+<text x="30.0" y="312.0" class="t t-s t-b k-enl">paso base: P(0) es cierta</text>
+<text x="470.0" y="312.0" class="t t-s t-b k-tra" text-anchor="middle">paso inductivo: si P(n) es cierta, también P(n + 1)</text>
+</svg></div><figcaption><b>La escalera: un primer escalón firme y un paso que siempre sube.</b> Seis escalones, cada vez más altos, rotulados <span class="math">P(0)</span> a <span class="math">P(5)</span>, y uno apagado con puntos suspensivos. El primero, en verde, es el paso base: <span class="math">P(0)</span> es cierta. Las flechas curvas llevan de cada escalón al siguiente y son el paso inductivo: si <span class="math">P(n)</span>, entonces <span class="math">P(n+1)</span>. Los escalones que se alcanzan desde el primero van en morado.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c02-ej-impares"><p class="enunciado-t"><b>Ejemplo 2.6</b> <span class="nombre">(la suma de los primeros n impares)</span></p><p>Para todo <span class="math">n \ge 1</span>, <span class="math">1 + 3 + 5 + \dots + (2n-1) = n^2</span>. <i>Base:</i> con <span class="math">n = 1</span>, <span class="math">1 = 1^2</span>. <i>Paso:</i> si <span class="math">1 + 3 + \dots + (2n-1) = n^2</span>, sumando <span class="math">2n + 1</span> a los dos lados, <span class="math">1 + 3 + \dots + (2n-1) + (2n+1) = n^2 + 2n + 1 = (n+1)^2</span>. <span class="math">\blacksquare</span></p><p>Según los historiadores, Francesco Maurolico ya usaba este tipo de argumento para esta fórmula en 1575 (<i>Arithmeticorum libri duo</i>), y Blaise Pascal dio la primera formulación explícita del principio en su <i>Traité du triangle arithmétique</i> (1665).</p></div><div class="prose"><p>Los dos ingredientes son indispensables, y el laboratorio deja romperlos uno por uno. Sin el paso base, el paso inductivo prueba una implicación vacía: la afirmación «<span class="math">n^2 + n + 1</span> es par» pasa de <span class="math">n</span> a <span class="math">n + 1</span> sin problema (la diferencia es <span class="math">2n + 2</span>), pero es falsa para todo <span class="math">n</span>. Sin el paso inductivo, mirar muchos casos no prueba nada: <span class="math">n^2 + n + 41</span> es primo para <span class="math">n = 0, 1, \dots, 39</span> y falla en <span class="math">n = 40</span>, donde vale <span class="math">41^2</span>.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La escalera infinita: mueve el paso base y el paso inductivo y mira hasta dónde llega la demostración</h3></div><p class="hint">Hay tres controles. El primero elige en qué escalón es cierta la afirmación (el último valor es «ninguno»). El segundo dice desde qué <span class="math">n</span> vale el paso inductivo, como en las desigualdades que solo funcionan desde cierto punto. El tercero rompe un eslabón. «Empujar el primer escalón» anima cómo la demostración sube. La lectura dice hasta qué <span class="math">n</span> llega y por qué se detiene.</p><div class="ctls">
+  <label class="ctl">Paso base: P(n) es cierta en n = <output id="c2a-b-o"></output><input id="c2a-b" type="range" min="0" max="10" step="1" value="0"></label>
+  <label class="ctl">El paso inductivo vale desde n = <output id="c2a-m-o"></output><input id="c2a-m" type="range" min="0" max="9" step="1" value="0"></label>
+  <label class="ctl">Eslabón roto en n → n + 1, con n = <output id="c2a-j-o"></output><input id="c2a-j" type="range" min="0" max="14" step="1" value="14"></label>
+</div>
+<div class="btns"><button type="button" id="c2a-go" class="primary">Empujar el primer escalón</button><button type="button" id="c2a-reset">Mostrar todo</button></div>
+<canvas id="c2a-cv" role="img" aria-label="Escalera de 14 escalones numerados de 0 a 13. Los escalones que la demostración alcanza están en morado y el primero, el del paso base, en verde. Entre escalones, una flecha azul si el paso inductivo funciona, una flecha naranja discontinua si todavía no vale y una cruz roja si el eslabón está roto"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>paso base</span><span><i style="background:var(--c-tra)"></i>demostrado</span><span><i style="background:var(--line)"></i>sin demostrar</span><span><i style="background:var(--accent)"></i>el paso funciona</span><span><i style="background:var(--warm)"></i>el paso no funciona</span></div>
+<div class="readout texto" id="c2a-out" aria-live="polite"></div></div><div class="prose"><p>Ahora la otra dirección. El buen orden se demostró con el axioma 5. ¿Se puede ir al revés, es decir, tomar el buen orden como punto de partida y deducir la inducción? Sí, y es lo que hace que sean dos formas de una misma propiedad de <span class="math">\mathbb{N}</span>.</p></div><div class="enunciado enunciado-teorema" id="c02-buen-orden-implica-induccion"><p class="enunciado-t"><b>Teorema 2.7</b> <span class="nombre">(el buen orden implica la inducción)</span></p><p>Supón que en <span class="math">\mathbb{N}</span> solo se sabe que: <span class="math">\le</span> es un orden con <span class="math">n &lt; S(n)</span> para todo <span class="math">n</span>; todo <span class="math">m \ne 0</span> es el sucesor de algún <span class="math">k</span>; y todo subconjunto no vacío tiene mínimo. Si <span class="math">A \subseteq \mathbb{N}</span> cumple <span class="math">0 \in A</span> y <span class="math">n \in A \Rightarrow S(n) \in A</span>, entonces <span class="math">A = \mathbb{N}</span>.</p></div><div class="prose"><p>La idea es el método del menor contraejemplo: si <span class="math">A</span> no fuera todo, el menor natural que queda fuera sería el sucesor de uno que sí está adentro, y eso lo metería adentro.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-buen-orden-implica-induccion">Teorema 2.7</a></summary><p>Supón <span class="math">A \ne \mathbb{N}</span>. El conjunto <span class="math">C = \mathbb{N} \setminus A</span> no es vacío, y tiene un mínimo <span class="math">m</span>. No es el <span class="math">0</span>, porque <span class="math">0 \in A</span>. Entonces <span class="math">m = S(k)</span> para algún <span class="math">k</span>, y <span class="math">k &lt; m</span>. Como <span class="math">m</span> es el mínimo de <span class="math">C</span>, <span class="math">k \notin C</span>, es decir, <span class="math">k \in A</span>. Pero <span class="math">A</span> es cerrado por sucesor: <span class="math">m = S(k) \in A</span>, contra <span class="math">m \in C</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:660px" role="img" aria-label="Dos recuadros. A la izquierda, el axioma de inducción. A la derecha, el principio del buen orden. Una flecha de izquierda a derecha, de arriba, dice que la inducción da el buen orden: se aplica la inducción al conjunto de los n tales que ningún elemento de C es menor o igual que n, y si C no tuviera mínimo ese conjunto sería todo y C quedaría vacío. Una flecha de derecha a izquierda, de abajo, dice que el buen orden da la inducción: si un conjunto cerrado por sucesor que contiene al 0 no fuera todo, el menor natural que queda fuera sería el sucesor de uno que sí está adentro, contradicción.">
+<defs><marker id="m02-3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-3-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="30.0" y="26.0" class="t t-xs t-b k-tra">DOS PRINCIPIOS, UNA SOLA IDEA</text>
+<rect x="30.0" y="60.0" width="210.0" height="210.0" rx="10" class="c-tra"/>
+<text x="135.0" y="92.0" class="t t-b" text-anchor="middle">Axioma de inducción</text>
+<text x="135.0" y="118.0" class="t t-s t-m" text-anchor="middle">(axioma 5 de Peano)</text>
+<text x="135.0" y="160.0" class="t t-s" text-anchor="middle">0 está en A y</text>
+<text x="135.0" y="178.0" class="t t-s" text-anchor="middle">n en A ⇒ S(n) en A</text>
+<text x="135.0" y="196.0" class="t t-s" text-anchor="middle">entonces A = ℕ</text>
+<rect x="560.0" y="60.0" width="210.0" height="210.0" rx="10" class="c-enl"/>
+<text x="665.0" y="92.0" class="t t-b" text-anchor="middle">Buen orden</text>
+<text x="665.0" y="118.0" class="t t-s t-m" text-anchor="middle">(el primero de la fila)</text>
+<text x="665.0" y="160.0" class="t t-s" text-anchor="middle">todo C ⊆ ℕ no vacío</text>
+<text x="665.0" y="178.0" class="t t-s" text-anchor="middle">tiene un mínimo</text>
+<path d="M244 120 L556 120" class="ln" marker-end="url(#m02-3-fa)"/>
+<text x="400.0" y="84.0" class="t t-s t-b k-tra" text-anchor="middle">inducción ⇒ buen orden</text>
+<text x="400.0" y="142.0" class="t t-s" text-anchor="middle">A = {n : ningún k ≤ n está en C}.</text>
+<text x="400.0" y="159.0" class="t t-s" text-anchor="middle">Si C no tuviera mínimo, A sería</text>
+<text x="400.0" y="176.0" class="t t-s" text-anchor="middle">todo ℕ y C estaría vacío.</text>
+<path d="M556 220 L244 220" class="ln" marker-end="url(#m02-3-fa)"/>
+<text x="400.0" y="196.0" class="t t-s t-b k-enl" text-anchor="middle">buen orden ⇒ inducción</text>
+<text x="400.0" y="242.0" class="t t-s" text-anchor="middle">Si A ≠ ℕ, su complemento tiene</text>
+<text x="400.0" y="259.0" class="t t-s" text-anchor="middle">un mínimo m = S(k) con k en A;</text>
+<text x="400.0" y="276.0" class="t t-s" text-anchor="middle">pero entonces m = S(k) está en A.</text>
+<text x="400.0" y="312.0" class="t t-s t-m" text-anchor="middle">con el orden de ℕ y los axiomas 1 a 4, tener uno es tener el otro</text>
+</svg></div><figcaption><b>Dos principios y las dos pruebas que los unen.</b> A la izquierda, el axioma de inducción; a la derecha, el buen orden. La flecha de arriba, de la inducción al buen orden, aplica la inducción al conjunto <span class="math">A</span> de los <span class="math">n</span> tales que ningún <span class="math">k \le n</span> está en <span class="math">C</span>: si <span class="math">C</span> no tuviera mínimo, <span class="math">A</span> sería todo <span class="math">\mathbb{N}</span> y <span class="math">C</span> estaría vacío. La flecha de abajo, del buen orden a la inducción, toma el menor natural fuera de un conjunto cerrado por sucesor: es <span class="math">S(k)</span> con <span class="math">k</span> adentro, y eso lo mete adentro.</figcaption></figure><div class="prose"><p>Mientras valgan el orden y la propiedad de que todo no nulo es sucesor, tener la inducción es tener el buen orden, y al revés. Por eso en <span class="math">\mathbb{Z}</span> no hay inducción: sí hay un «siguiente» para cada número, pero no hay primer elemento desde donde arrancar. En <span class="math">\mathbb{Q}</span> falla además lo otro: entre dos fracciones siempre hay otra, y no hay un «siguiente». Y por eso el método del menor contraejemplo es la inducción vista desde el otro lado: el menor contraejemplo <span class="math">m</span> es justo el escalón donde se rompe la cadena. El laboratorio lo muestra con afirmaciones falsas.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El menor contraejemplo: el laboratorio propone una afirmación falsa, busca el menor n donde falla y muestra el eslabón que rompe el paso inductivo</h3></div><p class="hint">Elige una afirmación <span class="math">P(n)</span>. El laboratorio calcula su valor de verdad para cada <span class="math">n</span>: verde si es cierta y naranja si es falsa. El anillo naranja marca el menor contraejemplo <span class="math">m</span> y el verde, el escalón anterior, que sí es cierto: entre los dos está el eslabón que ningún paso inductivo puede arreglar. Mueve el control para revisar menos casos y mira cómo, con pocos, una afirmación falsa puede parecer cierta. Toca un número para ver la cuenta. Al final hay una afirmación cierta, sin contraejemplo.</p><style>
+[id="02-lab-2"] .c2b-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+[id="02-lab-2"] .c2b-g button{padding:4px 0;font:600 .78rem var(--f-mono);display:grid;gap:0;justify-items:center;line-height:1.25;background:var(--good-soft);color:var(--good);border-color:var(--good)}
+[id="02-lab-2"] .c2b-g button.c2b-no{background:var(--warm-soft);color:var(--warm);border-color:var(--warm)}
+[id="02-lab-2"] .c2b-g button.c2b-min{outline:3px solid var(--warm);outline-offset:1px}
+[id="02-lab-2"] .c2b-g button.c2b-pre{outline:3px solid var(--good);outline-offset:1px}
+[id="02-lab-2"] .c2b-g button.c2b-sel{box-shadow:0 0 0 2px var(--accent)}
+[id="02-lab-2"] .c2b-g button.c2b-fuera{opacity:.3}
+</style>
+<div class="opciones">
+  <label>Afirmación P(n) para probar por inducción
+    <select id="c2b-s">
+      <option value="0" selected>n² + n + 41 es un número primo</option>
+      <option value="1">2ⁿ &gt; n²</option>
+      <option value="2">1 + 2 + … + n = n(n + 1)/2 + 1</option>
+      <option value="3">n! &gt; 2ⁿ</option>
+      <option value="4">n &lt; 2ⁿ</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Revisar los n desde 0 hasta <output id="c2b-n-o"></output><input id="c2b-n" type="range" min="5" max="60" step="1" value="45"></label>
+</div>
+<div class="c2b-g" id="c2b-g" role="group" aria-label="Valor de verdad de la afirmación para cada n; toca un número para ver la cuenta"></div>
+<div class="legend"><span><i style="background:var(--good)"></i>P(n) cierta</span><span><i style="background:var(--warm)"></i>P(n) falsa</span><span>anillo naranja: el menor contraejemplo · anillo verde: el escalón anterior</span></div>
+<div class="readout texto" id="c2b-out" aria-live="polite"></div></div><div class="prose"><p>La inducción es un método de demostración entre otros. <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/03-metodos-de-demostracion.html" target="_blank" rel="noopener">Lógica y conjuntos</a> estudia los métodos en conjunto; aquí interesa lo propio de <span class="math">\mathbb{N}</span>.</p></div></section>
+<section><h2>Inducción fuerte y con base desplazada</h2><div class="prose"><p>A veces <span class="math">P(n+1)</span> no sale de <span class="math">P(n)</span> sola, sino de un caso anterior que está más atrás: dividir un número, partir una pila, quitar una estampilla. En la <b>inducción fuerte</b> (<i>strong induction</i>) se supone que la afirmación vale para <b>todos</b> los casos anteriores.</p></div><div class="enunciado enunciado-teorema" id="c02-induccion-fuerte"><p class="enunciado-t"><b>Teorema 2.8</b> <span class="nombre">(inducción fuerte)</span></p><p>Sea <span class="math">P(n)</span> una propiedad de los naturales. Si para todo <span class="math">n</span> se cumple</p><div class="math-display" id="eq:c02-fuerte">\bigl(P(k) \text{ para todo } k &lt; n\bigr) \Rightarrow P(n),\tag{2.1}</div><p>entonces <span class="math">P(n)</span> es cierta para todo <span class="math">n \in \mathbb{N}</span>.</p></div><div class="prose"><p>La hipótesis de <a class="ref" href="#eq:c02-fuerte">(2.1)</a> para <span class="math">n = 0</span> no supone nada (no hay <span class="math">k &lt; 0</span>), así que el caso base va incluido: hay que demostrar <span class="math">P(0)</span> sin ayuda. En la práctica los casos base se escriben aparte, porque a menudo el argumento general no sirve para los primeros números.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-induccion-fuerte">Teorema 2.8</a></summary><p>Supón que <span class="math">P</span> no vale para todo <span class="math">n</span>. El conjunto <span class="math">C = \{n : P(n) \text{ es falsa}\}</span> no es vacío y, por el <a class="ref" href="#c02-buen-orden">Teorema 2.2</a>, tiene un mínimo <span class="math">m</span>. Para todo <span class="math">k &lt; m</span>, <span class="math">k \notin C</span>: <span class="math">P(k)</span> es cierta. Por <a class="ref" href="#eq:c02-fuerte">(2.1)</a>, <span class="math">P(m)</span> es cierta, contra <span class="math">m \in C</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración es el método del menor contraejemplo con otro nombre, y por eso la inducción fuerte no es más poderosa: demuestra lo mismo, solo que más cómodamente. La otra variante cambia el punto de partida.</p></div><div class="enunciado enunciado-teorema" id="c02-induccion-base"><p class="enunciado-t"><b>Teorema 2.9</b> <span class="nombre">(inducción con base desplazada)</span></p><p>(<i>induction with shifted base</i>) Sea <span class="math">k_0 \in \mathbb{N}</span> y <span class="math">P(n)</span> una propiedad. Si <span class="math">P(k_0)</span> es cierta y, para todo <span class="math">n \ge k_0</span>, <span class="math">P(n) \Rightarrow P(n+1)</span>, entonces <span class="math">P(n)</span> es cierta para todo <span class="math">n \ge k_0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-induccion-base">Teorema 2.9</a></summary><p>Sea <span class="math">Q(m)</span> la propiedad « <span class="math">P(k_0 + m)</span> es cierta». Entonces <span class="math">Q(0)</span> es el paso base y <span class="math">Q(m) \Rightarrow Q(m+1)</span> es el paso inductivo, así que por el <a class="ref" href="#c02-induccion">Teorema 2.5</a>, <span class="math">Q(m)</span> vale para todo <span class="math">m</span>, es decir, <span class="math">P(n)</span> vale para todo <span class="math">n \ge k_0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplo: <span class="math">n! &gt; 2^n</span> para todo <span class="math">n \ge 4</span>. Base: <span class="math">4! = 24 &gt; 16</span>. Paso: si <span class="math">n! &gt; 2^n</span> y <span class="math">n \ge 4</span>, entonces <span class="math">(n+1)! = (n+1)\,n! &gt; 2 \cdot 2^n = 2^{n+1}</span>. La afirmación es falsa para <span class="math">n = 0, 1, 2, 3</span>, y por eso la base no puede ser <span class="math">0</span>. Contraejemplo de lo que no hay que hacer: demostrar «<span class="math">n! &gt; 2^n</span> para todo <span class="math">n</span>» con base <span class="math">0</span> es imposible, porque <span class="math">P(0)</span> ya es falsa.</p></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 380" style="min-width:660px" role="img" aria-label="Cuatro filas con círculos numerados y flechas. Primera fila, inducción simple: una flecha de cada n al siguiente, empezando en 0. Segunda, inducción fuerte: para llegar al 6 se usan flechas desde todos los anteriores, del 0 al 5. Tercera, base desplazada: los círculos 0, 1 y 2 están apagados, el 3 es el paso base y las flechas van de n a n más 1 desde el 3. Cuarta, fuerte con tres casos base, ejemplo de las estampillas: los círculos 8, 9 y 10 son los casos base y cada n desde el 11 recibe una flecha desde n menos 3.">
+<defs><marker id="m02-4-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-4-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="30.0" y="26.0" class="t t-xs t-b k-tra">TRES FORMAS DE LA INDUCCIÓN, SEGÚN LO QUE SE ARRASTRA</text>
+<text x="20.0" y="76.0" class="t t-b">Simple</text>
+<text x="20.0" y="94.0" class="t t-s t-m">P(n) ⇒ P(n + 1)</text>
+<circle cx="360.0" cy="80.0" r="16" class="c-enl"/>
+<text x="360.0" y="84.0" class="t t-s t-mono t-b" text-anchor="middle">0</text>
+<circle cx="418.0" cy="80.0" r="16" class="c-tra"/>
+<text x="418.0" y="84.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="476.0" cy="80.0" r="16" class="c-tra"/>
+<text x="476.0" y="84.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="534.0" cy="80.0" r="16" class="c-tra"/>
+<text x="534.0" y="84.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="592.0" cy="80.0" r="16" class="c-tra"/>
+<text x="592.0" y="84.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="650.0" cy="80.0" r="16" class="c-tra"/>
+<text x="650.0" y="84.0" class="t t-s t-mono t-b" text-anchor="middle">5</text>
+<circle cx="708.0" cy="80.0" r="16" class="c-tra"/>
+<text x="708.0" y="84.0" class="t t-s t-mono t-b" text-anchor="middle">6</text>
+<circle cx="766.0" cy="80.0" r="16" class="c-tra"/>
+<text x="766.0" y="84.0" class="t t-s t-mono t-b" text-anchor="middle">7</text>
+<path d="M376 80 L401 80" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M434 80 L459 80" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M492 80 L517 80" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M550 80 L575 80" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M608 80 L633 80" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M666 80 L691 80" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M724 80 L749 80" class="ln" marker-end="url(#m02-4-fa)"/>
+<text x="20.0" y="176.0" class="t t-b">Fuerte</text>
+<text x="20.0" y="194.0" class="t t-s t-m">P(0), …, P(n−1) ⇒ P(n)</text>
+<circle cx="360.0" cy="180.0" r="16" class="c-enl"/>
+<text x="360.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">0</text>
+<circle cx="418.0" cy="180.0" r="16" class="c-tra"/>
+<text x="418.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="476.0" cy="180.0" r="16" class="c-tra"/>
+<text x="476.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="534.0" cy="180.0" r="16" class="c-tra"/>
+<text x="534.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="592.0" cy="180.0" r="16" class="c-tra"/>
+<text x="592.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="650.0" cy="180.0" r="16" class="c-tra"/>
+<text x="650.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">5</text>
+<circle cx="708.0" cy="180.0" r="16" class="c-tra"/>
+<text x="708.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">6</text>
+<circle cx="766.0" cy="180.0" r="16" class="c-tra"/>
+<text x="766.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">7</text>
+<path d="M360 164 Q534.0 90 704 162" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M418 164 Q563.0 100 704 162" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M476 164 Q592.0 110 704 162" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M534 164 Q621.0 120 704 162" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M592 164 Q650.0 130 704 162" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M666 180 L691 180" class="ln" marker-end="url(#m02-4-fa)"/>
+<text x="20.0" y="266.0" class="t t-b">Base desplazada</text>
+<text x="20.0" y="284.0" class="t t-s t-m">P(3) y P(n) ⇒ P(n + 1), n ≥ 3</text>
+<circle cx="360.0" cy="270.0" r="16" class="apagado caja"/>
+<text x="360.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">0</text>
+<circle cx="418.0" cy="270.0" r="16" class="apagado caja"/>
+<text x="418.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="476.0" cy="270.0" r="16" class="apagado caja"/>
+<text x="476.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="534.0" cy="270.0" r="16" class="c-enl"/>
+<text x="534.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="592.0" cy="270.0" r="16" class="c-tra"/>
+<text x="592.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="650.0" cy="270.0" r="16" class="c-tra"/>
+<text x="650.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">5</text>
+<circle cx="708.0" cy="270.0" r="16" class="c-tra"/>
+<text x="708.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">6</text>
+<circle cx="766.0" cy="270.0" r="16" class="c-tra"/>
+<text x="766.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">7</text>
+<path d="M550 270 L575 270" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M608 270 L633 270" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M666 270 L691 270" class="ln" marker-end="url(#m02-4-fa)"/>
+<path d="M724 270 L749 270" class="ln" marker-end="url(#m02-4-fa)"/>
+<text x="20.0" y="346.0" class="t t-b">Fuerte, varios casos base</text>
+<text x="20.0" y="364.0" class="t t-s t-m">3 bases y P(n − 3) ⇒ P(n)</text>
+<circle cx="360.0" cy="350.0" r="16" class="c-enl"/>
+<text x="360.0" y="354.0" class="t t-s t-mono t-b" text-anchor="middle">8</text>
+<circle cx="418.0" cy="350.0" r="16" class="c-enl"/>
+<text x="418.0" y="354.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="476.0" cy="350.0" r="16" class="c-enl"/>
+<text x="476.0" y="354.0" class="t t-s t-mono t-b" text-anchor="middle">10</text>
+<circle cx="534.0" cy="350.0" r="16" class="c-tra"/>
+<text x="534.0" y="354.0" class="t t-s t-mono t-b" text-anchor="middle">11</text>
+<circle cx="592.0" cy="350.0" r="16" class="c-tra"/>
+<text x="592.0" y="354.0" class="t t-s t-mono t-b" text-anchor="middle">12</text>
+<circle cx="650.0" cy="350.0" r="16" class="c-tra"/>
+<text x="650.0" y="354.0" class="t t-s t-mono t-b" text-anchor="middle">13</text>
+<circle cx="708.0" cy="350.0" r="16" class="c-tra"/>
+<text x="708.0" y="354.0" class="t t-s t-mono t-b" text-anchor="middle">14</text>
+<circle cx="766.0" cy="350.0" r="16" class="c-tra"/>
+<text x="766.0" y="354.0" class="t t-s t-mono t-b" text-anchor="middle">15</text>
+<path d="M360 334 Q447.0 290 530 332" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M418 334 Q505.0 290 588 332" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M476 334 Q563.0 290 646 332" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M534 334 Q621.0 290 704 332" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+<path d="M592 334 Q679.0 290 762 332" class="ln" marker-end="url(#m02-4-f)" style="opacity:.55"/>
+</svg></div><figcaption><b>Cuatro formas de arrastrar al siguiente.</b> Cuatro filas de círculos numerados. Inducción simple: una flecha de cada <span class="math">n</span> al siguiente, desde el <span class="math">0</span>. Fuerte: para llegar al <span class="math">6</span> se usan flechas desde todos los anteriores, del <span class="math">0</span> al <span class="math">5</span>. Base desplazada: los círculos <span class="math">0, 1, 2</span> están apagados, el <span class="math">3</span> es el paso base y las flechas van de <span class="math">n</span> a <span class="math">n+1</span> desde el <span class="math">3</span>. Fuerte con varios casos base, como en las estampillas: <span class="math">8</span>, <span class="math">9</span> y <span class="math">10</span> son los casos base y cada <span class="math">n \ge 11</span> recibe una flecha desde <span class="math">n-3</span>.</figcaption></figure><div class="prose"><p>El ejemplo clásico de inducción fuerte con varios casos base son las estampillas.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-estampillas"><p class="enunciado-t"><b>Ejemplo 2.10</b> <span class="nombre">(estampillas de 3 y de 5)</span></p><p>Todo monto <span class="math">n \ge 8</span> se puede formar con estampillas de <span class="math">3</span> y de <span class="math">5</span>. <i>Casos base:</i> <span class="math">8 = 3 + 5</span>, <span class="math">9 = 3 + 3 + 3</span> y <span class="math">10 = 5 + 5</span>. <i>Paso fuerte:</i> sea <span class="math">n \ge 11</span> y supongamos el resultado para todo monto <span class="math">k</span> con <span class="math">8 \le k &lt; n</span>. Como <span class="math">n - 3 \ge 8</span> y <span class="math">n - 3 &lt; n</span>, el monto <span class="math">n - 3</span> se puede formar, y agregando una estampilla de <span class="math">3</span> se forma <span class="math">n</span>. <span class="math">\blacksquare</span></p><p>¿Por qué tres casos base? El paso retrocede de <span class="math">3</span> en <span class="math">3</span>, y desde <span class="math">n = 11</span> tiene que caer en <span class="math">8</span>, <span class="math">9</span> o <span class="math">10</span>. Con solo el <span class="math">8</span> de base, el <span class="math">9</span> quedaría sin cubrir: <span class="math">9 - 3 = 6</span> está fuera de la zona demostrada. Hacen falta tantos casos base como lo que retrocede el paso. Y no se puede empezar antes del <span class="math">8</span>: el monto <span class="math">7</span> es imposible.</p></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Estampillas de 3 y 5: arma cualquier monto desde 8 y mira por qué la inducción fuerte necesita tres casos base</h3></div><p class="hint">Elige las dos estampillas y cuántos casos base demuestras a mano. En la cuadrícula, el verde son los casos base, el azul los montos que la demostración alcanza retrocediendo de a una estampilla menor, y el naranja los que se pueden pagar pero la demostración no cubre. Toca un monto para ver cómo se paga y su cadena hasta un caso base. Con una sola base, la demostración deja montos sin cubrir. Prueba también otras parejas: el mayor monto imposible es <span class="math">ab - a - b</span>, y siempre hacen falta tantas bases como la estampilla más chica.</p><style>
+[id="02-lab-3"] .c2c-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+[id="02-lab-3"] .c2c-g button{padding:5px 0;font:600 .8rem var(--f-mono);background:var(--paper);border-color:var(--line);color:var(--muted)}
+[id="02-lab-3"] .c2c-g button.c2c-imp{opacity:.4;text-decoration:line-through}
+[id="02-lab-3"] .c2c-g button.c2c-ya{background:var(--card);color:var(--ink)}
+[id="02-lab-3"] .c2c-g button.c2c-base{background:var(--good);color:var(--card);border-color:var(--good)}
+[id="02-lab-3"] .c2c-g button.c2c-dem{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+[id="02-lab-3"] .c2c-g button.c2c-falta{background:var(--warm-soft);color:var(--warm);border-color:var(--warm)}
+[id="02-lab-3"] .c2c-g button.c2c-sel{box-shadow:0 0 0 3px var(--accent)}
+</style>
+<div class="opciones">
+  <label>Estampillas de
+    <select id="c2c-p">
+      <option value="3,5" selected>3 y 5</option>
+      <option value="3,4">3 y 4</option>
+      <option value="4,7">4 y 7</option>
+      <option value="5,7">5 y 7</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Casos base que se demuestran a mano <output id="c2c-k-o"></output><input id="c2c-k" type="range" min="1" max="5" step="1" value="1"></label>
+</div>
+<div class="c2c-g" id="c2c-g" role="group" aria-label="Montos de 0 a 59; toca uno para ver cómo se paga"></div>
+<div class="legend"><span><i style="background:var(--good)"></i>caso base</span><span><i style="background:var(--accent)"></i>demostrado por el paso n − a → n</span><span><i style="background:var(--warm)"></i>se puede pagar, pero la demostración no llega</span><span><i style="background:var(--muted)"></i>imposible de pagar</span></div>
+<div class="readout texto" id="c2c-out" aria-live="polite"></div></div><div class="prose"><p>Que el mayor monto imposible con estampillas de <span class="math">a</span> y <span class="math">b</span> (primos entre sí) sea <span class="math">ab - a - b</span> lo demostró Sylvester en el siglo XIX; es el <i>problema de las monedas</i> (<i>coin problem</i>). La inducción fuerte demuestra que desde ese monto todo se puede formar, con <span class="math">\min(a,b)</span> casos base. Otro ejemplo que necesita inducción fuerte es que todo <span class="math">n \ge 2</span> es producto de primos: si <span class="math">n</span> no es primo, <span class="math">n = ab</span> con <span class="math">1 &lt; a, b &lt; n</span>, y la hipótesis fuerte factoriza <span class="math">a</span> y <span class="math">b</span> por separado. La <b>unicidad</b> de esa factorización está en <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>.</p></div></section>
+<section><h2>Sumas que se demuestran por inducción: Σk, Σk², la geométrica</h2><div class="prose"><p>Una suma con «puntos suspensivos» (<span class="math">1 + 2 + \dots + n</span>) es una definición apoyada en la intuición. La inducción permite escribirla con precisión: la suma de <span class="math">n+1</span> términos es la suma de los primeros <span class="math">n</span> más el último. Esa es una definición por recursión, como la del capítulo 1.</p></div><div class="enunciado enunciado-definicion" id="c02-sumatoria"><p class="enunciado-t"><b>Definición 2.11</b> <span class="nombre">(sumatoria)</span></p><p>Dada una lista de números <span class="math">a_1, a_2, \dots</span>, la <b>sumatoria</b> (<i>summation</i>) se define por recursión: <span class="math">\displaystyle\sum_{k=1}^{0} a_k = 0</span> y <span class="math">\displaystyle\sum_{k=1}^{n+1} a_k = \sum_{k=1}^{n} a_k + a_{n+1}</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">\sum_{k=1}^{3} k^2 = 1 + 4 + 9 = 14</span>. Contraejemplo de una confusión común: <span class="math">\sum k^2 \ne \bigl(\sum k\bigr)^2</span>, porque <span class="math">14 \ne 36</span>. Una aclaración de método: las fórmulas de esta sección tienen fracciones y razones, que se construyen en los capítulos siguientes; aquí se usa la aritmética de siempre de los racionales y los reales, y la inducción solo corre sobre <span class="math">n \in \mathbb{N}</span>. Cada fórmula con división tiene una versión en naturales (por ejemplo <span class="math">2(1 + \dots + n) = n(n+1)</span>) que no necesita nada más.</p></div><div class="enunciado enunciado-proposicion" id="c02-suma-gauss"><p class="enunciado-t"><b>Proposición 2.12</b> <span class="nombre">(suma de los primeros n naturales)</span></p><p>Para todo <span class="math">n \ge 0</span>, <span class="math">\displaystyle\sum_{k=1}^{n} k = \frac{n(n+1)}{2}</span>.</p></div><div class="prose"><p>La idea: dos escaleras de cuadritos, una al revés de la otra, forman un rectángulo de <span class="math">n</span> por <span class="math">n+1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-suma-gauss">Proposición 2.12</a></summary><p><i>Base:</i> <span class="math">n = 0</span>, la suma vacía es <span class="math">0 = \frac{0 \cdot 1}{2}</span>. <i>Paso:</i> si <span class="math">\sum_{k=1}^n k = \frac{n(n+1)}{2}</span>, entonces</p><div class="math-display">\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}. \qquad \blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 320" style="min-width:620px" role="img" aria-label="Un rectángulo de cinco filas por seis columnas formado por dos escaleras: la escalera morada tiene 1, 2, 3, 4 y 5 cuadritos por fila y suma 15; la escalera rosa, que encaja con ella girada, tiene 5, 4, 3, 2 y 1 y también suma 15. Juntas llenan el rectángulo de 30 cuadritos, así que 2 por la suma de 1 a 5 es 5 por 6, y la suma es 15.">
+<defs><marker id="m02-5-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-5-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">1 + 2 + … + n: DOS ESCALERAS FORMAN UN RECTÁNGULO</text>
+<rect x="60.0" y="60.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="100.0" y="60.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="140.0" y="60.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="180.0" y="60.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="220.0" y="60.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="260.0" y="60.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<text x="48.0" y="82.0" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<rect x="60.0" y="100.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="100.0" y="100.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="140.0" y="100.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="180.0" y="100.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="220.0" y="100.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="260.0" y="100.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<text x="48.0" y="122.0" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<rect x="60.0" y="140.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="100.0" y="140.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="140.0" y="140.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="180.0" y="140.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="220.0" y="140.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="260.0" y="140.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<text x="48.0" y="162.0" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<rect x="60.0" y="180.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="100.0" y="180.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="140.0" y="180.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="180.0" y="180.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="220.0" y="180.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<rect x="260.0" y="180.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<text x="48.0" y="202.0" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<rect x="60.0" y="220.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="100.0" y="220.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="140.0" y="220.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="180.0" y="220.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="220.0" y="220.0" width="37.0" height="37.0" rx="3" class="c-tra"/>
+<rect x="260.0" y="220.0" width="37.0" height="37.0" rx="3" class="c-apl"/>
+<text x="48.0" y="242.0" class="t t-s t-mono t-m" text-anchor="end">5</text>
+<text x="180.0" y="282.0" class="t t-s t-m" text-anchor="middle">n + 1 = 6 columnas</text>
+<text x="360.0" y="92.0" class="t k-tra t-b">escalera morada: 1 + 2 + 3 + 4 + 5</text>
+<text x="360.0" y="114.0" class="t k-apl t-b">escalera rosa: 5 + 4 + 3 + 2 + 1 (la misma suma)</text>
+<text x="360.0" y="150.0" class="t t-b">2 · (1 + 2 + 3 + 4 + 5) = 5 · 6 = 30</text>
+<text x="360.0" y="174.0" class="t t-b">1 + 2 + 3 + 4 + 5 = 15</text>
+<rect x="360.0" y="200.0" width="360.0" height="74.0" rx="8" class="caja"/>
+<text x="376.0" y="226.0" class="t t-s">en general: 2 · (1 + 2 + … + n) = n · (n + 1)</text>
+<text x="376.0" y="246.0" class="t t-s t-m">y la inducción lo confirma sin dibujar:</text>
+<text x="376.0" y="264.0" class="t t-s t-m">al agregar la fila n + 1 se suman n + 1 cuadritos a cada escalera</text>
+</svg></div><figcaption><b>Dos escaleras forman un rectángulo.</b> Un rectángulo de 5 filas por 6 columnas. La escalera morada tiene <span class="math">1, 2, 3, 4, 5</span> cuadritos por fila y suma <span class="math">15</span>; la rosa, que encaja con ella girada, tiene <span class="math">5, 4, 3, 2, 1</span> y también suma <span class="math">15</span>. Juntas llenan los <span class="math">30</span> cuadritos: <span class="math">2(1 + \dots + 5) = 5 \cdot 6</span>. La inducción confirma la fórmula sin dibujar: al pasar de <span class="math">n</span> a <span class="math">n+1</span> se agrega una fila de <span class="math">n+1</span> cuadritos a cada escalera.</figcaption></figure><div class="prose"><p>La inducción no inventa fórmulas: solo confirma las que ya se tienen. Las dos escaleras son una forma de ver por qué la de Gauss es cierta, pero no son una inducción. Para adivinar la de <span class="math">\sum k^2</span> se puede ver que la suma crece como un polinomio de grado <span class="math">3</span> (cada término es de grado <span class="math">2</span>) y se ajustan sus coeficientes con los primeros casos, o se usa un programa, como en la práctica de abajo.</p></div><div class="enunciado enunciado-proposicion" id="c02-suma-cuadrados"><p class="enunciado-t"><b>Proposición 2.13</b> <span class="nombre">(suma de cuadrados)</span></p><p>Para todo <span class="math">n \ge 0</span>, <span class="math">\displaystyle\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-suma-cuadrados">Proposición 2.13</a></summary><p><i>Base:</i> <span class="math">n = 0</span>: ambos lados son <span class="math">0</span>. <i>Paso:</i> si vale para <span class="math">n</span>, entonces</p><div class="math-display">\sum_{k=1}^{n+1} k^2 = \frac{n(n+1)(2n+1)}{6} + (n+1)^2 = \frac{(n+1)\bigl[n(2n+1) + 6(n+1)\bigr]}{6} = \frac{(n+1)(2n^2 + 7n + 6)}{6}.</div><p>Como <span class="math">2n^2 + 7n + 6 = (n+2)(2n+3)</span>, queda <span class="math">\frac{(n+1)(n+2)(2n+3)}{6}</span>, que es la fórmula con <span class="math">n+1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay una demostración sin inducción que sirve de intuición: se escriben tres triángulos de números, uno con <span class="math">k</span> repetido <span class="math">k</span> veces y otros dos que son giros del primero, y en cada celda los tres números suman <span class="math">2n+1</span>. Como hay <span class="math">\frac{n(n+1)}{2}</span> celdas, <span class="math">3\sum k^2 = (2n+1)\frac{n(n+1)}{2}</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:660px" role="img" aria-label="Cuatro triángulos de números para n igual a 4. El primero, morado, tiene en la fila k el número k repetido k veces: 1; 2, 2; 3, 3, 3; 4, 4, 4, 4. El segundo, rosa, es el primero girado: 4; 4, 3; 4, 3, 2; 4, 3, 2, 1. El tercero, verde, es otro giro: 4; 3, 4; 2, 3, 4; 1, 2, 3, 4. El cuarto muestra la suma de los tres, celda por celda: en las diez celdas aparece 9, que es 2n más 1. Como hay 10 celdas, 3 por la suma de los cuadrados es 90, y la suma de 1, 4, 9 y 16 es 30.">
+<defs><marker id="m02-6-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-6-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">Σk² CON TRES TRIÁNGULOS DE NÚMEROS (n = 4)</text>
+<circle cx="100.0" cy="100.0" r="16" class="c-tra"/>
+<text x="100.0" y="104.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="81.0" cy="140.0" r="16" class="c-tra"/>
+<text x="81.0" y="144.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="119.0" cy="140.0" r="16" class="c-tra"/>
+<text x="119.0" y="144.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="62.0" cy="180.0" r="16" class="c-tra"/>
+<text x="62.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="100.0" cy="180.0" r="16" class="c-tra"/>
+<text x="100.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="138.0" cy="180.0" r="16" class="c-tra"/>
+<text x="138.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="43.0" cy="220.0" r="16" class="c-tra"/>
+<text x="43.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="81.0" cy="220.0" r="16" class="c-tra"/>
+<text x="81.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="119.0" cy="220.0" r="16" class="c-tra"/>
+<text x="119.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="157.0" cy="220.0" r="16" class="c-tra"/>
+<text x="157.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="290.0" cy="100.0" r="16" class="c-apl"/>
+<text x="290.0" y="104.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="271.0" cy="140.0" r="16" class="c-apl"/>
+<text x="271.0" y="144.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="309.0" cy="140.0" r="16" class="c-apl"/>
+<text x="309.0" y="144.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="252.0" cy="180.0" r="16" class="c-apl"/>
+<text x="252.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="290.0" cy="180.0" r="16" class="c-apl"/>
+<text x="290.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="328.0" cy="180.0" r="16" class="c-apl"/>
+<text x="328.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="233.0" cy="220.0" r="16" class="c-apl"/>
+<text x="233.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="271.0" cy="220.0" r="16" class="c-apl"/>
+<text x="271.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="309.0" cy="220.0" r="16" class="c-apl"/>
+<text x="309.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="347.0" cy="220.0" r="16" class="c-apl"/>
+<text x="347.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="480.0" cy="100.0" r="16" class="c-enl"/>
+<text x="480.0" y="104.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="461.0" cy="140.0" r="16" class="c-enl"/>
+<text x="461.0" y="144.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="499.0" cy="140.0" r="16" class="c-enl"/>
+<text x="499.0" y="144.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="442.0" cy="180.0" r="16" class="c-enl"/>
+<text x="442.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="480.0" cy="180.0" r="16" class="c-enl"/>
+<text x="480.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="518.0" cy="180.0" r="16" class="c-enl"/>
+<text x="518.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="423.0" cy="220.0" r="16" class="c-enl"/>
+<text x="423.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="461.0" cy="220.0" r="16" class="c-enl"/>
+<text x="461.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="499.0" cy="220.0" r="16" class="c-enl"/>
+<text x="499.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="537.0" cy="220.0" r="16" class="c-enl"/>
+<text x="537.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="700.0" cy="100.0" r="16" class="caja"/>
+<text x="700.0" y="104.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="681.0" cy="140.0" r="16" class="caja"/>
+<text x="681.0" y="144.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="719.0" cy="140.0" r="16" class="caja"/>
+<text x="719.0" y="144.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="662.0" cy="180.0" r="16" class="caja"/>
+<text x="662.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="700.0" cy="180.0" r="16" class="caja"/>
+<text x="700.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="738.0" cy="180.0" r="16" class="caja"/>
+<text x="738.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="643.0" cy="220.0" r="16" class="caja"/>
+<text x="643.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="681.0" cy="220.0" r="16" class="caja"/>
+<text x="681.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="719.0" cy="220.0" r="16" class="caja"/>
+<text x="719.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<circle cx="757.0" cy="220.0" r="16" class="caja"/>
+<text x="757.0" y="224.0" class="t t-s t-mono t-b" text-anchor="middle">9</text>
+<text x="195.0" y="130.0" class="t t-b" text-anchor="middle">+</text>
+<text x="385.0" y="130.0" class="t t-b" text-anchor="middle">+</text>
+<text x="590.0" y="130.0" class="t t-b" text-anchor="middle">=</text>
+<text x="100.0" y="246.0" class="t t-s t-m" text-anchor="middle">1 a 4, cada uno k veces</text>
+<text x="290.0" y="246.0" class="t t-s t-m" text-anchor="middle">girado una vez</text>
+<text x="480.0" y="246.0" class="t t-s t-m" text-anchor="middle">girado otra vez</text>
+<text x="700.0" y="246.0" class="t t-s t-m" text-anchor="middle">suma en cada celda</text>
+<text x="400.0" y="282.0" class="t t-s t-b" text-anchor="middle">3 · Σk² = (2n + 1) · (n(n + 1)/2) = 9 · 10 = 90, y entonces Σk² = 30 = 1 + 4 + 9 + 16</text>
+<text x="400.0" y="304.0" class="t t-s t-m" text-anchor="middle">las 10 celdas son 1 + 2 + 3 + 4: la suma de Gauss decide cuántas hay</text>
+</svg></div><figcaption><b><span class="math">\sum k^2</span> con tres triángulos de números (<span class="math">n = 4</span>).</b> Tres triángulos: el morado tiene en la fila <span class="math">k</span> el número <span class="math">k</span> repetido <span class="math">k</span> veces; el rosa y el verde son giros del primero. Un cuarto triángulo muestra la suma celda por celda: en las diez celdas aparece <span class="math">9 = 2n+1</span>. Como hay <span class="math">10</span> celdas, <span class="math">3\sum k^2 = 90</span> y la suma de <span class="math">1, 4, 9, 16</span> es <span class="math">30</span>.</figcaption></figure><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Suma de cuadrados en bloques: apila cubos y mira por qué Σk² = n(n+1)(2n+1)/6</h3></div><p class="hint">Mueve <span class="math">n</span>. La vista de capas pone un cuadrado de <span class="math">1 \times 1</span>, uno de <span class="math">2 \times 2</span> y así hasta <span class="math">n \times n</span>, hechos de cubitos; la capa <span class="math">n</span> va en naranja, para ver qué se agrega en el paso inductivo. La vista de triángulos muestra los tres giros con los que cada celda suma <span class="math">2n+1</span>. La lectura compara la suma con la fórmula (sin dividir: <span class="math">6\sum k^2 = n(n+1)(2n+1)</span>) y calcula el paso de <span class="math">n</span> a <span class="math">n+1</span> con tus números.</p><div class="opciones">
+  <label>Vista
+    <select id="c2d-v">
+      <option value="capas" selected>Capas de cubitos</option>
+      <option value="tri">Tres triángulos</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">n <output id="c2d-n-o"></output><input id="c2d-n" type="range" min="1" max="8" step="1" value="4"></label>
+</div>
+<canvas id="c2d-cv" role="img" aria-label="En la vista de capas, n cuadrados de lado 1, 2, … n hechos de cubitos, uno al lado del otro, con el último resaltado. En la vista de triángulos, tres triángulos de números que se suman celda por celda a 2n + 1"></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>capas 1 a n − 1 · triángulo 1</span><span><i style="background:var(--warm)"></i>la capa n · triángulo 2</span><span><i style="background:var(--good)"></i>triángulo 3</span></div>
+<div class="readout texto" id="c2d-out" aria-live="polite"></div></div><div class="prose"><p>La tercera suma es la <b>geométrica</b> (<i>geometric sum</i>), la de una razón <span class="math">r</span> que se multiplica en cada término.</p></div><div class="enunciado enunciado-proposicion" id="c02-geometrica"><p class="enunciado-t"><b>Proposición 2.14</b> <span class="nombre">(suma geométrica)</span></p><p>Para todo número <span class="math">r \ne 1</span> y todo <span class="math">n \ge 0</span>, <span class="math">\displaystyle\sum_{k=0}^{n} r^k = \frac{r^{n+1} - 1}{r - 1}</span>. Sin dividir: <span class="math">(r - 1)\bigl(1 + r + \dots + r^n\bigr) = r^{n+1} - 1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-geometrica">Proposición 2.14</a></summary><p><i>Base:</i> <span class="math">n = 0</span>: <span class="math">1 = \frac{r - 1}{r - 1}</span>. <i>Paso:</i> si vale para <span class="math">n</span>, entonces</p><div class="math-display">\sum_{k=0}^{n+1} r^k = \frac{r^{n+1} - 1}{r - 1} + r^{n+1} = \frac{r^{n+1} - 1 + r^{n+2} - r^{n+1}}{r - 1} = \frac{r^{n+2} - 1}{r - 1}. \qquad \blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">r = 2</span> sale <span class="math">1 + 2 + 4 + \dots + 2^n = 2^{n+1} - 1</span>, el mayor número que cabe en <span class="math">n+1</span> bits (las bases de numeración están en el <a href="09-decimales-y-aproximacion.html">capítulo 9</a>). Con <span class="math">r = \tfrac12</span> la suma <span class="math">\tfrac12 + \tfrac14 + \dots + \tfrac1{2^n} = 1 - \tfrac1{2^n}</span> se ve en un cuadrado: cada término llena la mitad de lo que falta.</p></div><figure class="fig fig-esquema" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 780 310" style="min-width:640px" role="img" aria-label="Un cuadrado de área 1 partido en trozos: la mitad izquierda, de área un medio; un cuarto arriba a la derecha; un octavo; un dieciseisavo; y un último dieciseisavo sombreado que sobra. Las cuatro primeras sumas son un medio, tres cuartos, siete octavos y quince dieciseisavos, siempre uno menos lo que falta. Cada paso llena la mitad del hueco, y eso es el paso inductivo de 1 menos un medio a la n más un medio a la n más 1, igual a 1 menos un medio a la n más 1.">
+<defs><marker id="m02-7-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-7-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">1/2 + 1/4 + … + 1/2ⁿ = 1 − 1/2ⁿ: CADA PASO LLENA LA MITAD DEL HUECO</text>
+<rect x="40.0" y="50.0" width="100.0" height="200.0" rx="2" class="c-tra"/>
+<text x="90.0" y="154.0" class="t t-b" text-anchor="middle">1/2</text>
+<rect x="140.0" y="50.0" width="100.0" height="100.0" rx="2" class="c-apl"/>
+<text x="190.0" y="104.0" class="t t-b" text-anchor="middle">1/4</text>
+<rect x="140.0" y="150.0" width="50.0" height="100.0" rx="2" class="c-enl"/>
+<text x="165.0" y="204.0" class="t t-b" text-anchor="middle">1/8</text>
+<rect x="190.0" y="150.0" width="50.0" height="50.0" rx="2" class="c-fis"/>
+<text x="215.0" y="180.0" class="t t-s t-b" text-anchor="middle">1/16</text>
+<rect x="190.0" y="200.0" width="50.0" height="50.0" rx="2" class="caja" style="stroke-dasharray:4 3"/>
+<text x="215.0" y="230.0" class="t t-s t-m" text-anchor="middle">queda</text>
+<text x="140.0" y="272.0" class="t t-s t-m" text-anchor="middle">el cuadrado entero vale 1</text>
+<text x="300.0" y="80.0" class="t t-s t-mono t-m">n = 1</text>
+<text x="360.0" y="80.0" class="t t-s t-mono">1/2</text>
+<text x="490.0" y="80.0" class="t t-s t-mono t-b">= 1 − 1/2</text>
+<text x="300.0" y="110.0" class="t t-s t-mono t-m">n = 2</text>
+<text x="360.0" y="110.0" class="t t-s t-mono">1/2 + 1/4</text>
+<text x="490.0" y="110.0" class="t t-s t-mono t-b">= 3/4 = 1 − 1/4</text>
+<text x="300.0" y="140.0" class="t t-s t-mono t-m">n = 3</text>
+<text x="360.0" y="140.0" class="t t-s t-mono">… + 1/8</text>
+<text x="490.0" y="140.0" class="t t-s t-mono t-b">= 7/8 = 1 − 1/8</text>
+<text x="300.0" y="170.0" class="t t-s t-mono t-m">n = 4</text>
+<text x="360.0" y="170.0" class="t t-s t-mono">… + 1/16</text>
+<text x="490.0" y="170.0" class="t t-s t-mono t-b">= 15/16 = 1 − 1/16</text>
+<rect x="300.0" y="210.0" width="440.0" height="70.0" rx="8" class="caja"/>
+<text x="316.0" y="234.0" class="t t-s t-b">paso: (1 − 1/2ⁿ) + 1/2ⁿ⁺¹ = 1 − 1/2ⁿ⁺¹</text>
+<text x="316.0" y="254.0" class="t t-s t-m">porque 1/2ⁿ = 2/2ⁿ⁺¹, y de ese hueco se llena la mitad.</text>
+<text x="316.0" y="270.0" class="t t-s t-m">Con razón r ≠ 1: 1 + r + … + rⁿ = (rⁿ⁺¹ − 1)/(r − 1).</text>
+</svg></div><figcaption><b>Cada paso llena la mitad del hueco.</b> Un cuadrado de área <span class="math">1</span> partido en trozos de <span class="math">\tfrac12</span>, <span class="math">\tfrac14</span>, <span class="math">\tfrac18</span> y <span class="math">\tfrac1{16}</span> y un último <span class="math">\tfrac1{16}</span> que queda sin llenar. Las sumas sucesivas son <span class="math">\tfrac12, \tfrac34, \tfrac78, \tfrac{15}{16}</span>, siempre «uno menos lo que falta». El paso inductivo es <span class="math">\bigl(1 - \tfrac1{2^n}\bigr) + \tfrac1{2^{n+1}} = 1 - \tfrac1{2^{n+1}}</span> porque <span class="math">\tfrac1{2^n} = \tfrac2{2^{n+1}}</span> y se llena la mitad.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Sumas por inducción con SymPy: calcular la fórmula, comprobar el paso inductivo y ver cuándo falla</h3></div><p>Vas a pedirle a SymPy la forma cerrada de <span class="math">\sum k^2</span>, a verificar que el paso inductivo es una identidad algebraica y a ver qué pasa con una fórmula equivocada. Usa la carpeta <code>numeros</code> del <a href="01-naturales.html">capítulo 1</a>; si no la tienes, créala como allí.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>induccion.py</code> dentro de <code>numeros</code>. <code>summation</code> calcula la suma en forma cerrada y <code>simplify</code> reduce una expresión; si el paso inductivo «fórmula(<span class="math">n</span>) + <span class="math">(n+1)^2</span> − fórmula(<span class="math">n+1</span>)» se reduce a <span class="math">0</span>, es una identidad.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La suma de cuadrados y su paso inductivo con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python induccion.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Eq, Integer, Symbol, simplify, summation, factor</span>
+<span class="ln"></span>
+<span class="ln">n, k = Symbol("n", integer=True, positive=True), Symbol("k", integer=True, positive=True)</span>
+<span class="ln"></span>
+<span class="ln"># 1. SymPy calcula la suma en forma cerrada</span>
+<span class="ln">S = summation(k**2, (k, 1, n))</span>
+<span class="ln">print("suma de k^2 =", S)</span>
+<span class="ln">print("factorizada  =", factor(S))</span>
+<span class="ln">print("suma de k    =", summation(k, (k, 1, n)))</span>
+<span class="ln">print("suma de k^3  =", factor(summation(k**3, (k, 1, n))))</span>
+<span class="ln"></span>
+<span class="ln"># 2. La fórmula de la afirmación P(n) y el paso inductivo: P(n) =&gt; P(n+1)</span>
+<span class="ln">formula = lambda m: m * (m + 1) * (2 * m + 1) / 6</span>
+<span class="ln">paso = formula(n) + (n + 1) ** 2 - formula(n + 1)</span>
+<span class="ln">print("fórmula(n) + (n+1)^2 - fórmula(n+1) =", simplify(paso))</span>
+<span class="ln">print("¿el paso inductivo es una identidad?", simplify(paso) == 0)</span>
+<span class="ln"></span>
+<span class="ln"># 3. Una fórmula equivocada: el paso inductivo NO se cumple</span>
+<span class="ln">mala = lambda m: m * (m + 1) * (2 * m + 2) / 6</span>
+<span class="ln">print("con una fórmula mala, la diferencia queda en", factor(simplify(mala(n) + (n + 1) ** 2 - mala(n + 1))))</span>
+<span class="ln"></span>
+<span class="ln"># 4. El paso base y unos cuantos casos</span>
+<span class="ln">print("paso base n = 1:", Eq(formula(Integer(1)), Integer(1)))</span>
+<span class="ln">print("casos 1..8:", [(m, summation(k**2, (k, 1, m)), formula(Integer(m))) for m in range(1, 9)])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python induccion.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 induccion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">suma de k^2 = n**3/3 + n**2/2 + n/6</span>
+<span class="ln">factorizada  = n*(n + 1)*(2*n + 1)/6</span>
+<span class="ln">suma de k    = n**2/2 + n/2</span>
+<span class="ln">suma de k^3  = n**2*(n + 1)**2/4</span>
+<span class="ln">fórmula(n) + (n+1)^2 - fórmula(n+1) = 0</span>
+<span class="ln">¿el paso inductivo es una identidad? True</span>
+<span class="ln">con una fórmula mala, la diferencia queda en -(n + 1)/3</span>
+<span class="ln">paso base n = 1: True</span>
+<span class="ln">casos 1..8: [(1, 1, 1), (2, 5, 5), (3, 14, 14), (4, 30, 30), (5, 55, 55), (6, 91, 91), (7, 140, 140), (8, 204, 204)]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el paso inductivo es una identidad entre polinomios, y SymPy la confirma con una sola llamada a <code>simplify</code>: eso es el paso de la demostración de la <a class="ref" href="#c02-suma-cuadrados">Proposición 2.13</a>. Con la fórmula equivocada (el factor <span class="math">2n+2</span> en lugar de <span class="math">2n+1</span>) la diferencia no se anula: queda <span class="math">-(n+1)/3</span>, y el paso falla. La suma de cubos sale con una fórmula parecida: <span class="math">\bigl(n(n+1)/2\bigr)^2</span>, el cuadrado de la suma de Gauss. Que las ocho filas del final coincidan no demuestra la fórmula, como no lo hacen los casos de <span class="math">n^2+n+41</span>; lo que la demuestra es la identidad. SymPy descubre la fórmula; la inducción la valida.</p></div></section>
+<section><h2>Desigualdades por inducción: Bernoulli</h2><div class="prose"><p>Con las desigualdades hay una novedad respecto a las igualdades: al pasar de <span class="math">n</span> a <span class="math">n+1</span> no se suma lo mismo a los dos lados, sino que se <b>multiplica</b> por un factor. Y multiplicar una desigualdad por un número solo la conserva si ese número es positivo. La desigualdad de Bernoulli es el ejemplo más limpio.</p></div><div class="enunciado enunciado-teorema" id="c02-bernoulli"><p class="enunciado-t"><b>Teorema 2.15</b> <span class="nombre">(desigualdad de Bernoulli)</span></p><p>Si <span class="math">x \ge -1</span> es un número real y <span class="math">n \in \mathbb{N}</span>, entonces <span class="math">(1 + x)^n \ge 1 + nx</span>. Aquí también se usa la aritmética de los reales antes de construirla (capítulos 4 a 9); la inducción corre solo sobre <span class="math">n</span>.</p></div><div class="prose"><p>La idea: <span class="math">(1+x)^{n+1} = (1+x)(1+x)^n</span>. Se usa la hipótesis para acotar el segundo factor y se multiplica por <span class="math">1 + x \ge 0</span>; sobra un término <span class="math">nx^2</span> que nunca es negativo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-bernoulli">Teorema 2.15</a></summary><p><i>Base:</i> <span class="math">n = 0</span>: <span class="math">1 \ge 1</span>. <i>Paso:</i> supón <span class="math">(1+x)^n \ge 1 + nx</span>. Como <span class="math">1 + x \ge 0</span>, multiplicar por <span class="math">1+x</span> conserva la desigualdad:</p><div class="math-display">(1+x)^{n+1} \ge (1+x)(1+nx) = 1 + (n+1)x + nx^2 \ge 1 + (n+1)x,</div><p>porque <span class="math">nx^2 \ge 0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplo: con <span class="math">x = 0{,}01</span> y <span class="math">n = 100</span>, <span class="math">(1{,}01)^{100} \ge 2</span> (el valor real es cerca de <span class="math">2{,}7048</span>): crecer <span class="math">1\,\%</span> cien veces seguidas, compuesto, supera al menos el doble. Con <span class="math">x = 1</span> sale <span class="math">2^n \ge 1 + n</span>, que es casi el resultado que se probó por el menor contraejemplo. Para <span class="math">r &gt; 1</span>, la desigualdad da <span class="math">r^n \ge 1 + n(r - 1)</span>: las potencias de <span class="math">r</span> crecen más allá de cualquier tope (el estudio de esos límites es de <a href="https://aaramirez.github.io/mate-sucesiones-y-series/temario.html" target="_blank" rel="noopener">Sucesiones y series</a>).</p><p>Contraejemplo: la hipótesis <span class="math">x \ge -1</span> no se puede quitar. Con <span class="math">x = -4</span> y <span class="math">n = 3</span>: <span class="math">(1 + x)^3 = (-3)^3 = -27</span>, que es <b>menor</b> que <span class="math">1 + 3x = -11</span>. El paso inductivo falla porque <span class="math">1 + x = -3 &lt; 0</span> y multiplicar por un negativo voltea la desigualdad.</p></div><figure class="fig fig-esquema" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 780 350" style="min-width:640px" role="img" aria-label="Gráfica de y igual a 1 más x, elevado a la tercera, una curva convexa morada, y de la recta y igual a 1 más 3x, rosa, para x entre menos 1 y 2. La recta toca a la curva en x igual a 0 y la curva queda por encima en todo el intervalo: en x igual a 1, la curva vale 8 y la recta 4; en x igual a menos un medio, la curva vale un octavo y la recta menos un medio. La zona entre las dos está sombreada.">
+<defs><marker id="m02-8-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-8-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">BERNOULLI PARA n = 3: LA CURVA NUNCA BAJA DE SU TANGENTE</text>
+<polygon points="60.0,273.3 64.1,273.3 68.2,273.3 72.3,273.3 76.4,273.3 80.5,273.3 84.6,273.3 88.7,273.3 92.8,273.2 96.9,273.2 101.0,273.1 105.1,273.0 109.2,272.9 113.3,272.8 117.4,272.7 121.5,272.6 125.6,272.4 129.7,272.2 133.8,272.0 137.9,271.8 142.0,271.5 146.1,271.2 150.2,270.9 154.3,270.6 158.4,270.2 162.5,269.8 166.6,269.4 170.7,268.9 174.8,268.4 178.9,267.8 183.0,267.3 187.1,266.6 191.2,266.0 195.3,265.2 199.4,264.5 203.5,263.7 207.6,262.8 211.7,261.9 215.8,261.0 219.9,260.0 224.0,258.9 228.1,257.8 232.2,256.7 236.3,255.4 240.4,254.2 244.5,252.8 248.6,251.4 252.7,250.0 256.8,248.5 260.9,246.9 265.0,245.2 269.1,243.5 273.2,241.7 277.3,239.8 281.4,237.9 285.5,235.9 289.6,233.8 293.7,231.7 297.8,229.4 301.9,227.1 306.0,224.7 310.1,222.3 314.2,219.7 318.3,217.1 322.4,214.4 326.5,211.5 330.6,208.6 334.7,205.7 338.8,202.6 342.9,199.4 347.0,196.2 351.1,192.8 355.2,189.4 359.3,185.8 363.4,182.2 367.5,178.4 371.6,174.6 375.7,170.6 379.8,166.6 383.9,162.4 388.0,158.1 392.1,153.8 396.2,149.3 400.3,144.7 404.4,140.0 408.5,135.2 412.6,130.2 416.7,125.2 420.8,120.0 424.9,114.7 429.0,109.3 433.1,103.8 437.2,98.1 441.3,92.4 445.4,86.5 449.5,80.4 453.6,74.3 457.7,68.0 461.8,61.6 465.9,55.0 470.0,48.3 470.0,215.0 465.9,215.8 461.8,216.5 457.7,217.2 453.6,218.0 449.5,218.8 445.4,219.5 441.3,220.2 437.2,221.0 433.1,221.8 429.0,222.5 424.9,223.2 420.8,224.0 416.7,224.8 412.6,225.5 408.5,226.2 404.4,227.0 400.3,227.8 396.2,228.5 392.1,229.2 388.0,230.0 383.9,230.8 379.8,231.5 375.7,232.2 371.6,233.0 367.5,233.8 363.4,234.5 359.3,235.2 355.2,236.0 351.1,236.8 347.0,237.5 342.9,238.2 338.8,239.0 334.7,239.8 330.6,240.5 326.5,241.2 322.4,242.0 318.3,242.8 314.2,243.5 310.1,244.2 306.0,245.0 301.9,245.8 297.8,246.5 293.7,247.2 289.6,248.0 285.5,248.8 281.4,249.5 277.3,250.2 273.2,251.0 269.1,251.8 265.0,252.5 260.9,253.2 256.8,254.0 252.7,254.8 248.6,255.5 244.5,256.2 240.4,257.0 236.3,257.8 232.2,258.5 228.1,259.2 224.0,260.0 219.9,260.8 215.8,261.5 211.7,262.2 207.6,263.0 203.5,263.8 199.4,264.5 195.3,265.2 191.2,266.0 187.1,266.8 183.0,267.5 178.9,268.2 174.8,269.0 170.7,269.8 166.6,270.5 162.5,271.2 158.4,272.0 154.3,272.8 150.2,273.5 146.1,274.2 142.0,275.0 137.9,275.8 133.8,276.5 129.7,277.2 125.6,278.0 121.5,278.8 117.4,279.5 113.3,280.2 109.2,281.0 105.1,281.8 101.0,282.5 96.9,283.2 92.8,284.0 88.7,284.8 84.6,285.5 80.5,286.2 76.4,287.0 72.3,287.8 68.2,288.5 64.1,289.2 60.0,290.0" class="c-tra" style="opacity:.35;stroke:none"/>
+<path d="M60.0 273.3333333333333 L470.0 273.3333333333333" class="ln apagado"/>
+<path d="M196.66666666666666 290.0 L196.66666666666666 40.0" class="ln apagado"/>
+<polyline points="60.0,273.3 64.1,273.3 68.2,273.3 72.3,273.3 76.4,273.3 80.5,273.3 84.6,273.3 88.7,273.3 92.8,273.2 96.9,273.2 101.0,273.1 105.1,273.0 109.2,272.9 113.3,272.8 117.4,272.7 121.5,272.6 125.6,272.4 129.7,272.2 133.8,272.0 137.9,271.8 142.0,271.5 146.1,271.2 150.2,270.9 154.3,270.6 158.4,270.2 162.5,269.8 166.6,269.4 170.7,268.9 174.8,268.4 178.9,267.8 183.0,267.3 187.1,266.6 191.2,266.0 195.3,265.2 199.4,264.5 203.5,263.7 207.6,262.8 211.7,261.9 215.8,261.0 219.9,260.0 224.0,258.9 228.1,257.8 232.2,256.7 236.3,255.4 240.4,254.2 244.5,252.8 248.6,251.4 252.7,250.0 256.8,248.5 260.9,246.9 265.0,245.2 269.1,243.5 273.2,241.7 277.3,239.8 281.4,237.9 285.5,235.9 289.6,233.8 293.7,231.7 297.8,229.4 301.9,227.1 306.0,224.7 310.1,222.3 314.2,219.7 318.3,217.1 322.4,214.4 326.5,211.5 330.6,208.6 334.7,205.7 338.8,202.6 342.9,199.4 347.0,196.2 351.1,192.8 355.2,189.4 359.3,185.8 363.4,182.2 367.5,178.4 371.6,174.6 375.7,170.6 379.8,166.6 383.9,162.4 388.0,158.1 392.1,153.8 396.2,149.3 400.3,144.7 404.4,140.0 408.5,135.2 412.6,130.2 416.7,125.2 420.8,120.0 424.9,114.7 429.0,109.3 433.1,103.8 437.2,98.1 441.3,92.4 445.4,86.5 449.5,80.4 453.6,74.3 457.7,68.0 461.8,61.6 465.9,55.0 470.0,48.3" fill="none" style="stroke:var(--c-tra);stroke-width:2.6"/>
+<polyline points="60.0,290.0 470.0,215.0" fill="none" style="stroke:var(--c-apl);stroke-width:2.6"/>
+<text x="60.0" y="306.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<text x="196.7" y="306.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="333.3" y="306.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="470.0" y="306.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="52.0" y="194.0" class="t t-s t-mono t-m" text-anchor="end">10</text>
+<text x="52.0" y="110.7" class="t t-s t-mono t-m" text-anchor="end">20</text>
+<circle cx="196.7" cy="265.0" r="6" class="c-enl"/>
+<text x="184.7" y="253.0" class="t t-s t-b k-enl" text-anchor="end">se tocan en x = 0</text>
+<text x="408.5" y="156.7" class="t t-b k-tra">(1 + x)³</text>
+<text x="418.1" y="244.2" class="t t-b k-apl">1 + 3x</text>
+<text x="510.0" y="80.0" class="t t-s t-b">x = 1:</text>
+<text x="510.0" y="98.0" class="t t-s t-mono">curva 8, recta 4</text>
+<text x="510.0" y="130.0" class="t t-s t-b">x = −0,5:</text>
+<text x="510.0" y="148.0" class="t t-s t-mono">curva 0,125, recta −0,5</text>
+<text x="510.0" y="180.0" class="t t-s t-b">x = 0:</text>
+<text x="510.0" y="198.0" class="t t-s t-mono">curva 1, recta 1 (igual)</text>
+<rect x="502.0" y="220.0" width="250.0" height="92.0" rx="8" class="caja"/>
+<text x="514.0" y="244.0" class="t t-s t-b">(1 + x)ⁿ ≥ 1 + nx  si x ≥ −1</text>
+<text x="514.0" y="264.0" class="t t-s t-m">la recta 1 + nx es la tangente</text>
+<text x="514.0" y="282.0" class="t t-s t-m">en x = 0; la curva es convexa</text>
+<text x="514.0" y="300.0" class="t t-s t-m">y no baja de ella</text>
+</svg></div><figcaption><b>Bernoulli para <span class="math">n = 3</span>: la curva no baja de su tangente.</b> La curva morada <span class="math">y = (1+x)^3</span> y la recta rosa <span class="math">y = 1 + 3x</span>, con <span class="math">x</span> entre <span class="math">-1</span> y <span class="math">2</span>. La recta toca a la curva en <span class="math">x = 0</span> y la curva queda por encima en todo el intervalo: en <span class="math">x = 1</span> vale <span class="math">8</span> frente a <span class="math">4</span>, en <span class="math">x = -\tfrac12</span> vale <span class="math">\tfrac18</span> frente a <span class="math">-\tfrac12</span>. La zona entre las dos está sombreada.</figcaption></figure><div class="lab" id="02-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Bernoulli en la gráfica: mueve x &gt; −1 y n y compara (1 + x)ⁿ con 1 + nx lado a lado</h3></div><p class="hint">Mueve <span class="math">x</span> y <span class="math">n</span>. A la izquierda, las curvas <span class="math">(1+x)^n</span> y <span class="math">1 + nx</span> y el valor actual de <span class="math">x</span> marcado con un punto en cada una. A la derecha, un par de barras por cada <span class="math">k</span> de <span class="math">0</span> a <span class="math">n</span> que compara <span class="math">(1+x)^k</span> con <span class="math">1 + kx</span> en ese <span class="math">x</span>. La lectura calcula la brecha y el paso de <span class="math">n-1</span> a <span class="math">n</span> con tus números. La zona <span class="math">x &lt; -1</span> (sombreada) está ahí para que veas cómo la desigualdad se rompe donde deja de valer el paso inductivo.</p><div class="ctls">
+  <label class="ctl">x <output id="c2e-x-o"></output><input id="c2e-x" type="range" min="-400" max="300" step="5" value="50"></label>
+  <label class="ctl">n <output id="c2e-n-o"></output><input id="c2e-n" type="range" min="1" max="10" step="1" value="3"></label>
+</div>
+<canvas id="c2e-cv" role="img" aria-label="A la izquierda, las gráficas de 1 más x elevado a n y de la recta 1 más n x, con el valor actual de x marcado; la zona x menor que menos 1 está sombreada. A la derecha, pares de barras, una por cada k de 0 a n, que comparan 1 más x elevado a k con 1 más k x en el valor actual de x"></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>(1 + x)ⁿ</span><span><i style="background:var(--c-apl)"></i>1 + nx</span><span><i style="background:var(--warm)"></i>zona x &lt; −1 (el paso ya no vale)</span></div>
+<div class="readout texto" id="c2e-out" aria-live="polite"></div></div><div class="prose"><p>Otro ejemplo de desigualdad con base desplazada, esta vez con base <span class="math">5</span> en lugar de <span class="math">0</span> o <span class="math">4</span>:</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-2n-n2"><p class="enunciado-t"><b>Ejemplo 2.16</b> <span class="nombre">(2ⁿ &gt; n² para n ≥ 5)</span></p><p><i>Base:</i> <span class="math">2^5 = 32 &gt; 25 = 5^2</span>. <i>Paso:</i> si <span class="math">2^n &gt; n^2</span> con <span class="math">n \ge 5</span>, entonces <span class="math">2^{n+1} &gt; 2n^2</span>. Para <span class="math">n \ge 3</span> se cumple <span class="math">n^2 \ge 2n + 1</span> (equivale a <span class="math">(n-1)^2 \ge 2</span>), luego <span class="math">2n^2 = n^2 + n^2 \ge n^2 + 2n + 1 = (n+1)^2</span>. Así <span class="math">2^{n+1} &gt; (n+1)^2</span>. <span class="math">\blacksquare</span> La afirmación es falsa para <span class="math">n = 2, 3, 4</span> y por eso la base es <span class="math">5</span>: el laboratorio de arriba lo mostró.</p></div></section>
+<section><h2>Los números combinatorios y el binomio de Newton, demostrado por inducción</h2><div class="prose"><p>El producto <span class="math">(a+b)^2 = a^2 + 2ab + b^2</span> lo conoces desde siempre. ¿Y <span class="math">(a+b)^5</span>? Al multiplicar <span class="math">(a+b)</span> por sí mismo cinco veces, cada término elige <span class="math">a</span> o <span class="math">b</span> en cada factor, y los que tienen <span class="math">k</span> letras <span class="math">b</span> se juntan: el coeficiente dice <b>de cuántas maneras</b> se pueden elegir. Eso es lo que cuenta el número combinatorio; la inducción lo demuestra sin contar.</p></div><div class="enunciado enunciado-definicion" id="c02-combinatorio"><p class="enunciado-t"><b>Definición 2.17</b> <span class="nombre">(factorial y número combinatorio)</span></p><p>El <b>factorial</b> (<i>factorial</i>) se define por recursión: <span class="math">0! = 1</span> y <span class="math">(n+1)! = (n+1) \cdot n!</span>. Para <span class="math">0 \le k \le n</span>, el <b>número combinatorio</b> o <b>coeficiente binomial</b> (<i>binomial coefficient</i>) es</p><div class="math-display">\binom{n}{k} = \frac{n!}{k!\,(n-k)!}.</div><p>Se define también <span class="math">\binom{n}{k} = 0</span> si <span class="math">k &lt; 0</span> o <span class="math">k &gt; n</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">\binom{5}{2} = \frac{120}{2 \cdot 6} = 10</span>. Contraejemplo de una confusión: <span class="math">\binom{5}{2}</span> no es <span class="math">\frac52</span>. Siempre <span class="math">\binom{n}{0} = \binom{n}{n} = 1</span>. Ya aparece algo curioso: la fórmula divide, pero el resultado siempre es un natural. Eso y la regla que arma el triángulo salen de un solo cálculo.</p></div><div class="enunciado enunciado-lema" id="c02-pascal"><p class="enunciado-t"><b>Lema 2.18</b> <span class="nombre">(regla de Pascal)</span></p><p>Para <span class="math">0 \le k \le n</span>, <span class="math">\displaystyle\binom{n+1}{k+1} = \binom{n}{k} + \binom{n}{k+1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-pascal">Lema 2.18</a></summary><p>Si <span class="math">k = n</span>, el lado derecho es <span class="math">1 + 0 = 1 = \binom{n+1}{n+1}</span>. Si <span class="math">k &lt; n</span>, con denominador común <span class="math">(k+1)!\,(n-k)!</span>:</p><div class="math-display">\frac{n!}{k!\,(n-k)!} + \frac{n!}{(k+1)!\,(n-k-1)!} = \frac{n!\,\bigl[(k+1) + (n-k)\bigr]}{(k+1)!\,(n-k)!} = \frac{(n+1)!}{(k+1)!\,(n-k)!} = \binom{n+1}{k+1}. \qquad \blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c02-combinatorio-natural"><p class="enunciado-t"><b>Corolario 2.19</b> <span class="nombre">(los combinatorios son naturales)</span></p><p>Cada <span class="math">\binom{n}{k}</span> es un número natural.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-combinatorio-natural">Corolario 2.19</a></summary><p>Por inducción sobre <span class="math">n</span>. Para <span class="math">n = 0</span>, <span class="math">\binom00 = 1</span>. Si todos los <span class="math">\binom{n}{k}</span> son naturales, los bordes <span class="math">\binom{n+1}{0} = \binom{n+1}{n+1} = 1</span> lo son, y los del medio son la suma de dos naturales por la <a class="ref" href="#c02-pascal">Lema 2.18</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por la regla de Pascal, cada número es la suma de los dos que tiene encima: el <b>triángulo de Pascal</b> (<i>Pascal's triangle</i>) se arma solo, con unos en los bordes. Se conocía en China y en la India mucho antes de Pascal; él lo estudió con la inducción en su <i>Traité</i>, escrito hacia 1654 y publicado en 1665.</p></div><figure class="fig fig-esquema" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 800 370" style="min-width:660px" role="img" aria-label="El triángulo de Pascal de la fila 0 a la 6: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1; 1 6 15 20 15 6 1. El 6 de la fila 4 está marcado y dos flechas llegan a él desde los dos 3 de la fila 3: 3 más 3. A la derecha, la fila 4 como coeficientes del desarrollo de a más b a la cuarta, y la comprobación de que la suma de la fila es 16, o sea 2 a la cuarta.">
+<defs><marker id="m02-9-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-9-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">EL TRIÁNGULO DE PASCAL SE ARMA SOLO: CADA NÚMERO ES LA SUMA DE LOS DOS DE ARRIBA</text>
+<text x="20.0" y="66.0" class="t t-s t-mono t-m">n = 0</text>
+<circle cx="262.0" cy="62.0" r="19" class="caja"/>
+<text x="262.0" y="66.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="20.0" y="112.0" class="t t-s t-mono t-m">n = 1</text>
+<circle cx="233.0" cy="108.0" r="19" class="caja"/>
+<text x="233.0" y="112.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="291.0" cy="108.0" r="19" class="caja"/>
+<text x="291.0" y="112.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="20.0" y="158.0" class="t t-s t-mono t-m">n = 2</text>
+<circle cx="204.0" cy="154.0" r="19" class="caja"/>
+<text x="204.0" y="158.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="262.0" cy="154.0" r="19" class="caja"/>
+<text x="262.0" y="158.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<circle cx="320.0" cy="154.0" r="19" class="caja"/>
+<text x="320.0" y="158.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="20.0" y="204.0" class="t t-s t-mono t-m">n = 3</text>
+<circle cx="175.0" cy="200.0" r="19" class="caja"/>
+<text x="175.0" y="204.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="233.0" cy="200.0" r="19" class="c-tra"/>
+<text x="233.0" y="204.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="291.0" cy="200.0" r="19" class="c-tra"/>
+<text x="291.0" y="204.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<circle cx="349.0" cy="200.0" r="19" class="caja"/>
+<text x="349.0" y="204.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="20.0" y="250.0" class="t t-s t-mono t-m">n = 4</text>
+<circle cx="146.0" cy="246.0" r="19" class="caja"/>
+<text x="146.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="204.0" cy="246.0" r="19" class="caja"/>
+<text x="204.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="262.0" cy="246.0" r="19" class="c-enl"/>
+<text x="262.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle">6</text>
+<circle cx="320.0" cy="246.0" r="19" class="caja"/>
+<text x="320.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<circle cx="378.0" cy="246.0" r="19" class="caja"/>
+<text x="378.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="20.0" y="296.0" class="t t-s t-mono t-m">n = 5</text>
+<circle cx="117.0" cy="292.0" r="19" class="caja"/>
+<text x="117.0" y="296.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="175.0" cy="292.0" r="19" class="caja"/>
+<text x="175.0" y="296.0" class="t t-s t-mono t-b" text-anchor="middle">5</text>
+<circle cx="233.0" cy="292.0" r="19" class="caja"/>
+<text x="233.0" y="296.0" class="t t-s t-mono t-b" text-anchor="middle">10</text>
+<circle cx="291.0" cy="292.0" r="19" class="caja"/>
+<text x="291.0" y="296.0" class="t t-s t-mono t-b" text-anchor="middle">10</text>
+<circle cx="349.0" cy="292.0" r="19" class="caja"/>
+<text x="349.0" y="296.0" class="t t-s t-mono t-b" text-anchor="middle">5</text>
+<circle cx="407.0" cy="292.0" r="19" class="caja"/>
+<text x="407.0" y="296.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="20.0" y="342.0" class="t t-s t-mono t-m">n = 6</text>
+<circle cx="88.0" cy="338.0" r="19" class="caja"/>
+<text x="88.0" y="342.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<circle cx="146.0" cy="338.0" r="19" class="caja"/>
+<text x="146.0" y="342.0" class="t t-s t-mono t-b" text-anchor="middle">6</text>
+<circle cx="204.0" cy="338.0" r="19" class="caja"/>
+<text x="204.0" y="342.0" class="t t-s t-mono t-b" text-anchor="middle">15</text>
+<circle cx="262.0" cy="338.0" r="19" class="caja"/>
+<text x="262.0" y="342.0" class="t t-s t-mono t-b" text-anchor="middle">20</text>
+<circle cx="320.0" cy="338.0" r="19" class="caja"/>
+<text x="320.0" y="342.0" class="t t-s t-mono t-b" text-anchor="middle">15</text>
+<circle cx="378.0" cy="338.0" r="19" class="caja"/>
+<text x="378.0" y="342.0" class="t t-s t-mono t-b" text-anchor="middle">6</text>
+<circle cx="436.0" cy="338.0" r="19" class="caja"/>
+<text x="436.0" y="342.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<path d="M244.2 217.8 L249.7 226.5" class="ln" marker-end="url(#m02-9-fa)"/>
+<path d="M279.8 217.8 L274.3 226.5" class="ln" marker-end="url(#m02-9-fa)"/>
+<text x="540.0" y="70.0" class="t t-s t-b k-enl">el 6 resaltado es 3 + 3:</text>
+<text x="540.0" y="88.0" class="t t-s t-m">la suma de los dos de arriba</text>
+<text x="540.0" y="130.0" class="t t-s t-m">la fila 4 son los coeficientes de</text>
+<text x="540.0" y="150.0" class="t t-s t-mono t-b">(a + b)⁴ =</text>
+<text x="540.0" y="168.0" class="t t-s t-mono t-b">1·a⁴ + 4·a³b + 6·a²b² +</text>
+<text x="540.0" y="186.0" class="t t-s t-mono t-b">4·ab³ + 1·b⁴</text>
+<rect x="540.0" y="210.0" width="230.0" height="80.0" rx="8" class="caja"/>
+<text x="554.0" y="234.0" class="t t-s t-b">suma de la fila 4:</text>
+<text x="554.0" y="254.0" class="t t-s t-mono">1 + 4 + 6 + 4 + 1 = 16 = 2⁴</text>
+<text x="554.0" y="276.0" class="t t-s t-m">(es (1 + 1)⁴: a = b = 1)</text>
+<text x="540.0" y="322.0" class="t t-s t-b">regla: C(n + 1, k) = C(n, k − 1) + C(n, k)</text>
+<text x="540.0" y="342.0" class="t t-s t-m">bordes: C(n, 0) = C(n, n) = 1</text>
+</svg></div><figcaption><b>El triángulo de Pascal, filas 0 a 6.</b> Cada número es la suma de los dos de arriba: el <span class="math">6</span> de la fila <span class="math">4</span> es <span class="math">3 + 3</span>, con dos flechas. A la derecha, la fila <span class="math">4</span> como los coeficientes de <span class="math">(a+b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4</span>, y la comprobación de que la fila suma <span class="math">16 = 2^4</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="c02-binomio"><p class="enunciado-t"><b>Teorema 2.20</b> <span class="nombre">(binomio de Newton)</span></p><p>Para números <span class="math">a, b</span> y todo <span class="math">n \in \mathbb{N}</span>,</p><div class="math-display" id="eq:c02-binomio">(a + b)^n = \sum_{k=0}^{n} \binom{n}{k}\, a^{n-k} b^k.\tag{2.2}</div></div><div class="prose"><p>Aquí también se usa la aritmética de los reales antes de construirla; la inducción corre solo sobre <span class="math">n</span>. La idea: multiplicar por <span class="math">(a+b)</span> el desarrollo de <span class="math">(a+b)^n</span> reparte cada término en dos, uno que gana una <span class="math">a</span> y otro que gana una <span class="math">b</span>. Los dos que caen en el mismo término de <span class="math">(a+b)^{n+1}</span> se suman, y eso es la regla de Pascal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-binomio">Teorema 2.20</a></summary><p><i>Base:</i> <span class="math">n = 0</span>: <span class="math">(a+b)^0 = 1 = \binom00 a^0 b^0</span>. <i>Paso:</i> supón <a class="ref" href="#eq:c02-binomio">(2.2)</a> para <span class="math">n</span> y multiplica por <span class="math">(a+b)</span>:</p><div class="math-display">(a+b)^{n+1} = \sum_{k=0}^{n} \binom{n}{k} a^{n+1-k} b^k + \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^{k+1}.</div><p>En la segunda suma cambia el índice, <span class="math">j = k + 1</span>: queda <span class="math">\sum_{j=1}^{n+1} \binom{n}{j-1} a^{n+1-j} b^j</span>. Con la convención <span class="math">\binom{n}{-1} = \binom{n}{n+1} = 0</span>, las dos sumas corren de <span class="math">0</span> a <span class="math">n+1</span> y se juntan. En los bordes <span class="math">k = 0</span> y <span class="math">k = n+1</span> el coeficiente es <span class="math">1</span> en los dos lados, porque <span class="math">\binom{n}{0} = \binom{n}{n} = 1</span> (y <span class="math">\binom{n+1}{0} = \binom{n+1}{n+1} = 1</span>); la regla de Pascal solo hace falta para <span class="math">1 \le k \le n</span>:</p><div class="math-display">(a+b)^{n+1} = \sum_{k=0}^{n+1} \Bigl[\binom{n}{k} + \binom{n}{k-1}\Bigr] a^{n+1-k} b^k = \sum_{k=0}^{n+1} \binom{n+1}{k}\, a^{n+1-k} b^k,</div><p>por la <a class="ref" href="#c02-pascal">Lema 2.18</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos casos particulares que salen al instante: con <span class="math">a = b = 1</span>, <span class="math">\sum_k \binom{n}{k} = 2^n</span> (cada fila suma una potencia de <span class="math">2</span>) y, para <span class="math">n \ge 1</span>, con <span class="math">a = 1</span> y <span class="math">b = -1</span>, <span class="math">\sum_k (-1)^k \binom{n}{k} = 0</span>. Una consecuencia de la versión con <span class="math">a = 1</span>, <span class="math">b = x</span> es otra demostración de Bernoulli para <span class="math">x \ge 0</span>: <span class="math">(1+x)^n = 1 + nx + \binom n2 x^2 + \cdots \ge 1 + nx</span>.</p></div><div class="lab" id="02-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El triángulo de Pascal que se arma solo: construye fila por fila y mira cada coeficiente del binomio salir de los dos de arriba</h3></div><p class="hint">Agrega filas una por una: cada número nuevo es la suma de los dos de arriba. Toca cualquier número para resaltar a sus dos padres y ver la cuenta. Bajo el triángulo, la lectura da la fila como los coeficientes de <span class="math">(a+b)^n</span> y su suma, <span class="math">2^n</span>. El botón de impares pinta los números impares: con más filas aparece un dibujo que se repite en triángulos cada vez más chicos.</p><style>
+[id="02-lab-6"] .c2f-t{display:grid;gap:3px;justify-items:center;overflow-x:auto;padding:6px 0}
+[id="02-lab-6"] .c2f-r{display:flex;gap:3px;justify-content:center}
+[id="02-lab-6"] .c2f-t button{min-width:34px;padding:5px 3px;font:600 .8rem var(--f-mono);background:var(--card)}
+[id="02-lab-6"] .c2f-t button.c2f-nueva{background:var(--c-tra);color:var(--card);border-color:var(--c-tra)}
+[id="02-lab-6"] .c2f-t button.c2f-sel{background:var(--good);color:var(--card);border-color:var(--good)}
+[id="02-lab-6"] .c2f-t button.c2f-pa{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+[id="02-lab-6"] .c2f-t button.c2f-impar{background:var(--warm-soft);color:var(--warm);border-color:var(--warm)}
+</style>
+<div class="btns"><button type="button" id="c2f-mas" class="primary">Agregar la fila siguiente</button><button type="button" id="c2f-menos">Quitar la última fila</button><button type="button" id="c2f-todo">Armar hasta la fila 12</button><button type="button" id="c2f-par" aria-pressed="false">Pintar los impares</button></div>
+<div class="c2f-t" id="c2f-t" role="group" aria-label="Triángulo de Pascal; toca un número para ver de qué dos números de arriba sale"></div>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>la fila que acabas de agregar</span><span><i style="background:var(--good)"></i>el número elegido</span><span><i style="background:var(--accent)"></i>sus dos padres</span></div>
+<div class="readout texto" id="c2f-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El binomio de Newton y el triángulo de Pascal con SymPy</h3></div><p>Vas a desarrollar <span class="math">(a+b)^6</span> con SymPy y a comparar sus coeficientes con la fila 6 del triángulo, a comprobar la regla de Pascal para muchos casos y a ver las sumas de las filas. Usa el mismo entorno de la práctica anterior.</p><ol class="steps"><li><span>Guarda este programa como <code>binomio.py</code> dentro de <code>numeros</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El triángulo de Pascal y el binomio de Newton con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python binomio.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Poly, binomial, expand, factorial, symbols</span>
+<span class="ln"></span>
+<span class="ln">a, b = symbols("a b")</span>
+<span class="ln"></span>
+<span class="ln"># 1. Los coeficientes de (a + b)^6 son la fila 6 del triángulo de Pascal</span>
+<span class="ln">desarrollo = expand((a + b) ** 6)</span>
+<span class="ln">print("(a + b)^6 =", desarrollo)</span>
+<span class="ln">coef = Poly(desarrollo, a, b).coeffs()</span>
+<span class="ln">print("coeficientes:", coef, " binomial(6, k):", [binomial(6, j) for j in range(7)])</span>
+<span class="ln"></span>
+<span class="ln"># 2. La regla de Pascal, comprobada para n hasta 12</span>
+<span class="ln">ok = all(binomial(m + 1, j + 1) == binomial(m, j) + binomial(m, j + 1) for m in range(13) for j in range(m + 1))</span>
+<span class="ln">print("regla de Pascal hasta n = 12:", ok)</span>
+<span class="ln"></span>
+<span class="ln"># 3. La definición con factoriales da siempre un entero</span>
+<span class="ln">print("C(10, 4) = 10!/(4! 6!) =", factorial(10) / (factorial(4) * factorial(6)), "=", binomial(10, 4))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Cada fila suma 2^n, y la suma alternada es 0</span>
+<span class="ln">print("sumas de fila:", [sum(binomial(m, j) for j in range(m + 1)) for m in range(8)])</span>
+<span class="ln">print("alternadas   :", [sum((-1) ** j * binomial(m, j) for j in range(m + 1)) for m in range(8)])</span>
+<span class="ln"></span>
+<span class="ln"># 5. Las filas con todos los números impares</span>
+<span class="ln">impares = [m for m in range(1, 64) if all(binomial(m, j) % 2 == 1 for j in range(m + 1))]</span>
+<span class="ln">print("filas de números impares hasta 63:", impares)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python binomio.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 binomio.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">(a + b)^6 = a**6 + 6*a**5*b + 15*a**4*b**2 + 20*a**3*b**3 + 15*a**2*b**4 + 6*a*b**5 + b**6</span>
+<span class="ln">coeficientes: [1, 6, 15, 20, 15, 6, 1]  binomial(6, k): [1, 6, 15, 20, 15, 6, 1]</span>
+<span class="ln">regla de Pascal hasta n = 12: True</span>
+<span class="ln">C(10, 4) = 10!/(4! 6!) = 210 = 210</span>
+<span class="ln">sumas de fila: [1, 2, 4, 8, 16, 32, 64, 128]</span>
+<span class="ln">alternadas   : [1, 0, 0, 0, 0, 0, 0, 0]</span>
+<span class="ln">filas de números impares hasta 63: [1, 3, 7, 15, 31, 63]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> los coeficientes de <span class="math">(a+b)^6</span> son exactamente la fila 6 del triángulo, y la regla de Pascal se cumple en los 91 casos revisados, aunque revisar 91 casos no es una demostración: la demostración es el paso inductivo de arriba. La suma de la fila <span class="math">n</span> es <span class="math">2^n</span> y la suma con signos alternados es <span class="math">0</span> desde <span class="math">n = 1</span> (el primer valor, <span class="math">1</span>, es el de <span class="math">n = 0</span>). Las filas formadas solo por impares, hasta la 63, son <span class="math">1, 3, 7, 15, 31, 63</span>: todas de la forma <span class="math">2^m - 1</span>.</p></div></section>
+<section><h2>El conteo y las demostraciones combinatorias están en Matemáticas discretas</h2><div class="prose"><p>Hasta aquí <span class="math">\binom{n}{k}</span> fue una fórmula con factoriales que se demostró por inducción. Su significado más natural es otro: es el número de subconjuntos de <span class="math">k</span> elementos de un conjunto de <span class="math">n</span>. Con esa lectura, la regla de Pascal es un argumento de conteo (un subconjunto de <span class="math">k+1</span> elementos de <span class="math">\{1, \dots, n+1\}</span> contiene o no al último) y el binomio de Newton, otra demostración «contando de dos maneras». Contar, las permutaciones, las combinaciones, las estrellas y barras y las demostraciones combinatorias son de <a href="https://aaramirez.github.io/matematicas-discretas/02-conteo.html" target="_blank" rel="noopener">Matemáticas discretas</a>, que se apoya en este capítulo. Allí también está lo que aquí solo se menciona: la <a href="https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html" target="_blank" rel="noopener">inducción estructural y la recursión</a>, que llevan la idea de los naturales a listas y árboles, y los errores clásicos (por ejemplo, la «demostración» de que todos los caballos son del mismo color).</p></div><div class="ml"><b>En la práctica</b><p><b>La inducción dentro de un programa.</b> Un bucle <code>while</code> que suma los primeros <span class="math">n</span> números mantiene un <b>invariante de bucle</b> (<i>loop invariant</i>): una afirmación que es cierta antes de entrar, y que cada vuelta conserva. Es un paso base y un paso inductivo: «al entrar, la suma es <span class="math">0</span>» y «si la suma era <span class="math">1 + \dots + i</span> antes de la vuelta, es <span class="math">1 + \dots + (i+1)</span> después». Para saber que el bucle <b>termina</b> se usa el buen orden: se busca una cantidad natural que baje en cada vuelta (el <i>variante</i>), y por el corolario del descenso no puede bajar para siempre. Así se razona la corrección del algoritmo de Euclides, de la búsqueda binaria y de toda recursión que se llama con argumentos más chicos. Los asistentes de demostración hacen lo mismo con rigor: en Lean, una definición recursiva sobre <code>Nat</code> solo es aceptada si sus llamadas bajan según un orden bien fundado, y la táctica <code>induction</code> corre el esquema de este capítulo. En Python, una función recursiva sobre <span class="math">n</span> sin caso base nunca termina: es un escalón sin primer escalón.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra por inducción que <span class="math">1 + 2 + 4 + \dots + 2^n = 2^{n+1} - 1</span> para todo <span class="math">n \in \mathbb{N}</span>. ¿Qué caso de la <a class="ref" href="#c02-geometrica">Proposición 2.14</a> es este?</p></div><details class="pista"><summary>Pista</summary><p>En el paso, suma <span class="math">2^{n+1}</span> a los dos lados y recuerda que <span class="math">2^{n+1} + 2^{n+1} = 2^{n+2}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Base: <span class="math">n = 0</span>, <span class="math">1 = 2^1 - 1</span>. Paso: <span class="math">(2^{n+1} - 1) + 2^{n+1} = 2 \cdot 2^{n+1} - 1 = 2^{n+2} - 1</span>. Es el caso <span class="math">r = 2</span>.</p></details><div class="ejercicio" id="c02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Di cuál es el mínimo, si existe, de cada conjunto: (a) <span class="math">\{n \in \mathbb{N} : n^2 &gt; 50\}</span>; (b) <span class="math">\{n \in \mathbb{N} : n \text{ es primo y } n &gt; 20\}</span>; (c) <span class="math">\{\tfrac1n : n \in \mathbb{N},\ n \ge 1\}</span>; (d) <span class="math">\{n \in \mathbb{Z} : n^2 &lt; 50\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para los dos primeros, el buen orden asegura que existe; busca el primero que cumple. Los otros dos no están en <span class="math">\mathbb{N}</span>: ahí el buen orden no garantiza nada.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">8</span>, porque <span class="math">7^2 = 49 \le 50 &lt; 64 = 8^2</span>. (b) <span class="math">23</span> (<span class="math">21 = 3 \cdot 7</span> y <span class="math">22</span> es par). (c) No tiene mínimo: tras <span class="math">\tfrac1n</span> viene <span class="math">\tfrac1{n+1}</span>, más chico. (d) Es <span class="math">\{-7, \dots, 7\}</span>: es finito y su mínimo es <span class="math">-7</span>. Lo salva ser finito: <span class="math">\mathbb{Z}</span> entero no está bien ordenado, y <span class="math">\{n \in \mathbb{Z} : n &lt; 0\}</span> no tiene mínimo.</p></details><div class="ejercicio" id="c02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Encuentra el error: «Demostración» de que <span class="math">n^2 + n + 1</span> es par para todo <span class="math">n</span>. Supón que <span class="math">n^2 + n + 1</span> es par. Entonces <span class="math">(n+1)^2 + (n+1) + 1 = (n^2 + n + 1) + 2(n+1)</span> es par más par, así que es par. Por inducción, vale siempre.</p></div><details class="pista"><summary>Pista</summary><p>Una inducción tiene dos partes. ¿Cuál de las dos se omitió? Prueba con <span class="math">n = 0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Falta el paso base. El paso inductivo es correcto, pero <span class="math">n = 0</span> da <span class="math">0 + 0 + 1 = 1</span>, que es impar. Como nunca se tiene un primer escalón cierto, la implicación <span class="math">P(n) \Rightarrow P(n+1)</span> no prueba nada. De hecho <span class="math">n^2 + n = n(n+1)</span> es siempre par y <span class="math">n^2 + n + 1</span> es siempre impar.</p></details><div class="ejercicio" id="c02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra por inducción que <span class="math">\displaystyle\sum_{k=1}^{n} k^3 = \Bigl(\frac{n(n+1)}{2}\Bigr)^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>En el paso, la hipótesis da el cuadrado de la suma de Gauss. Suma <span class="math">(n+1)^3</span> y saca <span class="math">(n+1)^2</span> como factor común.</p></details><details class="solucion"><summary>Solución</summary><p>Base: <span class="math">0 = 0</span>. Paso: <span class="math">\bigl(\tfrac{n(n+1)}{2}\bigr)^2 + (n+1)^3 = (n+1)^2\bigl[\tfrac{n^2}{4} + (n+1)\bigr] = (n+1)^2 \cdot \tfrac{n^2 + 4n + 4}{4} = (n+1)^2 \tfrac{(n+2)^2}{4} = \bigl(\tfrac{(n+1)(n+2)}{2}\bigr)^2</span>.</p></details><div class="ejercicio" id="c02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con estampillas de <span class="math">4</span> y de <span class="math">7</span>, ¿cuál es el mayor monto que <b>no</b> se puede formar? Escribe una demostración por inducción fuerte de que todo monto mayor se puede formar, diciendo cuántos casos base necesitas.</p></div><details class="pista"><summary>Pista</summary><p>El mayor monto imposible es <span class="math">ab - a - b</span>. El paso retrocede de a <span class="math">4</span>, así que necesitas <span class="math">4</span> casos base consecutivos justo después del monto imposible.</p></details><details class="solucion"><summary>Solución</summary><p>El mayor imposible es <span class="math">4 \cdot 7 - 4 - 7 = 17</span>. Casos base: <span class="math">18 = 4 + 7 + 7</span>, <span class="math">19 = 4 + 4 + 4 + 7</span>, <span class="math">20 = 4 \cdot 5</span>, <span class="math">21 = 7 \cdot 3</span>. Paso: si <span class="math">n \ge 22</span> y todo monto <span class="math">k</span> con <span class="math">18 \le k &lt; n</span> se puede formar, entonces <span class="math">n - 4 \ge 18</span> y se puede formar; agrega una estampilla de <span class="math">4</span>. Hacen falta <span class="math">4</span> casos base porque el paso retrocede de <span class="math">4</span> en <span class="math">4</span> y hay <span class="math">4</span> clases de resto.</p></details><div class="ejercicio" id="c02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">n! &gt; 2^n</span> para todo <span class="math">n \ge 4</span> y que <span class="math">3^n &gt; n^3</span> para todo <span class="math">n \ge 4</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la segunda, necesitas <span class="math">3n^3 \ge (n+1)^3</span> cuando <span class="math">n \ge 3</span>, que equivale a <span class="math">\bigl(1 + \tfrac1n\bigr)^3 \le 3</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La primera está en el texto. Para la segunda: base <span class="math">3^4 = 81 &gt; 64 = 4^3</span>. Paso: <span class="math">3^{n+1} = 3 \cdot 3^n &gt; 3n^3</span>, y <span class="math">3n^3 \ge (n+1)^3</span> porque <span class="math">\bigl(1 + \tfrac1n\bigr)^3 \le \bigl(\tfrac54\bigr)^3 = \tfrac{125}{64} &lt; 3</span> para <span class="math">n \ge 4</span>.</p></details><div class="ejercicio" id="c02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">a_0 = 1</span>, <span class="math">a_1 = 3</span> y <span class="math">a_{n+2} = 3a_{n+1} - 2a_n</span>. Demuestra que <span class="math">a_n = 2^{n+1} - 1</span> para todo <span class="math">n</span>. ¿Por qué hacen falta dos casos base y una hipótesis que mire dos pasos atrás?</p></div><details class="pista"><summary>Pista</summary><p>El paso usa <span class="math">a_{n+1}</span> y <span class="math">a_n</span> a la vez: es inducción fuerte con <span class="math">P(n)</span> y <span class="math">P(n+1)</span> como hipótesis.</p></details><details class="solucion"><summary>Solución</summary><p>Casos base: <span class="math">a_0 = 1 = 2^1 - 1</span> y <span class="math">a_1 = 3 = 2^2 - 1</span>. Paso: si vale para <span class="math">n</span> y <span class="math">n+1</span>, <span class="math">a_{n+2} = 3(2^{n+2} - 1) - 2(2^{n+1} - 1) = 3 \cdot 2^{n+2} - 2^{n+2} - 3 + 2 = 2 \cdot 2^{n+2} - 1 = 2^{n+3} - 1</span>. Hacen falta dos casos base porque el paso mira dos atrás: para obtener <span class="math">a_2</span> se necesitan <span class="math">a_0</span> y <span class="math">a_1</span>, y ninguno sale del paso.</p></details><div class="ejercicio" id="c02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra la desigualdad de Weierstrass: si <span class="math">x_1, \dots, x_n \ge -1</span> son todos del mismo signo (todos <span class="math">\ge 0</span> o todos <span class="math">\le 0</span>), entonces <span class="math">(1+x_1)(1+x_2)\cdots(1+x_n) \ge 1 + x_1 + \dots + x_n</span>. ¿Qué caso es la de Bernoulli?</p></div><details class="pista"><summary>Pista</summary><p>En el paso, multiplica la hipótesis por <span class="math">1 + x_{n+1} \ge 0</span> y usa que <span class="math">(x_1 + \dots + x_n)\,x_{n+1} \ge 0</span> porque todos tienen el mismo signo.</p></details><details class="solucion"><summary>Solución</summary><p>Base: <span class="math">n = 1</span> es una igualdad. Paso: llama <span class="math">s = x_1 + \dots + x_n</span>. Por la hipótesis y por <span class="math">1 + x_{n+1} \ge 0</span>, <span class="math">\prod_{i \le n+1}(1+x_i) \ge (1+s)(1+x_{n+1}) = 1 + s + x_{n+1} + s\,x_{n+1} \ge 1 + s + x_{n+1}</span>, porque <span class="math">s</span> y <span class="math">x_{n+1}</span> tienen el mismo signo (o <span class="math">s = 0</span>) y <span class="math">s\,x_{n+1} \ge 0</span>. Con todos los <span class="math">x_i = x</span> se obtiene Bernoulli para <span class="math">x \ge -1</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi inducción</h3></div><div class="code-copia"><pre><code>Voy a demostrar por inducción una fórmula sobre una suma o una desigualdad con $n$. Escribiré el enunciado $P(n)$, mi paso base, mi hipótesis inductiva y mi paso inductivo. Revísalo así: dime si cada paso base está bien calculado, si el paso inductivo usa realmente la hipótesis (y dónde), y si hay algún lugar donde multiplico una desigualdad por algo que podría ser negativo. No me des la demostración completa: señálame el paso dudoso y espera mi segundo intento.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Inventa una falsa</h3></div><div class="code-copia"><pre><code>Dame cinco afirmaciones sobre los naturales de la forma «para todo $n$, ...» que parezcan ciertas: tres que sean ciertas y dos que sean falsas, mezcladas. Para cada una, yo digo si creo que es cierta. Después dime si acerté y, en las falsas, cuál es el menor contraejemplo y qué eslabón del paso inductivo se rompe ahí. En las ciertas, dime qué tipo de inducción pide (simple, fuerte o con base desplazada).</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El principio del buen orden dice que todo conjunto no vacío de naturales tiene un primero, y es lo mismo que el axioma de inducción visto de otro lado: un conjunto cerrado por sucesor que contiene al <span class="math">0</span> lo llena todo, y el menor número que queda fuera no puede existir. De ahí salen el método del menor contraejemplo, la inducción fuerte (que supone todos los casos anteriores), la base desplazada (que arranca en un <span class="math">k_0</span>) y la certeza de que un proceso que baja en los naturales termina. Con ellas se demuestran las sumas <span class="math">\sum k</span>, <span class="math">\sum k^2</span> y la geométrica, la desigualdad de Bernoulli, que depende de multiplicar por un factor no negativo, y el binomio de Newton, cuyo paso inductivo es la regla de Pascal. Si el primero cumple y cada uno arrastra al siguiente, cumplen todos: el buen orden lo garantiza.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es el mínimo del conjunto <span class="math">\{n \in \mathbb{N} : n^2 \ge 30\}</span>?</summary><p>El <span class="math">6</span>, porque <span class="math">5^2 = 25 &lt; 30 \le 36 = 6^2</span>.</p></details><details><summary>¿Por qué el conjunto <span class="math">\{x \in \mathbb{Q} : x &gt; 0\}</span> no contradice el principio del buen orden?</summary><p>Porque el principio habla de subconjuntos de <span class="math">\mathbb{N}</span>, y ese no lo es; no tiene mínimo, ya que tras <span class="math">x</span> viene <span class="math">x/2</span>.</p></details><details><summary>¿Qué falla en una inducción sin paso base?</summary><p>Que el paso inductivo prueba solo una implicación: si ningún escalón es cierto, ninguno queda demostrado, aunque todos los eslabones funcionen.</p></details><details><summary>¿Cuántos casos base necesita la inducción fuerte para estampillas de <span class="math">5</span> y de <span class="math">7</span> a partir del mayor monto imposible?</summary><p>Cinco: el mayor imposible es <span class="math">5 \cdot 7 - 5 - 7 = 23</span> y los casos base son <span class="math">24, \dots, 28</span>.</p></details><details><summary>¿Cuándo vale <span class="math">(1 + x)^n \ge 1 + nx</span> y qué falla si <span class="math">x &lt; -1</span>?</summary><p>Para todo <span class="math">n</span> si <span class="math">x \ge -1</span>; con <span class="math">x &lt; -1</span> el factor <span class="math">1 + x</span> es negativo y multiplicar voltea la desigualdad (por ejemplo, <span class="math">x = -4</span>, <span class="math">n = 3</span>).</p></details><details><summary>¿Qué regla hace que el triángulo de Pascal se arme solo y de dónde sale?</summary><p><span class="math">\binom{n+1}{k+1} = \binom nk + \binom n{k+1}</span>, se demuestra con factoriales y es el paso del binomio de Newton.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la inducción transfinita y cómo extiende el buen orden más allá de los naturales, a los ordinales?<small>Pista: busca «transfinite induction ordinal numbers».</small></li><li>¿Qué es la lógica de Hoare y cómo se escriben las tripletas {P} programa {Q} para demostrar que un programa es correcto?<small>Pista: busca «Hoare logic triple».</small></li><li>¿Qué dice el binomio de Newton para exponentes que no son naturales y por qué da una serie infinita?<small>Pista: busca «generalized binomial theorem series».</small></li><li>¿Qué es la inducción estructural y cómo demuestra propiedades de listas y árboles, donde no hay un número <span class="math">n</span> que recorrer?<small>Pista: busca «structural induction lists trees».</small></li><li>¿Por qué se llama «inducción» a un método deductivo, y en qué se distingue de la inducción de las ciencias empíricas?<small>Pista: busca «mathematical induction vs inductive reasoning».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Mathematical_induction" target="_blank" rel="noopener">Mathematical induction <small>variantes, historia (al-Karaji, Maurolico, Pascal) y ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Well-ordering_principle" target="_blank" rel="noopener">Well-ordering principle <small>el buen orden y su equivalencia con la inducción, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Bernoulli%27s_inequality" target="_blank" rel="noopener">Bernoulli's inequality <small>la desigualdad, sus variantes y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Binomial_theorem" target="_blank" rel="noopener">Binomial theorem <small>el teorema, el caso de exponentes generales y la historia del desarrollo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Pascal%27s_triangle" target="_blank" rel="noopener">Pascal's triangle <small>el triángulo en distintas culturas y sus propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Coin_problem" target="_blank" rel="noopener">Coin problem <small>el problema de las estampillas y la fórmula <span class="math">ab - a - b</span> de Sylvester, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/" target="_blank" rel="noopener">Blaise Pascal en MacTutor <small>su vida y el <i>Traité du triangle arithmétique</i>, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/concrete.html" target="_blank" rel="noopener">Sumas en SymPy <small>la documentación de <code>summation</code> y de las sumas simbólicas, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const N=14;let hasta=null,timer=null;
+  const B=()=>+$('#c2a-b').value,M=()=>+$('#c2a-m').value,J=()=>+$('#c2a-j').value;
+  const sinBase=()=>B()>=10;           // el último valor del deslizador: sin paso base
+  function motivo(i){                  // por qué el eslabón i → i+1 no funciona (o null)
+    if(i<M())return 'el paso inductivo todavía no vale en n = '+i+' (vale desde n = '+M()+')';
+    if(i===J())return 'el eslabón '+i+' → '+(i+1)+' está roto';
+    return null;
+  }
+  function alcance(){                  // último escalón demostrado, o -1 si no hay base
+    if(sinBase())return {ult:-1};
+    let n=B();
+    while(n<N-1){const m=motivo(n);if(m)return {ult:n,corte:n,porque:m};n++;}
+    return {ult:N-1,sinfin:true};
+  }
+  const dibujar=canvasWidget($('#c2a-cv'),w=>w<520?.62:.34,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=alcance(),tope=hasta===null?a.ult:Math.min(hasta,a.ult),pl=14,pr=26,bw=(w-pl-pr)/N,base=h-30;
+    const hh=i=>28+i*(h-70)/(N-1);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=0;i<N;i++){
+      const x=pl+i*bw,y=base-hh(i),proved=!sinBase()&&i>=B()&&i<=tope;
+      ctx.fillStyle=proved?(i===B()?tok('--good'):tok('--c-tra')):tok('--line');
+      ctx.fillRect(x+2,y,bw-4,hh(i));
+      if(!sinBase()&&i===B()){ctx.strokeStyle=tok('--good');ctx.lineWidth=2.5;ctx.strokeRect(x+2,y,bw-4,hh(i));}
+      ctx.fillStyle=proved?tok('--card'):tok('--muted');ctx.font='600 '+(bw<26?9:11)+'px '+tok('--f-mono');
+      if(bw>=22||i%2===0)ctx.fillText(String(i),x+bw/2,base+14);
+      ctx.font='600 '+(bw<26?9:11)+'px '+tok('--f-display');ctx.fillText(bw<30?'P':'P('+i+')',x+bw/2,y+12);
+      if(i<N-1){
+        const m=motivo(i),x2=pl+(i+1)*bw+bw/2,y2=base-hh(i+1)-6,x1=x+bw/2,y1=y-6,cx=(x1+x2)/2,cy=Math.min(y1,y2)-16;
+        ctx.lineWidth=1.8;ctx.setLineDash(m&&i!==J()?[4,3]:[]);
+        ctx.strokeStyle=m?tok('--warm'):tok('--accent');
+        ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();ctx.setLineDash([]);
+        if(i===J()){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;const qx=cx,qy=(y1+y2)/2-8;ctx.beginPath();ctx.moveTo(qx-6,qy-6);ctx.lineTo(qx+6,qy+6);ctx.moveTo(qx+6,qy-6);ctx.lineTo(qx-6,qy+6);ctx.stroke();}
+      }
+    }
+    ctx.fillStyle=tok('--muted');ctx.font='700 16px '+tok('--f-display');ctx.fillText('…',w-12,base-hh(N-1)/2);
+  });
+  function leer(){
+    $('#c2a-b-o').textContent=sinBase()?'ninguno':B();
+    $('#c2a-m-o').textContent=M();
+    $('#c2a-j-o').textContent=J()>=N?'ninguno':J();
+    const a=alcance();let s;
+    if(a.ult<0)s='<span class="warn">Sin paso base no hay un primer escalón firme.</span><span>Aunque cada escalón empuje al siguiente, nadie garantiza que alguno sea cierto: la demostración no alcanza ningún n.</span>';
+    else if(a.sinfin)s='<span class="ok">P(n) es cierta para todo n ≥ '+B()+'.</span><span>El primer escalón, n = '+B()+', es cierto y todos los eslabones desde ahí funcionan: cada uno arrastra al siguiente. La figura se corta en n = '+(N-1)+', pero la cadena sigue sin fin.</span>';
+    else s='<span class="warn">La demostración llega hasta n = '+a.ult+' y ahí se detiene.</span><span>Motivo: '+a.porque+'. Desde n = '+(a.ult+1)+' los escalones quedan sin demostrar, aunque más arriba el paso vuelva a funcionar: un eslabón roto corta la cadena.</span>';
+    if(a.ult>=0&&B()>0)s+='<span>Los escalones por debajo de '+B()+' tampoco están demostrados: la escalera solo sube.</span>';
+    $('#c2a-out').innerHTML=s;dibujar();
+  }
+  function parar(){if(timer){clearInterval(timer);timer=null;}}
+  function empujar(){
+    parar();const a=alcance();if(a.ult<0){hasta=null;leer();return;}
+    hasta=B()-1;leer();
+    timer=setInterval(()=>{hasta++;dibujar();if(hasta>=a.ult)parar();},260);
+  }
+  ['#c2a-b','#c2a-m','#c2a-j'].forEach(id=>$(id).addEventListener('input',()=>{parar();hasta=null;leer();}));
+  $('#c2a-go').addEventListener('click',empujar);
+  $('#c2a-reset').addEventListener('click',()=>{parar();hasta=null;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const primo=k=>{if(k<2)return false;for(let d=2;d*d<=k;d++)if(k%d===0)return false;return true;};
+  const fact=n=>{let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return r;};
+  const S=[
+    {txt:'n² + n + 41 es primo',
+     val:n=>{const v=n*n+n+41;return {ok:primo(v),det:'n² + n + 41 = '+v+(primo(v)?' (primo)':' = '+(()=>{for(let d=2;d*d<=v;d++)if(v%d===0)return d+' · '+(v/d);})()+' (no es primo)')};},
+     paso:m=>'P(39) es cierta y P(40) es falsa: 40² + 40 + 41 = 1681 = 41 · 41. Ninguna demostración puede pasar de 39 a 40, así que ninguna puede probar el paso inductivo para todo n. Que sea cierta 40 veces seguidas no prueba nada.'},
+    {txt:'2ⁿ > n²',
+     val:n=>{const a=2n**BigInt(n),b=BigInt(n)*BigInt(n);return {ok:a>b,det:'2^'+n+' = '+a+' y '+n+'² = '+b+(a>b?': 2^n es mayor':': 2^n no es mayor')};},
+     paso:m=>'P(1) es cierta (2 > 1) y P(2) es falsa (4 > 4 no). Fallan 2, 3 y 4; desde n = 5 vuelve a valer, y para n ≥ 5 el paso inductivo sí funciona: es una afirmación de base desplazada.'},
+    {txt:'1 + 2 + … + n = n(n + 1)/2 + 1',
+     val:n=>{const s=n*(n+1)/2;return {ok:s===s+1,det:'la suma vale '+s+' y el lado derecho vale '+(s+1)};},
+     paso:m=>'Aquí el menor contraejemplo es n = 0: falla el paso base. Y el paso inductivo es correcto: si la igualdad valiera para n, valdría para n + 1. Todos los eslabones están bien y ningún escalón es cierto: sin paso base, la demostración no prueba nada.'},
+    {txt:'n! > 2ⁿ',
+     val:n=>{const a=fact(n),b=2n**BigInt(n);return {ok:a>b,det:n+'! = '+a+' y 2^'+n+' = '+b+(a>b?': n! es mayor':': n! no es mayor')};},
+     paso:m=>'Fallan 0, 1, 2 y 3 (3! = 6 < 8 = 2³) y desde n = 4 vale: 4! = 24 > 16. El paso de n a n + 1 funciona solo si n ≥ 4 (porque n + 1 > 2). Se demuestra con base desplazada, no con base 0.'},
+    {txt:'n < 2ⁿ',
+     val:n=>{const b=2n**BigInt(n);return {ok:BigInt(n)<b,det:n+' < '+b};},
+     paso:m=>''}
+  ];
+  let sel=null;
+  const D=()=>S[+$('#c2b-s').value],T=()=>+$('#c2b-n').value;
+  function leer(){
+    const d=D(),t=T();$('#c2b-n-o').textContent=t;
+    const g=$('#c2b-g');g.innerHTML='';
+    let m=-1;for(let n=0;n<=60;n++){if(!d.val(n).ok){m=n;break;}}
+    for(let n=0;n<=60;n++){
+      const ok=d.val(n).ok,b=document.createElement('button');b.type='button';
+      b.className=(ok?'':'c2b-no ')+(n===m&&n<=t?'c2b-min ':'')+(m>0&&n===m-1&&m<=t?'c2b-pre ':'')+(n===sel?'c2b-sel ':'')+(n>t?'c2b-fuera':'');
+      b.innerHTML='<span>'+n+'</span><span>'+(ok?'✓':'✗')+'</span>';
+      b.setAttribute('aria-label','n = '+n+(ok?': cierta':': falsa'));
+      b.addEventListener('click',()=>{sel=n;leer();});
+      g.appendChild(b);
+    }
+    let s='';
+    if(sel!==null){const v=d.val(sel);s+='<span class="big">n = '+sel+': '+v.det+'</span>';}
+    if(m<0||m>t){
+      if(m<0)s+='<span class="ok">No hay contraejemplo (hasta n = 60). Esta afirmación es cierta para todo n, y la inducción lo demuestra: no hay un «menor contraejemplo» porque el conjunto de contraejemplos es vacío.</span>';
+      else s+='<span class="warn">Hasta n = '+t+' no se ve ningún contraejemplo, y sin embargo la afirmación es falsa: el primero aparece más adelante. Ver muchos casos ciertos no demuestra nada; amplía el rango.</span>';
+    }else{
+      s+='<span class="warn">El menor contraejemplo es n = '+m+'.</span>';
+      s+=m>0?'<span>Por el buen orden, el conjunto de contraejemplos tiene un menor elemento, m = '+m+'. Como '+(m-1)+' es menor, no es contraejemplo: P('+(m-1)+') es cierta. O sea, el eslabón <b>'+(m-1)+' → '+m+'</b> es justo el que no se puede demostrar.</span>':'<span>Por el buen orden existe un menor contraejemplo, y aquí es el 0: lo que falla es el paso base.</span>';
+      s+='<span>'+d.paso(m)+'</span>';
+    }
+    $('#c2b-out').innerHTML=s;
+  }
+  $('#c2b-s').addEventListener('change',()=>{sel=null;leer();});
+  $('#c2b-n').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const TOPE=60;let sel=null;
+  const par=()=>$('#c2c-p').value.split(',').map(Number);
+  const rep=(n,a,b)=>{for(let y=0;b*y<=n;y++)if((n-b*y)%a===0)return [(n-b*y)/a,y];return null;};
+  function leer(){
+    const [a,b]=par(),menor=Math.min(a,b),mayor=Math.max(a,b);
+    const sl=$('#c2c-k');sl.max=menor;if(+sl.value>menor)sl.value=menor;
+    const k=+sl.value;$('#c2c-k-o').textContent=k;
+    let F=-1;for(let n=0;n<TOPE;n++)if(!rep(n,a,b))F=n;           // mayor monto imposible
+    const bases=[];for(let i=1;i<=k;i++)bases.push(F+i);
+    const dem=new Array(TOPE).fill(false);
+    for(let n=F+1;n<TOPE;n++)dem[n]=bases.includes(n)||(n-menor>=F+1&&dem[n-menor]);
+    const g=$('#c2c-g');g.innerHTML='';
+    for(let n=0;n<TOPE;n++){
+      const bt=document.createElement('button');bt.type='button';bt.textContent=n;
+      let c='';
+      if(n<=F)c=rep(n,a,b)?'c2c-ya':'c2c-imp';
+      else c=bases.includes(n)?'c2c-base':(dem[n]?'c2c-dem':'c2c-falta');
+      if(n===sel)c+=' c2c-sel';
+      bt.className=c;bt.setAttribute('aria-label','monto '+n);
+      bt.addEventListener('click',()=>{sel=n;leer();});g.appendChild(bt);
+    }
+    const sinDem=[];for(let n=F+1;n<TOPE;n++)if(!dem[n])sinDem.push(n);
+    let s='<span class="big">Con estampillas de '+a+' y de '+b+', el mayor monto imposible es '+F+': todo n ≥ '+(F+1)+' se puede pagar.</span>';
+    s+='<span>Paso: si n − '+menor+' se puede pagar y n − '+menor+' ≥ '+(F+1)+', agrega una estampilla de '+menor+'. Cada n necesita llegar, de '+menor+' en '+menor+', a un caso base; hacen falta '+menor+' casos base consecutivos para cubrir las '+menor+' clases de resto.</span>';
+    if(k<menor)s+='<span class="warn">Con '+k+' caso'+(k>1?'s':'')+' base la demostración deja sin cubrir '+sinDem.length+' montos de los '+(TOPE-F-1)+' de '+(F+1)+' a '+(TOPE-1)+': '+sinDem.slice(0,8).join(', ')+(sinDem.length>8?', …':'')+'. Todos se pueden pagar, pero esta demostración no lo prueba. Sube los casos base.</span>';
+    else s+='<span class="ok">Con '+menor+' casos base ('+bases.join(', ')+') la demostración cubre todos los montos desde '+(F+1)+'.</span>';
+    if(sel!==null){
+      const r=rep(sel,a,b);
+      if(!r)s+='<span class="warn">'+sel+': imposible. Probaste '+a+'x + '+b+'y = '+sel+' con x, y ≥ 0 y ninguna combinación da ese monto.</span>';
+      else{
+        s+='<span>'+sel+' = '+a+' · '+r[0]+' + '+b+' · '+r[1]+'.</span>';
+        if(sel>F){
+          const cad=[sel];while(!bases.includes(cad[cad.length-1])&&cad[cad.length-1]-menor>=F+1)cad.push(cad[cad.length-1]-menor);
+          const ult=cad[cad.length-1];
+          s+='<span>Cadena de la inducción: '+cad.join(' → ')+(bases.includes(ult)?' (caso base '+ult+')':' (se sale de la zona demostrada: '+(ult-menor)+' ≤ '+F+' y '+ult+' no es caso base)')+'.</span>';
+        }
+      }
+    }
+    $('#c2c-out').innerHTML=s;
+  }
+  $('#c2c-p').addEventListener('change',()=>{sel=null;leer();});
+  $('#c2c-k').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const n=()=>+$('#c2d-n').value,V=()=>$('#c2d-v').value;
+  const suma=m=>{let s=0;for(let k=1;k<=m;k++)s+=k*k;return s;};
+  const dibujar=canvasWidget($('#c2d-cv'),w=>V()==='tri'?(w<520?.6:.36):(w<520?.5:.3),(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const N=n(),pl=12;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    if(V()==='capas'){
+      const celdas=N*(N+1)/2+(N-1)*0.8,c=Math.min((w-2*pl)/celdas,(h-40)/N),base=h-26;let x=(w-celdas*c)/2;
+      for(let k=1;k<=N;k++){
+        ctx.fillStyle=k===N?tok('--warm'):tok('--c-tra');
+        for(let i=0;i<k;i++)for(let j=0;j<k;j++){ctx.globalAlpha=.88;ctx.fillRect(x+i*c+.7,base-(j+1)*c+.7,c-1.4,c-1.4);}
+        ctx.globalAlpha=1;ctx.fillStyle=tok('--muted');ctx.font='600 '+(c<12?9:11)+'px '+tok('--f-mono');
+        ctx.fillText(c>=9||k===N?k+'²':'',x+k*c/2,base+13);
+        x+=k*c+.8*c;
+      }
+      return;
+    }
+    const T=N,gap=14,tw=(w-2*pl-2*gap)/3,c=Math.min(tw/T,(h-16)/T),fs=c>=19?11:(c>=14?9:0);
+    const tri=(ox,f,col)=>{
+      for(let k=1;k<=T;k++)for(let j=1;j<=k;j++){
+        const x=ox+tw/2+(j-(k+1)/2)*c,y=8+(k-.5)*c;
+        ctx.fillStyle=col;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(x,y,c*.45,0,7);ctx.fill();ctx.globalAlpha=1;
+        if(fs){ctx.fillStyle=tok('--card');ctx.font='700 '+fs+'px '+tok('--f-mono');ctx.fillText(f(k,j),x,y+1);}
+      }
+    };
+    tri(pl,(k,j)=>k,tok('--c-tra'));tri(pl+tw+gap,(k,j)=>T-j+1,tok('--warm'));tri(pl+2*(tw+gap),(k,j)=>T-k+j,tok('--good'));
+  });
+  function leer(){
+    const N=n(),S=suma(N);$('#c2d-n-o').textContent=N;
+    const f=N*(N+1)*(2*N+1)/6,N1=N+1,S1=suma(N1);
+    let s='<span class="big">1² + 2² + … + '+N+'² = '+S+'</span>';
+    s+='<span>Fórmula: n(n + 1)(2n + 1)/6 = '+N+' · '+N1+' · '+(2*N+1)+' / 6 = '+(N*N1*(2*N+1))+' / 6 = '+f+(f===S?' ✓':' ✗')+'. Sin dividir: 6 · '+S+' = '+(6*S)+' = n(n + 1)(2n + 1).</span>';
+    if(V()==='tri')s+='<span>Cada celda de la suma de los tres triángulos vale 2n + 1 = '+(2*N+1)+', y hay n(n + 1)/2 = '+(N*N1/2)+' celdas: 3 · '+S+' = '+(2*N+1)+' · '+(N*N1/2)+' = '+(3*S)+'.</span>';
+    else s+='<span>Capa n = '+N+': '+N+'² = '+(N*N)+' cubitos, en naranja.</span>';
+    s+='<span>Paso inductivo de n = '+N+' a '+N1+': '+S+' + '+N1+'² = '+(S+N1*N1)+', y la fórmula con n + 1 da '+(N1*(N1+1)*(2*N1+1)/6)+(S1===N1*(N1+1)*(2*N1+1)/6?' ✓':' ✗')+'. El álgebra: n(n+1)(2n+1)/6 + (n+1)² = (n+1)(n+2)(2n+3)/6.</span>';
+    $('#c2d-out').innerHTML=s;dibujar();
+  }
+  $('#c2d-n').addEventListener('input',leer);$('#c2d-v').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const P=()=>+$('#c2e-x').value,n=()=>+$('#c2e-n').value;      // x = P/100
+  const dec=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const pot=(p,k)=>Number(BigInt(100+p)**BigInt(k))/Math.pow(100,k);  // (1 + p/100)^k, exacto antes de convertir
+  const cumple=(p,k)=>k===0||BigInt(100+p)**BigInt(k)>=BigInt(100+k*p)*100n**BigInt(k-1);   // (1+x)^k >= 1 + kx, en enteros
+  const slog=v=>Math.sign(v)*Math.log10(1+Math.abs(v));
+  const dibujar=canvasWidget($('#c2e-cv'),w=>w<560?1.15:.46,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const N=n(),x=P()/100,ancho=w<560;
+    const gx0=34,gx1=ancho?w-10:w*.52,gy0=14,gy1=ancho?h*.5-22:h-26;
+    const xa=-4,xb=3,ya=-8,yb=30;
+    const X=v=>gx0+(v-xa)/(xb-xa)*(gx1-gx0),Y=v=>gy1-(Math.max(ya,Math.min(yb,v))-ya)/(yb-ya)*(gy1-gy0);
+    ctx.fillStyle=tok('--warm-soft');ctx.fillRect(gx0,gy0,X(-1)-gx0,gy1-gy0);
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    for(let v=-4;v<=3;v++){ctx.beginPath();ctx.moveTo(X(v),gy0);ctx.lineTo(X(v),gy1);ctx.stroke();}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(gx0,Y(0));ctx.lineTo(gx1,Y(0));ctx.moveTo(X(0),gy0);ctx.lineTo(X(0),gy1);ctx.stroke();
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=-4;v<=3;v++)ctx.fillText(String(v).replace('-','−'),X(v),Y(0)+4);
+    ctx.textAlign='right';ctx.textBaseline='middle';[10,20,30].forEach(v=>ctx.fillText(String(v),gx0-4,Y(v)));
+    const curva=(f,col,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();let on=false;for(let i=0;i<=280;i++){const v=xa+(xb-xa)*i/280,y=f(v);if(y>yb+2||y<ya-2){on=false;continue;}if(!on){ctx.moveTo(X(v),Y(y));on=true;}else ctx.lineTo(X(v),Y(y));}ctx.stroke();};
+    curva(v=>Math.pow(1+v,N),tok('--c-tra'),2.6);curva(v=>1+N*v,tok('--c-apl'),2.6);
+    const ya1=Math.pow(1+x,N),yb1=1+N*x;
+    ctx.strokeStyle=tok('--ink');ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(x),gy0);ctx.lineTo(X(x),gy1);ctx.stroke();ctx.setLineDash([]);
+    [[ya1,tok('--c-tra')],[yb1,tok('--c-apl')]].forEach(([y,c])=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(X(x),Y(y),5.5,0,7);ctx.fill();});
+    ctx.fillStyle=tok('--muted');ctx.font='600 11px '+tok('--f-display');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('y = (1 + x)^'+N+'  y  y = 1 + '+N+'x',gx0+6,gy0+4);
+    // barras: k = 0..N en el x actual, escala logarítmica con signo
+    const bx0=ancho?gx0:gx1+34,bx1=w-10,by0=ancho?gy1+44:gy0+8,by1=ancho?h-30:gy1-4,bm=(by0+by1)/2;
+    const vals=[];for(let k=0;k<=N;k++)vals.push([Math.pow(1+x,k),1+k*x]);
+    const mx=Math.max(1,...vals.map(v=>Math.max(Math.abs(slog(v[0])),Math.abs(slog(v[1])))));
+    const sl=(by1-by0)/2/mx,bw=(bx1-bx0)/(N+1);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx0,bm);ctx.lineTo(bx1,bm);ctx.stroke();
+    ctx.textAlign='center';
+    vals.forEach((v,k)=>{
+      const x0=bx0+k*bw,ok=cumple(P(),k);
+      [[v[0],tok('--c-tra'),0],[v[1],tok('--c-apl'),1]].forEach(([y,c,i])=>{const hh=slog(y)*sl;ctx.fillStyle=c;ctx.fillRect(x0+bw*.08+i*bw*.42,hh>=0?bm-hh:bm,bw*.4,Math.abs(hh));});
+      ctx.fillStyle=ok?tok('--muted'):tok('--warm');ctx.font=(ok?'':'700 ')+'11px '+tok('--f-mono');ctx.textBaseline='top';ctx.fillText(String(k),x0+bw/2,by1+6);
+      if(!ok){ctx.fillStyle=tok('--warm');ctx.fillText('✕',x0+bw/2,by1+19);}
+    });
+    ctx.fillStyle=tok('--muted');ctx.font='600 11px '+tok('--f-display');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('en x = '+dec(x,2)+', k de 0 a '+N+' (escala logarítmica)',bx0,by0-4);
+  });
+  function leer(){
+    const p=P(),N=n(),x=p/100;$('#c2e-x-o').textContent=dec(x,2);$('#c2e-n-o').textContent=N;
+    const A=pot(p,N),B=1+N*x,ok=cumple(p,N);
+    let s='<span class="big">(1 + '+dec(x,2)+')^'+N+' = '+dec(A,A>1e5?0:4)+'  y  1 + '+N+' · '+dec(x,2)+' = '+dec(B,4)+'</span>';
+    s+=ok?'<span class="ok">(1 + x)ⁿ ≥ 1 + nx: se cumple (diferencia '+dec(A-B,A>1e5?0:4)+').</span>':'<span class="warn">(1 + x)ⁿ ≥ 1 + nx: NO se cumple en este x. Con x &lt; −1 el factor 1 + x es negativo y el paso inductivo voltea la desigualdad.</span>';
+    if(N>=2){const g1=pot(p,N-1)-(1+(N-1)*x);s+='<span>Paso de n = '+(N-1)+' a '+N+': brecha<sub>'+N+'</sub> = (1 + x) · brecha<sub>'+(N-1)+'</sub> + (n − 1)x² = '+dec(1+x,2)+' · '+dec(g1,4)+' + '+(N-1)+' · '+dec(x*x,4)+' = '+dec((1+x)*g1+(N-1)*x*x,4)+'.</span>';}
+    s+=x>=-1?'<span>Con 1 + x ≥ 0, multiplicar la desigualdad de n por 1 + x la conserva, y el término sobrante (n − 1)x² nunca es negativo: por eso la brecha nunca se vuelve negativa.</span>':'<span>Prueba con x = −4 y n = 3: (−3)³ = −27 es menor que 1 + 3 · (−4) = −11.</span>';
+    $('#c2e-out').innerHTML=s;dibujar();
+  }
+  $('#c2e-x').addEventListener('input',leer);$('#c2e-n').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const MAX=12;let filas=6,sel=null,impar=false;
+  const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);};
+  const sup=k=>k<=1?'':String(k).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const potencia=n=>n===0?'(a + b)⁰':(n===1?'(a + b)':'(a + b)'+sup(n));
+  function expansion(n){
+    const t=[];for(let k=0;k<=n;k++){const c=C(n,k),pa=n-k,pb=k;
+      t.push((c===1&&n>0?'':c)+(pa>0?'a'+sup(pa):'')+(pb>0?'b'+sup(pb):'')||'1');}
+    return t.join(' + ');
+  }
+  function leer(){
+    const t=$('#c2f-t');t.innerHTML='';
+    if(sel&&sel[0]>=filas)sel=null;
+    for(let r=0;r<filas;r++){
+      const fila=document.createElement('div');fila.className='c2f-r';
+      for(let k=0;k<=r;k++){
+        const b=document.createElement('button');b.type='button';b.textContent=C(r,k);
+        let c='';
+        if(r===filas-1&&r>0)c='c2f-nueva';
+        if(sel&&sel[0]===r&&sel[1]===k)c='c2f-sel';
+        if(sel&&sel[0]===r+1&&(sel[1]===k||sel[1]===k+1))c='c2f-pa';
+        if(impar&&C(r,k)%2===1&&!c)c='c2f-impar';
+        b.className=c;b.setAttribute('aria-label','fila '+r+', lugar '+k+': '+C(r,k));
+        b.addEventListener('click',()=>{sel=[r,k];leer();});
+        fila.appendChild(b);
+      }
+      t.appendChild(fila);
+    }
+    const n=filas-1;let s='<span class="big">Fila n = '+n+': '+Array.from({length:filas},(_, k)=>C(n,k)).join(' ')+'</span>';
+    s+='<span>Son los coeficientes de '+potencia(n)+' = '+expansion(n)+'.</span>';
+    s+='<span>La fila suma '+Math.pow(2,n)+' = 2'+(n===0?'⁰':sup(n))+': es (1 + 1)ⁿ, con a = b = 1.</span>';
+    if(sel){
+      const [r,k]=sel,v=C(r,k);
+      if(r===0)s+='<span>La cima vale 1: C(0, 0) = 1.</span>';
+      else if(k===0||k===r)s+='<span class="ok">El número elegido está en el borde de la fila '+r+': vale 1 = C('+r+', '+k+'), no tiene dos padres.</span>';
+      else s+='<span class="ok">C('+r+', '+k+') = C('+(r-1)+', '+(k-1)+') + C('+(r-1)+', '+k+') = '+C(r-1,k-1)+' + '+C(r-1,k)+' = '+v+'.</span>';
+    }else s+='<span>Toca un número para ver de qué dos números de la fila de arriba sale.</span>';
+    if(impar)s+='<span>Los impares (en naranja) forman un dibujo que se repite en triángulos cada vez más chicos: es el triángulo de Sierpinski, que se ve mejor con más filas.</span>';
+    $('#c2f-mas').disabled=filas>MAX;$('#c2f-menos').disabled=filas<=1;$('#c2f-todo').disabled=filas>MAX;
+    $('#c2f-out').innerHTML=s;
+  }
+  $('#c2f-mas').addEventListener('click',()=>{if(filas<=MAX){filas++;leer();}});
+  $('#c2f-menos').addEventListener('click',()=>{if(filas>1){filas--;leer();}});
+  $('#c2f-todo').addEventListener('click',()=>{filas=MAX+1;leer();});
+  $('#c2f-par').addEventListener('click',e=>{impar=!impar;e.currentTarget.setAttribute('aria-pressed',impar);leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forma polar · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="forma-polar">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 11</span><h1>Forma polar, De Moivre y raíces de la unidad</h1><p class="lede">Un complejo se puede dar por sus coordenadas, como se da una dirección con «tres cuadras al este y cuatro al norte», o por una distancia y un rumbo, como se da con «cinco cuadras hacia el noreste». En esa segunda escritura multiplicar deja de ser una cuenta enredada: se multiplican las distancias y se suman los rumbos. De ahí salen las potencias, las n raíces de cualquier número, el polígono regular de las raíces de la unidad y la notación e^(iθ). Es el último capítulo del curso: con él, la recta de los naturales termina en un plano donde toda ecuación polinómica tiene solución.</p><p class="descargas"><a href="11-forma-polar.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Módulo y argumento: la forma polar o trigonométrica</h2><div class="prose"><p>Para llegar a una dirección hay dos maneras de dar la ruta. Una dice «tres cuadras al este y cuatro al norte». La otra dice «cinco cuadras, mirando hacia el noreste, un poco más al norte que al este». Las dos señalan el mismo punto. La primera es la forma <b>cartesiana</b>: dos medidas sobre dos ejes perpendiculares, como la forma <span class="math">a + bi</span> del <a href="10-complejos.html">capítulo 10</a>. La segunda es la forma <b>polar</b> (<i>polar form</i>): una distancia y un ángulo. Los radares, los GPS que dan «rumbo y distancia» y los giros de un videojuego piensan casi siempre así.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una brújula con una regla pegada. Para ubicar un punto no hace falta una cuadrícula: se gira la aguja hasta apuntarle y se lee cuánto hay que estirar la regla. El ángulo de la aguja es el <b>argumento</b> y el largo de la regla es el <b>módulo</b>. Con la cuadrícula, sumar es fácil (se suman las coordenadas). Con la brújula, lo fácil será multiplicar.</p></div><div class="prose"><p>Para medir el ángulo hace falta una unidad. Los grados dividen la vuelta en 360 partes. El <b>radián</b> (<i>radian</i>) la mide con la longitud de arco: en el círculo de radio 1, un ángulo de <span class="math">\theta</span> radianes abarca un arco de longitud <span class="math">\theta</span>. Como el círculo mide <span class="math">2\pi</span>, la vuelta completa son <span class="math">2\pi</span> radianes y media vuelta, <span class="math">\pi</span>: <span class="math">180^\circ = \pi</span> rad, <span class="math">90^\circ = \pi/2</span>, <span class="math">60^\circ = \pi/3</span>, <span class="math">45^\circ = \pi/4</span>. En el curso los ángulos van en radianes, con los grados a un lado cuando ayudan.</p><p>El <b>coseno</b> y el <b>seno</b> (<i>cosine</i>, <i>sine</i>) de un ángulo agudo son razones de un triángulo rectángulo: <span class="math">\cos\theta</span> es el cateto adyacente sobre la hipotenusa y <span class="math">\operatorname{sen}\theta</span> el opuesto sobre la hipotenusa. Para cualquier ángulo se leen en el círculo de radio 1: el punto que está a un ángulo <span class="math">\theta</span> del eje real positivo tiene coordenadas <span class="math">(\cos\theta,\ \operatorname{sen}\theta)</span>. De ahí salen <span class="math">\cos^2\theta + \operatorname{sen}^2\theta = 1</span> y que ambos se repiten cada <span class="math">2\pi</span>. Su estudio como funciones (gráficas, periodicidad, límites, series) es de <a href="https://aaramirez.github.io/mate-funciones/temario.html" target="_blank" rel="noopener">Funciones</a>; aquí solo se necesitan como razones y las fórmulas de suma de ángulos, que se citan donde hacen falta.</p></div><div class="enunciado enunciado-definicion" id="c11-def-polar"><p class="enunciado-t"><b>Definición 11.1</b> <span class="nombre">(módulo, argumento y forma polar)</span></p><p>Sea <span class="math">z = a + bi \ne 0</span> y <span class="math">r = |z| = \sqrt{a^2 + b^2}</span>. Un <b>argumento</b> (<i>argument</i>) de <span class="math">z</span> es cualquier número real <span class="math">\theta</span> que cumpla</p><div class="math-display" id="eq:c11-arg">\cos\theta = \frac{a}{r}, \qquad \operatorname{sen}\theta = \frac{b}{r}.\tag{11.1}</div><p>Entonces <span class="math">a = r\cos\theta</span>, <span class="math">b = r\operatorname{sen}\theta</span> y</p><div class="math-display" id="eq:c11-polar">z = r\,(\cos\theta + i\operatorname{sen}\theta).\tag{11.2}</div><p>Esta es la <b>forma polar</b> o <b>trigonométrica</b> de <span class="math">z</span>, y <span class="math">r</span> es su módulo. El número <span class="math">0</span> tiene módulo <span class="math">0</span> y ningún argumento. El argumento que está en el intervalo <span class="math">(-\pi, \pi]</span> es el <b>argumento principal</b> (<i>principal argument</i>), <span class="math">\operatorname{Arg} z</span>.</p></div><div class="prose"><p>Que existe un <span class="math">\theta</span> se ve en el círculo: el punto <span class="math">(a/r,\ b/r)</span> tiene distancia <span class="math">1</span> al origen, así que está en el círculo unidad y le corresponde un ángulo. Y como el seno y el coseno se repiten cada vuelta, un número tiene <b>infinitos</b> argumentos: <span class="math">\theta</span>, <span class="math">\theta + 2\pi</span>, <span class="math">\theta - 2\pi</span>, … Pero el principal es uno solo. Eso se resume en una proposición.</p></div><div class="enunciado enunciado-proposicion" id="c11-unicidad-polar"><p class="enunciado-t"><b>Proposición 11.2</b> <span class="nombre">(la forma polar es única salvo vueltas)</span></p><p>Si <span class="math">r, r' &gt; 0</span>, entonces <span class="math">r(\cos\theta + i\operatorname{sen}\theta) = r'(\cos\theta' + i\operatorname{sen}\theta')</span> si y solo si <span class="math">r = r'</span> y <span class="math">\theta - \theta'</span> es un múltiplo entero de <span class="math">2\pi</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-unicidad-polar">Proposición 11.2</a></summary><p>El módulo de <span class="math">\cos\theta + i\operatorname{sen}\theta</span> es <span class="math">\sqrt{\cos^2\theta + \operatorname{sen}^2\theta} = 1</span>, así que el módulo del primer número es <span class="math">r</span> y el del segundo, <span class="math">r'</span>. Si los números son iguales, también sus módulos: <span class="math">r = r'</span>. Dividiendo entre <span class="math">r</span> quedan iguales el coseno y el seno de los dos ángulos, es decir, el mismo punto del círculo, y dos ángulos llevan al mismo punto solo si difieren en un número entero de vueltas. El recíproco es inmediato. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 820 380" style="min-width:660px" role="img" aria-label="Un complejo en el plano con su forma polar. El punto z, con parte real a igual a 3 y parte imaginaria b igual a 4, se une al origen con una flecha de longitud r, el módulo, que es 5. El ángulo theta entre el eje real positivo y la flecha es el argumento, de unos 53 grados. Un triángulo rectángulo con catetos a y b e hipotenusa r muestra que a es r por coseno de theta y b es r por seno de theta. A la derecha, las fórmulas: r es la raíz de a al cuadrado más b al cuadrado, coseno es cateto adyacente sobre hipotenusa, seno es cateto opuesto sobre hipotenusa y z es r por coseno de theta más i por seno de theta.">
+<defs><marker id="m11-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m11-d1-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m11-d1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m11-d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m11-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m11-d1-c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="m11-d1-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m11-d1-c-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<path d="M50.0 300.0 L470.0 300.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d1-muted)"/>
+<path d="M90.0 330.0 L90.0 30.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d1-muted)"/>
+<text x="466.0" y="318.0" class="t t-s t-m" text-anchor="end">Re</text>
+<text x="98.0" y="38.0" class="t t-s t-m">Im</text>
+<path d="M90.0 300.0 L255.0 300.0" class="ln" style="stroke:var(--c-tra);stroke-width:3"/>
+<path d="M255.0 300.0 L255.0 80.0" class="ln" style="stroke:var(--c-apl);stroke-width:3"/>
+<path d="M90.0 300.0 L255.0 80.0" class="ln" style="stroke:var(--accent);stroke-width:3" marker-end="url(#m11-d1-accent)"/>
+<path d="M255.0 80.0 L255.0 300.0" class="ln" style="stroke:var(--muted);stroke-dasharray:4 4"/>
+<path d="M243.0 300.0 L243.0 288.0 L255.0 288.0" class="ln"/>
+<path d="M136.0 300.0 A46.0 46.0 0 0 0 117.6 263.2" class="ln" style="stroke:var(--warm);stroke-width:2.6"/>
+<circle cx="255.0" cy="80.0" r="7" style="fill:var(--accent)"/>
+<text x="267.0" y="74.0" class="t t-b k-enl">z = a + bi</text>
+<text x="150.0" y="238.0" class="t t-b" style="fill:var(--accent)">r = |z|</text>
+<text x="144.0" y="288.0" class="t t-b" style="fill:var(--warm);font-size:17px">θ</text>
+<text x="172.5" y="320.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">a = r cos θ</text>
+<text x="267.0" y="194.0" class="t t-s t-b" style="fill:var(--c-apl)">b = r sen θ</text>
+<text x="255.0" y="340.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="76.0" y="84.0" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<rect x="520.0" y="30.0" width="280.0" height="320.0" rx="10" class="caja"/>
+<text x="536.0" y="58.0" class="t t-xs t-b k-tra">SIN DIBUJO, CON RAZONES</text>
+<text x="536.0" y="92.0" class="t t-mono">r = √(a² + b²)</text>
+<text x="536.0" y="112.0" class="t t-s t-m">la hipotenusa: Pitágoras</text>
+<text x="536.0" y="148.0" class="t t-mono" style="fill:var(--c-tra)">cos θ = a / r</text>
+<text x="536.0" y="168.0" class="t t-s t-m">adyacente sobre hipotenusa</text>
+<text x="536.0" y="204.0" class="t t-mono" style="fill:var(--c-apl)">sen θ = b / r</text>
+<text x="536.0" y="224.0" class="t t-s t-m">opuesto sobre hipotenusa</text>
+<path d="M536.0 242.0 L784.0 242.0" class="ln"/>
+<text x="536.0" y="272.0" class="t t-b k-enl">z = r (cos θ + i sen θ)</text>
+<text x="536.0" y="300.0" class="t t-s">Aquí: r = 5, cos θ = 3/5,</text>
+<text x="536.0" y="320.0" class="t t-s">sen θ = 4/5, θ ≈ 53,13°</text>
+</svg></div><figcaption><b>Un complejo con distancia y ángulo.</b> El punto <span class="math">z = 3 + 4i</span> en el plano, con la flecha desde el origen de longitud <span class="math">r = |z| = 5</span> y el ángulo <span class="math">\theta \approx 53{,}13^\circ</span> marcado con un arco desde el eje real positivo. El triángulo rectángulo tiene el cateto <span class="math">a = r\cos\theta</span> sobre el eje real, el cateto <span class="math">b = r\operatorname{sen}\theta</span> en vertical y la hipotenusa <span class="math">r</span>. A la derecha, las fórmulas: <span class="math">r = \sqrt{a^2 + b^2}</span>, <span class="math">\cos\theta = a/r</span>, <span class="math">\operatorname{sen}\theta = b/r</span> y <span class="math">z = r(\cos\theta + i\operatorname{sen}\theta)</span>.</figcaption></figure><div class="prose"><p>Ejemplos. <span class="math">1 + i</span> tiene <span class="math">r = \sqrt2</span> y ángulo <span class="math">\pi/4</span>, así que <span class="math">1 + i = \sqrt2\,(\cos\tfrac\pi4 + i\operatorname{sen}\tfrac\pi4)</span>. El número <span class="math">-1</span> tiene <span class="math">r = 1</span> y <span class="math">\operatorname{Arg}(-1) = \pi</span>: <span class="math">-1 = \cos\pi + i\operatorname{sen}\pi</span>. Y <span class="math">-2i = 2\,(\cos(-\tfrac\pi2) + i\operatorname{sen}(-\tfrac\pi2))</span>. El caso general <span class="math">3 + 4i</span> tiene <span class="math">r = 5</span> y <span class="math">\theta = \arctan\tfrac43 \approx 0{,}9273</span> rad, unos <span class="math">53{,}13^\circ</span>.</p><p>Contraejemplo, el error más frecuente: tomar siempre <span class="math">\theta = \arctan(b/a)</span>. La arcotangente solo devuelve ángulos entre <span class="math">-\pi/2</span> y <span class="math">\pi/2</span>, es decir, del primer y cuarto cuadrante. Para <span class="math">-1 + i</span> da <span class="math">\arctan(-1) = -\pi/4</span>, que es el ángulo de <span class="math">1 - i</span>, el punto opuesto. El argumento correcto de <span class="math">-1 + i</span> es <span class="math">3\pi/4</span>: hay que sumar o restar <span class="math">\pi</span> cuando <span class="math">a &lt; 0</span>. Los lenguajes de programación resuelven esto con la función de <b>dos</b> argumentos <code>atan2(b, a)</code>, que mira los dos signos y devuelve justamente <span class="math">\operatorname{Arg} z</span>; en Python, <code>cmath.phase(z)</code> hace lo mismo.</p></div><figure class="fig fig-comparacion" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 820 400" style="min-width:660px" role="img" aria-label="Los cuatro cuadrantes y el argumento. A la izquierda, el plano con cuatro puntos: 1 más i en el primer cuadrante, menos 1 más i en el segundo, menos 1 menos i en el tercero y 1 menos i en el cuarto, cada uno con su ángulo: 45, 135, menos 135 y menos 45 grados. A la derecha, una tabla con tres columnas: la arcotangente de b entre a, que da 45 o menos 45 grados según el signo del cociente; el argumento correcto, y la corrección: ninguna en los cuadrantes primero y cuarto, más 180 grados en el segundo y menos 180 en el tercero. Debajo, una nota: sobre el eje real negativo el argumento principal es pi, no menos pi.">
+<defs><marker id="m11-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m11-d2-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m11-d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m11-d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m11-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m11-d2-c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="m11-d2-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m11-d2-c-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<path d="M30.0 200.0 L350.0 200.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d2-muted)"/>
+<path d="M190.0 350.0 L190.0 50.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d2-muted)"/>
+<text x="346.0" y="218.0" class="t t-s t-m" text-anchor="end">Re</text>
+<text x="198.0" y="58.0" class="t t-s t-m">Im</text>
+<path d="M190.0 200.0 L260.0 130.0" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m11-d2-accent)"/>
+<circle cx="260.0" cy="130.0" r="6" style="fill:var(--accent)"/>
+<text x="270.0" y="122.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">1 + i</text>
+<text x="270.0" y="138.0" class="t t-xs t-mono t-m" text-anchor="start">45°</text>
+<path d="M190.0 200.0 L120.0 130.0" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#m11-d2-c-tra)"/>
+<circle cx="120.0" cy="130.0" r="6" style="fill:var(--c-tra)"/>
+<text x="110.0" y="122.0" class="t t-s t-b" text-anchor="end" style="fill:var(--c-tra)">−1 + i</text>
+<text x="110.0" y="138.0" class="t t-xs t-mono t-m" text-anchor="end">135°</text>
+<path d="M190.0 200.0 L120.0 270.0" class="ln" style="stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#m11-d2-c-apl)"/>
+<circle cx="120.0" cy="270.0" r="6" style="fill:var(--c-apl)"/>
+<text x="110.0" y="288.0" class="t t-s t-b" text-anchor="end" style="fill:var(--c-apl)">−1 − i</text>
+<text x="110.0" y="304.0" class="t t-xs t-mono t-m" text-anchor="end">−135°</text>
+<path d="M190.0 200.0 L260.0 270.0" class="ln" style="stroke:var(--warm);stroke-width:2.4" marker-end="url(#m11-d2-warm)"/>
+<circle cx="260.0" cy="270.0" r="6" style="fill:var(--warm)"/>
+<text x="270.0" y="288.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">1 − i</text>
+<text x="270.0" y="304.0" class="t t-xs t-mono t-m" text-anchor="start">−45°</text>
+<text x="400.0" y="40.0" class="t t-xs t-b k-warm">ATENCIÓN: LA ARCOTANGENTE SOLA SE EQUIVOCA</text>
+<text x="400.0" y="74.0" class="t t-s t-b">z</text>
+<text x="470.0" y="74.0" class="t t-s t-b">arctan(b/a)</text>
+<text x="590.0" y="74.0" class="t t-s t-b">Arg z</text>
+<text x="680.0" y="74.0" class="t t-s t-b">corrección</text>
+<path d="M400.0 84.0 L810.0 84.0" class="ln"/>
+<rect x="392.0" y="94.0" width="426.0" height="34.0" rx="6" class="caja"/>
+<circle cx="380.0" cy="111.0" r="5" style="fill:var(--accent)"/>
+<text x="400.0" y="116.0" class="t t-mono" style="fill:var(--accent)">1 + i</text>
+<text x="470.0" y="116.0" class="t t-mono">45°</text>
+<text x="590.0" y="116.0" class="t t-mono t-b">45°</text>
+<text x="680.0" y="116.0" class="t t-mono">ninguna</text>
+<rect x="392.0" y="138.0" width="426.0" height="34.0" rx="6" class="caja"/>
+<circle cx="380.0" cy="155.0" r="5" style="fill:var(--c-tra)"/>
+<text x="400.0" y="160.0" class="t t-mono" style="fill:var(--c-tra)">−1 + i</text>
+<text x="470.0" y="160.0" class="t t-mono">−45°</text>
+<text x="590.0" y="160.0" class="t t-mono t-b">135°</text>
+<text x="680.0" y="160.0" class="t t-mono">+ 180°</text>
+<rect x="392.0" y="182.0" width="426.0" height="34.0" rx="6" class="caja"/>
+<circle cx="380.0" cy="199.0" r="5" style="fill:var(--c-apl)"/>
+<text x="400.0" y="204.0" class="t t-mono" style="fill:var(--c-apl)">−1 − i</text>
+<text x="470.0" y="204.0" class="t t-mono">45°</text>
+<text x="590.0" y="204.0" class="t t-mono t-b">−135°</text>
+<text x="680.0" y="204.0" class="t t-mono">− 180°</text>
+<rect x="392.0" y="226.0" width="426.0" height="34.0" rx="6" class="caja"/>
+<circle cx="380.0" cy="243.0" r="5" style="fill:var(--warm)"/>
+<text x="400.0" y="248.0" class="t t-mono" style="fill:var(--warm)">1 − i</text>
+<text x="470.0" y="248.0" class="t t-mono">−45°</text>
+<text x="590.0" y="248.0" class="t t-mono t-b">−45°</text>
+<text x="680.0" y="248.0" class="t t-mono">ninguna</text>
+<text x="400.0" y="320.0" class="t t-s">Regla: a &gt; 0, arctan(b/a); a &lt; 0, arctan(b/a) ± 180°,</text>
+<text x="400.0" y="340.0" class="t t-s">con + si b ≥ 0 y − si b &lt; 0.</text>
+<text x="400.0" y="372.0" class="t t-s t-m">Sobre el eje real negativo, Arg(−1) = π (180°), no −π:</text>
+<text x="400.0" y="392.0" class="t t-s t-m">el argumento principal vive en (−π, π].</text>
+</svg></div><figcaption><b>Los cuatro cuadrantes y la arcotangente.</b> A la izquierda, el plano con cuatro puntos, <span class="math">1 + i</span>, <span class="math">-1 + i</span>, <span class="math">-1 - i</span> y <span class="math">1 - i</span>, con sus ángulos <span class="math">45^\circ</span>, <span class="math">135^\circ</span>, <span class="math">-135^\circ</span> y <span class="math">-45^\circ</span>. A la derecha, una tabla con tres columnas: <span class="math">\arctan(b/a)</span>, que da <span class="math">45^\circ</span> o <span class="math">-45^\circ</span> en los cuatro casos; el argumento correcto; y la corrección que hay que hacer: ninguna en los cuadrantes primero y cuarto, <span class="math">+180^\circ</span> en el segundo y <span class="math">-180^\circ</span> en el tercero. Debajo, una nota: sobre el eje real negativo, <span class="math">\operatorname{Arg}(-1) = \pi</span> y no <span class="math">-\pi</span>.</figcaption></figure><div class="prose"><p>El intervalo <span class="math">(-\pi, \pi]</span> es abierto a la izquierda y cerrado a la derecha por una razón: el eje real negativo tiene que recibir <b>un</b> valor, y se elige <span class="math">\pi</span>. Un punto apenas por encima del eje real negativo tiene argumento casi <span class="math">\pi</span>; uno apenas por debajo, casi <span class="math">-\pi</span>. Al cruzar ese eje, <span class="math">\operatorname{Arg} z</span> <b>salta</b> casi <span class="math">2\pi</span>, aunque el punto se mueva muy poco. No es un defecto del plano: es un precio de elegir un solo ángulo para cada punto, y volverá cuando se hable de raíces.</p></div><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>De cartesiana a polar: arrastra z y mira r, θ y el salto del argumento</h3></div><p class="hint">Arrastra <span class="math">z</span> en el plano o usa los deslizadores de <span class="math">\operatorname{Re} z</span> e <span class="math">\operatorname{Im} z</span>. El plano dibuja la flecha de longitud <span class="math">r</span>, el arco del ángulo y el triángulo rectángulo con sus catetos; la lectura da <span class="math">r</span>, <span class="math">\operatorname{Arg} z</span> en grados y en radianes, y compara con <span class="math">\arctan(b/a)</span> para que veas cuándo hay que corregir. Abajo, la gráfica del argumento cuando <span class="math">z</span> da una vuelta completa desde donde está: <span class="math">\operatorname{Arg} z</span> en verde, que salta, y el ángulo continuo en gris punteado, que no. El botón «Dar la vuelta al círculo» mueve <span class="math">z</span> por esa gráfica, y el otro lo pone justo encima del eje real negativo, donde el salto está a un paso.</p><style>
+[id="11-lab-3"] canvas{touch-action:none}
+[id="11-lab-3"] canvas.c11c-plano{cursor:grab;display:block;max-width:480px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Re z <output id="c11c-a-o"></output><input id="c11c-a" type="range" min="-3" max="3" step="0.05" value="-1.5"></label>
+  <label class="ctl">Im z <output id="c11c-b-o"></output><input id="c11c-b" type="range" min="-3" max="3" step="0.05" value="1.5"></label>
+</div>
+<div class="btns"><button type="button" id="c11c-go" class="primary">Dar la vuelta al círculo</button><button type="button" id="c11c-sube">Poner z justo encima del eje real negativo</button></div>
+<canvas id="c11c-cv" class="c11c-plano" role="img" aria-label="Plano complejo con z, su módulo r como flecha, el ángulo theta como arco y el triángulo rectángulo con los catetos a y b"></canvas>
+<canvas id="c11c-gr" role="img" aria-label="Gráfica del argumento principal de z en grados contra el giro total, que da un salto de 360 grados al cruzar el eje real negativo, con la línea punteada del ángulo continuo"></canvas>
+<p class="hint">Arrastra z en el plano. Abajo, la gráfica del argumento al dar una vuelta completa desde la posición de z, con la marca en el punto donde está ahora.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>z, su módulo y su ángulo</span><span><i style="background:var(--c-tra)"></i>cateto a = Re z</span><span><i style="background:var(--c-apl)"></i>cateto b = Im z</span><span><i style="background:var(--good)"></i>Arg z (el que se escribe)</span><span><i style="background:var(--muted)"></i>ángulo continuo</span></div>
+<div class="readout" id="c11c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira el módulo y el ángulo con GeoGebra</h3></div><p>Entra a GeoGebra Clásico (https://www.geogebra.org/classic, gratuito y sin registro). En la barra de entrada escribe <code>Z = (-1, 1)</code>. GeoGebra dibuja el punto <span class="math">Z = -1 + i</span> en el plano. Escribe <code>r = sqrt(x(Z)^2 + y(Z)^2)</code> y <code>ang = atan2(y(Z), x(Z))</code>: son el módulo y el argumento principal, este último en radianes. Después arrastra el punto <span class="math">Z</span> por los cuatro cuadrantes y mira cómo cambian los dos números.</p><p><b>Qué observar:</b> <code>r</code> es siempre la distancia al origen y <code>ang</code> es el argumento principal, entre <span class="math">-\pi</span> y <span class="math">\pi</span>. En <span class="math">(-1, 1)</span> da <span class="math">2{,}356 = 3\pi/4</span>, no <span class="math">-\pi/4</span> (que es lo que daría <code>atan(y(Z) / x(Z))</code>, la arcotangente sola). Al cruzar el eje horizontal negativo, <code>ang</code> pasa de cerca de <span class="math">\pi \approx 3{,}14</span> a cerca de <span class="math">-\pi</span>.</p></div></section>
+<section><h2>Multiplicar es sumar ángulos y multiplicar módulos</h2><div class="prose"><p>El <a href="10-complejos.html">capítulo 10</a> dejó una promesa: multiplicar un complejo por otro estira y gira, y la forma polar dirá exactamente cuánto de cada cosa. La respuesta es de las más limpias de las matemáticas.</p></div><div class="enunciado enunciado-teorema" id="c11-producto"><p class="enunciado-t"><b>Teorema 11.3</b> <span class="nombre">(el producto en forma polar)</span></p><p>Si <span class="math">z = r(\cos\alpha + i\operatorname{sen}\alpha)</span> y <span class="math">w = s(\cos\beta + i\operatorname{sen}\beta)</span>, entonces</p><div class="math-display" id="eq:c11-producto">zw = rs\,\big(\cos(\alpha + \beta) + i\operatorname{sen}(\alpha + \beta)\big).\tag{11.3}</div><p>Es decir, <span class="math">|zw| = |z|\,|w|</span> y un argumento de <span class="math">zw</span> es <span class="math">\alpha + \beta</span>: <b>los módulos se multiplican y los ángulos se suman</b>.</p></div><div class="prose"><p>La idea de la demostración: al multiplicar los dos paréntesis aparecen exactamente los productos de senos y cosenos de las fórmulas de la suma de ángulos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-producto">Teorema 11.3</a></summary><p>Se multiplica distribuyendo, con <span class="math">i^2 = -1</span>:</p><div class="math-display">zw = rs\big[(\cos\alpha\cos\beta - \operatorname{sen}\alpha\operatorname{sen}\beta) + i(\cos\alpha\operatorname{sen}\beta + \operatorname{sen}\alpha\cos\beta)\big].</div><p>Las fórmulas de la suma de ángulos de la trigonometría dicen que el primer paréntesis es <span class="math">\cos(\alpha + \beta)</span> y el segundo, <span class="math">\operatorname{sen}(\alpha + \beta)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 820 400" style="min-width:660px" role="img" aria-label="Por qué multiplicar suma ángulos y multiplica módulos. En el plano, z de módulo 1,5 y ángulo 50 grados, w de módulo 2 y ángulo 30 grados, y su producto z por w de módulo 3 y ángulo 80 grados. Dos triángulos punteados son semejantes: el que tiene vértices 0, 1 y w, y el que tiene vértices 0, z y z por w. La razón de semejanza es el módulo de z, y el ángulo de w se repite en el segundo triángulo. Los arcos muestran los ángulos 50, 30 y su suma 80. A la derecha, el resumen de las dos reglas.">
+<defs><marker id="m11-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m11-d3-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m11-d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m11-d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m11-d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m11-d3-c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="m11-d3-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m11-d3-c-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<path d="M70.0 360.0 L420.0 360.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d3-muted)"/>
+<path d="M120.0 380.0 L120.0 20.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d3-muted)"/>
+<text x="416.0" y="378.0" class="t t-s t-m" text-anchor="end">Re</text>
+<text x="128.0" y="28.0" class="t t-s t-m">Im</text>
+<path d="M120.0 360.0 L205.0 360.0 L267.2 275.0 Z" class="ln" style="stroke:var(--c-tra);stroke-dasharray:5 4;stroke-width:1.8;fill:none"/>
+<path d="M120.0 360.0 L202.0 262.3 L164.3 108.9 Z" class="ln" style="stroke:var(--c-apl);stroke-dasharray:5 4;stroke-width:1.8;fill:none"/>
+<path d="M120.0 360.0 L202.0 262.3" class="ln" style="stroke:var(--accent);stroke-width:3" marker-end="url(#m11-d3-accent)"/>
+<path d="M120.0 360.0 L267.2 275.0" class="ln" style="stroke:var(--c-tra);stroke-width:3" marker-end="url(#m11-d3-c-tra)"/>
+<path d="M120.0 360.0 L164.3 108.9" class="ln" style="stroke:var(--good);stroke-width:3.4" marker-end="url(#m11-d3-good)"/>
+<path d="M160.0 360.0 A40.0 40.0 0 0 0 145.7 329.4" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<path d="M153.4 320.2 A52.0 52.0 0 0 0 129.0 308.8" class="ln" style="stroke:var(--c-apl);stroke-width:2.4"/>
+<path d="M270.0 360.0 A150.0 150.0 0 0 0 146.0 212.3" class="ln" style="stroke:var(--good);stroke-dasharray:3 4;stroke-width:1.6"/>
+<circle cx="205.0" cy="360.0" r="4" style="fill:var(--muted)"/>
+<text x="207.0" y="380.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<circle cx="202.0" cy="262.3" r="6" style="fill:var(--accent)"/>
+<circle cx="267.2" cy="275.0" r="6" style="fill:var(--c-tra)"/>
+<circle cx="164.3" cy="108.9" r="6" style="fill:var(--good)"/>
+<text x="188.0" y="258.3" class="t t-b" text-anchor="end" style="fill:var(--accent);font-size:17px">z</text>
+<text x="279.2" y="279.0" class="t t-b" style="fill:var(--c-tra);font-size:17px">w</text>
+<text x="176.3" y="110.9" class="t t-b" style="fill:var(--good);font-size:17px">z·w</text>
+<text x="176.0" y="350.0" class="t t-xs t-mono" style="fill:var(--accent)">50°</text>
+<text x="112.0" y="308.0" class="t t-xs t-mono" text-anchor="end" style="fill:var(--c-apl)">+30°</text>
+<text x="280.0" y="200.0" class="t t-xs t-mono" style="fill:var(--good)">= 80°</text>
+<rect x="500.0" y="30.0" width="300.0" height="160.0" rx="10" class="c-tra"/>
+<text x="516.0" y="56.0" class="t t-xs t-b k-tra">LOS DOS TRIÁNGULOS SON SEMEJANTES</text>
+<text x="516.0" y="84.0" class="t t-s t-mono">0 → 1 → w   y   0 → z → z·w</text>
+<text x="516.0" y="110.0" class="t t-s">El segundo es el primero girado el</text>
+<text x="516.0" y="128.0" class="t t-s">ángulo de z y estirado |z| veces.</text>
+<text x="516.0" y="154.0" class="t t-s t-b">Por eso: |z·w| = |z| · |w|</text>
+<text x="516.0" y="172.0" class="t t-s">y el ángulo de w se repite.</text>
+<rect x="500.0" y="210.0" width="300.0" height="160.0" rx="10" class="c-enl"/>
+<text x="516.0" y="236.0" class="t t-xs t-b k-enl">LAS DOS REGLAS</text>
+<text x="516.0" y="268.0" class="t t-s t-mono">|z| = 1,5    |w| = 2    |z·w| = 3</text>
+<text x="516.0" y="296.0" class="t t-mono">módulos:  1,5 · 2 = 3</text>
+<text x="516.0" y="324.0" class="t t-mono">ángulos:  50° + 30° = 80°</text>
+<text x="516.0" y="356.0" class="t t-s t-b">multiplicar = girar y estirar</text>
+</svg></div><figcaption><b>Por qué el producto gira y estira.</b> El plano con <span class="math">z</span> de módulo <span class="math">1{,}5</span> y ángulo <span class="math">50^\circ</span>, <span class="math">w</span> de módulo <span class="math">2</span> y ángulo <span class="math">30^\circ</span>, y su producto <span class="math">zw</span> de módulo <span class="math">3</span> y ángulo <span class="math">80^\circ</span>. Dos triángulos punteados son semejantes: el de vértices <span class="math">0</span>, <span class="math">1</span> y <span class="math">w</span>, y el de vértices <span class="math">0</span>, <span class="math">z</span> y <span class="math">zw</span>. El segundo es el primero girado el ángulo de <span class="math">z</span> y estirado <span class="math">|z|</span> veces. Los arcos marcan <span class="math">50^\circ</span>, <span class="math">+30^\circ</span> y el total <span class="math">80^\circ</span>. A la derecha, las dos reglas: <span class="math">1{,}5 \cdot 2 = 3</span> y <span class="math">50^\circ + 30^\circ = 80^\circ</span>.</figcaption></figure><div class="prose"><p>La demostración tiene una lectura geométrica. Multiplicar todo el plano por <span class="math">z</span> lleva el <span class="math">1</span> al punto <span class="math">z</span> y el punto <span class="math">w</span> al punto <span class="math">zw</span>. Como el producto por <span class="math">z</span> conserva las proporciones, el triángulo <span class="math">0, 1, w</span> se convierte en el triángulo <span class="math">0, z, zw</span>, semejante al primero. Por eso la razón entre los lados es <span class="math">|z|</span> y el ángulo en el origen se repite. Multiplicar por <span class="math">z</span> es una <b>semejanza</b> (<i>similarity</i>): gira un ángulo <span class="math">\operatorname{Arg} z</span> y estira <span class="math">|z|</span> veces. Es la explicación de por qué <span class="math">i</span> gira un cuarto de vuelta (<span class="math">|i| = 1</span>, <span class="math">\operatorname{Arg} i = \pi/2</span>), por qué un real positivo solo estira y por qué uno negativo gira media vuelta y estira. Caspar Wessel, el agrimensor que dibujó por primera vez el plano complejo, ya definía así el producto de segmentos dirigidos en su trabajo de 1797.</p></div><div class="enunciado enunciado-ejemplo" id="c11-ej-75"><p class="enunciado-t"><b>Ejemplo 11.4</b> <span class="nombre">(el coseno de 75°, sin calculadora)</span></p><p>Sean <span class="math">z = 1 + i = \sqrt2\,(\cos 45^\circ + i\operatorname{sen} 45^\circ)</span> y <span class="math">w = \sqrt3 + i = 2\,(\cos 30^\circ + i\operatorname{sen} 30^\circ)</span>. El teorema dice que <span class="math">zw</span> tiene módulo <span class="math">2\sqrt2</span> y ángulo <span class="math">75^\circ</span>. Por otro lado, multiplicando en forma binómica, <span class="math">zw = (\sqrt3 - 1) + (\sqrt3 + 1)i</span>. Comparando, <span class="math">2\sqrt2\cos 75^\circ = \sqrt3 - 1</span>, y entonces</p><div class="math-display">\cos 75^\circ = \frac{\sqrt3 - 1}{2\sqrt2} = \frac{\sqrt6 - \sqrt2}{4} \approx 0{,}2588.</div><p>La misma cuenta da <span class="math">\operatorname{sen} 75^\circ = (\sqrt6 + \sqrt2)/4</span>. Comprobación del módulo: <span class="math">(\sqrt3 - 1)^2 + (\sqrt3 + 1)^2 = 8 = (2\sqrt2)^2</span>.</p></div><div class="prose"><p>El producto se lleva bien con el inverso y el cociente.</p></div><div class="enunciado enunciado-corolario" id="c11-cociente"><p class="enunciado-t"><b>Corolario 11.5</b> <span class="nombre">(cociente e inverso en forma polar)</span></p><p>Si <span class="math">w = s(\cos\beta + i\operatorname{sen}\beta) \ne 0</span>, entonces</p><div class="math-display">\frac zw = \frac rs\,\big(\cos(\alpha - \beta) + i\operatorname{sen}(\alpha - \beta)\big), \qquad \frac1w = \frac1s\,\big(\cos(-\beta) + i\operatorname{sen}(-\beta)\big).</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-cociente">Corolario 11.5</a></summary><p>Sea <span class="math">q</span> el número del lado derecho de la primera igualdad. Por el <a class="ref" href="#c11-producto">Teorema 11.3</a>, <span class="math">q\,w = r(\cos\alpha + i\operatorname{sen}\alpha) = z</span>. Como <span class="math">w \ne 0</span> tiene inverso, <span class="math">q = z\,w^{-1} = z/w</span>. La segunda fórmula es la primera con <span class="math">z = 1</span>, que tiene <span class="math">r = 1</span> y <span class="math">\alpha = 0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Cuidado con una trampa. El teorema dice que <span class="math">\alpha + \beta</span> <b>es un</b> argumento de <span class="math">zw</span>, no que sea el argumento principal. Si la suma se sale de <span class="math">(-\pi, \pi]</span>, hay que restarle o sumarle una vuelta. Por ejemplo, <span class="math">-1 + i</span> tiene argumento principal <span class="math">3\pi/4</span>, y su cuadrado es <span class="math">(-1 + i)^2 = -2i</span>, cuyo argumento principal es <span class="math">-\pi/2</span>: la suma <span class="math">3\pi/4 + 3\pi/4 = 3\pi/2</span> es un argumento válido, y <span class="math">3\pi/2 - 2\pi = -\pi/2</span> es el principal. En símbolos, <span class="math">\operatorname{Arg}(zw) = \operatorname{Arg} z + \operatorname{Arg} w - 2\pi m</span> con <span class="math">m \in \{-1, 0, 1\}</span>.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Multiplicar es girar: arrastra z y w y mira cómo z·w rota y se estira; sube la potencia y mira la espiral</h3></div><p class="hint">Arrastra <span class="math">z</span> y <span class="math">w</span> en el plano de la izquierda, o usa los deslizadores. A la derecha, el plano del resultado con <span class="math">z</span>, <span class="math">w</span> y <span class="math">zw</span> y los arcos de los ángulos: el ángulo de <span class="math">z</span>, el de <span class="math">w</span> puesto a continuación y el total. La lectura compara <span class="math">|z|\,|w|</span> con <span class="math">|zw|</span> y <span class="math">\operatorname{Arg} z + \operatorname{Arg} w</span> con <span class="math">\operatorname{Arg}(zw)</span>, y avisa cuando la suma se sale de <span class="math">(-180^\circ, 180^\circ]</span> y hay que restarle una vuelta. Con <span class="math">w = i</span>, el producto gira un cuarto de vuelta; con <span class="math">w</span> real positivo, solo estira. El botón «Potencias zⁿ» cambia a <span class="math">z, z^2, \dots, z^n</span>: sube <span class="math">n</span> con <span class="math">|z| &gt; 1</span>, con <span class="math">|z| = 1</span> y con <span class="math">|z| &lt; 1</span>, y mira la espiral.</p><style>
+[id="11-lab-1"] canvas{touch-action:none}
+[id="11-lab-1"] canvas.c11a-ent{cursor:grab}
+[id="11-lab-1"] .c11a-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:10px 0}
+[id="11-lab-1"] .c11a-par>div{min-width:0}
+[id="11-lab-1"] .c11a-tit{font:600 12px var(--f-display);color:var(--muted);margin:0 0 4px;letter-spacing:.04em;text-transform:uppercase}
+</style>
+<div class="btns">
+  <button type="button" id="c11a-m-prod" class="primary" aria-pressed="true">Producto z·w</button>
+  <button type="button" id="c11a-m-pot" aria-pressed="false">Potencias zⁿ</button>
+</div>
+<div class="ctls">
+  <label class="ctl">Re z <output id="c11a-za-o"></output><input id="c11a-za" type="range" min="-2" max="2" step="0.25" value="1"></label>
+  <label class="ctl">Im z <output id="c11a-zb-o"></output><input id="c11a-zb" type="range" min="-2" max="2" step="0.25" value="1"></label>
+  <label class="ctl" id="c11a-wl1">Re w <output id="c11a-wa-o"></output><input id="c11a-wa" type="range" min="-2" max="2" step="0.25" value="0.5"></label>
+  <label class="ctl" id="c11a-wl2">Im w <output id="c11a-wb-o"></output><input id="c11a-wb" type="range" min="-2" max="2" step="0.25" value="1"></label>
+  <label class="ctl" id="c11a-nl">n <output id="c11a-n-o"></output><input id="c11a-n" type="range" min="1" max="12" step="1" value="8"></label>
+</div>
+<div class="c11a-par">
+  <div><p class="c11a-tit">Elige z y w (arrástralos)</p><canvas id="c11a-ent" class="c11a-ent" role="img" aria-label="Plano complejo con los dos puntos que se pueden arrastrar, z y w, y el círculo unidad"></canvas></div>
+  <div><p class="c11a-tit" id="c11a-tit2">Resultado</p><canvas id="c11a-res" role="img" aria-label="Plano complejo con z, w y su producto, o con las potencias de z, y los arcos de los ángulos"></canvas></div>
+</div>
+<p class="hint">Arrastra z o w en el plano de la izquierda; se ajustan a pasos de 0,25.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>z</span><span><i style="background:var(--c-tra)"></i>w</span><span><i style="background:var(--good)"></i>z·w (o zⁿ)</span></div>
+<div class="readout" id="c11a-out" aria-live="polite"></div></div></section>
+<section><h2>La fórmula de De Moivre y las potencias</h2><div class="prose"><p>Si el producto suma ángulos, la potencia, que es un producto repetido, <b>multiplica</b> el ángulo. Es la <b>fórmula de De Moivre</b> (<i>De Moivre's formula</i>). Abraham de Moivre, matemático francés exiliado en Londres, trabajó con expresiones equivalentes en 1707 y 1722, pero nunca la escribió en esta forma; la forma actual es de Euler, de 1748.</p></div><div class="enunciado enunciado-teorema" id="c11-moivre"><p class="enunciado-t"><b>Teorema 11.6</b> <span class="nombre">(fórmula de De Moivre)</span></p><p>Para todo <span class="math">\theta \in \mathbb{R}</span> y todo <span class="math">n \in \mathbb{N}</span>,</p><div class="math-display" id="eq:c11-moivre">(\cos\theta + i\operatorname{sen}\theta)^n = \cos n\theta + i\operatorname{sen} n\theta.\tag{11.4}</div><p>En general, si <span class="math">z = r(\cos\theta + i\operatorname{sen}\theta)</span>, entonces <span class="math">z^n = r^n(\cos n\theta + i\operatorname{sen} n\theta)</span>.</p></div><div class="prose"><p>La idea de la demostración: se pasa de <span class="math">n</span> a <span class="math">n + 1</span> multiplicando una vez más, y esa multiplicación suma un ángulo <span class="math">\theta</span> al ángulo que ya hay.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-moivre">Teorema 11.6</a></summary><p>Por inducción sobre <span class="math">n</span>, como en el <a href="02-induccion.html">capítulo 2</a>. Para <span class="math">n = 0</span> los dos lados valen <span class="math">1</span>, y para <span class="math">n = 1</span> es una identidad. Si vale para <span class="math">n</span>, entonces, por el <a class="ref" href="#c11-producto">Teorema 11.3</a>,</p><div class="math-display">(\cos\theta + i\operatorname{sen}\theta)^{n+1} = (\cos n\theta + i\operatorname{sen} n\theta)(\cos\theta + i\operatorname{sen}\theta) = \cos(n+1)\theta + i\operatorname{sen}(n+1)\theta.</div><p>La segunda forma sale de la primera sacando <span class="math">r^n</span>: <span class="math">z^n = r^n(\cos\theta + i\operatorname{sen}\theta)^n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el <a class="ref" href="#c11-cociente">Corolario 11.5</a>, la fórmula también vale para exponentes enteros negativos: <span class="math">z^{-n} = r^{-n}(\cos(-n\theta) + i\operatorname{sen}(-n\theta))</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c11-ej-potencia"><p class="enunciado-t"><b>Ejemplo 11.7</b> <span class="nombre">((1 + i) elevado a 20)</span></p><p>Con <span class="math">1 + i = \sqrt2\,(\cos\tfrac\pi4 + i\operatorname{sen}\tfrac\pi4)</span>,</p><div class="math-display">(1 + i)^{20} = (\sqrt2)^{20}\Big(\cos\tfrac{20\pi}4 + i\operatorname{sen}\tfrac{20\pi}4\Big) = 2^{10}(\cos 5\pi + i\operatorname{sen} 5\pi) = -1024.</div><p>Sin la forma polar habría que hacer veinte productos. Comprobación con la forma binómica: <span class="math">(1 + i)^2 = 2i</span>, y <span class="math">(2i)^{10} = 2^{10}\,i^{10} = 1024 \cdot (-1)</span>.</p></div><div class="prose"><p>Dos formas de ver la fórmula. Si <span class="math">|z| = 1</span>, elevar a la <span class="math">n</span> lleva el punto a un ángulo <span class="math">n</span> veces mayor, y los puntos <span class="math">z, z^2, z^3, \dots</span> van saltando por el círculo de a <span class="math">\theta</span>. Si <span class="math">\theta</span> es un múltiplo racional de <span class="math">2\pi</span>, la lista vuelve al <span class="math">1</span> y se repite, y de eso se trata la sección de las raíces de la unidad. Si <span class="math">|z| \ne 1</span>, cada potencia además estira por <span class="math">|z|</span>: la lista dibuja una <b>espiral</b>.</p></div><figure class="fig fig-comparacion" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 820 380" style="min-width:660px" role="img" aria-label="Tres paneles con las potencias z, z al cuadrado, z al cubo y siguientes, para z de ángulo 30 grados. Izquierda: módulo 1,15, mayor que 1, y las potencias forman una espiral que se aleja del origen. Centro: módulo 1, y las doce primeras potencias son los vértices de un dodecágono regular sobre el círculo unitario, y la potencia 12 vuelve a 1. Derecha: módulo 0,85, menor que 1, y las potencias forman una espiral que se acerca al origen.">
+<defs><marker id="m11-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m11-d4-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m11-d4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m11-d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m11-d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m11-d4-c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="m11-d4-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m11-d4-c-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="135.0" y="40.0" class="t t-b" text-anchor="middle" style="fill:var(--c-red)">|z| &gt; 1</text>
+<text x="135.0" y="62.0" class="t t-xs t-mono t-m" text-anchor="middle">z = 1,15 (cos 30° + i sen 30°)</text>
+<path d="M35.0 200.0 L235.0 200.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d4-muted)"/>
+<path d="M135.0 300.0 L135.0 100.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d4-muted)"/>
+<circle cx="135.0" cy="200.0" r="20.0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4"/>
+<path d="M155.0 200.0 L154.9 188.5" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M154.9 188.5 L148.2 177.1" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M148.2 177.1 L135.0 169.6" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M135.0 169.6 L117.5 169.7" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M117.5 169.7 L100.2 179.9" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M100.2 179.9 L88.7 200.0" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M88.7 200.0 L88.9 226.6" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M88.9 226.6 L104.4 253.0" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M104.4 253.0 L135.0 270.4" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M135.0 270.4 L175.5 270.1" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M175.5 270.1 L215.6 246.5" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M215.6 246.5 L242.0 200.0" class="ln" style="stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="155.0" cy="200.0" r="6" style="fill:var(--accent)"/>
+<circle cx="154.9" cy="188.5" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="148.2" cy="177.1" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="135.0" cy="169.6" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="117.5" cy="169.7" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="100.2" cy="179.9" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="88.7" cy="200.0" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="88.9" cy="226.6" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="104.4" cy="253.0" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="135.0" cy="270.4" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="175.5" cy="270.1" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="215.6" cy="246.5" r="4.5" style="fill:var(--c-red)"/>
+<circle cx="242.0" cy="200.0" r="4.5" style="fill:var(--c-red)"/>
+<text x="161.0" y="216.0" class="t t-xs t-mono t-m">1</text>
+<text x="162.9" y="182.5" class="t t-xs t-b" style="fill:var(--c-red)">z</text>
+<text x="154.2" y="169.1" class="t t-xs t-b" style="fill:var(--c-red)">z²</text>
+<text x="135.0" y="330.0" class="t t-s" text-anchor="middle">la espiral se aleja</text>
+<text x="410.0" y="40.0" class="t t-b" text-anchor="middle" style="fill:var(--c-tra)">|z| = 1</text>
+<text x="410.0" y="62.0" class="t t-xs t-mono t-m" text-anchor="middle">z = 1 (cos 30° + i sen 30°)</text>
+<path d="M310.0 200.0 L510.0 200.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d4-muted)"/>
+<path d="M410.0 300.0 L410.0 100.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d4-muted)"/>
+<circle cx="410.0" cy="200.0" r="70.0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4"/>
+<path d="M480.0 200.0 L470.6 165.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M470.6 165.0 L445.0 139.4" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M445.0 139.4 L410.0 130.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M410.0 130.0 L375.0 139.4" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M375.0 139.4 L349.4 165.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M349.4 165.0 L340.0 200.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M340.0 200.0 L349.4 235.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M349.4 235.0 L375.0 260.6" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M375.0 260.6 L410.0 270.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M410.0 270.0 L445.0 260.6" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M445.0 260.6 L470.6 235.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<path d="M470.6 235.0 L480.0 200.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<circle cx="480.0" cy="200.0" r="6" style="fill:var(--accent)"/>
+<circle cx="470.6" cy="165.0" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="445.0" cy="139.4" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="410.0" cy="130.0" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="375.0" cy="139.4" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="349.4" cy="165.0" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="340.0" cy="200.0" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="349.4" cy="235.0" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="375.0" cy="260.6" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="410.0" cy="270.0" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="445.0" cy="260.6" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="470.6" cy="235.0" r="4.5" style="fill:var(--c-tra)"/>
+<circle cx="480.0" cy="200.0" r="4.5" style="fill:var(--c-tra)"/>
+<text x="486.0" y="216.0" class="t t-xs t-mono t-m">1</text>
+<text x="478.6" y="159.0" class="t t-xs t-b" style="fill:var(--c-tra)">z</text>
+<text x="451.0" y="131.4" class="t t-xs t-b" style="fill:var(--c-tra)">z²</text>
+<text x="488.0" y="190.0" class="t t-xs t-b" style="fill:var(--good)">z¹² = 1</text>
+<text x="410.0" y="330.0" class="t t-s" text-anchor="middle">da vueltas en un círculo</text>
+<text x="685.0" y="40.0" class="t t-b" text-anchor="middle" style="fill:var(--c-apl)">|z| &lt; 1</text>
+<text x="685.0" y="62.0" class="t t-xs t-mono t-m" text-anchor="middle">z = 0,85 (cos 30° + i sen 30°)</text>
+<path d="M585.0 200.0 L785.0 200.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d4-muted)"/>
+<path d="M685.0 300.0 L685.0 100.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d4-muted)"/>
+<circle cx="685.0" cy="200.0" r="80.0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4"/>
+<path d="M765.0 200.0 L743.9 166.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M743.9 166.0 L713.9 149.9" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M713.9 149.9 L685.0 150.9" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M685.0 150.9 L664.1 163.8" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M664.1 163.8 L654.3 182.3" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M654.3 182.3 L654.8 200.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M654.8 200.0 L662.8 212.8" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M662.8 212.8 L674.1 218.9" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M674.1 218.9 L685.0 218.5" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M685.0 218.5 L692.9 213.6" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M692.9 213.6 L696.6 206.7" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M696.6 206.7 L696.4 200.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="765.0" cy="200.0" r="6" style="fill:var(--accent)"/>
+<circle cx="743.9" cy="166.0" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="713.9" cy="149.9" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="685.0" cy="150.9" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="664.1" cy="163.8" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="654.3" cy="182.3" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="654.8" cy="200.0" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="662.8" cy="212.8" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="674.1" cy="218.9" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="685.0" cy="218.5" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="692.9" cy="213.6" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="696.6" cy="206.7" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="696.4" cy="200.0" r="4.5" style="fill:var(--c-apl)"/>
+<text x="771.0" y="216.0" class="t t-xs t-mono t-m">1</text>
+<text x="751.9" y="160.0" class="t t-xs t-b" style="fill:var(--c-apl)">z</text>
+<text x="719.9" y="141.9" class="t t-xs t-b" style="fill:var(--c-apl)">z²</text>
+<text x="685.0" y="330.0" class="t t-s" text-anchor="middle">la espiral se acerca a 0</text>
+</svg></div><figcaption><b>Las potencias de <span class="math">z</span> con ángulo de <span class="math">30^\circ</span> y tres módulos distintos.</b> Tres paneles, cada uno con <span class="math">1, z, z^2, z^3, \dots</span> unidos por una poligonal. A la izquierda, <span class="math">|z| = 1{,}15 &gt; 1</span>: la espiral se aleja del origen. Al centro, <span class="math">|z| = 1</span>: las doce primeras potencias son los vértices de un dodecágono regular en el círculo unidad y <span class="math">z^{12} = 1</span>. A la derecha, <span class="math">|z| = 0{,}85 &lt; 1</span>: la espiral se acerca al origen. Cada panel tiene su escala.</figcaption></figure><div class="prose"><p>La fórmula de De Moivre es también una calculadora de identidades. Desarrollando el lado izquierdo de <a class="ref" href="#eq:c11-moivre">(11.4)</a> con el binomio de Newton y separando la parte real de la imaginaria, el lado derecho entrega <span class="math">\cos n\theta</span> y <span class="math">\operatorname{sen} n\theta</span> como polinomios en <span class="math">\cos\theta</span> y <span class="math">\operatorname{sen}\theta</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c11-ej-triple"><p class="enunciado-t"><b>Ejemplo 11.8</b> <span class="nombre">(el coseno y el seno del ángulo triple)</span></p><p>Con <span class="math">c = \cos\theta</span> y <span class="math">s = \operatorname{sen}\theta</span>, el desarrollo es <span class="math">(c + is)^3 = c^3 + 3c^2 s\,i + 3c\,s^2 i^2 + s^3 i^3 = (c^3 - 3c\,s^2) + (3c^2 s - s^3)\,i</span>. Igualando partes reales e imaginarias con <span class="math">\cos 3\theta + i\operatorname{sen} 3\theta</span>:</p><div class="math-display">\cos 3\theta = c^3 - 3c\,s^2, \qquad \operatorname{sen} 3\theta = 3c^2 s - s^3.</div><p>Con <span class="math">s^2 = 1 - c^2</span> salen las versiones conocidas: <span class="math">\cos 3\theta = 4\cos^3\theta - 3\cos\theta</span> y <span class="math">\operatorname{sen} 3\theta = 3\operatorname{sen}\theta - 4\operatorname{sen}^3\theta</span>. Comprobación con <span class="math">\theta = 60^\circ</span>: <span class="math">\cos 180^\circ = 4 \cdot \tfrac18 - 3 \cdot \tfrac12 = -1</span>.</p></div><div class="lab" id="11-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>De Moivre como calculadora: elige n, desarrolla (cos θ + i sen θ)ⁿ y mira salir las fórmulas de cos nθ y sen nθ</h3></div><p class="hint">Elige <span class="math">n</span> de 1 a 8 y el ángulo <span class="math">\theta</span> con los deslizadores. El círculo unidad muestra el punto de ángulo <span class="math">\theta</span>, el de ángulo <span class="math">n\theta</span> y las potencias intermedias. La lectura desarrolla el binomio, separa lo real de lo imaginario (con <span class="math">i^2 = -1</span>, <span class="math">i^3 = -i</span>, <span class="math">i^4 = 1</span>) y escribe <span class="math">\cos n\theta</span> y <span class="math">\operatorname{sen} n\theta</span> primero con senos y cosenos mezclados y después, usando <span class="math">\operatorname{sen}^2\theta = 1 - \cos^2\theta</span>, como polinomio en <span class="math">\cos\theta</span>. Al final compara los dos lados con números: el valor de <span class="math">\cos n\theta</span> y el de la fórmula coinciden. Con <span class="math">n = 3</span> aparecen las fórmulas del ejemplo; con <span class="math">n = 4</span> y <span class="math">n = 5</span>, las que nadie recuerda.</p><style>
+[id="11-lab-4"] canvas{touch-action:none}
+[id="11-lab-4"] .c11d-f{overflow-x:auto}
+</style>
+<div class="ctls">
+  <label class="ctl">n <output id="c11d-n-o"></output><input id="c11d-n" type="range" min="1" max="8" step="1" value="3"></label>
+  <label class="ctl">θ <output id="c11d-t-o"></output><input id="c11d-t" type="range" min="-180" max="180" step="5" value="25"></label>
+</div>
+<canvas id="c11d-cv" role="img" aria-label="Círculo unidad con el punto de ángulo theta y el punto de ángulo n por theta, que es la potencia n-ésima, con sus dos arcos"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>cos θ + i sen θ</span><span><i style="background:var(--good)"></i>su potencia n-ésima: cos nθ + i sen nθ</span></div>
+<div class="readout c11d-f" id="c11d-out" aria-live="polite"></div></div></section>
+<section><h2>Raíces n-ésimas de un complejo</h2><div class="prose"><p>Una <b>raíz n-ésima</b> (<i>n-th root</i>) de <span class="math">z</span> es un número <span class="math">w</span> con <span class="math">w^n = z</span>. En los reales positivos hay una sola raíz positiva (<a class="ref" href="07-supremo.html.html#c07-raices">Teorema 7.14</a>). En los complejos la situación es otra, y es justo la que el <a href="10-complejos.html">capítulo 10</a> prometió resolver: las dos raíces cuadradas de <span class="math">-1</span>, las tres raíces cúbicas de <span class="math">2 + 11i</span>. La fórmula de De Moivre las encuentra todas: si <span class="math">w^n = z</span>, el módulo de <span class="math">w</span> es la raíz <span class="math">n</span>-ésima real de <span class="math">|z|</span> y el ángulo de <span class="math">w</span> es una <span class="math">n</span>-ésima parte de un ángulo de <span class="math">z</span>. Como <span class="math">z</span> tiene infinitos ángulos, hay varios candidatos, y resultan ser exactamente <span class="math">n</span>.</p></div><div class="enunciado enunciado-teorema" id="c11-raices"><p class="enunciado-t"><b>Teorema 11.9</b> <span class="nombre">(las n raíces n-ésimas)</span></p><p>Sea <span class="math">z = r(\cos\theta + i\operatorname{sen}\theta) \ne 0</span> y <span class="math">n \ge 1</span>. Entonces <span class="math">z</span> tiene exactamente <span class="math">n</span> raíces <span class="math">n</span>-ésimas distintas:</p><div class="math-display" id="eq:c11-raices">w_k = \sqrt[n]{r}\,\Big(\cos\frac{\theta + 2\pi k}{n} + i\operatorname{sen}\frac{\theta + 2\pi k}{n}\Big), \qquad k = 0, 1, \dots, n - 1,\tag{11.5}</div><p>donde <span class="math">\sqrt[n]r &gt; 0</span> es la raíz real. Están en el círculo de radio <span class="math">\sqrt[n]r</span>, separadas por un ángulo de <span class="math">2\pi/n</span>: son los vértices de un polígono regular de <span class="math">n</span> lados.</p></div><div class="prose"><p>La idea de la demostración: elevar <span class="math">w_k</span> a la <span class="math">n</span> da <span class="math">z</span> por De Moivre; los <span class="math">n</span> ángulos son distintos porque difieren en menos de una vuelta; y no hay más, porque cualquier raíz tiene que tener ese módulo y un ángulo de esa forma.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-raices">Teorema 11.9</a></summary><p><i>Cada <span class="math">w_k</span> es raíz.</i> Por De Moivre, <span class="math">w_k^n = r\,(\cos(\theta + 2\pi k) + i\operatorname{sen}(\theta + 2\pi k)) = r(\cos\theta + i\operatorname{sen}\theta) = z</span>, porque sumar <span class="math">2\pi k</span> no cambia el seno ni el coseno.</p><p><i>Son distintas.</i> Si <span class="math">w_j = w_k</span> con <span class="math">0 \le j &lt; k \le n - 1</span>, por la <a class="ref" href="#c11-unicidad-polar">Proposición 11.2</a> los ángulos difieren en un múltiplo de <span class="math">2\pi</span>: <span class="math">\frac{2\pi(k - j)}{n} = 2\pi m</span>, es decir, <span class="math">k - j = nm</span>. Pero <span class="math">0 &lt; k - j &lt; n</span>, y no hay múltiplos de <span class="math">n</span> entre <span class="math">0</span> y <span class="math">n</span>.</p><p><i>No hay más.</i> Sea <span class="math">w = \rho(\cos\varphi + i\operatorname{sen}\varphi)</span> con <span class="math">w^n = z</span>. Por De Moivre, <span class="math">\rho^n(\cos n\varphi + i\operatorname{sen} n\varphi) = r(\cos\theta + i\operatorname{sen}\theta)</span>. La <a class="ref" href="#c11-unicidad-polar">Proposición 11.2</a> da <span class="math">\rho^n = r</span>, de donde <span class="math">\rho = \sqrt[n]r</span> por la unicidad de la raíz real positiva, y <span class="math">n\varphi = \theta + 2\pi m</span> para algún entero <span class="math">m</span>. Se divide <span class="math">m</span> entre <span class="math">n</span>: <span class="math">m = qn + k</span> con <span class="math">0 \le k &lt; n</span>, y queda <span class="math">\varphi = \frac{\theta + 2\pi k}{n} + 2\pi q</span>, que es el ángulo de <span class="math">w_k</span> más <span class="math">q</span> vueltas. Entonces <span class="math">w = w_k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 820 372" style="min-width:660px" role="img" aria-label="Flujo para calcular las raíces cúbicas de menos 8 en cuatro pasos. Primero, z igual a menos 8. Segundo, la forma polar: módulo 8 y argumento pi, o sea 180 grados. Tercero, el módulo de las raíces es la raíz cúbica de 8, que es 2, y sus ángulos son pi más 2 pi k, divididos entre 3, para k igual a 0, 1 y 2: 60, 180 y 300 grados. Cuarto, de vuelta a la forma a más bi: 1 más raíz de 3 por i, menos 2, y 1 menos raíz de 3 por i. Abajo a la derecha, las tres raíces como vértices de un triángulo equilátero en el círculo de radio 2, y a la izquierda la comprobación de que el cubo de cada una es menos 8.">
+<defs><marker id="m11-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m11-d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="20.0" y="20.0" width="185.0" height="142.0" rx="10" class="c-tra"/>
+<text x="34.0" y="46.0" class="t t-xs t-b">1. EL NÚMERO</text>
+<text x="34.0" y="82.0" class="t t-s t-mono">z = −8</text>
+<path d="M207.0 91.0 L213.0 91.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d5-muted)"/>
+<rect x="215.0" y="20.0" width="185.0" height="142.0" rx="10" class="c-apl"/>
+<text x="229.0" y="46.0" class="t t-xs t-b">2. A FORMA POLAR</text>
+<text x="229.0" y="82.0" class="t t-s t-mono">r = 8</text>
+<text x="229.0" y="108.0" class="t t-s t-mono">θ = π  (180°)</text>
+<path d="M402.0 91.0 L408.0 91.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d5-muted)"/>
+<rect x="410.0" y="20.0" width="185.0" height="142.0" rx="10" class="c-red"/>
+<text x="424.0" y="46.0" class="t t-xs t-b">3. DIVIDIR EL ÁNGULO</text>
+<text x="424.0" y="82.0" class="t t-s">módulo:  ∛8 = 2</text>
+<text x="424.0" y="108.0" class="t t-s">ángulo:  (π + 2πk) / 3</text>
+<text x="424.0" y="134.0" class="t t-s">para k = 0, 1, 2</text>
+<path d="M597.0 91.0 L603.0 91.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d5-muted)"/>
+<rect x="605.0" y="20.0" width="185.0" height="142.0" rx="10" class="c-enl"/>
+<text x="619.0" y="46.0" class="t t-xs t-b">4. DE VUELTA A a + bi</text>
+<text x="619.0" y="82.0" class="t t-s t-mono">1 + √3 i</text>
+<text x="619.0" y="108.0" class="t t-s t-mono">−2</text>
+<text x="619.0" y="134.0" class="t t-s t-mono">1 − √3 i</text>
+<text x="424.0" y="156.0" class="t t-s t-mono t-b">→ 60°, 180°, 300°</text>
+<g transform="translate(0,-30)">
+<rect x="20.0" y="210.0" width="360.0" height="180.0" rx="10" class="caja"/>
+<text x="36.0" y="228.0" class="t t-xs t-b k-enl">COMPROBACIÓN</text>
+<text x="36.0" y="260.0" class="t t-mono">(−2)³ = −8</text>
+<text x="36.0" y="292.0" class="t t-mono">(1 + √3 i)² = −2 + 2√3 i</text>
+<text x="36.0" y="318.0" class="t t-mono">(−2 + 2√3 i)(1 + √3 i) = −8</text>
+<text x="36.0" y="352.0" class="t t-s t-m">y (1 − √3 i)³ = −8 por conjugación</text>
+<path d="M520.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d5-muted)"/>
+<path d="M620.0 380.0 L620.0 200.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d5-muted)"/>
+<circle cx="620.0" cy="290.0" r="76.0" style="fill:none;stroke:var(--c-red);stroke-width:1.6;stroke-dasharray:4 3"/>
+<path d="M658.0 224.2 L544.0 290.0 L658.0 355.8 Z" class="ln" style="stroke:var(--c-red);stroke-width:1.6;fill:none"/>
+<circle cx="658.0" cy="224.2" r="6" style="fill:var(--c-red)"/>
+<circle cx="544.0" cy="290.0" r="6" style="fill:var(--c-red)"/>
+<circle cx="658.0" cy="355.8" r="6" style="fill:var(--c-red)"/>
+<text x="668.0" y="218.2" class="t t-xs t-mono">60°</text>
+<text x="536.0" y="280.0" class="t t-xs t-mono" text-anchor="end">180°</text>
+<text x="668.0" y="371.8" class="t t-xs t-mono">300°</text>
+<text x="538.0" y="218.0" class="t t-xs t-m" text-anchor="end">radio 2</text>
+</g>
+</svg></div><figcaption><b>Las raíces cúbicas de <span class="math">-8</span> en cuatro pasos.</b> Cuatro cajas de izquierda a derecha: el número <span class="math">z = -8</span>; su forma polar, con <span class="math">r = 8</span> y <span class="math">\theta = \pi</span>; el módulo de las raíces, <span class="math">\sqrt[3]8 = 2</span>, y sus ángulos <span class="math">(\pi + 2\pi k)/3</span> para <span class="math">k = 0, 1, 2</span>, que son <span class="math">60^\circ</span>, <span class="math">180^\circ</span> y <span class="math">300^\circ</span>; y de vuelta a la forma binómica: <span class="math">1 + \sqrt3\,i</span>, <span class="math">-2</span> y <span class="math">1 - \sqrt3\,i</span>. Abajo a la izquierda, la comprobación de que el cubo de cada una es <span class="math">-8</span>; abajo a la derecha, las tres raíces como vértices de un triángulo equilátero en el círculo de radio <span class="math">2</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c11-ej-bombelli"><p class="enunciado-t"><b>Ejemplo 11.10</b> <span class="nombre">(las tres raíces cúbicas de 2 + 11i)</span></p><p>El <a href="10-complejos.html">capítulo 10</a> usó, sin demostrarlo, que <span class="math">2 + 11i</span> tiene tres raíces cúbicas. El módulo es <span class="math">\sqrt{4 + 121} = \sqrt{125} = 5\sqrt5</span>, así que las raíces tienen módulo <span class="math">\sqrt[6]{125} = \sqrt5</span>, que es justo el módulo de <span class="math">2 + i</span>. El argumento de <span class="math">2 + 11i</span> es <span class="math">\arctan\tfrac{11}{2} \approx 79{,}7^\circ</span>, un tercio es <span class="math">26{,}57^\circ</span>, y ese es el ángulo de <span class="math">2 + i</span>: la raíz <span class="math">w_0</span> es el número que Bombelli adivinó. Las otras dos se obtienen girando <span class="math">120^\circ</span> y <span class="math">240^\circ</span>, es decir, multiplicando por <span class="math">\omega = -\tfrac12 + \tfrac{\sqrt3}{2}i</span> y por <span class="math">\omega^2 = -\tfrac12 - \tfrac{\sqrt3}{2}i</span>:</p><div class="math-display">(2 + i)\,\omega \approx -1{,}866 + 1{,}232\,i, \qquad (2 + i)\,\omega^2 \approx -0{,}134 - 2{,}232\,i.</div><p>Con el esquema de Cardano del capítulo anterior (<span class="math">x = u + v</span> con <span class="math">uv = p/3 = 5</span>), a cada raíz cúbica <span class="math">u</span> le toca <span class="math">v = 5/u</span>. Para <span class="math">u = (2 + i)\omega</span> resulta <span class="math">v = (2 - i)\bar\omega</span>, el conjugado de <span class="math">u</span>, y <span class="math">u + v = 2\operatorname{Re}u = -2 - \sqrt3</span>. Para <span class="math">u = (2 + i)\omega^2</span> sale <span class="math">u + v = 2\operatorname{Re}u = -2 + \sqrt3</span>. Son las otras dos raíces reales de <span class="math">x^3 = 15x + 4</span>, que el ejemplo del capítulo anterior encontró dividiendo: la fórmula de Cardano las da todas, pasando por los complejos.</p></div><div class="prose"><p>Las raíces de un número real positivo <span class="math">z</span> siguen el mismo reparto: una es la raíz real de siempre, <span class="math">w_0</span>, y las otras <span class="math">n - 1</span> son sus giros de <span class="math">2\pi/n</span>. Para <span class="math">z = 1</span> son las de la sección siguiente. Para <span class="math">z = -1</span> y <span class="math">n = 2</span> salen <span class="math">i</span> y <span class="math">-i</span>, y con eso queda cerrado el problema de la raíz de <span class="math">-1</span> que dejó el <a href="10-complejos.html">capítulo 10</a>.</p><p>La palabra «la raíz» es peligrosa en los complejos, porque hay <span class="math">n</span>. Para escribir una de ellas con símbolo hay que <b>elegir</b>: la <b>raíz principal</b> (<i>principal root</i>) es <span class="math">w_0</span>, la que usa el argumento principal, y se escribe <span class="math">\sqrt[n]{z}</span> solo con esa convención. Con ella, <span class="math">\sqrt{-1} = i</span> y <span class="math">\sqrt{-4} = 2i</span>. Pero la elección tiene un costo, que explica el disparate del capítulo anterior.</p></div><div class="enunciado enunciado-proposicion" id="c11-raiz-producto"><p class="enunciado-t"><b>Proposición 11.11</b> <span class="nombre">(cuándo vale √z·√w = √(zw))</span></p><p>Para <span class="math">z, w \ne 0</span> y con raíces cuadradas principales, <span class="math">\sqrt z\,\sqrt w = \sqrt{zw}</span> si <span class="math">-\pi &lt; \operatorname{Arg} z + \operatorname{Arg} w \le \pi</span>, y <span class="math">\sqrt z\,\sqrt w = -\sqrt{zw}</span> en caso contrario.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-raiz-producto">Proposición 11.11</a></summary><p>Sean <span class="math">\alpha = \operatorname{Arg} z</span> y <span class="math">\beta = \operatorname{Arg} w</span>. Por el <a class="ref" href="#c11-producto">Teorema 11.3</a>, <span class="math">\sqrt z\,\sqrt w = \sqrt{rs}\,(\cos\tfrac{\alpha + \beta}2 + i\operatorname{sen}\tfrac{\alpha + \beta}2)</span>. Si <span class="math">\alpha + \beta \in (-\pi, \pi]</span>, ese es el argumento principal de <span class="math">zw</span> y el número es <span class="math">\sqrt{zw}</span>. Si no, el argumento principal de <span class="math">zw</span> es <span class="math">\alpha + \beta \mp 2\pi</span>, y su mitad difiere de <span class="math">\frac{\alpha + \beta}2</span> en <span class="math">\mp\pi</span>: el coseno y el seno cambian de signo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">z = w = -1</span> la suma de argumentos es <span class="math">2\pi</span>, fuera del intervalo: <span class="math">\sqrt{-1}\,\sqrt{-1} = i \cdot i = -1</span> y <span class="math">\sqrt{(-1)(-1)} = \sqrt1 = 1</span>, justo el signo contrario. La regla de los reales no desaparece por arte de magia: falla exactamente cuando los argumentos suman más de media vuelta. Por eso el curso escribe <span class="math">i</span> y no <span class="math">\sqrt{-1}</span>, y por eso las raíces complejas se dan siempre como la lista completa de <span class="math">n</span> valores.</p></div><div class="lab" id="11-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Raíces de cualquier z: elige z y n y mira las n raíces repartidas en un círculo de radio |z|^(1/n)</h3></div><p class="hint">Elige la parte real y la imaginaria de <span class="math">z</span> (de <span class="math">-12</span> a <span class="math">12</span>, de a <span class="math">0{,}5</span>) y <span class="math">n</span> de 1 a 12. A la izquierda, <span class="math">z</span> con el círculo de su módulo; a la derecha, las <span class="math">n</span> raíces repartidas en el círculo de radio <span class="math">|z|^{1/n}</span>, separadas <span class="math">360^\circ/n</span>, con la raíz principal <span class="math">w_0</span> resaltada. La lectura da el radio, el ángulo de arranque, cada raíz en la forma <span class="math">a + bi</span> y su potencia <span class="math">n</span>-ésima, que vuelve a dar <span class="math">z</span>. Los botones cargan casos: <span class="math">2 + 11i</span> con <span class="math">n = 3</span> (la raíz principal es <span class="math">2 + i</span>), <span class="math">-8</span> con <span class="math">n = 3</span>, <span class="math">-1</span> con <span class="math">n = 2</span>, <span class="math">1</span> con <span class="math">n = 5</span> e <span class="math">i</span> con <span class="math">n = 4</span>.</p><style>
+[id="11-lab-5"] canvas{touch-action:none}
+[id="11-lab-5"] .c11e-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:10px 0}
+[id="11-lab-5"] .c11e-par>div{min-width:0}
+[id="11-lab-5"] .c11e-tit{font:600 12px var(--f-display);color:var(--muted);margin:0 0 4px;letter-spacing:.04em;text-transform:uppercase}
+</style>
+<div class="ctls">
+  <label class="ctl">Re z <output id="c11e-a-o"></output><input id="c11e-a" type="range" min="-12" max="12" step="0.5" value="2"></label>
+  <label class="ctl">Im z <output id="c11e-b-o"></output><input id="c11e-b" type="range" min="-12" max="12" step="0.5" value="11"></label>
+  <label class="ctl">n <output id="c11e-n-o"></output><input id="c11e-n" type="range" min="1" max="12" step="1" value="3"></label>
+</div>
+<div class="btns">
+  <button type="button" id="c11e-p1">2 + 11i, n = 3 (Bombelli)</button>
+  <button type="button" id="c11e-p2">−8, n = 3</button>
+  <button type="button" id="c11e-p3">−1, n = 2</button>
+  <button type="button" id="c11e-p4">1, n = 5</button>
+  <button type="button" id="c11e-p5">i, n = 4</button>
+</div>
+<div class="c11e-par">
+  <div><p class="c11e-tit">El número z</p><canvas id="c11e-z" role="img" aria-label="Plano complejo con el número z y el círculo de su módulo"></canvas></div>
+  <div><p class="c11e-tit" id="c11e-tit">Sus n raíces n-ésimas</p><canvas id="c11e-r" role="img" aria-label="Plano complejo con las n raíces n-ésimas de z repartidas en un círculo de radio raíz n-ésima del módulo de z, con la raíz principal resaltada"></canvas></div>
+</div>
+<div class="legend"><span><i style="background:var(--accent)"></i>z</span><span><i style="background:var(--good)"></i>raíz principal (k = 0)</span><span><i style="background:var(--c-red)"></i>las otras raíces</span></div>
+<div class="readout" id="c11e-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Las raíces de un complejo con NumPy</h3></div><p>Vas a calcular con <code>np.roots</code> las raíces de <span class="math">z^n - 1</span> y de <span class="math">z^3 - (2 + 11i)</span>, y a dibujar los polígonos con Matplotlib. Crea un entorno virtual en una carpeta nueva <code>polar</code> e instala las dos bibliotecas.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\polar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\polar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir ~/polar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/polar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>raices.py</code>. <code>np.roots</code> recibe los coeficientes del polinomio, de mayor a menor grado, y devuelve sus raíces complejas.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Raíces de z^n - 1 y de z^3 - (2 + 11i) con NumPy; dibujo con Matplotlib.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python raices.py   (guarda raices.png y abre la figura)</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def raices_unidad(n):</span>
+<span class="ln">    """Raíces de z^n - 1: coeficientes [1, 0, ..., 0, -1]."""</span>
+<span class="ln">    return np.roots([1] + [0] * (n - 1) + [-1])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ns = (3, 4, 5, 8)</span>
+<span class="ln">fig, ejes = plt.subplots(1, len(ns), figsize=(12, 3.4))</span>
+<span class="ln">t = np.linspace(0, 2 * np.pi, 400)</span>
+<span class="ln">for ax, n in zip(ejes, ns):</span>
+<span class="ln">    r = raices_unidad(n)</span>
+<span class="ln">    exactas = np.exp(2j * np.pi * np.arange(n) / n)</span>
+<span class="ln">    desvio = max(min(abs(r - e)) for e in exactas)</span>
+<span class="ln">    angulos = np.sort(np.degrees(np.angle(r)))</span>
+<span class="ln">    print(f"n = {n}: |raíz| entre {abs(r).min():.12f} y {abs(r).max():.12f}")</span>
+<span class="ln">    print(f"   ángulos (grados): {np.round(angulos, 3)}")</span>
+<span class="ln">    print(f"   |suma| = {abs(r.sum()):.1e}   producto = {np.prod(r).real:+.6f}   distancia a e^(2πik/n): {desvio:.1e}")</span>
+<span class="ln">    p = np.append(r[np.argsort(np.angle(r))], r[np.argsort(np.angle(r))][0])</span>
+<span class="ln">    ax.plot(np.cos(t), np.sin(t), "--", color="gray", lw=1)</span>
+<span class="ln">    ax.plot(p.real, p.imag, "o-")</span>
+<span class="ln">    ax.set_title(f"n = {n}")</span>
+<span class="ln">    ax.set_aspect("equal")</span>
+<span class="ln">    ax.axhline(0, color="gray", lw=0.5)</span>
+<span class="ln">    ax.axvline(0, color="gray", lw=0.5)</span>
+<span class="ln"></span>
+<span class="ln"># Las tres raíces cúbicas de 2 + 11i</span>
+<span class="ln">c = np.roots([1, 0, 0, -(2 + 11j)])</span>
+<span class="ln">print("raíces cúbicas de 2 + 11i:", np.round(c, 6))</span>
+<span class="ln">print("módulo de cada una:", np.round(abs(c), 6), "  sqrt(5) =", round(5 ** 0.5, 6))</span>
+<span class="ln">print("cada raíz al cubo:", np.round(c ** 3, 6))</span>
+<span class="ln"></span>
+<span class="ln"># De Moivre: (cos t + i sen t)^n frente a cos nt + i sen nt</span>
+<span class="ln">theta, n = 0.7, 9</span>
+<span class="ln">izq = (np.cos(theta) + 1j * np.sin(theta)) ** n</span>
+<span class="ln">der = np.cos(n * theta) + 1j * np.sin(n * theta)</span>
+<span class="ln">print("De Moivre, diferencia:", abs(izq - der))</span>
+<span class="ln"></span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("raices.png", dpi=130)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 47 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python raices.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 raices.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">n = 3: |raíz| entre 1.000000000000 y 1.000000000000</span>
+<span class="ln">   ángulos (grados): [-120.    0.  120.]</span>
+<span class="ln">   |suma| = 1.1e-15   producto = +1.000000   distancia a e^(2πik/n): 1.0e-15</span>
+<span class="ln">n = 4: |raíz| entre 1.000000000000 y 1.000000000000</span>
+<span class="ln">   ángulos (grados): [-90.   0.  90. 180.]</span>
+<span class="ln">   |suma| = 4.4e-16   producto = -1.000000   distancia a e^(2πik/n): 5.2e-16</span>
+<span class="ln">n = 5: |raíz| entre 1.000000000000 y 1.000000000000</span>
+<span class="ln">   ángulos (grados): [-144.  -72.    0.   72.  144.]</span>
+<span class="ln">   |suma| = 7.8e-16   producto = +1.000000   distancia a e^(2πik/n): 3.5e-16</span>
+<span class="ln">n = 8: |raíz| entre 1.000000000000 y 1.000000000000</span>
+<span class="ln">   ángulos (grados): [-135.  -90.  -45.    0.   45.   90.  135.  180.]</span>
+<span class="ln">   |suma| = 2.1e-15   producto = -1.000000   distancia a e^(2πik/n): 1.4e-15</span>
+<span class="ln">raíces cúbicas de 2 + 11i: [-1.866025+1.232051j -0.133975-2.232051j  2.      +1.j      ]</span>
+<span class="ln">módulo de cada una: [2.236068 2.236068 2.236068]   sqrt(5) = 2.236068</span>
+<span class="ln">cada raíz al cubo: [2.+11.j 2.+11.j 2.+11.j]</span>
+<span class="ln">De Moivre, diferencia: 7.065756787731808e-16</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> las raíces de <span class="math">z^n - 1</span> tienen módulo 1 y ángulos separados <span class="math">360^\circ/n</span> (para <span class="math">n = 8</span>, de <span class="math">45^\circ</span> en <span class="math">45^\circ</span>): forman el polígono regular de la figura. La suma da del orden de <span class="math">10^{-15}</span>, que es cero salvo el redondeo de la coma flotante del <a href="09-decimales-y-aproximacion.html">capítulo 9</a>, y el producto es <span class="math">+1</span> para <span class="math">n</span> impar y <span class="math">-1</span> para <span class="math">n</span> par, o sea <span class="math">(-1)^{n+1}</span>. Las tres raíces cúbicas de <span class="math">2 + 11i</span> tienen módulo <span class="math">\sqrt5 \approx 2{,}236</span>, una de ellas es <span class="math">2 + i</span>, y elevadas al cubo dan todas <span class="math">2 + 11i</span>: las tres son raíces del mismo número. La fórmula de De Moivre se cumple con una diferencia de <span class="math">10^{-16}</span>, otra vez el redondeo. Si pones <code>n = 7</code> o <code>n = 12</code> en <code>ns</code>, el polígono sigue siendo regular.</p></div></section>
+<section><h2>Las raíces de la unidad y los polígonos regulares</h2><div class="prose"><p>El caso <span class="math">z = 1</span> merece su propia sección: es el más simétrico y el que más se usa. Las soluciones de <span class="math">z^n = 1</span> se llaman <b>raíces n-ésimas de la unidad</b> (<i>n-th roots of unity</i>). Como <span class="math">1 = \cos 0 + i\operatorname{sen} 0</span>, el <a class="ref" href="#c11-raices">Teorema 11.9</a> las da todas con <span class="math">r = 1</span> y <span class="math">\theta = 0</span>.</p></div><div class="enunciado enunciado-teorema" id="c11-unidad"><p class="enunciado-t"><b>Teorema 11.12</b> <span class="nombre">(raíces de la unidad)</span></p><p>Sea <span class="math">\omega = \cos\frac{2\pi}n + i\operatorname{sen}\frac{2\pi}n</span>. Las soluciones de <span class="math">z^n = 1</span> son exactamente</p><div class="math-display">1,\ \omega,\ \omega^2,\ \dots,\ \omega^{n-1}, \qquad \omega^k = \cos\frac{2\pi k}n + i\operatorname{sen}\frac{2\pi k}n.</div><p>Son los vértices de un polígono regular de <span class="math">n</span> lados inscrito en el círculo unidad, con un vértice en <span class="math">1</span>. El producto de dos de ellas es otra de ellas: <span class="math">\omega^j\omega^k = \omega^{(j+k) \bmod n}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-unidad">Teorema 11.12</a></summary><p>Es el <a class="ref" href="#c11-raices">Teorema 11.9</a> con <span class="math">r = 1</span> y <span class="math">\theta = 0</span>, escrito con De Moivre: <span class="math">\omega^k = \cos\frac{2\pi k}n + i\operatorname{sen}\frac{2\pi k}n</span>. Para el producto, <span class="math">\omega^j\omega^k = \omega^{j+k}</span> y, como <span class="math">\omega^n = 1</span>, se pueden quitar las vueltas completas: <span class="math">\omega^{j+k} = \omega^{(j+k) \bmod n}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La última fórmula es la aritmética del reloj de los enteros módulo <span class="math">n</span>, que se estudia en <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a>: multiplicar raíces de la unidad es sumar sus posiciones, y las posiciones se leen en un reloj de <span class="math">n</span> horas.</p></div><figure class="fig fig-comparacion" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 820 330" style="min-width:660px" role="img" aria-label="Cuatro paneles con las raíces n-ésimas de la unidad para n igual a 3, 4, 5 y 6. Cada panel dibuja el círculo unitario y el polígono regular cuyos vértices son las raíces, con el vértice 1 sobre el eje real a la derecha, resaltado. Para n igual a 3, un triángulo con ángulo de 120 grados entre vértices; para 4, un cuadrado con 90 grados, cuyos vértices son 1, i, menos 1 y menos i; para 5, un pentágono con 72 grados; para 6, un hexágono con 60 grados.">
+<defs><marker id="m11-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="105.0" y="38.0" class="t t-b" text-anchor="middle" style="fill:var(--c-tra)">n = 3</text>
+<path d="M23.0 160.0 L187.0 160.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d6-muted)"/>
+<path d="M105.0 242.0 L105.0 78.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d6-muted)"/>
+<circle cx="105.0" cy="160.0" r="66.0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4"/>
+<path d="M171.0 160.0 L72.0 102.8 L72.0 217.2 Z" class="ln" style="stroke:var(--c-tra);stroke-width:2.2;fill:none"/>
+<circle cx="171.0" cy="160.0" r="7" style="fill:var(--good)"/>
+<circle cx="72.0" cy="102.8" r="5" style="fill:var(--c-tra)"/>
+<circle cx="72.0" cy="217.2" r="5" style="fill:var(--c-tra)"/>
+<text x="181.0" y="178.0" class="t t-s t-b k-enl" style="fill:var(--good)">1</text>
+<path d="M129.0 160.0 A24.0 24.0 0 0 0 93.0 139.2" class="ln" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="117.0" y="129.4" class="t t-xs t-mono" style="fill:var(--c-tra)">120°</text>
+<text x="105.0" y="270.0" class="t t-xs t-mono" text-anchor="middle">ω = −½ + (√3/2) i</text>
+<text x="105.0" y="294.0" class="t t-xs t-m" text-anchor="middle">3 vértices, 3 raíces</text>
+<text x="305.0" y="38.0" class="t t-b" text-anchor="middle" style="fill:var(--c-apl)">n = 4</text>
+<path d="M223.0 160.0 L387.0 160.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d6-muted)"/>
+<path d="M305.0 242.0 L305.0 78.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d6-muted)"/>
+<circle cx="305.0" cy="160.0" r="66.0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4"/>
+<path d="M371.0 160.0 L305.0 94.0 L239.0 160.0 L305.0 226.0 Z" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;fill:none"/>
+<circle cx="371.0" cy="160.0" r="7" style="fill:var(--good)"/>
+<circle cx="305.0" cy="94.0" r="5" style="fill:var(--c-apl)"/>
+<circle cx="239.0" cy="160.0" r="5" style="fill:var(--c-apl)"/>
+<circle cx="305.0" cy="226.0" r="5" style="fill:var(--c-apl)"/>
+<text x="381.0" y="178.0" class="t t-s t-b k-enl" style="fill:var(--good)">1</text>
+<path d="M329.0 160.0 A24.0 24.0 0 0 0 305.0 136.0" class="ln" style="stroke:var(--c-apl);stroke-width:2"/>
+<text x="325.3" y="135.7" class="t t-xs t-mono" style="fill:var(--c-apl)">90°</text>
+<text x="305.0" y="270.0" class="t t-xs t-mono" text-anchor="middle">ω = i</text>
+<text x="305.0" y="294.0" class="t t-xs t-m" text-anchor="middle">4 vértices, 4 raíces</text>
+<text x="505.0" y="38.0" class="t t-b" text-anchor="middle" style="fill:var(--c-enl)">n = 5</text>
+<path d="M423.0 160.0 L587.0 160.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d6-muted)"/>
+<path d="M505.0 242.0 L505.0 78.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d6-muted)"/>
+<circle cx="505.0" cy="160.0" r="66.0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4"/>
+<path d="M571.0 160.0 L525.4 97.2 L451.6 121.2 L451.6 198.8 L525.4 222.8 Z" class="ln" style="stroke:var(--c-enl);stroke-width:2.2;fill:none"/>
+<circle cx="571.0" cy="160.0" r="7" style="fill:var(--good)"/>
+<circle cx="525.4" cy="97.2" r="5" style="fill:var(--c-enl)"/>
+<circle cx="451.6" cy="121.2" r="5" style="fill:var(--c-enl)"/>
+<circle cx="451.6" cy="198.8" r="5" style="fill:var(--c-enl)"/>
+<circle cx="525.4" cy="222.8" r="5" style="fill:var(--c-enl)"/>
+<text x="581.0" y="178.0" class="t t-s t-b k-enl" style="fill:var(--good)">1</text>
+<path d="M529.0 160.0 A24.0 24.0 0 0 0 512.4 137.2" class="ln" style="stroke:var(--c-enl);stroke-width:2"/>
+<text x="529.4" y="140.5" class="t t-xs t-mono" style="fill:var(--c-enl)">72°</text>
+<text x="505.0" y="270.0" class="t t-xs t-mono" text-anchor="middle">ω = cos 72° + i sen 72°</text>
+<text x="505.0" y="294.0" class="t t-xs t-m" text-anchor="middle">5 vértices, 5 raíces</text>
+<text x="705.0" y="38.0" class="t t-b" text-anchor="middle" style="fill:var(--c-red)">n = 6</text>
+<path d="M623.0 160.0 L787.0 160.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d6-muted)"/>
+<path d="M705.0 242.0 L705.0 78.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d6-muted)"/>
+<circle cx="705.0" cy="160.0" r="66.0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4"/>
+<path d="M771.0 160.0 L738.0 102.8 L672.0 102.8 L639.0 160.0 L672.0 217.2 L738.0 217.2 Z" class="ln" style="stroke:var(--c-red);stroke-width:2.2;fill:none"/>
+<circle cx="771.0" cy="160.0" r="7" style="fill:var(--good)"/>
+<circle cx="738.0" cy="102.8" r="5" style="fill:var(--c-red)"/>
+<circle cx="672.0" cy="102.8" r="5" style="fill:var(--c-red)"/>
+<circle cx="639.0" cy="160.0" r="5" style="fill:var(--c-red)"/>
+<circle cx="672.0" cy="217.2" r="5" style="fill:var(--c-red)"/>
+<circle cx="738.0" cy="217.2" r="5" style="fill:var(--c-red)"/>
+<text x="781.0" y="178.0" class="t t-s t-b k-enl" style="fill:var(--good)">1</text>
+<path d="M729.0 160.0 A24.0 24.0 0 0 0 717.0 139.2" class="ln" style="stroke:var(--c-red);stroke-width:2"/>
+<text x="731.6" y="144.0" class="t t-xs t-mono" style="fill:var(--c-red)">60°</text>
+<text x="705.0" y="270.0" class="t t-xs t-mono" text-anchor="middle">ω = ½ + (√3/2) i</text>
+<text x="705.0" y="294.0" class="t t-xs t-m" text-anchor="middle">6 vértices, 6 raíces</text>
+</svg></div><figcaption><b>Los polígonos de las raíces de la unidad para <span class="math">n = 3, 4, 5</span> y <span class="math">6</span>.</b> Cuatro paneles con el círculo unidad y el polígono regular cuyos vértices son las raíces, todos con el vértice <span class="math">1</span> resaltado a la derecha. El triángulo tiene <span class="math">120^\circ</span> entre vértices, con <span class="math">\omega = -\tfrac12 + \tfrac{\sqrt3}2 i</span>; el cuadrado, <span class="math">90^\circ</span> y <span class="math">\omega = i</span>; el pentágono, <span class="math">72^\circ</span>; el hexágono, <span class="math">60^\circ</span> y <span class="math">\omega = \tfrac12 + \tfrac{\sqrt3}2 i</span>.</figcaption></figure><div class="prose"><p>Para <span class="math">n = 2</span> salen <span class="math">\pm 1</span>. Para <span class="math">n = 4</span> salen <span class="math">1, i, -1, -i</span>, las de la <a href="10-complejos.html">figura del capítulo anterior</a>. Para <span class="math">n = 3</span>, <span class="math">1</span> y <span class="math">\omega, \omega^2 = -\tfrac12 \pm \tfrac{\sqrt3}2 i</span>, que son las que aparecían en el cálculo con Cardano. Una propiedad de todas es que están <b>equilibradas</b>.</p></div><div class="enunciado enunciado-proposicion" id="c11-suma-cero"><p class="enunciado-t"><b>Proposición 11.13</b> <span class="nombre">(las raíces de la unidad suman cero)</span></p><p>Si <span class="math">n \ge 2</span>, entonces <span class="math">1 + \omega + \omega^2 + \dots + \omega^{n-1} = 0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-suma-cero">Proposición 11.13</a></summary><p>Sea <span class="math">S</span> la suma. Multiplicando por <span class="math">\omega</span> se corre cada término: <span class="math">\omega S = \omega + \omega^2 + \dots + \omega^{n-1} + \omega^n = S - 1 + \omega^n = S</span>, porque <span class="math">\omega^n = 1</span>. Entonces <span class="math">(\omega - 1)S = 0</span>, y como <span class="math">\omega \ne 1</span> cuando <span class="math">n \ge 2</span>, el producto de números complejos solo es cero si un factor lo es: <span class="math">S = 0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay una forma geométrica de verlo: si se ponen las <span class="math">n</span> flechas del origen a las raíces una a continuación de la otra, cada una girada <span class="math">2\pi/n</span> respecto de la anterior, forman un polígono regular que se cierra. Se vuelve al punto de partida, y la suma, que es el desplazamiento total, es cero. En términos físicos, el centro de masa de las <span class="math">n</span> raíces es el origen.</p></div><figure class="fig fig-esquema" id="11-diagrama-7"><div class="lienzo"><svg viewBox="0 0 820 360" style="min-width:660px" role="img" aria-label="Por qué las raíces de la unidad suman cero, con n igual a 5. A la izquierda, las cinco raíces quintas de la unidad como puntos del círculo unitario: 1, omega, omega al cuadrado, omega al cubo y omega a la cuarta. A la derecha, las mismas cinco flechas puestas una a continuación de la otra, cada una girada 72 grados respecto de la anterior: forman un pentágono regular que se cierra, así que la suma de todas es cero. Abajo, el argumento algebraico: omega menos 1 por la suma es omega a la quinta menos 1, que es cero, y omega menos 1 no es cero.">
+<defs><marker id="m11-d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m11-d7-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m11-d7-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m11-d7-c-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="m11-d7-c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="m11-d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m11-d7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m11-d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<path d="M30.0 170.0 L270.0 170.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d7-muted)"/>
+<path d="M150.0 290.0 L150.0 50.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d7-muted)"/>
+<text x="268.0" y="188.0" class="t t-s t-m" text-anchor="end">Re</text>
+<text x="158.0" y="58.0" class="t t-s t-m">Im</text>
+<circle cx="150.0" cy="170.0" r="90.0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4"/>
+<circle cx="240.0" cy="170.0" r="7" style="fill:var(--good)"/>
+<text x="252.0" y="188.0" class="t t-b" text-anchor="start" style="fill:var(--good)">1</text>
+<circle cx="177.8" cy="84.4" r="7" style="fill:var(--c-tra)"/>
+<text x="189.8" y="76.4" class="t t-b" text-anchor="start" style="fill:var(--c-tra)">ω</text>
+<circle cx="77.2" cy="117.1" r="7" style="fill:var(--c-apl)"/>
+<text x="65.2" y="109.1" class="t t-b" text-anchor="end" style="fill:var(--c-apl)">ω²</text>
+<circle cx="77.2" cy="222.9" r="7" style="fill:var(--c-enl)"/>
+<text x="65.2" y="240.9" class="t t-b" text-anchor="end" style="fill:var(--c-enl)">ω³</text>
+<circle cx="177.8" cy="255.6" r="7" style="fill:var(--warm)"/>
+<text x="189.8" y="273.6" class="t t-b" text-anchor="start" style="fill:var(--warm)">ω⁴</text>
+<text x="150.0" y="322.0" class="t t-s" text-anchor="middle">las cinco raíces quintas de 1</text>
+<path d="M560.0 280.0 L660.0 280.0" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m11-d7-good)"/>
+<text x="610.0" y="300.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<path d="M660.0 280.0 L690.9 184.9" class="ln" style="stroke:var(--c-tra);stroke-width:3" marker-end="url(#m11-d7-c-tra)"/>
+<text x="693.5" y="236.4" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">ω</text>
+<path d="M690.9 184.9 L610.0 126.1" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m11-d7-c-apl)"/>
+<text x="656.5" y="145.5" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-apl)">ω²</text>
+<path d="M610.0 126.1 L529.1 184.9" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#m11-d7-c-enl)"/>
+<text x="549.5" y="155.5" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-enl)">ω³</text>
+<path d="M529.1 184.9 L560.0 280.0" class="ln" style="stroke:var(--warm);stroke-width:3" marker-end="url(#m11-d7-warm)"/>
+<text x="526.5" y="238.4" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">ω⁴</text>
+<circle cx="560.0" cy="280.0" r="6" style="fill:var(--accent)"/>
+<text x="550.0" y="300.0" class="t t-xs t-m" text-anchor="end">inicio y fin</text>
+<text x="560.0" y="322.0" class="t t-s" text-anchor="middle">puestas una tras otra, se cierran</text>
+<text x="470.0" y="36.0" class="t t-b k-enl">1 + ω + ω² + ω³ + ω⁴ = 0</text>
+<text x="20.0" y="352.0" class="t t-s t-m">(ω − 1)(1 + ω + ω² + ω³ + ω⁴) = ω⁵ − 1 = 0, y ω − 1 ≠ 0, así que la suma es 0.</text>
+</svg></div><figcaption><b>Por qué suman cero, para <span class="math">n = 5</span>.</b> A la izquierda, las cinco raíces quintas de la unidad, <span class="math">1, \omega, \omega^2, \omega^3, \omega^4</span>, como puntos del círculo unidad. A la derecha, las cinco flechas puestas una a continuación de la otra, cada una girada <span class="math">72^\circ</span> respecto de la anterior: forman un pentágono regular que se cierra. Arriba, la igualdad <span class="math">1 + \omega + \omega^2 + \omega^3 + \omega^4 = 0</span>. Abajo, el argumento algebraico: <span class="math">(\omega - 1)(1 + \omega + \dots + \omega^4) = \omega^5 - 1 = 0</span> y <span class="math">\omega - 1 \ne 0</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c11-ej-pentagono"><p class="enunciado-t"><b>Ejemplo 11.14</b> <span class="nombre">(el coseno de 72°, exacto)</span></p><p>La suma cero con <span class="math">n = 5</span> da el valor exacto de <span class="math">\cos 72^\circ</span>. Agrupando por conjugados, <span class="math">\omega + \omega^4 = 2\cos 72^\circ</span> y <span class="math">\omega^2 + \omega^3 = 2\cos 144^\circ</span>, así que <span class="math">1 + 2\cos 72^\circ + 2\cos 144^\circ = 0</span>. Como <span class="math">144^\circ = 2 \cdot 72^\circ</span> y De Moivre con <span class="math">n = 2</span> da <span class="math">\cos 2\theta = 2\cos^2\theta - 1</span>, con <span class="math">x = \cos 72^\circ</span> queda <span class="math">1 + 2x + 2(2x^2 - 1) = 0</span>, es decir, <span class="math">4x^2 + 2x - 1 = 0</span>. Como <span class="math">x &gt; 0</span>,</p><div class="math-display">\cos 72^\circ = \cos\frac{2\pi}5 = \frac{\sqrt5 - 1}4 \approx 0{,}309.</div><p>Es la <b>razón áurea</b> (<i>golden ratio</i>) disfrazada: <span class="math">\tfrac{\sqrt5 - 1}4 = \tfrac1{2\varphi}</span> con <span class="math">\varphi = \tfrac{1 + \sqrt5}2</span>. Con regla y compás se dibujan los números que se escriben con sumas, productos, cocientes y raíces cuadradas, y por eso el pentágono, cuyo coseno solo lleva una raíz cuadrada, se puede construir. Gauss, siendo estudiante, descubrió en 1796 que el polígono de 17 lados también, y lo publicó en las <i>Disquisitiones Arithmeticae</i> (1801).</p></div><div class="prose"><p>No todas las raíces de la unidad son iguales. <span class="math">\omega</span> genera todas las demás con sus potencias, pero hay otras que no: si <span class="math">n = 6</span>, las potencias de <span class="math">\omega^2</span> son <span class="math">1, \omega^2, \omega^4</span> y vuelven al <span class="math">1</span> después de 3 pasos, sin tocar el resto. Una raíz es <b>primitiva</b> (<i>primitive root of unity</i>) si sus potencias recorren las <span class="math">n</span> raíces. Resulta que <span class="math">\omega^k</span> es primitiva exactamente cuando <span class="math">k</span> y <span class="math">n</span> no tienen divisores comunes (cuando el <b>máximo común divisor</b>, <i>greatest common divisor</i>, es 1): un salto de <span class="math">k</span> posiciones en un reloj de <span class="math">n</span> horas pasa por todas solo en ese caso. La cantidad de primitivas es el número de enteros entre <span class="math">1</span> y <span class="math">n</span> primos con <span class="math">n</span>, la <b>función <span class="math">\varphi</span> de Euler</b> (<i>Euler's totient function</i>). El laboratorio la cuenta.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Raíces de la unidad: mueve n y mira el polígono regular inscrito en el círculo</h3></div><p class="hint">Mueve <span class="math">n</span> de 1 a 24 con el deslizador. El plano muestra las <span class="math">n</span> raíces <span class="math">n</span>-ésimas de la unidad como vértices del polígono regular, con el <span class="math">1</span> resaltado. La lectura da el ángulo entre vértices, <span class="math">\omega</span> en forma <span class="math">a + bi</span> (con la forma exacta cuando es corta, como <span class="math">n = 3, 4, 6</span>), la suma de las <span class="math">n</span> raíces y su producto. Activa «Dibujar los saltos» y mueve <span class="math">k</span>: el recorrido <span class="math">1 \to \omega^k \to \omega^{2k} \to \dots</span> dibuja polígonos o estrellas, y la lectura dice cuántos saltos tarda en volver al 1 y si <span class="math">\omega^k</span> es primitiva.</p><style>
+[id="11-lab-2"] canvas{touch-action:none}
+</style>
+<div class="ctls">
+  <label class="ctl">n <output id="c11b-n-o"></output><input id="c11b-n" type="range" min="1" max="24" step="1" value="6"></label>
+  <label class="ctl" id="c11b-kl">k (salto) <output id="c11b-k-o"></output><input id="c11b-k" type="range" min="1" max="23" step="1" value="2"></label>
+</div>
+<div class="opciones">
+  <label><input type="checkbox" id="c11b-poli" checked> Dibujar el polígono regular</label>
+  <label><input type="checkbox" id="c11b-est"> Dibujar los saltos 1 → ωᵏ → ω²ᵏ → …</label>
+</div>
+<canvas id="c11b-cv" role="img" aria-label="Círculo unidad con las n raíces n-ésimas de la unidad como vértices de un polígono regular, la raíz 1 resaltada y, si se activa, el recorrido de las potencias de omega a la k"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>1</span><span><i style="background:var(--c-tra)"></i>raíces ωʲ</span><span><i style="background:var(--c-red)"></i>recorrido de los saltos</span></div>
+<div class="readout" id="c11b-out" aria-live="polite"></div></div><div class="prose"><p>Hay una última pieza, que dice que las raíces de la unidad son <b>todas</b> las que necesita el polinomio <span class="math">z^n - 1</span>.</p></div><div class="enunciado enunciado-corolario" id="c11-factorizacion-unidad"><p class="enunciado-t"><b>Corolario 11.15</b> <span class="nombre">(la factorización de zⁿ − 1)</span></p><p><span class="math">z^n - 1 = (z - 1)(z - \omega)(z - \omega^2)\cdots(z - \omega^{n-1})</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-factorizacion-unidad">Corolario 11.15</a></summary><p>La diferencia <span class="math">D(z) = (z^n - 1) - \prod_k (z - \omega^k)</span> tiene grado menor que <span class="math">n</span>, porque en los dos polinomios el término de mayor grado es <span class="math">z^n</span> y se cancela. Pero <span class="math">D</span> se anula en las <span class="math">n</span> raíces <span class="math">\omega^k</span>, que son distintas. Un polinomio no nulo de grado <span class="math">d</span> sobre un cuerpo tiene a lo sumo <span class="math">d</span> raíces (se prueba dividiendo por <span class="math">z - c</span> cada vez que <span class="math">c</span> es raíz, y se ve en <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra</a>), así que <span class="math">D</span> es el polinomio cero. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="ml"><b>En la práctica</b><p><b>La transformada de Fourier discreta y su versión rápida.</b> Para analizar una señal de <span class="math">N</span> muestras (un sonido, una fila de píxeles, una señal de radio), la <b>transformada discreta de Fourier</b> (<i>discrete Fourier transform</i>, DFT) la compara con <span class="math">N</span> ondas de frecuencias distintas, y esa comparación es una suma con los números <span class="math">\omega_N^{jk}</span>, las raíces <span class="math">N</span>-ésimas de la unidad. Hecha directamente cuesta del orden de <span class="math">N^2</span> operaciones. El algoritmo de Cooley y Tukey, publicado en 1965, usa la simetría de las raíces (<span class="math">\omega^{j+N/2} = -\omega^j</span> y <span class="math">\omega^{2}</span> es raíz de orden <span class="math">N/2</span>) para bajarlo a del orden de <span class="math">N\log N</span>: es la <b>transformada rápida de Fourier</b> (<i>fast Fourier transform</i>, FFT), que en Python ofrece <code>numpy.fft</code> y que está dentro del análisis de audio, del procesamiento de imágenes y de la modulación de las redes WiFi, 4G y 5G, que reparten los datos en muchas ondas a la vez.</p></div><div class="caso"><b>Un caso real</b><p><b>Los puntos de una modulación de fase.</b> Para mandar bits por radio, una de las técnicas más simples es la <b>modulación por desplazamiento de fase</b> (<i>phase-shift keying</i>, PSK): cada grupo de bits se manda como una onda de la misma amplitud pero con una fase distinta. Representada como número complejo, cada fase es un punto del círculo unidad, y los puntos están <b>equiespaciados</b>, como las raíces de la unidad. Con 4 puntos (QPSK, <i>quadrature phase-shift keying</i>, «modulación de fase en cuadratura») se mandan 2 bits por símbolo, con 8 (8-PSK, <i>8-phase-shift keying</i>) se mandan 3, y 8-PSK se usa, por ejemplo, en la televisión por satélite del estándar DVB-S2 (<i>Digital Video Broadcasting – Satellite, second generation</i>, la segunda generación del estándar europeo de televisión digital por satélite), donde cada símbolo es uno de ocho puntos del círculo. Los puntos se reparten parejo para que, aunque el ruido los desplace un poco, siga siendo claro cuál es el más cercano.</p></div></section>
+<section><h2>La notación e^(iθ)</h2><div class="prose"><p>La fórmula de De Moivre y el teorema del producto tienen una forma que recuerda a otra cosa. El producto dice <span class="math">(\cos\alpha + i\operatorname{sen}\alpha)(\cos\beta + i\operatorname{sen}\beta) = \cos(\alpha + \beta) + i\operatorname{sen}(\alpha + \beta)</span>, y De Moivre dice que la potencia <span class="math">n</span>-ésima multiplica el ángulo. Son las leyes de las <b>potencias</b>: <span class="math">e^x e^y = e^{x+y}</span> y <span class="math">(e^x)^n = e^{nx}</span>. Eso sugiere abreviar.</p></div><div class="enunciado enunciado-definicion" id="c11-def-exp"><p class="enunciado-t"><b>Definición 11.16</b> <span class="nombre">(notación e^(iθ))</span></p><p>Para <span class="math">\theta \in \mathbb{R}</span> se escribe</p><div class="math-display" id="eq:c11-euler">e^{i\theta} = \cos\theta + i\operatorname{sen}\theta.\tag{11.6}</div><p>Con esta notación, todo <span class="math">z \ne 0</span> se escribe <span class="math">z = r\,e^{i\theta}</span>, y el producto, el cociente y las potencias son <span class="math">\ r e^{i\alpha}\cdot s e^{i\beta} = rs\,e^{i(\alpha+\beta)}</span>, <span class="math">\ \dfrac{re^{i\alpha}}{se^{i\beta}} = \dfrac rs e^{i(\alpha-\beta)}</span> y <span class="math">(re^{i\theta})^n = r^ne^{in\theta}</span>.</p></div><div class="prose"><p>Aquí <span class="math">e^{i\theta}</span> es solo una <b>abreviatura</b> de <span class="math">\cos\theta + i\operatorname{sen}\theta</span>, y las tres reglas son el <a class="ref" href="#c11-producto">Teorema 11.3</a>, el <a class="ref" href="#c11-cociente">Corolario 11.5</a> y el <a class="ref" href="#c11-moivre">Teorema 11.6</a> con otra letra: no se supone nada de la exponencial. Lo que da peso a la notación es que las reglas de los exponentes se cumplen. Sus consecuencias se leen casi solas: <span class="math">e^{i\cdot 0} = 1</span>; <span class="math">e^{i\pi} = -1</span>, que se acostumbra a escribir <span class="math">e^{i\pi} + 1 = 0</span> y reúne en una línea los cinco números más usados, <span class="math">0</span>, <span class="math">1</span>, <span class="math">e</span>, <span class="math">i</span> y <span class="math">\pi</span>; y las raíces de la unidad son <span class="math">\omega^k = e^{2\pi i k/n}</span>. Las raíces de un complejo son <span class="math">\sqrt[n]r\,e^{i(\theta + 2\pi k)/n}</span>.</p></div><figure class="fig fig-comparacion" id="11-diagrama-8"><div class="lienzo"><svg viewBox="0 0 820 360" style="min-width:660px" role="img" aria-label="Cuatro maneras de escribir el mismo número, z igual a 1 más i, y para qué sirve cada una. Primera fila, el par ordenado (1, 1): es la definición, y las operaciones se hacen coordenada por coordenada. Segunda fila, la forma binómica 1 más i: sirve para sumar y restar. Tercera fila, la forma polar, raíz de 2 por coseno de 45 grados más i seno de 45 grados: sirve para multiplicar, dividir, elevar a potencias y sacar raíces. Cuarta fila, la notación exponencial, raíz de 2 por e elevado a i pi sobre 4: es la forma polar en forma abreviada, y su justificación está en otros cursos.">
+<defs><marker id="m11-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="30.0" class="t t-xs t-b t-m">ESCRITURA</text>
+<text x="190.0" y="30.0" class="t t-xs t-b t-m">EL NÚMERO z = 1 + i</text>
+<text x="520.0" y="30.0" class="t t-xs t-b t-m">LO QUE SE HACE CON ELLA SIN ESFUERZO</text>
+<rect x="10.0" y="48.0" width="800.0" height="58.0" rx="8" class="c-tra"/>
+<text x="24.0" y="83.0" class="t t-b">Par ordenado</text>
+<text x="190.0" y="83.0" class="t t-mono">(1, 1)</text>
+<text x="520.0" y="83.0" class="t t-s">definir los complejos; sumar por coordenadas</text>
+<rect x="10.0" y="118.0" width="800.0" height="58.0" rx="8" class="c-apl"/>
+<text x="24.0" y="153.0" class="t t-b">Binómica</text>
+<text x="190.0" y="153.0" class="t t-mono">1 + i</text>
+<text x="520.0" y="153.0" class="t t-s">sumar, restar, conjugar</text>
+<rect x="10.0" y="188.0" width="800.0" height="58.0" rx="8" class="c-enl"/>
+<text x="24.0" y="223.0" class="t t-b">Polar</text>
+<text x="190.0" y="223.0" class="t t-mono">√2 (cos 45° + i sen 45°)</text>
+<text x="520.0" y="223.0" class="t t-s">multiplicar, dividir, potencias y raíces</text>
+<rect x="10.0" y="258.0" width="800.0" height="58.0" rx="8" class="c-red"/>
+<text x="24.0" y="293.0" class="t t-b">Exponencial</text>
+<text x="190.0" y="293.0" class="t t-mono">√2 e^(iπ/4)</text>
+<text x="520.0" y="293.0" class="t t-s">lo mismo que la polar, más corto</text>
+<text x="20.0" y="338.0" class="t t-s t-m">Son el mismo número: cambia la escritura, no el punto del plano.</text>
+</svg></div><figcaption><b>Cuatro escrituras del mismo número, <span class="math">z = 1 + i</span>.</b> Una tabla con tres columnas (la escritura, el número y lo que se hace con ella sin esfuerzo) y cuatro filas. El par ordenado <span class="math">(1, 1)</span>, la definición, que sirve para definir los complejos y sumar por coordenadas. La forma binómica <span class="math">1 + i</span>, para sumar, restar y conjugar. La forma polar <span class="math">\sqrt2\,(\cos 45^\circ + i\operatorname{sen} 45^\circ)</span>, para multiplicar, dividir, elevar a potencias y sacar raíces. La forma exponencial <span class="math">\sqrt2\,e^{i\pi/4}</span>, que es la polar más corta. Debajo, una frase: son el mismo número, cambia la escritura y no el punto del plano.</figcaption></figure><div class="prose"><p>La notación fue elegida por Euler. En su <i>Introductio in analysin infinitorum</i> (1748), el libro que fijó la forma moderna del análisis, aparece la <b>fórmula de Euler</b> <a class="ref" href="#eq:c11-euler">(11.6)</a>, que Euler obtuvo con series infinitas: si en la serie <span class="math">e^x = \sum x^n/n!</span> se pone <span class="math">x = i\theta</span> y se separan los términos reales de los imaginarios, salen las series del coseno y del seno. La sustitución <span class="math">x = i\theta</span> en la serie exponencial es de <a href="https://aaramirez.github.io/mate-variable-compleja/temario.html" target="_blank" rel="noopener">Variable compleja</a>, y la convergencia de las series es de <a href="https://aaramirez.github.io/mate-sucesiones-y-series/temario.html" target="_blank" rel="noopener">Sucesiones y series</a>. Lo que <b>no</b> es de este capítulo es la exponencial <span class="math">e^z</span> para un complejo <span class="math">z</span> cualquiera y su inversa, el logaritmo complejo: son de <a href="https://aaramirez.github.io/mate-variable-compleja/temario.html" target="_blank" rel="noopener">Variable compleja</a>. Aquí <span class="math">e^{i\theta}</span> se usa solo como notación para escribir el ángulo.</p><p>Con una advertencia. Como <span class="math">e^{i\theta} = e^{i(\theta + 2\pi)}</span>, no se puede «despejar» <span class="math">\theta</span> sin más: el logaritmo de un complejo tiene infinitos valores, uno por cada vuelta, como los infinitos argumentos del principio del capítulo. Es el mismo fenómeno, y por eso el logaritmo complejo necesita, como el argumento, elegir una rama.</p></div></section>
+<section><h2>El teorema fundamental del álgebra</h2><div class="prose"><p>En <span class="math">\mathbb{R}</span>, <span class="math">x^2 + 1 = 0</span> no tiene solución. Se amplió el sistema y apareció <span class="math">i</span>, con una pregunta de fondo: ¿habrá que ampliar otra vez para <span class="math">z^3 + z + 1 = 0</span>, para <span class="math">z^5 - 3z + 7 = 0</span>, para cualquier polinomio? La respuesta es lo contrario de una cadena infinita de ampliaciones: es el <b>teorema fundamental del álgebra</b> (<i>fundamental theorem of algebra</i>).</p></div><div class="enunciado enunciado-teorema" id="c11-tfa"><p class="enunciado-t"><b>Teorema 11.17</b> <span class="nombre">(teorema fundamental del álgebra)</span></p><p>Todo polinomio no constante con coeficientes complejos tiene al menos una raíz en <span class="math">\mathbb{C}</span>.</p></div><div class="prose"><p>Este es solo el enunciado. Su demostración es de <a href="https://aaramirez.github.io/mate-variable-compleja/temario.html" target="_blank" rel="noopener">Variable compleja</a>, por ejemplo con el teorema de Liouville; también hay demostraciones algebraicas, con la teoría de Galois. Todas usan, de una forma u otra, la completitud de los reales: la algebraica necesita que un polinomio real de grado impar tenga una raíz real, y eso sale del teorema del valor intermedio, que descansa en el axioma del supremo del <a href="07-supremo.html">capítulo 7</a>. El nombre «fundamental» es histórico: el teorema es difícil y no es de álgebra pura. D'Alembert dio en 1746 una demostración incompleta, y Gauss presentó otra en su tesis de 1799 y dio tres más, entre 1815 y 1849.</p><p>El teorema ya se ve en acción en las raíces: para los polinomios de la forma <span class="math">z^n - a</span> lo demostró el <a class="ref" href="#c11-raices">Teorema 11.9</a>. Y se junta con el <b>teorema del factor</b> (<i>factor theorem</i>), que dice que si <span class="math">c</span> es raíz de <span class="math">P</span> entonces <span class="math">z - c</span> divide a <span class="math">P</span>, para dar el resultado que explica el nombre.</p></div><div class="enunciado enunciado-corolario" id="c11-factorizacion"><p class="enunciado-t"><b>Corolario 11.18</b> <span class="nombre">(todo polinomio se factoriza en lineales)</span></p><p>Todo polinomio <span class="math">P(z) = a_n z^n + \dots + a_0</span> de grado <span class="math">n \ge 1</span> con coeficientes complejos se escribe <span class="math">P(z) = a_n(z - z_1)(z - z_2)\cdots(z - z_n)</span>, con <span class="math">z_1, \dots, z_n \in \mathbb{C}</span> (no necesariamente distintos). Tiene exactamente <span class="math">n</span> raíces contadas con <b>multiplicidad</b> (<i>multiplicity</i>: una raíz doble cuenta dos veces).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-factorizacion">Corolario 11.18</a></summary><p>Por inducción sobre <span class="math">n</span>. Si <span class="math">n = 1</span>, <span class="math">a_1 z + a_0 = a_1(z - (-a_0/a_1))</span>. Si <span class="math">n &gt; 1</span>, el <a class="ref" href="#c11-tfa">Teorema 11.17</a> da una raíz <span class="math">z_1</span>, y por el teorema del factor <span class="math">P(z) = (z - z_1)Q(z)</span> con <span class="math">Q</span> de grado <span class="math">n - 1</span> y el mismo coeficiente principal; se aplica la hipótesis de inducción a <span class="math">Q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para polinomios reales hay una versión más cercana a lo que se estudia en cálculo.</p></div><div class="enunciado enunciado-corolario" id="c11-factorizacion-real"><p class="enunciado-t"><b>Corolario 11.19</b> <span class="nombre">(factores reales de grado 1 o 2)</span></p><p>Todo polinomio con coeficientes <b>reales</b> es un producto de polinomios reales de grado 1 o 2.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-factorizacion-real">Corolario 11.19</a></summary><p>Por el <a class="ref" href="#c11-factorizacion">Corolario 11.18</a> se factoriza en lineales complejas. Las raíces reales dan factores reales <span class="math">z - c</span>. Una raíz no real <span class="math">z_0</span> viene acompañada de su conjugada <span class="math">\bar z_0</span> (por el <a class="ref" href="10-complejos.html.html#c10-raices-conjugadas">Corolario 10.9</a>), y el producto <span class="math">(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2</span> tiene coeficientes reales. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c11-ej-z4"><p class="enunciado-t"><b>Ejemplo 11.20</b> <span class="nombre">(z⁴ + 1 en dos cuadráticas reales)</span></p><p>Las raíces de <span class="math">z^4 = -1</span> son las raíces cuartas de <span class="math">-1</span>: <span class="math">e^{i\pi/4}, e^{3i\pi/4}, e^{5i\pi/4}, e^{7i\pi/4}</span>, es decir, <span class="math">\tfrac{\sqrt2}2(\pm 1 \pm i)</span>. Agrupando cada una con su conjugada, <span class="math">z^4 + 1 = (z^2 - \sqrt2\,z + 1)(z^2 + \sqrt2\,z + 1)</span>. Ningún factor tiene raíces reales, y los dos se escribieron sin salir de coeficientes reales: se usó <span class="math">z_0 + \bar z_0 = \sqrt2</span>, <span class="math">|z_0|^2 = 1</span> para el primero y los opuestos para el segundo.</p></div><div class="prose"><p>Los complejos son, además, el único sistema del curso que no necesita ampliarse para resolver ecuaciones polinómicas. Es lo que cierra la escalera.</p></div><figure class="fig fig-esquema" id="11-diagrama-9"><div class="lienzo"><svg viewBox="0 0 820 360" style="min-width:660px" role="img" aria-label="Una escalera de cinco sistemas numéricos, cada uno con la ecuación que el anterior no podía resolver. En los naturales, x más 3 igual a 1 no tiene solución, y los enteros la resuelven. En los enteros, 2x igual a 1 no tiene solución, y los racionales la resuelven. En los racionales, x al cuadrado igual a 2 no tiene solución, y los reales la resuelven. En los reales, x al cuadrado igual a menos 1 no tiene solución, y los complejos la resuelven. En los complejos, toda ecuación polinómica de grado al menos 1 tiene solución, por el teorema fundamental del álgebra, y la escalera se detiene.">
+<defs><marker id="m11-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m11-d9-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="20.0" y="120.0" width="148.0" height="150.0" rx="10" class="c-tra"/>
+<text x="34.0" y="160.0" class="t t-b" style="font-size:28px">ℕ</text>
+<text x="34.0" y="198.0" class="t t-xs t-m">sin solución en ℕ:</text>
+<text x="34.0" y="222.0" class="t t-s t-mono">x + 3 = 1</text>
+<text x="34.0" y="256.0" class="t t-xs t-b">falta restar</text>
+<path d="M169.0 70.0 L187.0 70.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d9-muted)"/>
+<rect x="188.0" y="110.0" width="148.0" height="160.0" rx="10" class="c-apl"/>
+<text x="202.0" y="150.0" class="t t-b" style="font-size:28px">ℤ</text>
+<text x="202.0" y="188.0" class="t t-xs t-m">sin solución en ℤ:</text>
+<text x="202.0" y="212.0" class="t t-s t-mono">2x = 1</text>
+<text x="202.0" y="256.0" class="t t-xs t-b">falta dividir</text>
+<path d="M337.0 70.0 L355.0 70.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d9-muted)"/>
+<rect x="356.0" y="100.0" width="148.0" height="170.0" rx="10" class="c-enl"/>
+<text x="370.0" y="140.0" class="t t-b" style="font-size:28px">ℚ</text>
+<text x="370.0" y="178.0" class="t t-xs t-m">sin solución en ℚ:</text>
+<text x="370.0" y="202.0" class="t t-s t-mono">x² = 2</text>
+<text x="370.0" y="256.0" class="t t-xs t-b">falta medir</text>
+<path d="M505.0 70.0 L523.0 70.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d9-muted)"/>
+<rect x="524.0" y="90.0" width="148.0" height="180.0" rx="10" class="c-red"/>
+<text x="538.0" y="130.0" class="t t-b" style="font-size:28px">ℝ</text>
+<text x="538.0" y="168.0" class="t t-xs t-m">sin solución en ℝ:</text>
+<text x="538.0" y="192.0" class="t t-s t-mono">x² = −1</text>
+<text x="538.0" y="256.0" class="t t-xs t-b">falta girar</text>
+<path d="M673.0 70.0 L691.0 70.0" class="ln" style="stroke:var(--muted)" marker-end="url(#m11-d9-muted)"/>
+<rect x="692.0" y="80.0" width="148.0" height="190.0" rx="10" class="c-fis"/>
+<text x="706.0" y="120.0" class="t t-b" style="font-size:28px">ℂ</text>
+<text x="706.0" y="158.0" class="t t-xs t-m">tiene solución:</text>
+<text x="706.0" y="182.0" class="t t-s">toda ecuación polinómica</text>
+<text x="706.0" y="202.0" class="t t-s">de grado ≥ 1</text>
+<text x="706.0" y="256.0" class="t t-xs t-b">no falta ninguna</text>
+<text x="20.0" y="34.0" class="t t-s t-b">Cada ampliación resolvió una ecuación; la última ya no deja ninguna sin resolver.</text>
+<text x="20.0" y="340.0" class="t t-s t-m">Con los complejos, el teorema fundamental del álgebra cierra la escalera: toda ecuación polinómica tiene solución.</text>
+</svg></div><figcaption><b>La escalera de los números y la ecuación que resolvió cada peldaño.</b> Cinco cajas en escalera, de <span class="math">\mathbb{N}</span> a <span class="math">\mathbb{C}</span>. En <span class="math">\mathbb{N}</span>, <span class="math">x + 3 = 1</span> no tiene solución («falta restar»), y <span class="math">\mathbb{Z}</span> la resuelve. En <span class="math">\mathbb{Z}</span>, <span class="math">2x = 1</span> no la tiene («falta dividir»), y <span class="math">\mathbb{Q}</span> la resuelve. En <span class="math">\mathbb{Q}</span>, <span class="math">x^2 = 2</span> no la tiene («falta medir»), y <span class="math">\mathbb{R}</span> la resuelve. En <span class="math">\mathbb{R}</span>, <span class="math">x^2 = -1</span> no la tiene («falta girar»), y <span class="math">\mathbb{C}</span> la resuelve. En <span class="math">\mathbb{C}</span>, toda ecuación polinómica de grado al menos 1 tiene solución: no falta nada.</figcaption></figure><div class="prose"><p>Se podría pensar que la historia del curso termina aquí. En cierto sentido sí: la recta que empezó con puntos aislados terminó siendo un plano donde se suma, se multiplica, se divide, se toman todas las raíces y se resuelve cualquier ecuación polinómica, al precio de renunciar al orden. En otro sentido es el comienzo. El plano complejo y sus funciones, con derivadas, integrales y series, es el tema de <a href="https://aaramirez.github.io/mate-variable-compleja/temario.html" target="_blank" rel="noopener">Variable compleja</a>; las funciones trigonométricas y exponenciales que aquí se usaron como si ya se conocieran se estudian a fondo en <a href="https://aaramirez.github.io/mate-funciones/temario.html" target="_blank" rel="noopener">Funciones</a>; la lectura de las multiplicaciones complejas como giros y semejanzas es la puerta a las transformaciones de <a href="https://aaramirez.github.io/mate-geometria/temario.html" target="_blank" rel="noopener">Geometría</a>; y los cuaterniones y los demás cuerpos están en <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra</a>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c11-ejr-1"><p class="enunciado-t"><b>Ejercicio 11.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe en forma polar, con el argumento principal en radianes: (a) <span class="math">1 + \sqrt3\,i</span>; (b) <span class="math">-3</span>; (c) <span class="math">-\sqrt3 + i</span>; (d) <span class="math">-2 - 2i</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">r = \sqrt{a^2 + b^2}</span> y mira el cuadrante. Para (c) y (d), el ángulo que da la arcotangente hay que corregirlo cuando <span class="math">a &lt; 0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">r = 2</span> y <span class="math">\theta = \pi/3</span>: <span class="math">2(\cos\tfrac\pi3 + i\operatorname{sen}\tfrac\pi3)</span>. (b) <span class="math">r = 3</span> y <span class="math">\theta = \pi</span>: <span class="math">3(\cos\pi + i\operatorname{sen}\pi)</span>. (c) <span class="math">r = 2</span>; está en el segundo cuadrante y <span class="math">\cos\theta = -\tfrac{\sqrt3}2</span>, <span class="math">\operatorname{sen}\theta = \tfrac12</span>: <span class="math">\theta = 5\pi/6</span>. (d) <span class="math">r = 2\sqrt2</span>; está en el tercer cuadrante y <span class="math">\theta = -3\pi/4</span> (no <span class="math">\pi/4</span>, que es el de <span class="math">2 + 2i</span>).</p></details><div class="ejercicio" id="c11-ejr-2"><p class="enunciado-t"><b>Ejercicio 11.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sin pasar por la forma binómica, calcula en forma polar <span class="math">z\,w</span> y <span class="math">z/w</span> para <span class="math">z = 3(\cos 20^\circ + i\operatorname{sen} 20^\circ)</span> y <span class="math">w = 2(\cos 70^\circ + i\operatorname{sen} 70^\circ)</span>, y escribe <span class="math">zw</span> como <span class="math">a + bi</span>.</p></div><details class="pista"><summary>Pista</summary><p>Módulos: se multiplican y se dividen. Ángulos: se suman y se restan.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">zw = 6(\cos 90^\circ + i\operatorname{sen} 90^\circ) = 6i</span>. <span class="math">z/w = \tfrac32(\cos(-50^\circ) + i\operatorname{sen}(-50^\circ))</span>. Como el ángulo de <span class="math">zw</span> es <span class="math">90^\circ</span>, <span class="math">zw = 6i</span>: es un imaginario puro.</p></details><div class="ejercicio" id="c11-ejr-3"><p class="enunciado-t"><b>Ejercicio 11.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula con la fórmula de De Moivre: (a) <span class="math">(1 + \sqrt3\,i)^6</span>; (b) <span class="math">(1 - i)^{12}</span>; (c) <span class="math">\Big(\dfrac{1 + i}{\sqrt2}\Big)^{8}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Pasa cada base a forma polar y multiplica el ángulo por el exponente. Para (c), el módulo es 1.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">2^6(\cos 2\pi + i\operatorname{sen} 2\pi) = 64</span>. (b) <span class="math">1 - i = \sqrt2\,(\cos(-\tfrac\pi4) + i\operatorname{sen}(-\tfrac\pi4))</span>, y <span class="math">(\sqrt2)^{12} = 64</span> con ángulo <span class="math">-3\pi \equiv \pi</span>: el resultado es <span class="math">-64</span>. (c) La base es <span class="math">\cos\tfrac\pi4 + i\operatorname{sen}\tfrac\pi4</span>, de módulo <span class="math">1</span>; la potencia 8 tiene ángulo <span class="math">2\pi</span>: da <span class="math">1</span>.</p></details><div class="ejercicio" id="c11-ejr-4"><p class="enunciado-t"><b>Ejercicio 11.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Encuentra las cuatro raíces cuartas de <span class="math">-16</span> en forma <span class="math">a + bi</span> y dibuja el cuadrado que forman. ¿Cuál es la raíz principal?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">-16 = 16(\cos\pi + i\operatorname{sen}\pi)</span>; las raíces tienen módulo <span class="math">\sqrt[4]{16}</span> y ángulos <span class="math">(\pi + 2\pi k)/4</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Módulo <span class="math">2</span> y ángulos <span class="math">45^\circ, 135^\circ, 225^\circ, 315^\circ</span>: las raíces son <span class="math">\sqrt2\,(\pm 1 \pm i)</span>, un cuadrado de lado <span class="math">2\sqrt2</span> centrado en el origen. La principal es la de <span class="math">k = 0</span>: <span class="math">\sqrt2 + \sqrt2\,i</span>. Comprobación: <span class="math">(\sqrt2(1 + i))^4 = 4\,(1 + i)^4 = 4 \cdot (2i)^2 = -16</span>.</p></details><div class="ejercicio" id="c11-ejr-5"><p class="enunciado-t"><b>Ejercicio 11.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con la fórmula de De Moivre para <span class="math">n = 4</span> demuestra que <span class="math">\cos 4\theta = 8\cos^4\theta - 8\cos^2\theta + 1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Desarrolla <span class="math">(c + is)^4</span> y toma la parte real: <span class="math">c^4 - 6c^2 s^2 + s^4</span>. Después sustituye <span class="math">s^2 = 1 - c^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La parte real de <span class="math">(c + is)^4</span> es <span class="math">c^4 - 6c^2s^2 + s^4</span>. Con <span class="math">s^2 = 1 - c^2</span>: <span class="math">c^4 - 6c^2(1 - c^2) + (1 - c^2)^2 = c^4 - 6c^2 + 6c^4 + 1 - 2c^2 + c^4 = 8c^4 - 8c^2 + 1</span>.</p></details><div class="ejercicio" id="c11-ejr-6"><p class="enunciado-t"><b>Ejercicio 11.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">|z| = 1</span> y <span class="math">n \in \mathbb{Z}</span>, entonces <span class="math">z^n + z^{-n} = 2\cos n\theta</span>, donde <span class="math">\theta</span> es un argumento de <span class="math">z</span>. Úsalo para demostrar que <span class="math">\cos^3\theta = \tfrac14(\cos 3\theta + 3\cos\theta)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">|z| = 1</span>, entonces <span class="math">z^{-1} = \bar z</span>. Para la segunda parte, desarrolla <span class="math">(z + z^{-1})^3</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por De Moivre, <span class="math">z^n = \cos n\theta + i\operatorname{sen} n\theta</span> y <span class="math">z^{-n} = \bar z^{\,n} = \cos n\theta - i\operatorname{sen} n\theta</span>; la suma es <span class="math">2\cos n\theta</span>. Entonces <span class="math">(2\cos\theta)^3 = (z + z^{-1})^3 = z^3 + 3z + 3z^{-1} + z^{-3} = 2\cos 3\theta + 3 \cdot 2\cos\theta</span>, y dividiendo entre <span class="math">8</span> queda <span class="math">\cos^3\theta = \tfrac14(\cos 3\theta + 3\cos\theta)</span>.</p></details><div class="ejercicio" id="c11-ejr-7"><p class="enunciado-t"><b>Ejercicio 11.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que las <span class="math">n</span> raíces <span class="math">n</span>-ésimas de cualquier complejo <span class="math">z \ne 0</span> suman cero cuando <span class="math">n \ge 2</span>. ¿Cuánto vale su producto?</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">w_0</span> es una raíz, las demás son <span class="math">w_0\,\omega^k</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por el <a class="ref" href="#c11-raices">Teorema 11.9</a>, <span class="math">w_k = w_0\,\omega^k</span> (el módulo es el mismo y los ángulos se separan <span class="math">2\pi/n</span>). La suma es <span class="math">w_0(1 + \omega + \dots + \omega^{n-1}) = 0</span> por la <a class="ref" href="#c11-suma-cero">Proposición 11.13</a>. El producto es <span class="math">w_0^n\,\omega^{0 + 1 + \dots + (n-1)} = z\,\omega^{n(n-1)/2}</span>. Como <span class="math">\omega^{n(n-1)/2} = e^{\pi i (n-1)} = (-1)^{n-1}</span>, el producto es <span class="math">(-1)^{n+1}\,z</span>.</p></details><div class="ejercicio" id="c11-ejr-8"><p class="enunciado-t"><b>Ejercicio 11.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\omega</span> una raíz primitiva <span class="math">n</span>-ésima de la unidad y <span class="math">k</span> un entero. Demuestra que <span class="math">\displaystyle\sum_{j=0}^{n-1}\omega^{jk}</span> vale <span class="math">n</span> si <span class="math">k</span> es múltiplo de <span class="math">n</span> y vale <span class="math">0</span> si no. (Es la relación de ortogonalidad que hace funcionar la transformada discreta de Fourier.)</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">n \mid k</span>, cada término es 1. Si no, <span class="math">\omega^k \ne 1</span> y la suma es geométrica con razón <span class="math">\omega^k</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">k = nm</span>, entonces <span class="math">\omega^{jk} = (\omega^n)^{jm} = 1</span> y la suma es <span class="math">n</span>. Si <span class="math">n \nmid k</span>, entonces <span class="math">q = \omega^k \ne 1</span> (porque <span class="math">\omega</span> es primitiva, <span class="math">\omega^k = 1</span> solo cuando <span class="math">n \mid k</span>), y la suma de la progresión geométrica es <span class="math">\dfrac{q^n - 1}{q - 1}</span>, con <span class="math">q^n = (\omega^n)^k = 1</span>: da <span class="math">0</span>. Es el mismo argumento de la <a class="ref" href="#c11-suma-cero">Proposición 11.13</a>.</p></details><div class="ejercicio" id="c11-ejr-9"><p class="enunciado-t"><b>Ejercicio 11.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Resuelve <span class="math">z^2 = 3 + 4i</span> de dos maneras: (a) con la forma polar, aproximando el ángulo; (b) igualando partes real e imaginaria, como en el ejercicio 4 del capítulo anterior. Después usa la <a class="ref" href="#c11-raiz-producto">Proposición 11.11</a> para decidir si <span class="math">\sqrt{3 + 4i}\,\sqrt{3 + 4i} = \sqrt{(3 + 4i)^2}</span> con raíces principales.</p></div><details class="pista"><summary>Pista</summary><p>En (a), <span class="math">r = 5</span> y <span class="math">\theta = \arctan\tfrac43 \approx 53{,}13^\circ</span>; las raíces tienen módulo <span class="math">\sqrt5</span> y ángulos <span class="math">\theta/2</span> y <span class="math">\theta/2 + 180^\circ</span>. En (b), <span class="math">x^2 - y^2 = 3</span>, <span class="math">xy = 2</span> y <span class="math">x^2 + y^2 = 5</span>. Para la última parte, calcula <span class="math">\operatorname{Arg}(3 + 4i) + \operatorname{Arg}(3 + 4i)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) El módulo es <span class="math">\sqrt5 \approx 2{,}236</span> y el ángulo <span class="math">26{,}57^\circ</span>: <span class="math">2{,}236\,(\cos 26{,}57^\circ + i\operatorname{sen} 26{,}57^\circ) \approx 2 + i</span>; la otra raíz es su opuesta, <span class="math">-2 - i</span>. (b) Con <span class="math">x^2 - y^2 = 3</span> y <span class="math">x^2 + y^2 = 5</span> salen <span class="math">x^2 = 4</span>, <span class="math">y^2 = 1</span> y, como <span class="math">xy = 2 &gt; 0</span>, <span class="math">z = 2 + i</span> o <span class="math">z = -2 - i</span>. Comprobación: <span class="math">(2 + i)^2 = 4 + 4i - 1 = 3 + 4i</span>. Para la última parte, <span class="math">\operatorname{Arg}(3 + 4i) \approx 53{,}13^\circ</span> y la suma de los dos argumentos es <span class="math">106{,}26^\circ</span>, dentro de <span class="math">(-180^\circ, 180^\circ]</span>: la igualdad vale, y las dos partes dan <span class="math">(2 + i)^2 = 3 + 4i</span> por un lado y <span class="math">\sqrt{(3+4i)^2} = \sqrt{-7 + 24i} = 3 + 4i</span> por el otro.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Practica la forma polar conmigo</h3></div><div class="code-copia"><pre><code>Dame ocho ejercicios de números complejos en forma polar, de dificultad creciente: pasar de $a + bi$ a $r(\cos\theta + i\operatorname{sen}\theta)$ (con números en los cuatro cuadrantes), multiplicar y dividir, elevar a una potencia con De Moivre y sacar raíces. Dámelos de a uno y espera mi respuesta. Si me equivoco, no me des el resultado: dime en qué paso está el error (el cuadrante del ángulo, un módulo mal elevado, una raíz que falta) y deja que lo intente de nuevo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Quiero demostrar que las raíces $n$-ésimas de la unidad suman cero usando un dibujo de $n$ flechas que se cierran, y también con la fórmula de la suma geométrica. Revisa mi razonamiento y dime qué falla si $n = 1$, qué hipótesis uso para dividir entre $\omega - 1$ y si el dibujo es una demostración o solo una intuición. No reescribas mi texto: pídeme que lo corrija yo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un complejo no nulo se puede dar por su distancia al origen, el módulo <span class="math">r</span>, y por su ángulo, el argumento <span class="math">\theta</span>: <span class="math">z = r(\cos\theta + i\operatorname{sen}\theta) = re^{i\theta}</span>, con un argumento único salvo vueltas completas. En esa escritura el producto es lo que prometía el capítulo anterior: los módulos se multiplican y los ángulos se suman, de modo que multiplicar por <span class="math">w</span> gira un ángulo <span class="math">\operatorname{Arg} w</span> y estira <span class="math">|w|</span> veces. De ahí salen la fórmula de De Moivre, que multiplica el ángulo al elevar a una potencia, las <span class="math">n</span> raíces <span class="math">n</span>-ésimas de cualquier complejo no nulo, repartidas como un polígono regular de radio <span class="math">\sqrt[n]{r}</span>, y las raíces de la unidad, que suman cero y llevan a la transformada de Fourier. Para cerrar, el teorema fundamental del álgebra dice que <span class="math">\mathbb{C}</span> resuelve toda ecuación polinómica: la recta de los naturales termina en el plano, y ahí la escalera se detiene. En forma polar, multiplicar complejos es multiplicar longitudes y sumar ángulos.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es el módulo y un argumento de <span class="math">-i</span>?</summary><p>Módulo <span class="math">1</span> y argumento <span class="math">-\pi/2</span> (o <span class="math">3\pi/2</span>, o cualquiera que difiera en vueltas completas).</p></details><details><summary>¿Por qué <span class="math">\arctan(b/a)</span> no siempre es el argumento de <span class="math">a + bi</span>?</summary><p>Porque solo da ángulos entre <span class="math">-\pi/2</span> y <span class="math">\pi/2</span>, y los complejos con <span class="math">a &lt; 0</span> están en el segundo y tercer cuadrante: hay que sumar o restar <span class="math">\pi</span>.</p></details><details><summary>¿Qué le hace al punto <span class="math">z</span> multiplicarlo por <span class="math">2i</span>?</summary><p>Lo gira un cuarto de vuelta (por la <span class="math">i</span>) y lo estira al doble (por el 2).</p></details><details><summary>¿Cuántas raíces cúbicas tiene <span class="math">-27</span> y dónde están?</summary><p>Tres; en el círculo de radio <span class="math">3</span>, a <span class="math">60^\circ</span>, <span class="math">180^\circ</span> y <span class="math">300^\circ</span> (una es <span class="math">-3</span>), vértices de un triángulo equilátero.</p></details><details><summary>¿Cuánto vale la suma de las seis raíces sextas de la unidad?</summary><p><span class="math">0</span>, porque son el <span class="math">1</span> y las potencias de <span class="math">\omega</span> y su suma es <span class="math">(\omega^6 - 1)/(\omega - 1) = 0</span>.</p></details><details><summary>¿Qué afirma el teorema fundamental del álgebra y dónde falla si se cambia <span class="math">\mathbb{C}</span> por <span class="math">\mathbb{R}</span>?</summary><p>Todo polinomio no constante con coeficientes complejos tiene una raíz compleja. En <span class="math">\mathbb{R}</span> falla: <span class="math">x^2 + 1</span> no tiene raíces reales.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cuánto vale <span class="math">i^i</span> y por qué tiene infinitos valores, todos reales?<small>Pista: busca «i to the power of i» y «complex exponentiation multivalued».</small></li><li>¿Qué polígonos regulares se pueden construir con regla y compás y qué tienen que ver los primos de Fermat?<small>Pista: busca «Gauss–Wantzel theorem constructible polygon».</small></li><li>¿Cómo hace la transformada rápida de Fourier para bajar de <span class="math">N^2</span> a <span class="math">N \log N</span> operaciones?<small>Pista: busca «Cooley Tukey FFT radix-2 butterfly».</small></li><li>¿Qué son los polinomios ciclotómicos y por qué sus raíces son las raíces primitivas de la unidad?<small>Pista: busca «cyclotomic polynomial primitive roots of unity».</small></li><li>¿Qué es la esfera de Riemann y cómo se agrega un punto «infinito» al plano complejo?<small>Pista: busca «Riemann sphere stereographic projection».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/" target="_blank" rel="noopener">Abraham de Moivre en MacTutor <small>su vida, sus trabajos de 1707 y 1722 y la forma en que se llegó a la fórmula que lleva su nombre, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Wessel/" target="_blank" rel="noopener">Caspar Wessel en MacTutor <small>el agrimensor que definió el producto de segmentos dirigidos en 1797, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/De_Moivre%27s_formula" target="_blank" rel="noopener">De Moivre's formula <small>la fórmula, sus demostraciones y sus aplicaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Root_of_unity" target="_blank" rel="noopener">Root of unity <small>las raíces de la unidad, las primitivas y su papel en la transformada de Fourier, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.roots.html" target="_blank" rel="noopener">numpy.roots <small>la documentación de la función que usa la práctica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow}=window.Lab;
+  const rd=(x,d)=>{const p=Math.pow(10,d);const r=Math.round(x*p)/p;return Math.abs(r)<1e-12?0:r;};
+  const nf=(x,d=3)=>String(rd(x,d)).replace('-','−').replace('.',',');
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  const DEG=180/Math.PI;
+  const piFr=d=>{ // d en grados: fracción de π si es múltiplo de 15°
+    const q=Math.round(d);if(Math.abs(d-q)>1e-6||q%15!==0)return null;
+    if(q===0)return '0';const g=gcd(q,180),nu=q/g,de=180/g;
+    return (nu<0?'−':'')+(Math.abs(nu)===1?'':Math.abs(nu))+'π'+(de===1?'':'/'+de);};
+  let z=[-1.5,1.5],F=null,anim=null;
+  const cuadrante=(a,b)=>b===0?(a>0?'eje real positivo':'eje real negativo'):a===0?(b>0?'eje imaginario positivo':'eje imaginario negativo'):(a>0?(b>0?'primero':'cuarto'):(b>0?'segundo':'tercero'));
+  const R=3.4;
+  const dib=canvasWidget($('#c11c-cv'),()=>1,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-R,x1:R,y0:-R,y1:R,equal:true,sx:1,sy:1});
+    const [a,b]=z,r=Math.hypot(a,b),O=[F.X(0),F.Y(0)];
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='bottom';
+    ctx.fillText('Re',F.p.l+F.pw-4,F.Y(0)-4);ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Im',F.X(0)+5,F.p.t+3);
+    if(r>0){
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(O[0],O[1],F.X(r)-O[0],0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+      ctx.lineWidth=3;ctx.strokeStyle=tok('--c-tra');ctx.beginPath();ctx.moveTo(O[0],O[1]);ctx.lineTo(F.X(a),O[1]);ctx.stroke();
+      ctx.strokeStyle=tok('--c-apl');ctx.beginPath();ctx.moveTo(F.X(a),O[1]);ctx.lineTo(F.X(a),F.Y(b));ctx.stroke();
+      const th=Math.atan2(b,a),rad=Math.min(F.X(r)-O[0],36);
+      ctx.strokeStyle=tok('--good');ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(O[0],O[1],rad,0,-th,th>0);ctx.stroke();
+      arrow(ctx,O[0],O[1],F.X(a),F.Y(b),tok('--accent'),2.8);
+      ctx.font='700 14px '+tok('--f-body');ctx.textBaseline='middle';
+      ctx.fillStyle=tok('--good');ctx.textAlign='left';ctx.fillText('θ',O[0]+rad*0.5*Math.cos(th/2)+10,O[1]-rad*0.5*Math.sin(th/2)*1.8-2);
+      ctx.fillStyle=tok('--accent');ctx.fillText('r',(O[0]+F.X(a))/2+(a>=0?-14:6),(O[1]+F.Y(b))/2-10);
+    }
+    dot(ctx,F.X(a),F.Y(b),tok('--accent'),7);
+    ctx.font='700 14px '+tok('--f-body');ctx.fillStyle=tok('--accent');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('z',F.X(a)+10,F.Y(b)-10);
+  });
+  const gr=canvasWidget($('#c11c-gr'),w=>w<520?0.55:0.28,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const l=44,rr=w-14,t=12,bb=h-26;
+    const y0=-200,y1=560;
+    const X=u=>l+u/360*(rr-l),Y=v=>bb-(v-y0)/(y1-y0)*(bb-t);
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(const v of [-180,0,180,360,540]){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(rr,Y(v));ctx.stroke();ctx.fillText(String(v).replace('-','−')+'°',l-5,Y(v));}
+    ctx.textAlign='center';ctx.textBaseline='top';
+    for(const u of [0,90,180,270,360]){ctx.fillText(u+'°',X(u),bb+6);}
+    const [a,b]=z,r=Math.hypot(a,b);
+    if(r===0){ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText('z = 0: no tiene argumento',l+10,t+10);return;}
+    const th0=Math.atan2(b,a)*DEG;
+    // ángulo continuo
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.6;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(0),Y(th0));ctx.lineTo(X(360),Y(th0+360));ctx.stroke();ctx.setLineDash([]);
+    // argumento principal, con el salto
+    const tsalto=180-th0; // giro en el que el continuo llega a 180
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2.6;ctx.beginPath();
+    if(tsalto>=0&&tsalto<360){
+      ctx.moveTo(X(0),Y(th0));ctx.lineTo(X(tsalto),Y(180));
+      ctx.moveTo(X(tsalto),Y(-180));ctx.lineTo(X(360),Y(th0));
+    }else{ctx.moveTo(X(0),Y(th0));ctx.lineTo(X(360),Y(th0));}
+    ctx.stroke();
+    if(tsalto>0&&tsalto<360){
+      ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.4;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(X(tsalto),Y(180));ctx.lineTo(X(tsalto),Y(-180));ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=tok('--warm');ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='700 12px '+tok('--f-body');ctx.fillText('salto de 360°',X(tsalto)+6,Y(0)+(tsalto>180?-0:0));
+    }
+    dot(ctx,X(0),Y(th0),tok('--accent'),6);
+  });
+  function leer(){
+    const a=z[0],b=z[1],r=Math.hypot(a,b);
+    $('#c11c-a-o').textContent=nf(a,2);$('#c11c-b-o').textContent=nf(b,2);
+    dib();gr();
+    let s='';
+    if(r===0){s='<span>z = 0: el módulo es 0 y el ángulo no está definido.</span>';$('#c11c-out').innerHTML=s;return;}
+    const th=Math.atan2(b,a),d=th*DEG,naive=a===0?null:Math.atan(b/a)*DEG;
+    const f=piFr(d);
+    s+='<span>z = '+nf(a,2)+(b<0?' − ':' + ')+nf(Math.abs(b),2)+'i      cuadrante: '+cuadrante(a,b)+'</span>';
+    s+='<span class="big">r = √('+nf(a,2)+'² + '+nf(b,2)+'²) = '+nf(r,4)+'</span>';
+    s+='<span class="big">Arg z = '+nf(d,2)+'° = '+nf(th,4)+' rad'+(f?' = '+f:'')+'</span>';
+    if(naive===null)s+='<span>Con a = 0 la arcotangente de b/a no existe: el ángulo es '+(b>0?'+':'−')+'90° a ojo.</span>';
+    else{const bien=Math.abs(naive-d)<1e-9;s+='<span class="'+(bien?'ok':'')+'">arctan(b/a) = '+nf(naive,2)+'°'+(bien?': aquí coincide con Arg z (a > 0).':', pero Arg z = '+nf(d,2)+'°: hay que '+(b>=0?'sumar':'restar')+' 180° porque a < 0.')+'</span>';}
+    s+='<span>z = '+nf(r,3)+' (cos '+nf(d,2)+'° + i sen '+nf(d,2)+'°)    comprobación: r·cos θ = '+nf(r*Math.cos(th),3)+',  r·sen θ = '+nf(r*Math.sin(th),3)+'</span>';
+    if(a<0&&Math.abs(b)<0.0001)s+='<span class="ok">z está sobre el eje real negativo: Arg z = π (180°). Un poco por debajo del eje, el argumento sería casi −180°.</span>';
+    else if(a<0&&Math.abs(b)<=0.15)s+='<span class="ok">Muy cerca del eje real negativo: '+(b>0?'por encima el argumento es casi +180°; por debajo, casi −180°.':'por debajo el argumento es casi −180°; por encima, casi +180°.')+' Es el salto de la gráfica.</span>';
+    $('#c11c-out').innerHTML=s;
+  }
+  const sinc=()=>{z=[+$('#c11c-a').value,+$('#c11c-b').value];leer();};
+  const fija=(a,b)=>{const A=Math.max(-3,Math.min(3,a)),B=Math.max(-3,Math.min(3,b));z=[A,B];$('#c11c-a').value=A;$('#c11c-b').value=B;leer();};
+  $('#c11c-a').addEventListener('input',()=>{stop();sinc();});$('#c11c-b').addEventListener('input',()=>{stop();sinc();});
+  function stop(){if(anim){cancelAnimationFrame(anim.id);anim=null;$('#c11c-go').textContent='Dar la vuelta al círculo';}}
+  $('#c11c-go').addEventListener('click',()=>{
+    if(anim){stop();return;}
+    const r=Math.hypot(z[0],z[1]);if(r===0)return;
+    const th0=Math.atan2(z[1],z[0]);let t0=null;$('#c11c-go').textContent='Detener';anim={id:0};
+    const paso=ts=>{if(!anim)return;if(t0===null)t0=ts;const g=Math.min(2*Math.PI,(ts-t0)/1000*Math.PI*0.7);
+      fija(r*Math.cos(th0+g),r*Math.sin(th0+g));
+      if(g<2*Math.PI){anim.id=requestAnimationFrame(paso);}else{anim=null;$('#c11c-go').textContent='Dar la vuelta al círculo';}};
+    anim.id=requestAnimationFrame(paso);
+  });
+  $('#c11c-sube').addEventListener('click',()=>{stop();const r=Math.max(1,Math.hypot(z[0],z[1]));fija(-r,0.05);});
+  const cv=$('#c11c-cv');let arr=false;
+  const snap=x=>Math.round(x*20)/20;
+  const mover=ev=>{if(!arr||!F)return;const rc=cv.getBoundingClientRect();fija(snap(F.IX(ev.clientX-rc.left)),snap(F.IY(ev.clientY-rc.top)));};
+  cv.addEventListener('pointerdown',ev=>{stop();arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',mover);
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow}=window.Lab;
+  const rd=(x,d)=>{const p=Math.pow(10,d);const r=Math.round(x*p)/p;return Math.abs(r)<1e-12?0:r;};
+  const nf=(x,d=3)=>String(rd(x,d)).replace('-','−').replace('.',',');
+  const cx=(a,b,d=3)=>{const ra=rd(a,d),rb=rd(b,d);if(rb===0)return nf(ra,d);const m=Math.abs(rb)===1?'':nf(Math.abs(rb),d);if(ra===0)return (rb<0?'−':'')+m+'i';return nf(ra,d)+(rb<0?' − ':' + ')+m+'i';};
+  const DEG=180/Math.PI;
+  const dg=r=>nf(r*DEG,2)+'°';
+  const wrap=a=>{let t=a;while(t>Math.PI+1e-9)t-=2*Math.PI;while(t<=-Math.PI+1e-9)t+=2*Math.PI;return t;};
+  let modo='prod',z=[1,1],w=[0.5,1],n=8;
+  let sel=null,Fe=null;
+  const mul=(p,q)=>[p[0]*q[0]-p[1]*q[1],p[0]*q[1]+p[1]*q[0]];
+  const mod=p=>Math.hypot(p[0],p[1]);
+  const arg=p=>Math.atan2(p[1],p[0]);
+  const pot=k=>{let r=[1,0];for(let i=0;i<k;i++)r=mul(r,z);return r;};
+  const arcAng=(ctx,O,rad,a0,a1,col,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw||2;ctx.setLineDash([]);ctx.beginPath();ctx.arc(O[0],O[1],rad,-a0,-a1,a1>a0);ctx.stroke();};
+  const ent=canvasWidget($('#c11a-ent'),()=>1,(ctx,W,H)=>{
+    Fe=frame(ctx,W,H,{x0:-2.5,x1:2.5,y0:-2.5,y1:2.5,equal:true,sx:1,sy:1});
+    const F=Fe,O=[F.X(0),F.Y(0)];
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(O[0],O[1],F.X(1)-O[0],0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+    for(const [p,col,t] of [[z,tok('--accent'),'z'],[w,tok('--c-tra'),'w']]){
+      if(modo==='pot'&&t==='w')continue;
+      arrow(ctx,O[0],O[1],F.X(p[0]),F.Y(p[1]),col,2.5);dot(ctx,F.X(p[0]),F.Y(p[1]),col,7);
+      ctx.font='700 14px '+tok('--f-body');ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,F.X(p[0])+10,F.Y(p[1])-8);
+    }
+  });
+  const res=canvasWidget($('#c11a-res'),()=>1,(ctx,W,H)=>{
+    let R;
+    if(modo==='prod'){const zw=mul(z,w);R=Math.max(1.5,mod(z),mod(w),mod(zw))*1.25;}
+    else{let m=1;for(let k=0;k<=n;k++)m=Math.max(m,mod(pot(k)));R=m*1.25;}
+    const F=frame(ctx,W,H,{x0:-R,x1:R,y0:-R,y1:R,equal:true});
+    const O=[F.X(0),F.Y(0)],px=r=>F.X(r)-O[0];
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(O[0],O[1],px(1),0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+    ctx.font='700 14px '+tok('--f-body');ctx.textBaseline='middle';ctx.textAlign='left';
+    const marca=(p,col,t,r)=>{arrow(ctx,O[0],O[1],F.X(p[0]),F.Y(p[1]),col,r||2.5);dot(ctx,F.X(p[0]),F.Y(p[1]),col,6);ctx.fillStyle=col;ctx.fillText(t,F.X(p[0])+9,F.Y(p[1])-9);};
+    if(modo==='prod'){
+      const zw=mul(z,w),tz=arg(z),tw=arg(w);
+      if(mod(z)>0&&mod(w)>0){
+        arcAng(ctx,O,Math.min(px(0.45),px(mod(z))*0.6),0,tz,tok('--accent'),2.4);
+        arcAng(ctx,O,Math.min(px(0.62),px(mod(z))*0.8),tz,tz+tw,tok('--c-tra'),2.4);
+        arcAng(ctx,O,Math.min(px(0.8),px(mod(zw))*0.9),0,tz+tw,tok('--good'),1.6);
+      }
+      marca(z,tok('--accent'),'z');marca(w,tok('--c-tra'),'w');marca(zw,tok('--good'),'z·w',3.2);
+    }else{
+      const P=[];for(let k=0;k<=n;k++)P.push(pot(k));
+      ctx.strokeStyle=tok('--good');ctx.lineWidth=1.6;ctx.beginPath();P.forEach((p,k)=>{k?ctx.lineTo(F.X(p[0]),F.Y(p[1])):ctx.moveTo(F.X(p[0]),F.Y(p[1]));});ctx.stroke();
+      P.forEach((p,k)=>{dot(ctx,F.X(p[0]),F.Y(p[1]),k===0?tok('--muted'):(k===1?tok('--accent'):tok('--good')),k===n?7:4.5);});
+      ctx.fillStyle=tok('--muted');ctx.fillText('1',F.X(1)+8,F.Y(0)+14);
+      const L=P[n];arrow(ctx,O[0],O[1],F.X(L[0]),F.Y(L[1]),tok('--good'),2.5);ctx.fillStyle=tok('--good');ctx.fillText('z'+(n===1?'':'^'+n),F.X(L[0])+9,F.Y(L[1])-9);
+      ctx.fillStyle=tok('--accent');ctx.fillText('z',F.X(z[0])+9,F.Y(z[1])+14);
+    }
+  });
+  function leer(){
+    $('#c11a-za-o').textContent=nf(z[0]);$('#c11a-zb-o').textContent=nf(z[1]);$('#c11a-wa-o').textContent=nf(w[0]);$('#c11a-wb-o').textContent=nf(w[1]);$('#c11a-n-o').textContent=n;
+    $('#c11a-m-prod').setAttribute('aria-pressed',modo==='prod');$('#c11a-m-pot').setAttribute('aria-pressed',modo==='pot');
+    $('#c11a-m-prod').classList.toggle('primary',modo==='prod');$('#c11a-m-pot').classList.toggle('primary',modo==='pot');
+    $('#c11a-wl1').style.display=$('#c11a-wl2').style.display=modo==='prod'?'':'none';
+    $('#c11a-nl').style.display=modo==='pot'?'':'none';
+    $('#c11a-tit2').textContent=modo==='prod'?'Resultado: z·w':'Resultado: z, z², z³, …, zⁿ';
+    ent();res();
+    let s='';
+    if(modo==='prod'){
+      const zw=mul(z,w),rz=mod(z),rw=mod(w);
+      s+='<span>z = '+cx(z[0],z[1])+'    w = '+cx(w[0],w[1])+'    z·w = '+cx(zw[0],zw[1])+'</span>';
+      if(rz===0||rw===0){s+='<span>Uno de los factores es 0: el producto es 0 y no tiene ángulo.</span>';}
+      else{
+        const tz=arg(z),tw=arg(w),tzw=arg(zw),sum=tz+tw;
+        s+='<span class="big">|z|·|w| = '+nf(rz)+' · '+nf(rw)+' = '+nf(rz*rw)+' = |z·w| = '+nf(mod(zw))+'</span>';
+        s+='<span class="big">Arg z + Arg w = '+dg(tz)+' + '+dg(tw)+' = '+dg(sum)+'</span>';
+        const dif=Math.round((sum-tzw)/(2*Math.PI));
+        if(dif===0)s+='<span>Arg(z·w) = '+dg(tzw)+': coincide con la suma.</span>';
+        else s+='<span class="ok">La suma '+dg(sum)+' se sale de (−180°, 180°]. Se '+(dif>0?'resta':'suma')+(Math.abs(dif)>1?' '+Math.abs(dif)+' vueltas':' una vuelta')+' y queda Arg(z·w) = '+dg(tzw)+': el mismo punto.</span>';
+        if(Math.abs(rw-1)<1e-9)s+='<span>|w| = 1: multiplicar por w solo gira (no estira).</span>';
+        else if(Math.abs(tw)<1e-9)s+='<span>w es real positivo: multiplicar por w solo estira (|w| = '+nf(rw)+').</span>';
+      }
+    }else{
+      const L=pot(n),rz=mod(z);
+      s+='<span>z = '+cx(z[0],z[1])+'    z<sup>'+n+'</sup> = '+cx(L[0],L[1],3)+'</span>';
+      if(rz===0)s+='<span>z = 0: todas sus potencias son 0.</span>';
+      else{
+        const tz=arg(z);
+        s+='<span class="big">|z<sup>'+n+'</sup>| = |z|<sup>'+n+'</sup> = '+nf(rz)+'<sup>'+n+'</sup> = '+nf(Math.pow(rz,n),4)+'</span>';
+        s+='<span class="big">ángulo de z<sup>'+n+'</sup>: '+n+' · '+dg(tz)+' = '+dg(n*tz)+'  (como punto del plano, '+dg(wrap(n*tz))+')</span>';
+        s+='<span>'+(Math.abs(rz-1)<1e-9?'|z| = 1: las potencias dan vueltas en el círculo unidad.':rz>1?'|z| > 1: la espiral se aleja del origen.':'|z| < 1: la espiral se acerca al origen.')+'</span>';
+      }
+    }
+    $('#c11a-out').innerHTML=s;
+  }
+  const sinc=()=>{z=[+$('#c11a-za').value,+$('#c11a-zb').value];w=[+$('#c11a-wa').value,+$('#c11a-wb').value];n=+$('#c11a-n').value;leer();};
+  ['za','zb','wa','wb','n'].forEach(i=>$('#c11a-'+i).addEventListener('input',sinc));
+  $('#c11a-m-prod').addEventListener('click',()=>{modo='prod';leer();});
+  $('#c11a-m-pot').addEventListener('click',()=>{modo='pot';leer();});
+  const cv=$('#c11a-ent');
+  const snap=x=>Math.max(-2,Math.min(2,Math.round(x*4)/4));
+  const punto=ev=>{const r=cv.getBoundingClientRect();return [Fe.IX(ev.clientX-r.left),Fe.IY(ev.clientY-r.top)];};
+  const mover=ev=>{if(!sel||!Fe)return;const q=punto(ev);const p=[snap(q[0]),snap(q[1])];
+    if(sel==='z'){$('#c11a-za').value=p[0];$('#c11a-zb').value=p[1];}else{$('#c11a-wa').value=p[0];$('#c11a-wb').value=p[1];}sinc();};
+  cv.addEventListener('pointerdown',ev=>{if(!Fe)return;const q=punto(ev);const dz=Math.hypot(q[0]-z[0],q[1]-z[1]),dw=Math.hypot(q[0]-w[0],q[1]-w[1]);
+    sel=(modo==='pot'||dz<=dw)?'z':'w';cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',mover);
+  cv.addEventListener('pointerup',()=>{sel=null;});cv.addEventListener('pointercancel',()=>{sel=null;});
+  sinc();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow}=window.Lab;
+  const rd=(x,d)=>{const p=Math.pow(10,d);const r=Math.round(x*p)/p;return Math.abs(r)<1e-12?0:r;};
+  const nf=(x,d=3)=>String(rd(x,d)).replace('-','−').replace('.',',');
+  const RAD=Math.PI/180;
+  let n=3,t=25;
+  const C=(m,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(m-k+i)/i;return Math.round(r);};
+  const mon=(p,q)=>{ // cos^p θ sen^q θ
+    let s='';if(p>0)s+='cos'+(p>1?'<sup>'+p+'</sup>':'')+' θ';
+    if(q>0)s+=(s?' ':'')+'sen'+(q>1?'<sup>'+q+'</sup>':'')+' θ';
+    return s||'1';};
+  const suma=ts=>{ // ts: [coef, texto]
+    let s='';ts.forEach(([c,m],i)=>{if(c===0)return;const ab=Math.abs(c);const cs=(ab===1&&m!=='1')?'':String(ab);
+      s+=(i===0||s===''?(c<0?'−':''):(c<0?' − ':' + '))+(cs&&m!=='1'?cs+' ':cs)+(m==='1'?'':m);});
+    return s||'0';};
+  // T_n(x) y U_{n-1}(x) con enteros
+  const poly=m=>{let T=[[1],[0,1]],U=[[1],[0,2]];
+    for(let i=2;i<=m;i++){const a=[0].concat(T[i-1]).map(v=>2*v),b=T[i-2];T[i]=a.map((v,j)=>v-(b[j]||0));
+      const c=[0].concat(U[i-1]).map(v=>2*v),d=U[i-2];U[i]=c.map((v,j)=>v-(d[j]||0));}
+    return {T:T[m],U:U[m-1]};};
+  const px=(co,v)=>{let ts=[];for(let j=co.length-1;j>=0;j--){const c=co[j];if(!c)continue;const ab=Math.abs(c);
+      const m=j===0?'':(j===1?'cos θ':'cos<sup>'+j+'</sup> θ');
+      ts.push([c,m||'1']);}
+    return suma(ts);};
+  const dib=canvasWidget($('#c11d-cv'),w=>w<520?1:0.7,(ctx,w,h)=>{
+    const X=w<520?1.5:2.3;
+    const F=frame(ctx,w,h,{x0:-X,x1:X,y0:-1.5,y1:1.5,equal:true,sx:0.5,sy:0.5});
+    const O=[F.X(0),F.Y(0)],u=F.X(1)-O[0];
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(O[0],O[1],u,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+    const th=t*RAD,nt=n*th;
+    // arcos
+    ctx.lineWidth=2.4;ctx.strokeStyle=tok('--accent');ctx.beginPath();ctx.arc(O[0],O[1],u*0.3,0,-th,th>0);ctx.stroke();
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.beginPath();ctx.arc(O[0],O[1],u*0.5,0,-nt,nt>0);ctx.stroke();
+    // potencias intermedias
+    for(let k=2;k<n;k++){dot(ctx,F.X(Math.cos(k*th)),F.Y(Math.sin(k*th)),tok('--muted'),3.5);}
+    const A=[Math.cos(th),Math.sin(th)],B=[Math.cos(nt),Math.sin(nt)];
+    arrow(ctx,O[0],O[1],F.X(A[0]),F.Y(A[1]),tok('--accent'),2.5);dot(ctx,F.X(A[0]),F.Y(A[1]),tok('--accent'),6);
+    if(n>1){arrow(ctx,O[0],O[1],F.X(B[0]),F.Y(B[1]),tok('--good'),2.5);dot(ctx,F.X(B[0]),F.Y(B[1]),tok('--good'),7);}
+    // proyecciones del punto n-ésimo
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(F.X(B[0]),F.Y(B[1]));ctx.lineTo(F.X(B[0]),O[1]);ctx.moveTo(F.X(B[0]),F.Y(B[1]));ctx.lineTo(O[0],F.Y(B[1]));ctx.stroke();ctx.setLineDash([]);
+    ctx.font='700 13px '+tok('--f-body');ctx.textBaseline='middle';ctx.textAlign='left';
+    ctx.fillStyle=tok('--accent');ctx.fillText('θ',F.X(A[0])+10,F.Y(A[1])-8);
+    if(n>1){ctx.fillStyle=tok('--good');ctx.fillText('nθ',F.X(B[0])+10,F.Y(B[1])-8);}
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('cos nθ',F.X(B[0]),O[1]+6);
+  });
+  function leer(){
+    $('#c11d-n-o').textContent=n;$('#c11d-t-o').textContent=t+'°';
+    dib();
+    const th=t*RAD,nt=n*th,c=Math.cos(th),s=Math.sin(th);
+    // lados izquierdo y derecho
+    let re=[],im=[];
+    for(let k=0;k<=n;k++){const co=C(n,k)*(k%4===0||k%4===1?1:-1);const m=mon(n-k,k);if(k%2===0)re.push([co,m]);else im.push([co,m]);}
+    // signos: k=0:+, 1:+ (i), 2:-, 3:- (i^3=-i), 4:+ ...
+    const pr=poly(n);
+    let sr=0,si=0;
+    for(let k=0;k<=n;k++){const co=C(n,k)*(k%4===0||k%4===1?1:-1)*Math.pow(c,n-k)*Math.pow(s,k);if(k%2===0)sr+=co;else si+=co;}
+    let h='<span class="big">(cos θ + i sen θ)<sup>'+n+'</sup> = cos '+n+'θ + i sen '+n+'θ</span>';
+    h+='<span>Desarrollo del binomio, sumando por separado lo real y lo imaginario (i² = −1, i³ = −i, i⁴ = 1):</span>';
+    h+='<span>parte real:  cos '+n+'θ = '+suma(re)+'</span>';
+    h+='<span>parte imaginaria:  sen '+n+'θ = '+suma(im)+'</span>';
+    h+='<span class="ok">Con sen² θ = 1 − cos² θ:  cos '+n+'θ = '+px(pr.T)+'    sen '+n+'θ = sen θ ('+px(pr.U)+')</span>';
+    h+='<span>Con θ = '+t+'°:  cos θ = '+nf(c,5)+',  sen θ = '+nf(s,5)+'.   cos nθ: cos '+nf(n*t,0)+'° = '+nf(Math.cos(nt),5)+',  sen '+nf(n*t,0)+'° = '+nf(Math.sin(nt),5)+'.   Desarrollo del binomio: '+nf(sr,5)+' y '+nf(si,5)+'.</span>';
+    $('#c11d-out').innerHTML=h;
+  }
+  $('#c11d-n').addEventListener('input',()=>{n=+$('#c11d-n').value;leer();});
+  $('#c11d-t').addEventListener('input',()=>{t=+$('#c11d-t').value;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow}=window.Lab;
+  const rd=(x,d)=>{const p=Math.pow(10,d);const r=Math.round(x*p)/p;return Math.abs(r)<1e-12?0:r;};
+  const nf=(x,d=3)=>String(rd(x,d)).replace('-','−').replace('.',',');
+  const cx=(a,b,d=3)=>{const ra=rd(a,d),rb=rd(b,d);if(rb===0)return nf(ra,d);const m=Math.abs(rb)===1?'':nf(Math.abs(rb),d);if(ra===0)return (rb<0?'−':'')+m+'i';return nf(ra,d)+(rb<0?' − ':' + ')+m+'i';};
+  const DEG=180/Math.PI;
+  let a=2,b=11,n=3;
+  const mul=(p,q)=>[p[0]*q[0]-p[1]*q[1],p[0]*q[1]+p[1]*q[0]];
+  const nice=x=>{const m=Math.pow(10,Math.floor(Math.log10(x)));const f=x/m;return (f<=1?1:f<=2?2:f<=5?5:10)*m;};
+  const raices=()=>{const r=Math.hypot(a,b),th=Math.atan2(b,a),rho=Math.pow(r,1/n),out=[];
+    for(let k=0;k<n;k++){const ang=(th+2*Math.PI*k)/n;out.push([rho*Math.cos(ang),rho*Math.sin(ang)]);}return {r,th,rho,rs:out};};
+  const plano=(ctx,W,H,R)=>{const F=frame(ctx,W,H,{x0:-R,x1:R,y0:-R,y1:R,equal:true});
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('Re',F.p.l+F.pw-4,F.Y(0)+4);ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Im',F.X(0)+5,F.p.t+3);return F;};
+  const circ=(ctx,F,r,col)=>{ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(F.X(0),F.Y(0),F.X(r)-F.X(0),0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);};
+  const dz=canvasWidget($('#c11e-z'),()=>1,(ctx,W,H)=>{
+    const r=Math.hypot(a,b),R=Math.max(1.5,nice(r*1.2));const F=plano(ctx,W,H,r*1.25>R?r*1.25:R);
+    if(r>0)circ(ctx,F,r,tok('--muted'));
+    arrow(ctx,F.X(0),F.Y(0),F.X(a),F.Y(b),tok('--accent'),2.6);dot(ctx,F.X(a),F.Y(b),tok('--accent'),7);
+    ctx.font='700 14px '+tok('--f-body');ctx.fillStyle=tok('--accent');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('z',F.X(a)+10,F.Y(b)-10);
+  });
+  const dr=canvasWidget($('#c11e-r'),()=>1,(ctx,W,H)=>{
+    const {r,rho,rs}=raices();const R=Math.max(1.2,rho*1.3);const F=plano(ctx,W,H,R);
+    if(r===0){dot(ctx,F.X(0),F.Y(0),tok('--good'),7);return;}
+    circ(ctx,F,rho,tok('--c-red'));
+    ctx.strokeStyle=tok('--c-red');ctx.lineWidth=1.6;ctx.beginPath();
+    if(n>=3){rs.forEach((p,k)=>{k?ctx.lineTo(F.X(p[0]),F.Y(p[1])):ctx.moveTo(F.X(p[0]),F.Y(p[1]));});ctx.closePath();ctx.stroke();}
+    else if(n===2){ctx.moveTo(F.X(rs[0][0]),F.Y(rs[0][1]));ctx.lineTo(F.X(rs[1][0]),F.Y(rs[1][1]));ctx.stroke();}
+    rs.forEach((p,k)=>{if(k===0)arrow(ctx,F.X(0),F.Y(0),F.X(p[0]),F.Y(p[1]),tok('--good'),2.4);dot(ctx,F.X(p[0]),F.Y(p[1]),k===0?tok('--good'):tok('--c-red'),k===0?7:5.5);});
+    if(n<=12){ctx.font='700 12px '+tok('--f-body');ctx.textBaseline='middle';
+      rs.forEach((p,k)=>{const c=p[0]/rho,s=p[1]/rho;ctx.fillStyle=k===0?tok('--good'):tok('--c-red');ctx.textAlign=Math.abs(c)<0.2?'center':c>0?'left':'right';
+        ctx.fillText('w'+k,F.X(p[0]*1.0)+(Math.abs(c)<0.2?0:(c>0?10:-10)),F.Y(p[1])+(Math.abs(c)<0.2?(s>0?-12:12):-10));});}
+  });
+  function leer(){
+    $('#c11e-a-o').textContent=nf(a,1);$('#c11e-b-o').textContent=nf(b,1);$('#c11e-n-o').textContent=n;
+    dz();dr();
+    const {r,th,rho,rs}=raices();
+    let s='<span>z = '+cx(a,b,1)+'    n = '+n+'</span>';
+    if(r===0){$('#c11e-out').innerHTML=s+'<span>z = 0: la única raíz n-ésima de 0 es 0 (con multiplicidad n).</span>';return;}
+    s+='<span class="big">|z| = '+nf(r,4)+'    Arg z = '+nf(th*DEG,3)+'°    radio de las raíces = |z|<sup>1/'+n+'</sup> = '+nf(rho,4)+'</span>';
+    s+='<span>ángulos: (Arg z + 360°·k)/'+n+' = '+nf(th*DEG/n,3)+'° + '+nf(360/n,3)+'°·k,  k = 0, 1, …, '+(n-1)+'    (entre una raíz y la siguiente, '+nf(360/n,3)+'°)</span>';
+    let peor=0;
+    rs.forEach((p,k)=>{let q=[1,0];for(let i=0;i<n;i++)q=mul(q,p);const e=Math.hypot(q[0]-a,q[1]-b);peor=Math.max(peor,e);
+      if(n<=12)s+='<span>w'+k+' = '+cx(p[0],p[1],4)+'    w'+k+'<sup>'+n+'</sup> = '+cx(q[0],q[1],4)+'</span>';});
+    s+='<span class="ok">Comprobación: las '+n+' raíces, elevadas a la '+n+', dan z (diferencia máxima '+(peor<1e-9?'menor que 10<sup>−9</sup>':peor.toExponential(1).replace('e','·10<sup>').replace('+','')+'</sup>')+'). Son '+n+' números distintos, y no hay más.</span>';
+    if(a===2&&b===11&&n===3)s+='<span>La raíz w0 es 2 + i: el número que Bombelli adivinó. Las otras dos son sus giros de 120° y 240°.</span>';
+    $('#c11e-out').innerHTML=s;
+  }
+  const sinc=()=>{a=+$('#c11e-a').value;b=+$('#c11e-b').value;n=+$('#c11e-n').value;leer();};
+  ['a','b','n'].forEach(i=>$('#c11e-'+i).addEventListener('input',sinc));
+  const pre=(id,x,y,m)=>$('#c11e-'+id).addEventListener('click',()=>{$('#c11e-a').value=x;$('#c11e-b').value=y;$('#c11e-n').value=m;sinc();});
+  pre('p1',2,11,3);pre('p2',-8,0,3);pre('p3',-1,0,2);pre('p4',1,0,5);pre('p5',0,1,4);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow}=window.Lab;
+  const rd=(x,d)=>{const p=Math.pow(10,d);const r=Math.round(x*p)/p;return Math.abs(r)<1e-12?0:r;};
+  const nf=(x,d=3)=>String(rd(x,d)).replace('-','−').replace('.',',');
+  const cx=(a,b,d=3)=>{const ra=rd(a,d),rb=rd(b,d);if(rb===0)return nf(ra,d);const m=Math.abs(rb)===1?'':nf(Math.abs(rb),d);if(ra===0)return (rb<0?'−':'')+m+'i';return nf(ra,d)+(rb<0?' − ':' + ')+m+'i';};
+  const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
+  const phi=n=>{let c=0;for(let k=1;k<=n;k++)if(gcd(k,n)===1)c++;return c;};
+  const EXACTO={1:'1',2:'−1',3:'−1/2 + (√3/2)i',4:'i',6:'1/2 + (√3/2)i',8:'√2/2 + (√2/2)i',12:'√3/2 + (1/2)i'};
+  let n=6,k=2;
+  const W=j=>[Math.cos(2*Math.PI*j/n),Math.sin(2*Math.PI*j/n)];
+  const dib=canvasWidget($('#c11b-cv'),w=>w<520?1:0.7,(ctx,w,h)=>{
+    const X=w<520?1.5:2.3;
+    const F=frame(ctx,w,h,{x0:-X,x1:X,y0:-1.5,y1:1.5,equal:true,sx:0.5,sy:0.5});
+    const O=[F.X(0),F.Y(0)];
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(O[0],O[1],F.X(1)-O[0],0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+    const P=[];for(let j=0;j<n;j++)P.push(W(j));
+    if($('#c11b-poli').checked&&n>=3){ctx.strokeStyle=tok('--c-tra');ctx.lineWidth=2.2;ctx.beginPath();P.forEach((p,j)=>{j?ctx.lineTo(F.X(p[0]),F.Y(p[1])):ctx.moveTo(F.X(p[0]),F.Y(p[1]));});ctx.closePath();ctx.stroke();}
+    if($('#c11b-est').checked&&n>=2){
+      const g=gcd(k,n),pasos=n/g;ctx.strokeStyle=tok('--c-red');ctx.lineWidth=2;ctx.beginPath();
+      for(let s=0;s<=pasos;s++){const p=P[(s*k)%n];s?ctx.lineTo(F.X(p[0]),F.Y(p[1])):ctx.moveTo(F.X(p[0]),F.Y(p[1]));}ctx.stroke();
+      const q=P[k%n];arrow(ctx,O[0],O[1],F.X(q[0]),F.Y(q[1]),tok('--c-red'),2.2);
+    }
+    P.forEach((p,j)=>{dot(ctx,F.X(p[0]),F.Y(p[1]),j===0?tok('--good'):tok('--c-tra'),j===0?8:6);});
+    if(n<=12){ctx.font='700 13px '+tok('--f-body');ctx.textBaseline='middle';
+      P.forEach((p,j)=>{const c=Math.cos(2*Math.PI*j/n),s=Math.sin(2*Math.PI*j/n);const tx=F.X(p[0]*1.13),ty=F.Y(p[1]*1.13);
+        ctx.fillStyle=j===0?tok('--good'):tok('--c-tra');ctx.textAlign=Math.abs(c)<0.2?'center':c>0?'left':'right';ctx.fillText(j===0?'1':(j===1?'ω':'ω'+['','','²','³','⁴','⁵','⁶','⁷','⁸','⁹','¹⁰','¹¹'][j]),tx,ty);});}
+  });
+  function leer(){
+    $('#c11b-n-o').textContent=n;$('#c11b-k-o').textContent=k;
+    const kk=$('#c11b-k');kk.max=Math.max(1,n-1);if(k>+kk.max){k=+kk.max;kk.value=k;$('#c11b-k-o').textContent=k;}
+    $('#c11b-kl').style.display=$('#c11b-est').checked&&n>=2?'':'none';
+    dib();
+    let sr=0,si=0,pr=[1,0];
+    for(let j=0;j<n;j++){const p=W(j);sr+=p[0];si+=p[1];pr=[pr[0]*p[0]-pr[1]*p[1],pr[0]*p[1]+pr[1]*p[0]];}
+    const w1=W(1);
+    let s='<span class="big">Las '+n+' raíces de z<sup>'+n+'</sup> = 1 son 1, ω, ω², …, ω<sup>'+(n-1)+'</sup>, con ω = cos '+nf(360/n,3)+'° + i sen '+nf(360/n,3)+'°</span>';
+    s+='<span>ω = '+cx(w1[0],w1[1],4)+(EXACTO[n]?'  =  '+EXACTO[n]:'')+'    ángulo entre vértices vecinos: '+nf(360/n,3)+'° = 2π/'+n+'</span>';
+    s+='<span class="ok">Suma de las '+n+' raíces = '+cx(sr,si,6)+(n>=2?'  (cero, salvo el redondeo del cálculo)':'  (con n = 1 solo hay una raíz, el 1)')+'</span>';
+    s+='<span>Producto de las '+n+' raíces = '+cx(pr[0],pr[1],6)+'  (= (−1)<sup>n+1</sup> = '+(n%2?'1':'−1')+')</span>';
+    s+='<span>Raíces primitivas (las que generan a todas las demás): φ('+n+') = '+phi(n)+'</span>';
+    if($('#c11b-est').checked&&n>=2){
+      const g=gcd(k,n);
+      s+='<span>Con k = '+k+': mcd('+k+', '+n+') = '+g+'. El recorrido 1 → ω<sup>'+k+'</sup> → ω<sup>'+(2*k)+'</sup> → … vuelve al 1 después de '+(n/g)+' saltos y toca '+(n/g)+' de las '+n+' raíces. '+(g===1?'ω<sup>'+k+'</sup> es primitiva: las recorre todas.':'ω<sup>'+k+'</sup> no es primitiva: se queda en un polígono de '+(n/g)+' vértices.')+'</span>';
+    }
+    $('#c11b-out').innerHTML=s;
+  }
+  $('#c11b-n').addEventListener('input',()=>{n=+$('#c11b-n').value;leer();});
+  $('#c11b-k').addEventListener('input',()=>{k=+$('#c11b-k').value;leer();});
+  $('#c11b-poli').addEventListener('change',leer);$('#c11b-est').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

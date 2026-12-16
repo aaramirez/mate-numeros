@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los enteros · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="enteros">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 11</span><h1>Los números enteros: restar siempre</h1><p class="lede">Un termómetro marca 3 grados y la temperatura baja 5. Con los números para contar, la cuenta 3 − 5 no tiene respuesta: ningún natural sumado a 5 da 3. Este capítulo fabrica la respuesta sin inventar nada nuevo: un entero es un par de naturales, «lo que tengo» y «lo que debo», y dos pares son el mismo entero cuando dejan el mismo saldo. Con esa idea se demuestran la suma, el producto, el orden y por qué menos por menos es más.</p><p class="descargas"><a href="03-enteros.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Por qué 3 − 5 no existe en los naturales</h2><div class="prose"><p>En un edificio con sótanos, el ascensor está en el piso 3 y baja 5 pisos. Cualquiera sabe dónde termina: en el segundo sótano. Pero si los únicos números disponibles son los naturales del <a href="01-naturales.html">capítulo 1</a>, <span class="math">\mathbb{N}=\{0,1,2,\dots\}</span>, el ascensor no tiene adónde llegar: el tablero se acaba en la planta baja.</p><p>Restar es responder una pregunta sobre la suma. «¿Cuánto es <span class="math">7-4</span>?» quiere decir «¿qué número hay que sumarle a 4 para llegar a 7?». Es decir, <span class="math">7-4</span> es la solución de la ecuación <span class="math">4+x=7</span>. En <span class="math">\mathbb{N}</span> la suma siempre se puede hacer; la pregunta inversa no siempre tiene respuesta, y la frontera la marca el orden del capítulo 1, donde <span class="math">b\le a</span> quiere decir que existe un <span class="math">c\in\mathbb{N}</span> con <span class="math">b+c=a</span>.</p></div><div class="enunciado enunciado-proposicion" id="c03-diferencia-n"><p class="enunciado-t"><b>Proposición 3.1</b> <span class="nombre">(la resta en los naturales)</span></p><p>Sean <span class="math">a,b\in\mathbb{N}</span>. La ecuación <span class="math">b+x=a</span> tiene una solución <span class="math">x\in\mathbb{N}</span> si y solo si <span class="math">b\le a</span>, y en ese caso la solución es única. Se llama la <b>diferencia</b> (<i>difference</i>) y se escribe <span class="math">a-b</span>.</p></div><div class="prose"><p>La idea: que exista la solución es, literalmente, la definición de <span class="math">b\le a</span>; que sea única es la ley de cancelación de la suma.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-diferencia-n">Proposición 3.1</a></summary><p>Por la definición del orden de <span class="math">\mathbb{N}</span>, existe un <span class="math">c</span> con <span class="math">b+c=a</span> si y solo si <span class="math">b\le a</span>: eso es la existencia. Si <span class="math">x</span> e <span class="math">y</span> son dos soluciones, <span class="math">b+x=a=b+y</span>, y la cancelación de la suma, que se demuestra por inducción en el capítulo 1, da <span class="math">x=y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, <span class="math">3-5</span> no es una cuenta difícil: no existe, porque <span class="math">5\le3</span> es falso. No hay ningún natural que, sumado a 5, dé 3.</p></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:620px" role="img" aria-label="Dos rectas de los naturales del 0 al 10. En la de arriba, la resta 7 menos 4: una flecha sale del 7, da cuatro saltos a la izquierda y llega al 3. En la de abajo, la resta 3 menos 5: la flecha sale del 3, da tres saltos hasta el 0 y los dos saltos que faltan caen al vacío, a la izquierda del 0, donde no hay ningún natural">
+<defs><marker id="m03-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-tra" text-anchor="start">LOS NATURALES SE ACABAN A LA IZQUIERDA DEL 0</text>
+<text x="20" y="50" class="t t-b" text-anchor="start">7 − 4 = 3: la flecha aterriza en un natural</text>
+<path d="M20 120 L740 120" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<circle cx="150" cy="120" r="7" class="c-tra"/>
+<text x="150" y="146" class="t t-s t-mono" text-anchor="middle">0</text>
+<circle cx="206" cy="120" r="7" class="c-tra"/>
+<text x="206" y="146" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="262" cy="120" r="7" class="c-tra"/>
+<text x="262" y="146" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="318" cy="120" r="7" class="c-tra"/>
+<text x="318" y="146" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="374" cy="120" r="7" class="c-tra"/>
+<text x="374" y="146" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="430" cy="120" r="7" class="c-tra"/>
+<text x="430" y="146" class="t t-s t-mono" text-anchor="middle">5</text>
+<circle cx="486" cy="120" r="7" class="c-tra"/>
+<text x="486" y="146" class="t t-s t-mono" text-anchor="middle">6</text>
+<circle cx="542" cy="120" r="7" class="c-tra"/>
+<text x="542" y="146" class="t t-s t-mono" text-anchor="middle">7</text>
+<circle cx="598" cy="120" r="7" class="c-tra"/>
+<text x="598" y="146" class="t t-s t-mono" text-anchor="middle">8</text>
+<circle cx="654" cy="120" r="7" class="c-tra"/>
+<text x="654" y="146" class="t t-s t-mono" text-anchor="middle">9</text>
+<circle cx="710" cy="120" r="7" class="c-tra"/>
+<text x="710" y="146" class="t t-s t-mono" text-anchor="middle">10</text>
+<text x="20" y="200" class="t t-b" text-anchor="start" style="fill:var(--warm)">3 − 5: dos saltos caen al vacío</text>
+<path d="M20 270 L740 270" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<circle cx="150" cy="270" r="7" class="c-tra"/>
+<text x="150" y="296" class="t t-s t-mono" text-anchor="middle">0</text>
+<circle cx="206" cy="270" r="7" class="c-tra"/>
+<text x="206" y="296" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="262" cy="270" r="7" class="c-tra"/>
+<text x="262" y="296" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="318" cy="270" r="7" class="c-tra"/>
+<text x="318" y="296" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="374" cy="270" r="7" class="c-tra"/>
+<text x="374" y="296" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="430" cy="270" r="7" class="c-tra"/>
+<text x="430" y="296" class="t t-s t-mono" text-anchor="middle">5</text>
+<circle cx="486" cy="270" r="7" class="c-tra"/>
+<text x="486" y="296" class="t t-s t-mono" text-anchor="middle">6</text>
+<circle cx="542" cy="270" r="7" class="c-tra"/>
+<text x="542" y="296" class="t t-s t-mono" text-anchor="middle">7</text>
+<circle cx="598" cy="270" r="7" class="c-tra"/>
+<text x="598" y="296" class="t t-s t-mono" text-anchor="middle">8</text>
+<circle cx="654" cy="270" r="7" class="c-tra"/>
+<text x="654" y="296" class="t t-s t-mono" text-anchor="middle">9</text>
+<circle cx="710" cy="270" r="7" class="c-tra"/>
+<text x="710" y="296" class="t t-s t-mono" text-anchor="middle">10</text>
+<path d="M542 111 Q514 67 486 111" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#m03-acc)"/>
+<text x="514" y="84" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">1</text>
+<path d="M486 111 Q458 67 430 111" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#m03-acc)"/>
+<text x="458" y="84" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">2</text>
+<path d="M430 111 Q402 67 374 111" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#m03-acc)"/>
+<text x="402" y="84" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">3</text>
+<path d="M374 111 Q346 67 318 111" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#m03-acc)"/>
+<text x="346" y="84" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">4</text>
+<circle cx="542" cy="120" r="10" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>
+<circle cx="318" cy="120" r="10" style="fill:none;stroke:var(--good);stroke-width:3"/>
+<text x="542" y="166" class="t t-s" text-anchor="middle" style="fill:var(--accent)">sale</text>
+<text x="318" y="166" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">llega</text>
+<circle cx="94" cy="270" r="7" style="fill:none;stroke:var(--warm);stroke-width:1.6;stroke-dasharray:3 3"/>
+<text x="94" y="275" class="t t-b" text-anchor="middle" style="fill:var(--warm)">?</text>
+<circle cx="38" cy="270" r="7" style="fill:none;stroke:var(--warm);stroke-width:1.6;stroke-dasharray:3 3"/>
+<text x="38" y="275" class="t t-b" text-anchor="middle" style="fill:var(--warm)">?</text>
+<path d="M138 270 L30 270" style="stroke:var(--warm);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<path d="M318 261 Q290 217 262 261" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#m03-acc)"/>
+<text x="290" y="234" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">1</text>
+<path d="M262 261 Q234 217 206 261" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#m03-acc)"/>
+<text x="234" y="234" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">2</text>
+<path d="M206 261 Q178 217 150 261" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#m03-acc)"/>
+<text x="178" y="234" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">3</text>
+<path d="M150 261 Q122 217 94 261" style="stroke:var(--warm);stroke-width:2.2;fill:none;stroke-dasharray:5 4" marker-end="url(#m03-warm)"/>
+<text x="122" y="234" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M94 261 Q66 217 38 261" style="stroke:var(--warm);stroke-width:2.2;fill:none;stroke-dasharray:5 4" marker-end="url(#m03-warm)"/>
+<text x="66" y="234" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">5</text>
+<circle cx="318" cy="270" r="10" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>
+<text x="318" y="316" class="t t-s" text-anchor="middle" style="fill:var(--accent)">sale</text>
+<text x="38" y="300" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">sin lugar</text>
+<text x="98" y="316" class="t t-s t-m" text-anchor="middle">ningún natural</text>
+</svg></div><figcaption><b>La recta de los naturales se acaba a la izquierda.</b> Once puntos, del 0 al 10, separados por saltos de una unidad. Arriba, la resta <span class="math">7-4</span>: una flecha sale del 7, da cuatro saltos hacia la izquierda y aterriza en el 3. Abajo, la resta <span class="math">3-5</span>: la flecha sale del 3, da tres saltos hasta el 0 y los dos saltos que faltan caen al vacío, a la izquierda del 0, donde no hay ningún natural.</figcaption></figure><div class="prose"><p>Durante mucho tiempo la respuesta fue esa: no se puede. En China, los <i>Nueve capítulos sobre el arte matemático</i>, de la época de la dinastía Han, ya usaban varillas de contar rojas para las cantidades positivas y negras para las negativas, y Liu Hui, en el siglo III, dio reglas para sumarlas y restarlas. En la India, Brahmagupta escribió en 628 el <i>Brahmasphutasiddhanta</i>, con reglas para operar con «fortunas» y «deudas»: el producto de dos deudas es una fortuna. En Europa, en cambio, hubo matemáticos que siguieron llamando «falsas» o «absurdas» a las soluciones negativas hasta bien entrado el siglo XVII. Todos sabían calcular con deudas; lo que faltaba era decir <b>qué es</b> un número negativo.</p><p>La pista está en la palabra «deuda». Para saber cuánto dinero tiene alguien no hace falta un número nuevo: basta anotar dos naturales, lo que tiene y lo que debe.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una libreta de cuentas con dos columnas, «tengo» y «debo». Quien tiene 3 y debe 5 está igual que quien tiene 0 y debe 2, o que quien tiene 10 y debe 12: a todos les faltan 2 para quedar en cero. La libreta no necesita números negativos; necesita una regla que diga cuándo dos libretas dejan <b>el mismo saldo</b>. Esa regla es la definición de los enteros.</p></div><div class="prose"><p>Si la resta existiera, el par <span class="math">(3,5)</span> «sería» el número <span class="math">3-5</span>, y dos pares <span class="math">(a,b)</span> y <span class="math">(c,d)</span> serían el mismo número cuando <span class="math">a-b=c-d</span>. Pero esa condición usa la resta, que es justo lo que no tenemos. El truco es pasar los términos de lado: <span class="math">a-b=c-d</span> se puede escribir <span class="math">a+d=b+c</span>, y esa igualdad solo usa la suma de los naturales, que sí existe siempre.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Restar siempre: mira la recta crecer hacia la izquierda</h3></div><p class="hint">Elige <span class="math">a</span> y <span class="math">b</span> con los deslizadores. La flecha sale de <span class="math">a</span> y da <span class="math">b</span> saltos hacia la izquierda. Con «clases agregadas» en 0 trabajas solo en <span class="math">\mathbb{N}</span>: si <span class="math">b&gt;a</span>, la flecha se cae del borde y la lectura dice cuántos saltos quedan sin lugar. Sube «clases agregadas» para añadir a la recta los enteros <span class="math">-1,-2,\dots</span>, cada uno con su par canónico <span class="math">(0,n)</span>, y mira en qué momento la resta <span class="math">a-b</span> encuentra dónde aterrizar.</p><div class="ctls">
+  <label class="ctl">a <output id="c3b-a-o"></output><input id="c3b-a" type="range" min="0" max="10" step="1" value="3"></label>
+  <label class="ctl">b (saltos a la izquierda) <output id="c3b-b-o"></output><input id="c3b-b" type="range" min="0" max="10" step="1" value="5"></label>
+  <label class="ctl">clases agregadas <output id="c3b-m-o"></output><input id="c3b-m" type="range" min="0" max="10" step="1" value="0"></label>
+</div>
+<canvas id="c3b-c" role="img" aria-label="Recta de menos 10 a 10. Los naturales son puntos morados; los enteros negativos agregados, puntos rosas; el resto, puntos huecos. Una flecha sale de a y da b saltos hacia la izquierda; los saltos que no encuentran punto se dibujan punteados y caen al vacío"></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>naturales</span><span><i style="background:var(--c-apl)"></i>enteros agregados</span><span><i style="background:var(--accent)"></i>saltos con lugar</span><span><i style="background:var(--warm)"></i>saltos sin lugar</span></div>
+<div class="readout texto" id="c3b-out" aria-live="polite"></div></div></section>
+<section><h2>Los enteros como clases de pares (a, b) que representan a − b</h2><div class="prose"><p>Con la regla de la libreta se define una relación sobre los pares de naturales. Las relaciones de equivalencia, las clases y el conjunto cociente son del <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">capítulo 6 de Lógica y conjuntos</a>; aquí se usan sin volver a explicarlos.</p></div><div class="enunciado enunciado-definicion" id="c03-relacion"><p class="enunciado-t"><b>Definición 3.2</b> <span class="nombre">(mismo saldo)</span></p><p>Sobre <span class="math">\mathbb{N}\times\mathbb{N}</span> se define la relación</p><div class="math-display" id="eq:c03-relacion">(a,b)\sim(c,d)\quad\Longleftrightarrow\quad a+d=b+c.\tag{3.1}</div></div><div class="prose"><p>Ejemplo: <span class="math">(3,5)\sim(0,2)</span>, porque <span class="math">3+2=5+0</span>, y <span class="math">(3,5)\sim(10,12)</span>, porque <span class="math">3+12=5+10</span>. Contraejemplo: <span class="math">(3,5)\not\sim(5,3)</span>, porque <span class="math">3+3\ne5+5</span>: tener 3 y deber 5 no es lo mismo que tener 5 y deber 3.</p></div><div class="enunciado enunciado-proposicion" id="c03-equivalencia"><p class="enunciado-t"><b>Proposición 3.3</b> <span class="nombre">(mismo saldo es una equivalencia)</span></p><p>La relación <span class="math">\sim</span> de <a class="ref" href="#eq:c03-relacion">(3.1)</a> es reflexiva, simétrica y transitiva.</p></div><div class="prose"><p>La idea: las dos primeras son la conmutatividad de la suma; para la transitiva se suman las dos igualdades y se cancela lo que sobra.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-equivalencia">Proposición 3.3</a></summary><p>Reflexiva: <span class="math">a+b=b+a</span>, así que <span class="math">(a,b)\sim(a,b)</span>. Simétrica: si <span class="math">a+d=b+c</span>, entonces <span class="math">c+b=d+a</span>, que es <span class="math">(c,d)\sim(a,b)</span>. Transitiva: si <span class="math">(a,b)\sim(c,d)</span> y <span class="math">(c,d)\sim(e,f)</span>, tenemos <span class="math">a+d=b+c</span> y <span class="math">c+f=d+e</span>. Sumando las dos igualdades,</p><div class="math-display">a+d+c+f=b+c+d+e,</div><p>y cancelando <span class="math">c+d</span> en los dos lados queda <span class="math">a+f=b+e</span>, es decir, <span class="math">(a,b)\sim(e,f)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-definicion" id="c03-def-enteros"><p class="enunciado-t"><b>Definición 3.4</b> <span class="nombre">(los números enteros)</span></p><p>Un <b>número entero</b> (<i>integer</i>) es una clase de equivalencia de <span class="math">\sim</span>. El conjunto de los enteros es el cociente</p><div class="math-display">\mathbb{Z}=(\mathbb{N}\times\mathbb{N})/{\sim}.</div><p>La clase del par <span class="math">(a,b)</span> se escribe <span class="math">[a,b]</span>, en lugar de <span class="math">[(a,b)]</span>, y se piensa como «<span class="math">a-b</span>».</p></div><div class="prose"><p>La letra <span class="math">\mathbb{Z}</span> viene del alemán <i>Zahlen</i>, «números». Ejemplo: <span class="math">[3,5]=[0,2]=[10,12]</span> es un solo entero, escrito de tres maneras; la idea es que sea el <span class="math">-2</span>. Contraejemplo: <span class="math">[3,5]</span> y <span class="math">[5,3]</span> son enteros distintos, por el contraejemplo anterior.</p><p>Dibujados en una cuadrícula, los pares <span class="math">(a,b)</span> con el mismo saldo forman una diagonal: si se suma 1 a las dos columnas de la libreta, el saldo no cambia, y el punto se mueve en diagonal. Cada entero es una de esas diagonales.</p></div><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 506" style="min-width:620px" role="img" aria-label="Cuadrícula de puntos (a, b) con a y b de 0 a 7, a en el eje horizontal y b en el vertical. Siete diagonales de puntos están coloreadas, una por clase de equivalencia: la que pasa por el origen es el 0; las de abajo a la derecha son los enteros 1, 2 y 3, y las de arriba a la izquierda los enteros menos 1, menos 2 y menos 3. Cada diagonal toca un eje en un punto marcado con un círculo, su representante canónico: n coma 0 en el eje horizontal o 0 coma n en el vertical. Debajo, la recta de los enteros del menos 3 al 3 con cada número del color de su diagonal">
+<defs><marker id="m03-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-tra" text-anchor="start">CADA ENTERO ES UNA DIAGONAL DE LA CUADRÍCULA</text>
+<path d="M56 344 L360 344" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#m03-mut)"/>
+<path d="M70 358 L70 58" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#m03-mut)"/>
+<text x="364" y="348" class="t t-b t-mono" text-anchor="start">a</text>
+<text x="66" y="52" class="t t-b t-mono" text-anchor="end">b</text>
+<text x="70" y="368" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="58" y="348" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<text x="108" y="368" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="58" y="310" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="146" y="368" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="58" y="272" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<text x="184" y="368" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="58" y="234" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<text x="222" y="368" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<text x="58" y="196" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<text x="260" y="368" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="58" y="158" class="t t-s t-mono t-m" text-anchor="end">5</text>
+<text x="298" y="368" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="58" y="120" class="t t-s t-mono t-m" text-anchor="end">6</text>
+<text x="336" y="368" class="t t-s t-mono t-m" text-anchor="middle">7</text>
+<text x="58" y="82" class="t t-s t-mono t-m" text-anchor="end">7</text>
+<circle cx="70" cy="192" r="3" style="fill:var(--line)"/>
+<circle cx="70" cy="154" r="3" style="fill:var(--line)"/>
+<circle cx="70" cy="116" r="3" style="fill:var(--line)"/>
+<circle cx="70" cy="78" r="3" style="fill:var(--line)"/>
+<circle cx="108" cy="154" r="3" style="fill:var(--line)"/>
+<circle cx="108" cy="116" r="3" style="fill:var(--line)"/>
+<circle cx="108" cy="78" r="3" style="fill:var(--line)"/>
+<circle cx="146" cy="116" r="3" style="fill:var(--line)"/>
+<circle cx="146" cy="78" r="3" style="fill:var(--line)"/>
+<circle cx="184" cy="78" r="3" style="fill:var(--line)"/>
+<circle cx="222" cy="344" r="3" style="fill:var(--line)"/>
+<circle cx="260" cy="344" r="3" style="fill:var(--line)"/>
+<circle cx="260" cy="306" r="3" style="fill:var(--line)"/>
+<circle cx="298" cy="344" r="3" style="fill:var(--line)"/>
+<circle cx="298" cy="306" r="3" style="fill:var(--line)"/>
+<circle cx="298" cy="268" r="3" style="fill:var(--line)"/>
+<circle cx="336" cy="344" r="3" style="fill:var(--line)"/>
+<circle cx="336" cy="306" r="3" style="fill:var(--line)"/>
+<circle cx="336" cy="268" r="3" style="fill:var(--line)"/>
+<circle cx="336" cy="230" r="3" style="fill:var(--line)"/>
+<path d="M70 344 L336 78" style="stroke:var(--ink);stroke-width:2.2;opacity:.55;fill:none"/>
+<circle cx="70" cy="344" r="5" style="fill:var(--ink)"/>
+<circle cx="108" cy="306" r="5" style="fill:var(--ink)"/>
+<circle cx="146" cy="268" r="5" style="fill:var(--ink)"/>
+<circle cx="184" cy="230" r="5" style="fill:var(--ink)"/>
+<circle cx="222" cy="192" r="5" style="fill:var(--ink)"/>
+<circle cx="260" cy="154" r="5" style="fill:var(--ink)"/>
+<circle cx="298" cy="116" r="5" style="fill:var(--ink)"/>
+<circle cx="336" cy="78" r="5" style="fill:var(--ink)"/>
+<circle cx="70" cy="344" r="10" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M108 344 L336 116" style="stroke:var(--c-red);stroke-width:2.2;opacity:.55;fill:none"/>
+<circle cx="108" cy="344" r="5" style="fill:var(--c-red)"/>
+<circle cx="146" cy="306" r="5" style="fill:var(--c-red)"/>
+<circle cx="184" cy="268" r="5" style="fill:var(--c-red)"/>
+<circle cx="222" cy="230" r="5" style="fill:var(--c-red)"/>
+<circle cx="260" cy="192" r="5" style="fill:var(--c-red)"/>
+<circle cx="298" cy="154" r="5" style="fill:var(--c-red)"/>
+<circle cx="336" cy="116" r="5" style="fill:var(--c-red)"/>
+<circle cx="108" cy="344" r="10" style="fill:none;stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M146 344 L336 154" style="stroke:var(--c-enl);stroke-width:2.2;opacity:.55;fill:none"/>
+<circle cx="146" cy="344" r="5" style="fill:var(--c-enl)"/>
+<circle cx="184" cy="306" r="5" style="fill:var(--c-enl)"/>
+<circle cx="222" cy="268" r="5" style="fill:var(--c-enl)"/>
+<circle cx="260" cy="230" r="5" style="fill:var(--c-enl)"/>
+<circle cx="298" cy="192" r="5" style="fill:var(--c-enl)"/>
+<circle cx="336" cy="154" r="5" style="fill:var(--c-enl)"/>
+<circle cx="146" cy="344" r="10" style="fill:none;stroke:var(--c-enl);stroke-width:2.4"/>
+<path d="M184 344 L336 192" style="stroke:var(--c-tra);stroke-width:2.2;opacity:.55;fill:none"/>
+<circle cx="184" cy="344" r="5" style="fill:var(--c-tra)"/>
+<circle cx="222" cy="306" r="5" style="fill:var(--c-tra)"/>
+<circle cx="260" cy="268" r="5" style="fill:var(--c-tra)"/>
+<circle cx="298" cy="230" r="5" style="fill:var(--c-tra)"/>
+<circle cx="336" cy="192" r="5" style="fill:var(--c-tra)"/>
+<circle cx="184" cy="344" r="10" style="fill:none;stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M70 306 L298 78" style="stroke:var(--c-fis);stroke-width:2.2;opacity:.55;fill:none"/>
+<circle cx="70" cy="306" r="5" style="fill:var(--c-fis)"/>
+<circle cx="108" cy="268" r="5" style="fill:var(--c-fis)"/>
+<circle cx="146" cy="230" r="5" style="fill:var(--c-fis)"/>
+<circle cx="184" cy="192" r="5" style="fill:var(--c-fis)"/>
+<circle cx="222" cy="154" r="5" style="fill:var(--c-fis)"/>
+<circle cx="260" cy="116" r="5" style="fill:var(--c-fis)"/>
+<circle cx="298" cy="78" r="5" style="fill:var(--c-fis)"/>
+<circle cx="70" cy="306" r="10" style="fill:none;stroke:var(--c-fis);stroke-width:2.4"/>
+<path d="M70 268 L260 78" style="stroke:var(--c-apl);stroke-width:2.2;opacity:.55;fill:none"/>
+<circle cx="70" cy="268" r="5" style="fill:var(--c-apl)"/>
+<circle cx="108" cy="230" r="5" style="fill:var(--c-apl)"/>
+<circle cx="146" cy="192" r="5" style="fill:var(--c-apl)"/>
+<circle cx="184" cy="154" r="5" style="fill:var(--c-apl)"/>
+<circle cx="222" cy="116" r="5" style="fill:var(--c-apl)"/>
+<circle cx="260" cy="78" r="5" style="fill:var(--c-apl)"/>
+<circle cx="70" cy="268" r="10" style="fill:none;stroke:var(--c-apl);stroke-width:2.4"/>
+<path d="M70 230 L222 78" style="stroke:var(--warm);stroke-width:2.2;opacity:.55;fill:none"/>
+<circle cx="70" cy="230" r="5" style="fill:var(--warm)"/>
+<circle cx="108" cy="192" r="5" style="fill:var(--warm)"/>
+<circle cx="146" cy="154" r="5" style="fill:var(--warm)"/>
+<circle cx="184" cy="116" r="5" style="fill:var(--warm)"/>
+<circle cx="222" cy="78" r="5" style="fill:var(--warm)"/>
+<circle cx="70" cy="230" r="10" style="fill:none;stroke:var(--warm);stroke-width:2.4"/>
+<text x="348" y="70" class="t t-b t-mono" text-anchor="start" style="fill:var(--ink)">0</text>
+<text x="348" y="108" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-red)">1</text>
+<text x="348" y="146" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-enl)">2</text>
+<text x="348" y="184" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-tra)">3</text>
+<text x="310" y="68" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-fis)">−1</text>
+<text x="272" y="68" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-apl)">−2</text>
+<text x="234" y="68" class="t t-b t-mono" text-anchor="start" style="fill:var(--warm)">−3</text>
+<text x="410" y="90" class="t t-xs t-b t-m" text-anchor="start">CLASE, PUNTOS Y REPRESENTANTE CANÓNICO</text>
+<circle cx="418" cy="116" r="7" style="fill:var(--c-tra)"/>
+<text x="438" y="120" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-tra)">3</text>
+<text x="480" y="120" class="t t-s t-mono" text-anchor="start">(3,0), (4,1), (5,2)…</text>
+<text x="660" y="120" class="t t-s t-m t-mono" text-anchor="start">a − b = 3</text>
+<circle cx="418" cy="148" r="7" style="fill:var(--c-enl)"/>
+<text x="438" y="152" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-enl)">2</text>
+<text x="480" y="152" class="t t-s t-mono" text-anchor="start">(2,0), (3,1), (4,2)…</text>
+<text x="660" y="152" class="t t-s t-m t-mono" text-anchor="start">a − b = 2</text>
+<circle cx="418" cy="180" r="7" style="fill:var(--c-red)"/>
+<text x="438" y="184" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-red)">1</text>
+<text x="480" y="184" class="t t-s t-mono" text-anchor="start">(1,0), (2,1), (3,2)…</text>
+<text x="660" y="184" class="t t-s t-m t-mono" text-anchor="start">a − b = 1</text>
+<circle cx="418" cy="212" r="7" style="fill:var(--ink)"/>
+<text x="438" y="216" class="t t-b t-mono" text-anchor="start" style="fill:var(--ink)">0</text>
+<text x="480" y="216" class="t t-s t-mono" text-anchor="start">(0,0), (1,1), (2,2)…</text>
+<text x="660" y="216" class="t t-s t-m t-mono" text-anchor="start">a − b = 0</text>
+<circle cx="418" cy="244" r="7" style="fill:var(--c-fis)"/>
+<text x="438" y="248" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-fis)">−1</text>
+<text x="480" y="248" class="t t-s t-mono" text-anchor="start">(0,1), (1,2), (2,3)…</text>
+<text x="660" y="248" class="t t-s t-m t-mono" text-anchor="start">a − b = −1</text>
+<circle cx="418" cy="276" r="7" style="fill:var(--c-apl)"/>
+<text x="438" y="280" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-apl)">−2</text>
+<text x="480" y="280" class="t t-s t-mono" text-anchor="start">(0,2), (1,3), (2,4)…</text>
+<text x="660" y="280" class="t t-s t-m t-mono" text-anchor="start">a − b = −2</text>
+<circle cx="418" cy="308" r="7" style="fill:var(--warm)"/>
+<text x="438" y="312" class="t t-b t-mono" text-anchor="start" style="fill:var(--warm)">−3</text>
+<text x="480" y="312" class="t t-s t-mono" text-anchor="start">(0,3), (1,4), (2,5)…</text>
+<text x="660" y="312" class="t t-s t-m t-mono" text-anchor="start">a − b = −3</text>
+<text x="410" y="338" class="t t-s t-m" text-anchor="start">Mismo saldo: a + d = b + c. Un círculo marca el</text>
+<text x="410" y="354" class="t t-s t-m" text-anchor="start">representante canónico, sobre uno de los ejes.</text>
+<text x="20" y="424" class="t t-xs t-b t-m" text-anchor="start">LA RECTA DE LOS ENTEROS, CADA UNO DEL COLOR DE SU DIAGONAL</text>
+<path d="M60 458 L700 458" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<circle cx="110" cy="458" r="9" style="fill:var(--warm)"/>
+<text x="110" y="486" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">−3</text>
+<circle cx="200" cy="458" r="9" style="fill:var(--c-apl)"/>
+<text x="200" y="486" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-apl)">−2</text>
+<circle cx="290" cy="458" r="9" style="fill:var(--c-fis)"/>
+<text x="290" y="486" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-fis)">−1</text>
+<circle cx="380" cy="458" r="9" style="fill:var(--ink)"/>
+<text x="380" y="486" class="t t-b t-mono" text-anchor="middle" style="fill:var(--ink)">0</text>
+<circle cx="470" cy="458" r="9" style="fill:var(--c-red)"/>
+<text x="470" y="486" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">1</text>
+<circle cx="560" cy="458" r="9" style="fill:var(--c-enl)"/>
+<text x="560" y="486" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-enl)">2</text>
+<circle cx="650" cy="458" r="9" style="fill:var(--c-tra)"/>
+<text x="650" y="486" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-tra)">3</text>
+</svg></div><figcaption><b>Cada entero es una diagonal de la cuadrícula.</b> Los puntos <span class="math">(a,b)</span> con <span class="math">a</span> y <span class="math">b</span> de 0 a 7, con <span class="math">a</span> en el eje horizontal y <span class="math">b</span> en el vertical. Siete diagonales están coloreadas, una por clase: la de los pares con <span class="math">a+0=b+0</span>, que pasa por el origen, es el 0; las de abajo a la derecha son los positivos 1, 2 y 3, y las de arriba a la izquierda, los negativos <span class="math">-1</span>, <span class="math">-2</span> y <span class="math">-3</span>. Cada diagonal empieza en un punto de un eje, su representante canónico, marcado con un círculo: <span class="math">(n,0)</span> en el eje horizontal o <span class="math">(0,n)</span> en el vertical. Debajo, la recta de los enteros con cada número del color de su diagonal.</figcaption></figure><div class="prose"><p>La figura sugiere que cada diagonal toca los ejes en un solo punto. Ese punto es el <b>representante canónico</b> (<i>canonical representative</i>) de la clase, el más cómodo, y conviene demostrarlo.</p></div><div class="enunciado enunciado-proposicion" id="c03-canonica"><p class="enunciado-t"><b>Proposición 3.5</b> <span class="nombre">(forma canónica)</span></p><p>Cada entero tiene exactamente un representante de la forma <span class="math">(n,0)</span> o <span class="math">(0,n)</span> con <span class="math">n\in\mathbb{N}</span>, salvo el <span class="math">[0,0]</span>, cuyo representante <span class="math">(0,0)</span> es de las dos formas. Si <span class="math">b\le a</span>, ese representante es <span class="math">(a-b,0)</span>; si <span class="math">a&lt;b</span>, es <span class="math">(0,b-a)</span>.</p></div><div class="prose"><p>La idea: de las dos columnas de la libreta se resta la más pequeña, y la que es más pequeña la decide el orden total de <span class="math">\mathbb{N}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-canonica">Proposición 3.5</a></summary><p>Sea <span class="math">(a,b)</span> un par. Por ser total el orden de <span class="math">\mathbb{N}</span> (capítulo 1), o bien <span class="math">b\le a</span>, o bien <span class="math">a&lt;b</span>. Si <span class="math">b\le a</span>, la <a class="ref" href="#c03-diferencia-n">Proposición 3.1</a> da <span class="math">n=a-b</span> con <span class="math">b+n=a</span>, y entonces <span class="math">(a,b)\sim(n,0)</span> porque <span class="math">a+0=b+n</span>. Si <span class="math">a&lt;b</span>, hay un <span class="math">n\ge1</span> con <span class="math">a+n=b</span>, y <span class="math">(a,b)\sim(0,n)</span> porque <span class="math">a+n=b+0</span>.</p><p>Unicidad: si <span class="math">(m,0)\sim(n,0)</span>, entonces <span class="math">m+0=0+n</span>, así que <span class="math">m=n</span>; lo mismo para <span class="math">(0,m)\sim(0,n)</span>. Y si <span class="math">(m,0)\sim(0,n)</span>, entonces <span class="math">m+n=0</span>, lo que en <span class="math">\mathbb{N}</span> solo pasa con <span class="math">m=n=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Desde ahora se usan los nombres de siempre: para <span class="math">n\in\mathbb{N}</span>, el entero <span class="math">[n,0]</span> se escribe <span class="math">n</span>, y el entero <span class="math">[0,n]</span> se escribe <span class="math">-n</span>. Por la <a class="ref" href="#c03-canonica">Proposición 3.5</a>, la lista</p><div class="math-display">\dots,\ -3,\ -2,\ -1,\ 0,\ 1,\ 2,\ 3,\ \dots</div><p>nombra a cada entero exactamente una vez. Que esta lista quepa en una sola sucesión, es decir, que <span class="math">|\mathbb{Z}|=|\mathbb{N}|</span>, se demuestra en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">capítulo 9 de Lógica y conjuntos</a>.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Pares que son el mismo entero: la diagonal de una clase</h3></div><p class="hint">Mueve <span class="math">a</span> y <span class="math">b</span> con los deslizadores o toca un punto de la cuadrícula. El laboratorio enciende el par <span class="math">(a,b)</span> y toda su clase, que es una diagonal; marca con un círculo el representante canónico y, en la recta de abajo, el entero que representa. La lectura dice cuántos pares de la ventana están en la misma clase. Reto: encuentra tres pares distintos que representen <span class="math">-4</span> y uno que represente <span class="math">0</span> sin usar el <span class="math">(0,0)</span>.</p><div class="ctls">
+  <label class="ctl">a (lo que tengo) <output id="c3a-a-o"></output><input id="c3a-a" type="range" min="0" max="10" step="1" value="3"></label>
+  <label class="ctl">b (lo que debo) <output id="c3a-b-o"></output><input id="c3a-b" type="range" min="0" max="10" step="1" value="5"></label>
+</div>
+<canvas id="c3a-c" role="img" aria-label="Cuadrícula de pares de naturales (a, b) de 0 a 10 con la diagonal de la clase del par elegido encendida, el representante canónico marcado con un círculo, y debajo la recta de los enteros con el entero que representa la clase"></canvas>
+<p class="hint">Toca un punto de la cuadrícula o mueve los deslizadores. La diagonal es la clase: todos los pares con el mismo saldo a − b.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>pares de la misma clase</span><span><i style="background:var(--warm)"></i>el par (a, b)</span><span><i style="background:var(--good)"></i>representante canónico</span></div>
+<div class="btns"><button type="button" id="c3a-reset">Reiniciar el reto</button></div>
+<div class="readout texto" id="c3a-out" aria-live="polite"></div></div></section>
+<section><h2>La suma y el producto bien definidos</h2><div class="prose"><p>¿Cómo se suman dos enteros si cada uno es una diagonal entera de pares? Se elige un par de cada clase, se opera con los pares y se toma la clase del resultado. La fórmula sale de pensar qué <b>debería</b> pasar si las restas existieran:</p><div class="math-display">\begin{aligned}
+(a-b)+(c-d)&amp;=(a+c)-(b+d),\\
+(a-b)\cdot(c-d)&amp;=(ac+bd)-(ad+bc).
+\end{aligned}</div><p>Esas cuentas no son una demostración (usan restas que todavía no existen), pero dicen qué definir. Los dos lados derechos solo usan sumas y productos de naturales.</p></div><div class="enunciado enunciado-definicion" id="c03-def-operaciones"><p class="enunciado-t"><b>Definición 3.6</b> <span class="nombre">(suma y producto de enteros)</span></p><p>Para <span class="math">[a,b],[c,d]\in\mathbb{Z}</span>,</p><div class="math-display" id="eq:c03-operaciones">\begin{aligned}
+[a,b]+[c,d]&amp;=[a+c,\ b+d],\\
+[a,b]\cdot[c,d]&amp;=[ac+bd,\ ad+bc].
+\end{aligned}\tag{3.2}</div></div><div class="prose"><p>Hay un problema. La definición está escrita con representantes: dice qué hacer con <span class="math">(a,b)</span> y <span class="math">(c,d)</span>, no con las clases. Si alguien elige otros representantes de las mismas clases, ¿obtiene la misma clase como resultado? Si no fuera así, la «suma» dependería de cómo se escribió cada número y no sería una operación entre enteros. Es el problema de las funciones <b>bien definidas</b> (<i>well defined</i>) sobre un cociente, que el capítulo 6 de Lógica y conjuntos resuelve en general con el paso al cociente.</p></div><div class="enunciado enunciado-teorema" id="c03-bien-definidas"><p class="enunciado-t"><b>Teorema 3.7</b> <span class="nombre">(la suma y el producto están bien definidos)</span></p><p>Si <span class="math">(a,b)\sim(a',b')</span> y <span class="math">(c,d)\sim(c',d')</span>, entonces</p><div class="math-display">(a+c,\ b+d)\sim(a'+c',\ b'+d')\qquad\text{y}\qquad(ac+bd,\ ad+bc)\sim(a'c'+b'd',\ a'd'+b'c').</div></div><div class="prose"><p>La idea: para la suma basta reordenar; para el producto se cambia un representante a la vez y se saca factor común.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-bien-definidas">Teorema 3.7</a></summary><p>Las hipótesis son <span class="math">a+b'=b+a'</span> y <span class="math">c+d'=d+c'</span>.</p><p><i>Suma.</i> Usando las propiedades asociativa y conmutativa de <span class="math">\mathbb{N}</span>,</p><div class="math-display">(a+c)+(b'+d')=(a+b')+(c+d')=(b+a')+(d+c')=(b+d)+(a'+c'),</div><p>que es justo <span class="math">(a+c,\ b+d)\sim(a'+c',\ b'+d')</span>.</p><p><i>Producto, cambiando el primer factor.</i> Queremos <span class="math">(ac+bd,\ ad+bc)\sim(a'c+b'd,\ a'd+b'c)</span>, es decir,</p><div class="math-display">ac+bd+a'd+b'c=ad+bc+a'c+b'd.</div><p>Agrupando por <span class="math">c</span> y por <span class="math">d</span>, el lado izquierdo es <span class="math">c(a+b')+d(b+a')</span> y el derecho es <span class="math">c(b+a')+d(a+b')</span>. Como <span class="math">a+b'=b+a'</span>, los dos lados son iguales.</p><p><i>Producto, cambiando el segundo factor.</i> La fórmula del producto es simétrica: <span class="math">(c,d)\cdot(a,b)</span> da <span class="math">(ca+db,\ cb+da)</span>, el mismo par que <span class="math">(a,b)\cdot(c,d)</span>. Por eso el mismo cálculo, con los papeles cambiados, da <span class="math">(a'c+b'd,\ a'd+b'c)\sim(a'c'+b'd',\ a'd'+b'c')</span>.</p><p>Por la transitiva (<a class="ref" href="#c03-equivalencia">Proposición 3.3</a>), encadenando los dos cambios se obtiene lo que se quería. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c03-ej-producto"><p class="enunciado-t"><b>Ejemplo 3.8</b> <span class="nombre">(menos dos por menos cinco)</span></p><p>Calculemos <span class="math">(-2)\cdot(-5)</span> con dos elecciones distintas de representantes. Con <span class="math">(3,5)</span> y <span class="math">(2,7)</span>:</p><div class="math-display">[3,5]\cdot[2,7]=[3\cdot2+5\cdot7,\ 3\cdot7+5\cdot2]=[41,31]=[10,0].</div><p>Con los canónicos <span class="math">(0,2)</span> y <span class="math">(0,5)</span>: <span class="math">[0\cdot0+2\cdot5,\ 0\cdot5+2\cdot0]=[10,0]</span>. Las dos cuentas caen en la misma clase, la del 10, como garantiza el <a class="ref" href="#c03-bien-definidas">Teorema 3.7</a>.</p></div><div class="prose"><p>No toda regla que «parece razonable» pasa la prueba. Considera <span class="math">[a,b]\circledast[c,d]=[ac,\ bd]</span>, que multiplica columna con columna. Como <span class="math">(1,0)\sim(2,1)</span>, las dos cuentas <span class="math">[1,0]\circledast[1,0]=[1,0]</span> y <span class="math">[2,1]\circledast[1,0]=[2,0]</span> deberían dar lo mismo, y dan <span class="math">1</span> y <span class="math">2</span>. La regla depende de cómo se escribió el número: no define ninguna operación entre enteros. Es el mismo fenómeno que la suma de fracciones «numerador con numerador» del capítulo 6 de Lógica y conjuntos.</p></div><figure class="fig fig-flujo" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 466" style="min-width:620px" role="img" aria-label="Dos franjas. Arriba, la suma: el entero menos 2 escrito como (3,5) y como (0,2), y el entero 4 escrito como (6,2) y como (4,0). Sumando los primeros representantes, (3,5) más (6,2), da (9,7); sumando los segundos, (0,2) más (4,0), da (4,2). Los dos resultados son pares distintos pero caen en la misma clase, la del 2. Abajo, el producto con los mismos representantes: (28,36) y (0,8), también distintos, los dos en la clase del menos 8">
+<defs><marker id="m03-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m03-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-tra" text-anchor="start">DOS CAMINOS, MISMA CLASE</text>
+<text x="20" y="46" class="t t-mono t-s t-m" text-anchor="start">−2 = (3,5) = (0,2)</text>
+<text x="260" y="46" class="t t-mono t-s t-m" text-anchor="start">4 = (6,2) = (4,0)</text>
+<rect x="14" y="62" width="732" height="186" rx="10" class="caja"/>
+<text x="30" y="86" class="t t-xs t-b" text-anchor="start">SUMA</text>
+<rect x="40" y="104" width="84" height="44" rx="8" class="c-red"/>
+<text x="82" y="131" class="t t-mono t-b" text-anchor="middle">(3,5)</text>
+<text x="142" y="132" class="t t-b" text-anchor="middle">+</text>
+<rect x="160" y="104" width="84" height="44" rx="8" class="c-fis"/>
+<text x="202" y="131" class="t t-mono t-b" text-anchor="middle">(6,2)</text>
+<path d="M250 126 L322 126" style="stroke:var(--c-tra);stroke-width:2;fill:none" marker-end="url(#m03-tra)"/>
+<rect x="328" y="104" width="96" height="44" rx="8" class="c-tra"/>
+<text x="376" y="131" class="t t-mono t-b" text-anchor="middle">(9,7)</text>
+<path d="M430 126 L494 126" style="stroke:var(--c-tra);stroke-width:2;fill:none" marker-end="url(#m03-tra)"/>
+<rect x="40" y="170" width="84" height="44" rx="8" class="c-red"/>
+<text x="82" y="197" class="t t-mono t-b" text-anchor="middle">(0,2)</text>
+<text x="142" y="198" class="t t-b" text-anchor="middle">+</text>
+<rect x="160" y="170" width="84" height="44" rx="8" class="c-fis"/>
+<text x="202" y="197" class="t t-mono t-b" text-anchor="middle">(4,0)</text>
+<path d="M250 192 L322 192" style="stroke:var(--c-tra);stroke-width:2;fill:none" marker-end="url(#m03-tra)"/>
+<rect x="328" y="170" width="96" height="44" rx="8" class="c-tra"/>
+<text x="376" y="197" class="t t-mono t-b" text-anchor="middle">(4,2)</text>
+<path d="M430 192 L494 192" style="stroke:var(--c-tra);stroke-width:2;fill:none" marker-end="url(#m03-tra)"/>
+<rect x="500" y="96" width="226" height="130" rx="12" class="c-tra" style="stroke-width:2"/>
+<text x="613" y="124" class="t t-xs t-b k-tra" text-anchor="middle">clase del 2</text>
+<text x="613" y="162" class="t t-mono t-b" text-anchor="middle" style="font-size:20px">[2,0]</text>
+<text x="613" y="190" class="t t-s t-b" text-anchor="middle">−2 + 4 = 2</text>
+<text x="613" y="210" class="t t-s t-m" text-anchor="middle">los dos resultados caen aquí</text>
+<text x="30" y="238" class="t t-s t-m t-mono" text-anchor="start">(9,7) y (4,2): 9 + 0 = 7 + 2 y 4 + 0 = 2 + 2</text>
+<rect x="14" y="262" width="732" height="186" rx="10" class="caja"/>
+<text x="30" y="286" class="t t-xs t-b" text-anchor="start">PRODUCTO</text>
+<rect x="40" y="304" width="84" height="44" rx="8" class="c-red"/>
+<text x="82" y="331" class="t t-mono t-b" text-anchor="middle">(3,5)</text>
+<text x="142" y="332" class="t t-b" text-anchor="middle">·</text>
+<rect x="160" y="304" width="84" height="44" rx="8" class="c-fis"/>
+<text x="202" y="331" class="t t-mono t-b" text-anchor="middle">(6,2)</text>
+<path d="M250 326 L322 326" style="stroke:var(--c-tra);stroke-width:2;fill:none" marker-end="url(#m03-tra)"/>
+<rect x="328" y="304" width="96" height="44" rx="8" class="c-tra"/>
+<text x="376" y="331" class="t t-mono t-b" text-anchor="middle">(28,36)</text>
+<path d="M430 326 L494 326" style="stroke:var(--c-tra);stroke-width:2;fill:none" marker-end="url(#m03-tra)"/>
+<rect x="40" y="370" width="84" height="44" rx="8" class="c-red"/>
+<text x="82" y="397" class="t t-mono t-b" text-anchor="middle">(0,2)</text>
+<text x="142" y="398" class="t t-b" text-anchor="middle">·</text>
+<rect x="160" y="370" width="84" height="44" rx="8" class="c-fis"/>
+<text x="202" y="397" class="t t-mono t-b" text-anchor="middle">(4,0)</text>
+<path d="M250 392 L322 392" style="stroke:var(--c-tra);stroke-width:2;fill:none" marker-end="url(#m03-tra)"/>
+<rect x="328" y="370" width="96" height="44" rx="8" class="c-tra"/>
+<text x="376" y="397" class="t t-mono t-b" text-anchor="middle">(0,8)</text>
+<path d="M430 392 L494 392" style="stroke:var(--c-tra);stroke-width:2;fill:none" marker-end="url(#m03-tra)"/>
+<rect x="500" y="296" width="226" height="130" rx="12" class="c-tra" style="stroke-width:2"/>
+<text x="613" y="324" class="t t-xs t-b k-tra" text-anchor="middle">clase del −8</text>
+<text x="613" y="362" class="t t-mono t-b" text-anchor="middle" style="font-size:20px">[0,8]</text>
+<text x="613" y="390" class="t t-s t-b" text-anchor="middle">(−2) · 4 = −8</text>
+<text x="613" y="410" class="t t-s t-m" text-anchor="middle">los dos resultados caen aquí</text>
+<text x="30" y="438" class="t t-s t-m t-mono" text-anchor="start">(28,36) y (0,8): 28 + 8 = 36 + 0</text>
+</svg></div><figcaption><b>Dos caminos que llegan a la misma clase.</b> A la izquierda, el entero <span class="math">-2</span> escrito de dos maneras, <span class="math">(3,5)</span> y <span class="math">(0,2)</span>, y el entero <span class="math">4</span> escrito como <span class="math">(6,2)</span> y <span class="math">(4,0)</span>. Las flechas de arriba suman los primeros representantes, <span class="math">(3,5)+(6,2)=(9,7)</span>; las de abajo, los segundos, <span class="math">(0,2)+(4,0)=(4,2)</span>. Los dos resultados son pares distintos, pero los dos caen en la diagonal del 2, a la derecha. La segunda franja repite el recorrido con el producto: <span class="math">(28,36)</span> y <span class="math">(0,8)</span>, distintos, los dos en la clase del <span class="math">-8</span>.</figcaption></figure><div class="lab" id="03-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Bien definida? Cambia los representantes y mira dónde cae el resultado</h3></div><p class="hint">Elige dos enteros <span class="math">x</span> e <span class="math">y</span> y una operación: la suma, el producto o la regla «columna con columna» <span class="math">[ac,\ bd]</span>. Los deslizadores de desplazamiento cambian los representantes, <span class="math">(a+k,\ b+k)</span> en lugar de <span class="math">(a,b)</span>. La gráfica dibuja el par resultado y la diagonal de la clase esperada; con «Probar todos» se dibujan los 36 resultados de seis representantes de cada entero. Si todos caen en una misma diagonal, la operación está bien definida para esos enteros; si se dispersan, la lectura muestra dos representantes de las mismas clases con resultados distintos.</p><div class="opciones">
+  <label>Operación
+    <select id="c3c-op">
+      <option value="suma" selected>suma [a,b] + [c,d] = [a+c, b+d]</option>
+      <option value="prod">producto [a,b]·[c,d] = [ac+bd, ad+bc]</option>
+      <option value="falsa">regla «columna con columna» [ac, bd]</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">entero x <output id="c3c-x-o"></output><input id="c3c-x" type="range" min="-6" max="6" step="1" value="-2"></label>
+  <label class="ctl">entero y <output id="c3c-y-o"></output><input id="c3c-y" type="range" min="-6" max="6" step="1" value="4"></label>
+  <label class="ctl">desplazamiento de x (k) <output id="c3c-k-o"></output><input id="c3c-k" type="range" min="0" max="5" step="1" value="0"></label>
+  <label class="ctl">desplazamiento de y (l) <output id="c3c-l-o"></output><input id="c3c-l" type="range" min="0" max="5" step="1" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="c3c-todos" aria-pressed="false">Probar todos</button></div>
+<canvas id="c3c-c" role="img" aria-label="Plano de pares (u, v) con la diagonal de la clase esperada del resultado y los pares resultado de la operación entre representantes de x e y: verdes si caen en la diagonal, naranjas si se salen"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>diagonal de la clase esperada</span><span><i style="background:var(--good)"></i>resultado en esa clase</span><span><i style="background:var(--warm)"></i>resultado fuera de ella</span></div>
+<div class="readout texto" id="c3c-out" aria-live="polite"></div></div><div class="prose"><p>Los naturales viven dentro de los enteros, y con sus mismas operaciones.</p></div><div class="enunciado enunciado-proposicion" id="c03-inmersion"><p class="enunciado-t"><b>Proposición 3.9</b> <span class="nombre">(los naturales dentro de los enteros)</span></p><p>La función <span class="math">\iota\colon\mathbb{N}\to\mathbb{Z}</span>, <span class="math">\iota(n)=[n,0]</span>, es inyectiva y cumple <span class="math">\iota(m+n)=\iota(m)+\iota(n)</span> e <span class="math">\iota(mn)=\iota(m)\,\iota(n)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-inmersion">Proposición 3.9</a></summary><p>Es inyectiva por la unicidad de la <a class="ref" href="#c03-canonica">Proposición 3.5</a>. Además, <span class="math">[m,0]+[n,0]=[m+n,\ 0]</span> y <span class="math">[m,0]\cdot[n,0]=[mn+0\cdot0,\ m\cdot0+0\cdot n]=[mn,\ 0]</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por eso se identifica cada natural <span class="math">n</span> con el entero <span class="math">[n,0]</span> y se escribe <span class="math">\mathbb{N}\subseteq\mathbb{Z}</span>: sumar o multiplicar dos naturales da lo mismo dentro de <span class="math">\mathbb{N}</span> que dentro de <span class="math">\mathbb{Z}</span>.</p></div></section>
+<section><h2>El anillo ordenado de los enteros</h2><div class="prose"><p>Los enteros heredan casi todas las propiedades de los naturales y ganan una: cada número tiene un opuesto. La lista de propiedades tiene nombre, porque aparece en muchos sistemas numéricos.</p></div><div class="enunciado enunciado-definicion" id="c03-def-anillo"><p class="enunciado-t"><b>Definición 3.10</b> <span class="nombre">(anillo conmutativo con unidad)</span></p><p>Un <b>anillo conmutativo con unidad</b> (<i>commutative ring with identity</i>) es un conjunto <span class="math">A</span> con dos operaciones, <span class="math">+</span> y <span class="math">\cdot</span>, y dos elementos distintos <span class="math">0</span> y <span class="math">1</span>, tales que para todos <span class="math">x,y,z\in A</span>:</p><div class="tbl"><table><thead><tr><th>Suma</th><th>Producto</th></tr></thead><tbody><tr><td>(A1) asociativa: <span class="math">(x+y)+z=x+(y+z)</span></td><td>(M1) asociativa: <span class="math">(xy)z=x(yz)</span></td></tr><tr><td>(A2) conmutativa: <span class="math">x+y=y+x</span></td><td>(M2) conmutativa: <span class="math">xy=yx</span></td></tr><tr><td>(A3) neutro: <span class="math">x+0=x</span></td><td>(M3) neutro: <span class="math">x\cdot1=x</span></td></tr><tr><td>(A4) opuesto: existe <span class="math">-x</span> con <span class="math">x+(-x)=0</span></td><td>(D) distributiva: <span class="math">x(y+z)=xy+xz</span></td></tr></tbody></table></div></div><div class="prose"><p>Ejemplo: <span class="math">\mathbb{Z}</span>, como se demuestra enseguida. Contraejemplo: <span class="math">\mathbb{N}</span> cumple todo salvo (A4), porque el 3 no tiene opuesto. El estudio de los anillos en general es del curso de <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra</a>; aquí basta la lista.</p></div><div class="enunciado enunciado-teorema" id="c03-anillo"><p class="enunciado-t"><b>Teorema 3.11</b> <span class="nombre">(los enteros forman un anillo)</span></p><p><span class="math">\mathbb{Z}</span>, con las operaciones de <a class="ref" href="#eq:c03-operaciones">(3.2)</a>, el cero <span class="math">0=[0,0]</span>, la unidad <span class="math">1=[1,0]</span> y el opuesto <span class="math">-[a,b]=[b,a]</span>, es un anillo conmutativo con unidad.</p></div><div class="prose"><p>La idea: cada axioma, escrito con pares, se reduce a propiedades de los naturales coordenada por coordenada.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-anillo">Teorema 3.11</a></summary><p>Por el <a class="ref" href="#c03-bien-definidas">Teorema 3.7</a> basta comprobar cada igualdad con representantes. (A1), (A2) y (A3) salen de las mismas propiedades de <span class="math">\mathbb{N}</span> en cada coordenada; por ejemplo, <span class="math">[a,b]+[0,0]=[a,b]</span>. (A4): el opuesto está bien definido, porque si <span class="math">(a,b)\sim(a',b')</span>, es decir <span class="math">a+b'=b+a'</span>, entonces <span class="math">b+a'=a+b'</span> dice que <span class="math">(b,a)\sim(b',a')</span>. Y <span class="math">[a,b]+[b,a]=[a+b,\ b+a]</span>, y <span class="math">(a+b,\ b+a)\sim(0,0)</span> porque <span class="math">(a+b)+0=(b+a)+0</span>. (M2) es la simetría de la fórmula ya usada en el <a class="ref" href="#c03-bien-definidas">Teorema 3.7</a>. (M3): <span class="math">[a,b]\cdot[1,0]=[a\cdot1+b\cdot0,\ a\cdot0+b\cdot1]=[a,b]</span>. (D):</p><div class="math-display">\begin{aligned}
+[a,b]\big([c,d]+[e,f]\big)&amp;=[a(c+e)+b(d+f),\ a(d+f)+b(c+e)]\\
+&amp;=[ac+bd,\ ad+bc]+[ae+bf,\ af+be],
+\end{aligned}</div><p>que es <span class="math">[a,b][c,d]+[a,b][e,f]</span>. La asociativa del producto (M1) es una cuenta parecida, más larga, y queda como ejercicio. Por último, <span class="math">1\ne0</span> porque <span class="math">(1,0)\not\sim(0,0)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ahora la resta existe siempre: es sumar el opuesto.</p></div><div class="enunciado enunciado-corolario" id="c03-resta"><p class="enunciado-t"><b>Corolario 3.12</b> <span class="nombre">(restar siempre)</span></p><p>Para <span class="math">x,y\in\mathbb{Z}</span>, la ecuación <span class="math">y+z=x</span> tiene exactamente una solución, <span class="math">z=x+(-y)</span>, que se escribe <span class="math">x-y</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-resta">Corolario 3.12</a></summary><p>Existe: <span class="math">y+\big(x+(-y)\big)=x+\big(y+(-y)\big)=x+0=x</span>, por (A1), (A2), (A4) y (A3). Es única: si <span class="math">y+z=x</span>, sumando <span class="math">-y</span> a los dos lados, <span class="math">z=(-y)+y+z=(-y)+x</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por fin: <span class="math">3-5=[3,0]+[0,5]=[3,5]=[0,2]=-2</span>. Y en general <span class="math">[a,0]-[b,0]=[a,0]+[0,b]=[a,b]</span>: la clase <span class="math">[a,b]</span> es, literalmente, <span class="math">a-b</span>. El símbolo que se usó como motivación quedó convertido en un teorema.</p></div><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 430" style="min-width:660px" role="img" aria-label="La recta de los enteros del menos 6 al 6. A la derecha, en azul, los naturales 0 a 6, cada uno con su par canónico (n,0) debajo. A la izquierda, en rosa, los enteros nuevos menos 1 a menos 6, con su par canónico (0,n). La flecha de 3 menos 5, que en la primera figura caía al vacío, ahora da cinco saltos desde el 3 y aterriza en el menos 2, cuyo par es (0,2). Debajo, flechas curvas de dos puntas unen cada n con su opuesto menos n, a la misma distancia del 0">
+<defs><marker id="m03-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m03-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-tra" text-anchor="start">LA RECTA QUE CRECIÓ HACIA LA IZQUIERDA</text>
+<text x="20" y="46" class="t t-s t-b" text-anchor="start" style="fill:var(--c-red)">naturales</text>
+<text x="100" y="46" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">enteros nuevos</text>
+<path d="M14 170 L786 170" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<circle cx="52" cy="170" r="9" class="c-apl"/>
+<text x="52" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-apl)">−6</text>
+<text x="52" y="216" class="t t-s t-mono t-m" text-anchor="middle">(0,6)</text>
+<circle cx="110" cy="170" r="9" class="c-apl"/>
+<text x="110" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-apl)">−5</text>
+<text x="110" y="216" class="t t-s t-mono t-m" text-anchor="middle">(0,5)</text>
+<circle cx="168" cy="170" r="9" class="c-apl"/>
+<text x="168" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-apl)">−4</text>
+<text x="168" y="216" class="t t-s t-mono t-m" text-anchor="middle">(0,4)</text>
+<circle cx="226" cy="170" r="9" class="c-apl"/>
+<text x="226" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-apl)">−3</text>
+<text x="226" y="216" class="t t-s t-mono t-m" text-anchor="middle">(0,3)</text>
+<circle cx="284" cy="170" r="9" class="c-apl"/>
+<text x="284" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-apl)">−2</text>
+<text x="284" y="216" class="t t-s t-mono t-m" text-anchor="middle">(0,2)</text>
+<circle cx="342" cy="170" r="9" class="c-apl"/>
+<text x="342" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-apl)">−1</text>
+<text x="342" y="216" class="t t-s t-mono t-m" text-anchor="middle">(0,1)</text>
+<circle cx="400" cy="170" r="9" class="c-red"/>
+<text x="400" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">0</text>
+<text x="400" y="216" class="t t-s t-mono t-m" text-anchor="middle">(0,0)</text>
+<circle cx="458" cy="170" r="9" class="c-red"/>
+<text x="458" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">1</text>
+<text x="458" y="216" class="t t-s t-mono t-m" text-anchor="middle">(1,0)</text>
+<circle cx="516" cy="170" r="9" class="c-red"/>
+<text x="516" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">2</text>
+<text x="516" y="216" class="t t-s t-mono t-m" text-anchor="middle">(2,0)</text>
+<circle cx="574" cy="170" r="9" class="c-red"/>
+<text x="574" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">3</text>
+<text x="574" y="216" class="t t-s t-mono t-m" text-anchor="middle">(3,0)</text>
+<circle cx="632" cy="170" r="9" class="c-red"/>
+<text x="632" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">4</text>
+<text x="632" y="216" class="t t-s t-mono t-m" text-anchor="middle">(4,0)</text>
+<circle cx="690" cy="170" r="9" class="c-red"/>
+<text x="690" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">5</text>
+<text x="690" y="216" class="t t-s t-mono t-m" text-anchor="middle">(5,0)</text>
+<circle cx="748" cy="170" r="9" class="c-red"/>
+<text x="748" y="198" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">6</text>
+<text x="748" y="216" class="t t-s t-mono t-m" text-anchor="middle">(6,0)</text>
+<path d="M574 159 Q545 107 516 159" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#m03-good)"/>
+<text x="545" y="128" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<path d="M516 159 Q487 107 458 159" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#m03-good)"/>
+<text x="487" y="128" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">2</text>
+<path d="M458 159 Q429 107 400 159" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#m03-good)"/>
+<text x="429" y="128" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">3</text>
+<path d="M400 159 Q371 107 342 159" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#m03-good)"/>
+<text x="371" y="128" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">4</text>
+<path d="M342 159 Q313 107 284 159" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#m03-good)"/>
+<text x="313" y="128" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">5</text>
+<circle cx="574" cy="170" r="13" style="fill:none;stroke:var(--good);stroke-width:2.5"/>
+<circle cx="284" cy="170" r="13" style="fill:none;stroke:var(--good);stroke-width:3"/>
+<text x="400" y="86" class="t t-b" text-anchor="middle" style="fill:var(--good)">3 − 5: cinco saltos desde el 3 y aterriza en el −2, par (0,2)</text>
+<text x="20" y="410" class="t t-xs t-b t-m" text-anchor="start">OPUESTOS: n Y −n, A LA MISMA DISTANCIA DEL 0</text>
+<path d="M458 232 Q400 294 342 232" style="stroke:var(--c-tra);stroke-width:1.8;fill:none" marker-end="url(#m03-tra)" marker-start="url(#m03-tra)"/>
+<path d="M516 232 Q400 328 284 232" style="stroke:var(--c-tra);stroke-width:1.8;fill:none" marker-end="url(#m03-tra)" marker-start="url(#m03-tra)"/>
+<path d="M574 232 Q400 362 226 232" style="stroke:var(--c-tra);stroke-width:1.8;fill:none" marker-end="url(#m03-tra)" marker-start="url(#m03-tra)"/>
+<path d="M632 232 Q400 396 168 232" style="stroke:var(--c-tra);stroke-width:1.8;fill:none" marker-end="url(#m03-tra)" marker-start="url(#m03-tra)"/>
+<path d="M690 232 Q400 430 110 232" style="stroke:var(--c-tra);stroke-width:1.8;fill:none" marker-end="url(#m03-tra)" marker-start="url(#m03-tra)"/>
+<path d="M748 232 Q400 464 52 232" style="stroke:var(--c-tra);stroke-width:1.8;fill:none" marker-end="url(#m03-tra)" marker-start="url(#m03-tra)"/>
+<text x="400" y="267" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--c-tra)">1 y −1</text>
+<text x="400" y="284" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--c-tra)">2 y −2</text>
+<text x="400" y="301" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--c-tra)">3 y −3</text>
+<text x="400" y="318" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--c-tra)">4 y −4</text>
+<text x="400" y="335" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--c-tra)">5 y −5</text>
+<text x="400" y="352" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--c-tra)">6 y −6</text>
+</svg></div><figcaption><b>La recta que creció hacia la izquierda.</b> A la derecha, en azul, los naturales <span class="math">0,1,\dots,6</span>, cada uno con su par canónico <span class="math">(n,0)</span> debajo. A la izquierda, en rosa, los enteros nuevos <span class="math">-1,\dots,-6</span>, con su par canónico <span class="math">(0,n)</span>. La flecha de <span class="math">3-5</span>, que en la primera figura caía al vacío, ahora da cinco saltos desde el 3 y aterriza en el <span class="math">-2</span>, cuyo par es <span class="math">(0,2)</span>. Una flecha curva une cada <span class="math">n</span> con su opuesto <span class="math">-n</span>, a la misma distancia del 0.</figcaption></figure><div class="prose"><p>Falta el orden. En <span class="math">\mathbb{N}</span> el orden venía de la suma; en <span class="math">\mathbb{Z}</span> conviene construirlo a partir de los positivos.</p></div><div class="enunciado enunciado-definicion" id="c03-def-positivos"><p class="enunciado-t"><b>Definición 3.13</b> <span class="nombre">(positivos y orden de los enteros)</span></p><p>Los <b>enteros positivos</b> (<i>positive integers</i>) son <span class="math">P=\{[n,0]:n\in\mathbb{N}_{\ge1}\}</span>. Para <span class="math">x,y\in\mathbb{Z}</span> se define <span class="math">x&lt;y</span> si <span class="math">y-x\in P</span>, y <span class="math">x\le y</span> si <span class="math">x&lt;y</span> o <span class="math">x=y</span>. Los <span class="math">x</span> con <span class="math">-x\in P</span> son los <b>negativos</b> (<i>negative integers</i>).</p></div><div class="enunciado enunciado-teorema" id="c03-orden"><p class="enunciado-t"><b>Teorema 3.14</b> <span class="nombre">(el orden de los enteros)</span></p><ol class="steps"><li><span><b>Tricotomía</b> (<i>trichotomy</i>): para cada <span class="math">x\in\mathbb{Z}</span> pasa exactamente una de tres cosas: <span class="math">x\in P</span>, <span class="math">x=0</span> o <span class="math">-x\in P</span>.</span></li><li><span><span class="math">P</span> es cerrado bajo la suma y el producto: si <span class="math">x,y\in P</span>, entonces <span class="math">x+y\in P</span> y <span class="math">xy\in P</span>.</span></li><li><span>Con pares: <span class="math">[a,b]\le[c,d]</span> si y solo si <span class="math">a+d\le b+c</span> en <span class="math">\mathbb{N}</span>.</span></li><li><span><span class="math">\le</span> es un orden total y, si <span class="math">x\le y</span>, entonces <span class="math">x+z\le y+z</span> para todo <span class="math">z</span>.</span></li></ol></div><div class="prose"><p>La idea: todo sale de la forma canónica, que dice que cada entero es <span class="math">n</span>, <span class="math">0</span> o <span class="math">-n</span> con <span class="math">n\ge1</span>, y de una sola manera.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-orden">Teorema 3.14</a></summary><p>(1) Por la <a class="ref" href="#c03-canonica">Proposición 3.5</a>, <span class="math">x=[n,0]</span> con <span class="math">n\ge1</span>, o <span class="math">x=[0,0]</span>, o <span class="math">x=[0,n]</span> con <span class="math">n\ge1</span>, y exactamente una de las tres. En el primer caso <span class="math">x\in P</span>; en el tercero, <span class="math">-x=[n,0]\in P</span>. En el segundo, ni <span class="math">0</span> ni <span class="math">-0=0</span> están en <span class="math">P</span>.</p><p>(2) <span class="math">[m,0]+[n,0]=[m+n,0]</span> y <span class="math">[m,0][n,0]=[mn,0]</span>. Si <span class="math">m,n\ge1</span>, también <span class="math">m+n\ge1</span> y <span class="math">mn\ge1</span>, porque en <span class="math">\mathbb{N}</span> el producto de dos naturales no nulos no es nulo (capítulo 1).</p><p>(3) <span class="math">[c,d]-[a,b]=[c,d]+[b,a]=[c+b,\ d+a]</span>. Por la forma canónica, un entero <span class="math">[p,q]</span> está en <span class="math">P</span> si y solo si <span class="math">q&lt;p</span>. Así, <span class="math">[a,b]&lt;[c,d]</span> si y solo si <span class="math">d+a&lt;c+b</span>, y <span class="math">[a,b]=[c,d]</span> si y solo si <span class="math">a+d=b+c</span>. Juntando, <span class="math">[a,b]\le[c,d]</span> si y solo si <span class="math">a+d\le b+c</span>.</p><p>(4) Reflexiva, por definición. Antisimétrica: si <span class="math">x&lt;y</span> y <span class="math">y&lt;x</span>, entonces <span class="math">y-x</span> y <span class="math">-(y-x)=x-y</span> estarían los dos en <span class="math">P</span>, contra la tricotomía. Transitiva: si <span class="math">y-x</span> y <span class="math">z-y</span> están en <span class="math">P</span>, su suma <span class="math">z-x</span> también, por (2). Total: aplicando la tricotomía a <span class="math">y-x</span>, o <span class="math">x&lt;y</span>, o <span class="math">x=y</span>, o <span class="math">y&lt;x</span>. Compatible con la suma: <span class="math">(y+z)-(x+z)=y-x</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un anillo con un conjunto <span class="math">P</span> que cumple (1) y (2) se llama <b>anillo ordenado</b> (<i>ordered ring</i>). La parte (3) dice que el orden de los enteros, visto con pares, es la misma regla de la libreta: tener <span class="math">a</span> y deber <span class="math">b</span> es menos que tener <span class="math">c</span> y deber <span class="math">d</span> si <span class="math">a+d\le b+c</span>. Y el orden extiende al de <span class="math">\mathbb{N}</span>: <span class="math">[m,0]\le[n,0]</span> si y solo si <span class="math">m\le n</span>.</p><p>La regla más usada del orden es la que confunde en la escuela: multiplicar una desigualdad por un negativo la invierte.</p></div><div class="enunciado enunciado-proposicion" id="c03-desigualdades"><p class="enunciado-t"><b>Proposición 3.15</b> <span class="nombre">(multiplicar desigualdades)</span></p><p>Sean <span class="math">x,y,z\in\mathbb{Z}</span> con <span class="math">x&lt;y</span>. Si <span class="math">z&gt;0</span>, entonces <span class="math">xz&lt;yz</span>; si <span class="math">z&lt;0</span>, entonces <span class="math">xz&gt;yz</span>. Además, <span class="math">w^2&gt;0</span> para todo <span class="math">w\ne0</span>, y en particular <span class="math">1&gt;0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-desigualdades">Proposición 3.15</a></summary><p>Como el producto es conmutativo (M2), la distributiva también vale por la derecha, y <span class="math">yz-xz=(y-x)z</span> (usando <span class="math">(-x)z=-(xz)</span>, parte (3) del <a class="ref" href="#c03-signos">Teorema 3.20</a>). Si <span class="math">z&gt;0</span>, esto es producto de dos positivos y está en <span class="math">P</span>. Si <span class="math">z&lt;0</span>, entonces <span class="math">-z\in P</span> y <span class="math">xz-yz=(y-x)(-z)</span> está en <span class="math">P</span>; aquí se usa que <span class="math">(y-x)(-z)=-\big((y-x)z\big)</span>, que es la parte (3) del <a class="ref" href="#c03-signos">Teorema 3.20</a> de la sección siguiente, demostrada solo con los axiomas de anillo, sin usar el orden. Si <span class="math">w\ne0</span>, por la tricotomía <span class="math">w\in P</span> o <span class="math">-w\in P</span>, y <span class="math">w^2=w\cdot w=(-w)(-w)</span> es producto de positivos. Como <span class="math">1=1^2</span> y <span class="math">1\ne0</span>, <span class="math">1&gt;0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 460" style="min-width:660px" role="img" aria-label="Tres rectas de enteros. Arriba, a igual a menos 1 y b igual a 3, con a menor que b. En el medio, multiplicados por 2: menos 2 y 6, en el mismo orden y el doble de separados. Abajo, multiplicados por menos 2: 2 y menos 6; las flechas que bajan desde a y desde b se cruzan, porque el producto refleja la recta respecto del 0 y la estira. Ahora ac es mayor que bc">
+<defs><marker id="m03-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-tra" text-anchor="start">MULTIPLICAR POR UN NEGATIVO DA VUELTA LA RECTA</text>
+<path d="M356 100 L488 390" style="stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:5 4;opacity:0.8" marker-end="url(#m03-warm)"/>
+<path d="M532 100 L136 390" style="stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:5 4;opacity:0.8" marker-end="url(#m03-warm)"/>
+<path d="M356 100 L312 240" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#m03-acc)"/>
+<path d="M532 100 L664 240" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#m03-acc)"/>
+<text x="20" y="52" class="t t-b" text-anchor="start">a = −1 y b = 3</text>
+<text x="740" y="52" class="t t-s t-m" text-anchor="end">a < b</text>
+<path d="M20 96 L780 96" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M48 92 L48 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="48" y="118" class="t t-s t-mono t-m" text-anchor="middle">−8</text>
+<path d="M92 92 L92 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M136 92 L136 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="136" y="118" class="t t-s t-mono t-m" text-anchor="middle">−6</text>
+<path d="M180 92 L180 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M224 92 L224 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="224" y="118" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M268 92 L268 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M312 92 L312 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="312" y="118" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M356 92 L356 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M400 92 L400 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="400" y="118" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M444 92 L444 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M488 92 L488 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="488" y="118" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M532 92 L532 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M576 92 L576 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="576" y="118" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M620 92 L620 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M664 92 L664 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="664" y="118" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M708 92 L708 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M752 92 L752 100" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="752" y="118" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<circle cx="400" cy="96" r="3" style="fill:var(--ink)"/>
+<text x="20" y="202" class="t t-b" text-anchor="start">multiplicados por c = 2</text>
+<text x="20" y="220" class="t t-s t-m" text-anchor="start">−2 < 6: mismo orden, el doble de separados</text>
+<path d="M20 246 L780 246" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M48 242 L48 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="48" y="268" class="t t-s t-mono t-m" text-anchor="middle">−8</text>
+<path d="M92 242 L92 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M136 242 L136 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="136" y="268" class="t t-s t-mono t-m" text-anchor="middle">−6</text>
+<path d="M180 242 L180 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M224 242 L224 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="224" y="268" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M268 242 L268 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M312 242 L312 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="312" y="268" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M356 242 L356 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M400 242 L400 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="400" y="268" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M444 242 L444 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M488 242 L488 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="488" y="268" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M532 242 L532 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M576 242 L576 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="576" y="268" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M620 242 L620 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M664 242 L664 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="664" y="268" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M708 242 L708 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M752 242 L752 250" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="752" y="268" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<circle cx="400" cy="246" r="3" style="fill:var(--ink)"/>
+<text x="20" y="352" class="t t-b" text-anchor="start">multiplicados por c = −2</text>
+<text x="740" y="352" class="t t-s t-m" text-anchor="end">2 > −6: el orden se invierte, ac > bc</text>
+<path d="M20 396 L780 396" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M48 392 L48 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="48" y="418" class="t t-s t-mono t-m" text-anchor="middle">−8</text>
+<path d="M92 392 L92 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M136 392 L136 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="136" y="418" class="t t-s t-mono t-m" text-anchor="middle">−6</text>
+<path d="M180 392 L180 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M224 392 L224 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="224" y="418" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M268 392 L268 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M312 392 L312 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="312" y="418" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M356 392 L356 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M400 392 L400 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="400" y="418" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M444 392 L444 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M488 392 L488 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="488" y="418" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M532 392 L532 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M576 392 L576 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="576" y="418" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M620 392 L620 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M664 392 L664 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="664" y="418" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M708 392 L708 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M752 392 L752 400" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="752" y="418" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<circle cx="400" cy="396" r="3" style="fill:var(--ink)"/>
+<circle cx="356" cy="96" r="8" class="c-red"/>
+<circle cx="532" cy="96" r="8" class="c-fis"/>
+<circle cx="312" cy="246" r="8" class="c-red"/>
+<circle cx="664" cy="246" r="8" class="c-fis"/>
+<circle cx="488" cy="396" r="8" class="c-red"/>
+<circle cx="136" cy="396" r="8" class="c-fis"/>
+<text x="356" y="82" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">a</text>
+<text x="532" y="82" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-fis)">b</text>
+<text x="312" y="284" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">ac</text>
+<text x="664" y="284" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-fis)">bc</text>
+<text x="488" y="434" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-red)">ac</text>
+<text x="136" y="434" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-fis)">bc</text>
+<text x="626" y="150" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">× 2: no se cruzan</text>
+<text x="524.4" y="330" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">× (−2): se cruzan</text>
+</svg></div><figcaption><b>Multiplicar por un negativo da vuelta la recta.</b> Tres rectas. Arriba, <span class="math">a=-1</span> y <span class="math">b=3</span>, con <span class="math">a&lt;b</span>. En el medio, multiplicados por <span class="math">c=2</span>: <span class="math">-2</span> y <span class="math">6</span>, en el mismo orden y el doble de separados. Abajo, multiplicados por <span class="math">c=-2</span>: <span class="math">2</span> y <span class="math">-6</span>; las flechas que bajan de <span class="math">a</span> y de <span class="math">b</span> se cruzan, porque el producto refleja la recta respecto del 0 y la estira. Ahora <span class="math">ac&gt;bc</span>.</figcaption></figure><div class="lab" id="03-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El orden de los enteros: cuándo se conserva y cuándo se invierte</h3></div><p class="hint">Arrastra los puntos <span class="math">a</span> y <span class="math">b</span> sobre la recta de arriba (o usa los deslizadores) y elige el multiplicador <span class="math">c</span>. La recta de abajo muestra <span class="math">ac</span> y <span class="math">bc</span>, con flechas desde <span class="math">a</span> y desde <span class="math">b</span>. La lectura dice si <span class="math">a&lt;b</span>, <span class="math">a=b</span> o <span class="math">a&gt;b</span>, y qué pasa con los productos: el orden se conserva si <span class="math">c&gt;0</span>, se invierte si <span class="math">c&lt;0</span> y los dos productos coinciden en 0 si <span class="math">c=0</span>. Busca la posición en que las flechas se cruzan.</p><div class="ctls">
+  <label class="ctl">a <output id="c3d-a-o"></output><input id="c3d-a" type="range" min="-6" max="6" step="1" value="-1"></label>
+  <label class="ctl">b <output id="c3d-b-o"></output><input id="c3d-b" type="range" min="-6" max="6" step="1" value="3"></label>
+  <label class="ctl">c (el multiplicador) <output id="c3d-c-o"></output><input id="c3d-c" type="range" min="-4" max="4" step="1" value="-2"></label>
+</div>
+<canvas id="c3d-cv" role="img" aria-label="Dos rectas de enteros. Arriba, los puntos a y b. Abajo, sus productos ac y bc, unidos con flechas desde a y desde b. Con c negativo las flechas se cruzan y el orden se invierte"></canvas>
+<p class="hint">Arrastra a o b sobre la recta de arriba (se ajustan a los enteros), o usa los deslizadores.</p>
+<div class="legend"><span><i style="background:var(--c-red)"></i>a y ac</span><span><i style="background:var(--c-fis)"></i>b y bc</span></div>
+<div class="readout texto" id="c3d-out" aria-live="polite"></div></div><div class="prose"><p>En <span class="math">\mathbb{Z}</span> un producto solo es cero si lo es algún factor. Parece obvio, pero falla en otros anillos, y es lo que va a permitir construir las fracciones en el <a href="04-racionales.html">capítulo 4</a>.</p></div><div class="enunciado enunciado-corolario" id="c03-integridad"><p class="enunciado-t"><b>Corolario 3.16</b> <span class="nombre">(sin divisores de cero)</span></p><p>Si <span class="math">x,y\in\mathbb{Z}</span> y <span class="math">xy=0</span>, entonces <span class="math">x=0</span> o <span class="math">y=0</span>. En consecuencia, si <span class="math">xz=yz</span> y <span class="math">z\ne0</span>, entonces <span class="math">x=y</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-integridad">Corolario 3.16</a></summary><p>Si <span class="math">x\ne0</span> e <span class="math">y\ne0</span>, por la tricotomía <span class="math">\pm x\in P</span> y <span class="math">\pm y\in P</span> para alguna elección de signos, y el producto de esos dos positivos, que es <span class="math">xy</span> o <span class="math">-xy</span> por la regla de los signos, está en <span class="math">P</span>. Entonces <span class="math">xy\ne0</span>. Para la cancelación: <span class="math">xz=yz</span> da <span class="math">(x-y)z=0</span>, y como <span class="math">z\ne0</span>, <span class="math">x-y=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un par de elementos no nulos cuyo producto es <span class="math">0</span> son <b>divisores de cero</b> (<i>zero divisors</i>). Un anillo conmutativo con unidad que no los tiene se llama <b>dominio de integridad</b> (<i>integral domain</i>). Contraejemplo: en los enteros módulo 6, <span class="math">2\cdot3=0</span> sin que ninguno de los dos sea 0.</p><p>Por último, una diferencia con <span class="math">\mathbb{N}</span>. Los enteros no están bien ordenados: <span class="math">\mathbb{Z}</span> mismo no tiene mínimo, porque <span class="math">x-1&lt;x</span> para todo <span class="math">x</span>. Pero el principio del buen orden del <a href="02-induccion.html">capítulo 2</a> sobrevive en una forma que se usa todo el tiempo.</p></div><div class="enunciado enunciado-proposicion" id="c03-minimo"><p class="enunciado-t"><b>Proposición 3.17</b> <span class="nombre">(buen orden de los acotados inferiormente)</span></p><p>Todo subconjunto no vacío <span class="math">S\subseteq\mathbb{Z}</span> acotado inferiormente (es decir, con un <span class="math">m\in\mathbb{Z}</span> tal que <span class="math">m\le s</span> para todo <span class="math">s\in S</span>) tiene un mínimo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-minimo">Proposición 3.17</a></summary><p>El conjunto <span class="math">T=\{s-m:s\in S\}</span> está formado por enteros <span class="math">\ge0</span>, que por la forma canónica son los naturales <span class="math">[n,0]</span>; así que <span class="math">T</span> es un subconjunto no vacío de <span class="math">\mathbb{N}</span> y, por el buen orden, tiene un mínimo <span class="math">t_0=s_0-m</span>. Para todo <span class="math">s\in S</span>, <span class="math">s-m\ge s_0-m</span>, y sumando <span class="math">m</span>, <span class="math">s\ge s_0</span>. Luego <span class="math">s_0</span> es el mínimo de <span class="math">S</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los enteros como pares en Python</h3></div><p>Vas a programar los enteros como pares de naturales, con la relación y las operaciones de este capítulo, y a compararlos con los <code>int</code> de Python. Entra a la carpeta <code>numeros</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-naturales.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>enteros.py</code> dentro de <code>numeros</code>. La clase <code>Entero</code> guarda un par <code>(a, b)</code>; <code>==</code> es la relación <span class="math">\sim</span>, y <code>+</code>, <code>*</code>, <code>-</code> y <code>&lt;=</code> son las definiciones del capítulo. La función <code>representantes(n)</code> da varios pares de la misma clase, desplazados por <span class="math">(k,k)</span>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Los enteros como clases de pares de naturales, comparados con los int de Python.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python enteros.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Entero:</span>
+<span class="ln">    """La clase [a, b] de un par de naturales, que representa a - b."""</span>
+<span class="ln"></span>
+<span class="ln">    def __init__(self, a, b):</span>
+<span class="ln">        assert a &gt;= 0 and b &gt;= 0, "a y b deben ser naturales"</span>
+<span class="ln">        self.a, self.b = a, b</span>
+<span class="ln"></span>
+<span class="ln">    def __eq__(self, otro):            # (a, b) ~ (c, d)  si  a + d = b + c</span>
+<span class="ln">        return self.a + otro.b == self.b + otro.a</span>
+<span class="ln"></span>
+<span class="ln">    def __add__(self, otro):           # [a, b] + [c, d] = [a + c, b + d]</span>
+<span class="ln">        return Entero(self.a + otro.a, self.b + otro.b)</span>
+<span class="ln"></span>
+<span class="ln">    def __mul__(self, otro):           # [a, b] · [c, d] = [ac + bd, ad + bc]</span>
+<span class="ln">        a, b, c, d = self.a, self.b, otro.a, otro.b</span>
+<span class="ln">        return Entero(a * c + b * d, a * d + b * c)</span>
+<span class="ln"></span>
+<span class="ln">    def __neg__(self):                 # -[a, b] = [b, a]</span>
+<span class="ln">        return Entero(self.b, self.a)</span>
+<span class="ln"></span>
+<span class="ln">    def __le__(self, otro):            # [a, b] &lt;= [c, d]  si  a + d &lt;= b + c</span>
+<span class="ln">        return self.a + otro.b &lt;= self.b + otro.a</span>
+<span class="ln"></span>
+<span class="ln">    def canonico(self):                # quitar a los dos lados el menor de los dos</span>
+<span class="ln">        m = min(self.a, self.b)</span>
+<span class="ln">        return (self.a - m, self.b - m)</span>
+<span class="ln"></span>
+<span class="ln">    def __repr__(self):</span>
+<span class="ln">        return "[%d,%d]" % self.canonico()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def representantes(n, cuantos=4):</span>
+<span class="ln">    """Varios pares de la clase del int n: el canónico y otros desplazados por (k, k)."""</span>
+<span class="ln">    base = (n, 0) if n &gt;= 0 else (0, -n)</span>
+<span class="ln">    return [Entero(base[0] + k, base[1] + k) for k in range(cuantos)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def como_int(x):</span>
+<span class="ln">    a, b = x.canonico()</span>
+<span class="ln">    return a if b == 0 else -b</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">rango = range(-5, 6)</span>
+<span class="ln"></span>
+<span class="ln"># 1. Suma y producto bien definidos: todos los representantes dan la misma clase</span>
+<span class="ln">pruebas = 0</span>
+<span class="ln">for x, y in product(rango, repeat=2):</span>
+<span class="ln">    sumas = {como_int(p + q) for p in representantes(x) for q in representantes(y)}</span>
+<span class="ln">    prods = {como_int(p * q) for p in representantes(x) for q in representantes(y)}</span>
+<span class="ln">    assert sumas == {x + y} and prods == {x * y}</span>
+<span class="ln">    pruebas += 2 * 16</span>
+<span class="ln">print("Suma y producto: %d cuentas con representantes distintos, ninguna discrepa" % pruebas)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Una regla que parece razonable y no está bien definida: [a, b] * [c, d] = [ac, bd]</span>
+<span class="ln">falsa = lambda p, q: Entero(p.a * q.a, p.b * q.b)</span>
+<span class="ln">p1, p2, q = Entero(1, 0), Entero(2, 1), Entero(1, 0)</span>
+<span class="ln">print("(1,0) ~ (2,1):", p1 == p2, "| con la regla falsa dan", falsa(p1, q), "y", falsa(p2, q))</span>
+<span class="ln"></span>
+<span class="ln"># 3. Axiomas de anillo en una caja de enteros</span>
+<span class="ln">caja = [representantes(n, 2)[1] for n in range(-4, 5)]</span>
+<span class="ln">fallas = 0</span>
+<span class="ln">for x, y, z in product(caja, repeat=3):</span>
+<span class="ln">    fallas += not (x * (y + z) == x * y + x * z)      # distributiva</span>
+<span class="ln">    fallas += not ((x * y) * z == x * (y * z))        # asociativa del producto</span>
+<span class="ln">    fallas += not (x + (-x) == Entero(0, 0))          # opuesto</span>
+<span class="ln">print("Distributiva, asociativa y opuesto en %d ternas: %d fallas" % (len(caja) ** 3, fallas))</span>
+<span class="ln"></span>
+<span class="ln"># 4. El orden: multiplicar por un positivo conserva, por un negativo invierte</span>
+<span class="ln">cero = Entero(0, 0)</span>
+<span class="ln">menor = lambda u, v: u &lt;= v and not (v &lt;= u)          # u &lt; v</span>
+<span class="ln">pos = [(menor(x * z, y * z)) for x, y, z in product(caja, repeat=3) if menor(x, y) and menor(cero, z)]</span>
+<span class="ln">neg = [(menor(y * z, x * z)) for x, y, z in product(caja, repeat=3) if menor(x, y) and menor(z, cero)]</span>
+<span class="ln">print("x &lt; y, z &gt; 0 =&gt; xz &lt; yz: %d de %d casos" % (sum(pos), len(pos)))</span>
+<span class="ln">print("x &lt; y, z &lt; 0 =&gt; yz &lt; xz: %d de %d casos" % (sum(neg), len(neg)))</span>
+<span class="ln"></span>
+<span class="ln"># 5. La regla de los signos con pares</span>
+<span class="ln">menos_uno = Entero(0, 1)</span>
+<span class="ln">print("(-1)(-1) con pares:", menos_uno * menos_uno, "= 1")</span>
+<span class="ln"></span>
+<span class="ln"># 6. Los int de Python no tienen tope</span>
+<span class="ln">grande = 2 ** 100 - 3 ** 70</span>
+<span class="ln">print("2**100 - 3**70 =", grande)</span>
+<span class="ln">print("como par de naturales:", Entero(2 ** 100, 3 ** 70), "| int:", grande.bit_length(), "bits")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 90 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python enteros.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 enteros.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Suma y producto: 3872 cuentas con representantes distintos, ninguna discrepa</span>
+<span class="ln">(1,0) ~ (2,1): True | con la regla falsa dan [1,0] y [2,0]</span>
+<span class="ln">Distributiva, asociativa y opuesto en 729 ternas: 0 fallas</span>
+<span class="ln">x &lt; y, z &gt; 0 =&gt; xz &lt; yz: 144 de 144 casos</span>
+<span class="ln">x &lt; y, z &lt; 0 =&gt; yz &lt; xz: 144 de 144 casos</span>
+<span class="ln">(-1)(-1) con pares: [1,0] = 1</span>
+<span class="ln">2**100 - 3**70 = -2501887854393013371914075282880473</span>
+<span class="ln">como par de naturales: [0,2501887854393013371914075282880473] | int: 111 bits</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el programa nunca resta dos naturales cuando el resultado sería negativo: <code>canonico</code> solo le quita a cada coordenada la menor de las dos, como en la <a class="ref" href="#c03-canonica">Proposición 3.5</a>. Aun así, la suma y el producto de pares coinciden con los de <code>int</code> en las 3.872 cuentas, con cualquier representante, mientras que la regla «columna con columna» da <code>[1,0]</code> y <code>[2,0]</code> con dos representantes del mismo entero. Las 144 desigualdades con <span class="math">z&gt;0</span> se conservan y las 144 con <span class="math">z&lt;0</span> se invierten, y <span class="math">(-1)(-1)</span> da el par <code>[1,0]</code> sin que nadie lo haya programado. La última línea muestra que los <code>int</code> de Python son de <b>precisión arbitraria</b> (<i>arbitrary precision</i>): un número de 111 bits cabe sin desbordarse.</p></div></section>
+<section><h2>Valor absoluto y la regla de los signos demostrada</h2><div class="prose"><p>El valor absoluto mide la distancia al 0 sin importar el lado: el sótano 2 está tan lejos de la planta baja como el piso 2.</p></div><div class="enunciado enunciado-definicion" id="c03-def-abs"><p class="enunciado-t"><b>Definición 3.18</b> <span class="nombre">(valor absoluto)</span></p><p>El <b>valor absoluto</b> (<i>absolute value</i>) de <span class="math">x\in\mathbb{Z}</span> es <span class="math">|x|=x</span> si <span class="math">x\ge0</span>, y <span class="math">|x|=-x</span> si <span class="math">x&lt;0</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">|-7|=7</span>, <span class="math">|7|=7</span> y <span class="math">|0|=0</span>. Con pares, <span class="math">|[a,b]|</span> es el natural que queda en el representante canónico: <span class="math">|[3,5]|=|[0,2]|=2</span>. Contraejemplo de un error común: <span class="math">|x+y|</span> no es <span class="math">|x|+|y|</span> en general, porque <span class="math">|3+(-5)|=2</span> y <span class="math">|3|+|-5|=8</span>.</p></div><div class="enunciado enunciado-proposicion" id="c03-abs"><p class="enunciado-t"><b>Proposición 3.19</b> <span class="nombre">(propiedades del valor absoluto)</span></p><p>Para <span class="math">x,y,c\in\mathbb{Z}</span>:</p><ol class="steps"><li><span><span class="math">|x|\ge0</span>, y <span class="math">|x|=0</span> si y solo si <span class="math">x=0</span>.</span></li><li><span><span class="math">|xy|=|x|\,|y|</span>.</span></li><li><span><span class="math">-|x|\le x\le|x|</span>, y <span class="math">|x|\le c</span> si y solo si <span class="math">-c\le x\le c</span>.</span></li><li><span><b>Desigualdad triangular</b> (<i>triangle inequality</i>): <span class="math">|x+y|\le|x|+|y|</span>, con igualdad si y solo si <span class="math">xy\ge0</span>.</span></li></ol></div><div class="prose"><p>La idea de la triangular: <span class="math">x+y</span> queda atrapado entre <span class="math">-(|x|+|y|)</span> y <span class="math">|x|+|y|</span>, y eso es lo que dice (3).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-abs">Proposición 3.19</a></summary><p>(1) Si <span class="math">x\ge0</span>, <span class="math">|x|=x\ge0</span>; si <span class="math">x&lt;0</span>, <span class="math">|x|=-x&gt;0</span>. Solo el 0 da 0. (2) Por casos de signo: si <span class="math">x,y\ge0</span>, es inmediato; si <span class="math">x&lt;0\le y</span>, entonces <span class="math">xy\le0</span> y <span class="math">|xy|=-(xy)=(-x)y=|x||y|</span>; los demás casos son iguales, usando la regla de los signos. (3) Si <span class="math">x\ge0</span>, <span class="math">-|x|\le0\le x=|x|</span>; si <span class="math">x&lt;0</span>, <span class="math">-|x|=x&lt;0&lt;|x|</span>. Para la segunda parte, si <span class="math">|x|\le c</span>, entonces <span class="math">-c\le-|x|\le x\le|x|\le c</span>; y si <span class="math">-c\le x\le c</span>, entonces <span class="math">x\le c</span> y <span class="math">-x\le c</span>, y <span class="math">|x|</span> es uno de los dos. (4) Sumando <span class="math">-|x|\le x\le|x|</span> y <span class="math">-|y|\le y\le|y|</span> queda <span class="math">-(|x|+|y|)\le x+y\le|x|+|y|</span>, y (3) con <span class="math">c=|x|+|y|</span> da la desigualdad. Si <span class="math">x,y\ge0</span> o <span class="math">x,y\le0</span>, hay igualdad por la definición; si tienen signos opuestos y ninguno es 0, <span class="math">|x+y|</span> es la diferencia de <span class="math">|x|</span> y <span class="math">|y|</span>, menor que su suma. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La misma desigualdad, para los reales y con su lectura como distancia, vuelve en el <a href="06-axiomas-de-los-reales.html">capítulo 6</a>.</p><p>Ahora, la regla que todos recitan y casi nadie demuestra: menos por menos es más. Primero, un argumento que convence sin demostrar. Escribe la tabla del <span class="math">-2</span> empezando por arriba: <span class="math">3\cdot(-2)=-6</span>, <span class="math">2\cdot(-2)=-4</span>, <span class="math">1\cdot(-2)=-2</span>, <span class="math">0\cdot(-2)=0</span>. Cada vez que el primer factor baja 1, el producto <b>sube</b> 2. Si el patrón sigue, <span class="math">(-1)\cdot(-2)=2</span> y <span class="math">(-2)\cdot(-2)=4</span>.</p></div><figure class="fig fig-comparacion" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 800 428" style="min-width:660px" role="img" aria-label="Seis barras verticales, una por producto: 3 por menos 2 igual a menos 6, 2 por menos 2 igual a menos 4, 1 por menos 2 igual a menos 2, 0 por menos 2 igual a 0, menos 1 por menos 2 igual a 2 y menos 2 por menos 2 igual a 4. Las cuatro primeras, ya conocidas, cuelgan bajo el eje en naranja; las dos últimas, en verde, suben sobre él. Flechas entre barras marcan que de cada una a la siguiente el producto aumenta 2. El patrón sugiere la regla de los signos; la demostración la da el teorema">
+<defs><marker id="m03-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-tra" text-anchor="start">LA TABLA DEL −2 SUBE DE 2 EN 2</text>
+<path d="M30 190 L770 190" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<text x="776" y="184" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<rect x="60" y="190" width="60" height="144" rx="3" class="c-fis" style="stroke-width:1.6"/>
+<text x="90" y="352" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-fis)">−6</text>
+<text x="90" y="396" class="t t-mono t-s" text-anchor="middle">3 · (−2)</text>
+<text x="90" y="414" class="t t-s t-m" text-anchor="middle">conocido</text>
+<rect x="180" y="190" width="60" height="96" rx="3" class="c-fis" style="stroke-width:1.6"/>
+<text x="210" y="304" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-fis)">−4</text>
+<text x="210" y="396" class="t t-mono t-s" text-anchor="middle">2 · (−2)</text>
+<text x="210" y="414" class="t t-s t-m" text-anchor="middle">conocido</text>
+<rect x="300" y="190" width="60" height="48" rx="3" class="c-fis" style="stroke-width:1.6"/>
+<text x="330" y="256" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-fis)">−2</text>
+<text x="330" y="396" class="t t-mono t-s" text-anchor="middle">1 · (−2)</text>
+<text x="330" y="414" class="t t-s t-m" text-anchor="middle">conocido</text>
+<path d="M420 190 L480 190" style="stroke:var(--c-fis);stroke-width:4;fill:none"/>
+<text x="450" y="178" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-fis)">0</text>
+<text x="450" y="396" class="t t-mono t-s" text-anchor="middle">0 · (−2)</text>
+<text x="450" y="414" class="t t-s t-m" text-anchor="middle">conocido</text>
+<rect x="540" y="142" width="60" height="48" rx="3" class="c-enl" style="stroke-width:1.6"/>
+<text x="570" y="134" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-enl)">2</text>
+<text x="570" y="396" class="t t-mono t-s" text-anchor="middle">(−1) · (−2)</text>
+<text x="570" y="414" class="t t-s t-m" text-anchor="middle">por el patrón</text>
+<rect x="660" y="94" width="60" height="96" rx="3" class="c-enl" style="stroke-width:1.6"/>
+<text x="690" y="86" class="t t-b t-mono" text-anchor="middle" style="fill:var(--c-enl)">4</text>
+<text x="690" y="396" class="t t-mono t-s" text-anchor="middle">(−2) · (−2)</text>
+<text x="690" y="414" class="t t-s t-m" text-anchor="middle">por el patrón</text>
+<path d="M124 334 L176 286" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#m03-good)"/>
+<text x="150" y="302" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--good)">+2</text>
+<path d="M244 286 L296 238" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#m03-good)"/>
+<text x="270" y="254" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--good)">+2</text>
+<path d="M364 238 L416 190" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#m03-good)"/>
+<text x="390" y="206" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--good)">+2</text>
+<path d="M484 190 L536 142" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#m03-good)"/>
+<text x="510" y="158" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--good)">+2</text>
+<path d="M604 142 L656 94" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#m03-good)"/>
+<text x="630" y="110" class="t t-s t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--good)">+2</text>
+<text x="20" y="50" class="t t-s t-m" text-anchor="start">Cada vez que el primer factor baja 1, el producto sube 2.</text>
+</svg></div><figcaption><b>La tabla del −2 sube de 2 en 2.</b> Seis barras verticales, una por producto: <span class="math">3\cdot(-2)=-6</span>, <span class="math">2\cdot(-2)=-4</span>, <span class="math">1\cdot(-2)=-2</span>, <span class="math">0\cdot(-2)=0</span>, <span class="math">(-1)\cdot(-2)=2</span> y <span class="math">(-2)\cdot(-2)=4</span>. Las cuatro primeras, ya conocidas, cuelgan bajo el eje en naranja; las dos últimas, en verde, suben sobre él. Una escalera de flechas marca que de cada barra a la siguiente el producto aumenta 2. El patrón sugiere la regla de los signos; la demostración la da el teorema.</figcaption></figure><div class="prose"><p>El patrón sugiere, pero no obliga: alguien podría decidir que el patrón se rompe en el 0. Lo que obliga es la distributiva. Si se quiere que los negativos cumplan las mismas leyes que los naturales, la regla de los signos no es una convención: es una consecuencia.</p></div><div class="enunciado enunciado-teorema" id="c03-signos"><p class="enunciado-t"><b>Teorema 3.20</b> <span class="nombre">(regla de los signos)</span></p><p>En todo anillo conmutativo con unidad, para todos <span class="math">x,y</span>:</p><ol class="steps"><li><span><span class="math">0\cdot x=0</span>;</span></li><li><span><span class="math">(-1)\,x=-x</span>;</span></li><li><span><span class="math">(-x)\,y=-(xy)=x\,(-y)</span>;</span></li><li><span><span class="math">(-x)(-y)=xy</span>; en particular, <span class="math">(-1)(-1)=1</span>.</span></li></ol></div><div class="prose"><p>La idea: <span class="math">0\cdot x</span> es igual a su propio doble, y lo único que es igual a su doble es el 0; después, <span class="math">(-1)x</span> sumado a <span class="math">x</span> da <span class="math">0\cdot x=0</span>, así que es el opuesto de <span class="math">x</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-signos">Teorema 3.20</a></summary><p>Primero, el opuesto es único: si <span class="math">x+u=0</span> y <span class="math">x+v=0</span>, entonces <span class="math">u=u+(x+v)=(u+x)+v=v</span>. Así, para probar que algo es <span class="math">-x</span>, basta ver que sumado a <span class="math">x</span> da 0. En particular, <span class="math">-(-x)=x</span>, porque <span class="math">(-x)+x=0</span>.</p><p>Como el producto es conmutativo (M2), la distributiva también vale por la derecha, <span class="math">(y+z)x=yx+zx</span>, y <span class="math">1\cdot x=x</span>.</p><p>(1) Por (A3), <span class="math">0+0=0</span>; por la distributiva por la derecha (M2 y D), <span class="math">0\cdot x=(0+0)\,x=0\cdot x+0\cdot x</span>. Sumando <span class="math">-(0\cdot x)</span> a los dos lados queda <span class="math">0=0\cdot x</span>.</p><p>(2) <span class="math">x+(-1)\,x=1\cdot x+(-1)\,x=\big(1+(-1)\big)\,x=0\cdot x=0</span>, por (M3) con (M2), (D) con (M2), (A4) y (1). Por la unicidad del opuesto, <span class="math">(-1)\,x=-x</span>.</p><p>(3) <span class="math">(-x)\,y=\big((-1)x\big)\,y=(-1)(xy)=-(xy)</span>, por (2) y (M1). Por (M2), lo mismo vale para <span class="math">x\,(-y)</span>.</p><p>(4) <span class="math">(-x)(-y)=-\big(x\,(-y)\big)=-\big(-(xy)\big)=xy</span>, por (3) dos veces y <span class="math">-(-z)=z</span>. Con <span class="math">x=y=1</span> queda <span class="math">(-1)(-1)=1\cdot1=1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración no usa pares: vale en cualquier sistema que cumpla los axiomas de anillo. Por eso dice algo más fuerte que «así se definió»: <b>cualquier</b> ampliación de los naturales que conserve la distributiva tiene que cumplir <span class="math">(-1)(-1)=1</span>. Y en el modelo de pares se puede comprobar directamente: <span class="math">[0,1]\cdot[0,1]=[0\cdot0+1\cdot1,\ 0\cdot1+1\cdot0]=[1,0]</span>.</p></div><figure class="fig fig-flujo" id="03-diagrama-7"><div class="lienzo"><svg viewBox="0 0 800 544" style="min-width:700px" role="img" aria-label="Seis cajas unidas por flechas, de arriba abajo, cada una con la igualdad del paso y, a la derecha, el axioma que lo justifica. Paso 1: 0 igual a 0 por menos 1, por la parte 1 del teorema. Paso 2: 0 por menos 1 igual a 1 más menos 1, todo por menos 1, por el opuesto A4. Paso 3: igual a 1 por menos 1 más menos 1 por menos 1, por la distributiva D, resaltada en rosa porque es el único paso donde el producto y la suma se tocan. Paso 4: igual a menos 1 más menos 1 por menos 1, por el neutro M3 con la conmutativa M2. Paso 5: se suma 1 a los dos lados, por A1, A2, A4 y A3. Paso 6: conclusión, 1 igual a menos 1 por menos 1">
+<defs><marker id="m03-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-tra" text-anchor="start">DE 0 = 0·(−1) A (−1)(−1) = 1, UN AXIOMA POR PASO</text>
+<rect x="20" y="44" width="430" height="52" rx="10" class="c-red"/>
+<text x="34" y="75" class="t t-b t-mono t-m" text-anchor="start">1</text>
+<text x="60" y="75" class="t t-mono t-s t-b" text-anchor="start">0 = 0 · (−1)</text>
+<path d="M235 98 L235 124" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#m03-mut)"/>
+<path d="M456 70 L488 70" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<rect x="494" y="50" width="258" height="40" rx="8" class="caja" style="stroke:var(--c-red);stroke-width:1.4"/>
+<text x="623" y="74" class="t t-s" text-anchor="middle">parte 1 del teorema: 0 · x = 0</text>
+<rect x="20" y="126" width="430" height="52" rx="10" class="c-red"/>
+<text x="34" y="157" class="t t-b t-mono t-m" text-anchor="start">2</text>
+<text x="60" y="157" class="t t-mono t-s t-b" text-anchor="start">0 · (−1) = (1 + (−1)) · (−1)</text>
+<path d="M235 180 L235 206" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#m03-mut)"/>
+<path d="M456 152 L488 152" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<rect x="494" y="132" width="258" height="40" rx="8" class="caja" style="stroke:var(--c-red);stroke-width:1.4"/>
+<text x="623" y="156" class="t t-s" text-anchor="middle">opuesto (A4): 1 + (−1) = 0</text>
+<rect x="20" y="208" width="430" height="52" rx="10" class="c-apl" style="stroke-width:2"/>
+<text x="34" y="239" class="t t-b t-mono t-m" text-anchor="start">3</text>
+<text x="60" y="239" class="t t-mono t-s t-b" text-anchor="start">(1 + (−1)) · (−1) = 1·(−1) + (−1)(−1)</text>
+<path d="M235 262 L235 288" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#m03-mut)"/>
+<path d="M456 234 L488 234" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<rect x="494" y="214" width="258" height="40" rx="8" class="caja" style="stroke:var(--c-apl);stroke-width:2"/>
+<text x="623" y="238" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-apl)">distributiva (D)</text>
+<rect x="20" y="290" width="430" height="52" rx="10" class="c-red"/>
+<text x="34" y="321" class="t t-b t-mono t-m" text-anchor="start">4</text>
+<text x="60" y="321" class="t t-mono t-s t-b" text-anchor="start">1 · (−1) + (−1)(−1) = (−1) + (−1)(−1)</text>
+<path d="M235 344 L235 370" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#m03-mut)"/>
+<path d="M456 316 L488 316" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<rect x="494" y="296" width="258" height="40" rx="8" class="caja" style="stroke:var(--c-red);stroke-width:1.4"/>
+<text x="623" y="320" class="t t-s" text-anchor="middle">neutro (M3) y conmutativa (M2)</text>
+<rect x="20" y="372" width="430" height="52" rx="10" class="c-red"/>
+<text x="34" y="403" class="t t-b t-mono t-m" text-anchor="start">5</text>
+<text x="60" y="403" class="t t-mono t-s t-b" text-anchor="start">1 + 0 = 1 + (−1) + (−1)(−1)</text>
+<path d="M235 426 L235 452" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#m03-mut)"/>
+<path d="M456 398 L488 398" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<rect x="494" y="378" width="258" height="40" rx="8" class="caja" style="stroke:var(--c-red);stroke-width:1.4"/>
+<text x="623" y="402" class="t t-s" text-anchor="middle">sumar 1 a los dos lados (A1, A2, A4, A3)</text>
+<rect x="20" y="454" width="430" height="52" rx="10" class="c-enl"/>
+<text x="34" y="485" class="t t-b t-mono t-m" text-anchor="start">6</text>
+<text x="60" y="485" class="t t-mono t-s t-b" text-anchor="start">1 = (−1)(−1)</text>
+<path d="M456 480 L488 480" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<rect x="494" y="460" width="258" height="40" rx="8" class="caja" style="stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="623" y="484" class="t t-s" text-anchor="middle">conclusión</text>
+<text x="20" y="528" class="t t-s t-m" text-anchor="start">La distributiva, en rosa, es el único paso donde el producto y la suma se tocan. (Se aplica por la derecha: ahí también se usa M2.)</text>
+</svg></div><figcaption><b>La cadena que lleva de 0 = 0·(−1) a (−1)(−1) = 1.</b> Seis cajas unidas por flechas, de arriba abajo, cada una con la igualdad del paso y, a la derecha, en una etiqueta de color, el axioma que lo justifica: <span class="math">0=0\cdot(-1)</span> (parte 1 del teorema); <span class="math">0\cdot(-1)=\big(1+(-1)\big)(-1)</span> (opuesto, A4); <span class="math">=1\cdot(-1)+(-1)(-1)</span> (distributiva, D); <span class="math">=(-1)+(-1)(-1)</span> (neutro, M3, con la conmutativa M2); se suma 1 a los dos lados (A1, A2, A4, A3); conclusión <span class="math">1=(-1)(-1)</span>. La distributiva, en rosa, es el único paso donde el producto y la suma se tocan.</figcaption></figure><div class="lab" id="03-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La regla de los signos demostrada, paso a paso</h3></div><p class="hint">Avanza con «Siguiente» por la cadena que va de <span class="math">0=0\cdot(-1)</span> a <span class="math">(-1)(-1)=1</span>. La gráfica dibuja la cadena de pasos y enciende el actual; la lectura muestra la igualdad y el axioma que la justifica. Después elige un axioma en «Quitar un axioma»: los pasos que lo usan se marcan como rotos y la lectura dice dónde se corta la demostración. Prueba a quitar la distributiva: ¿queda algún camino?</p><div class="opciones">
+  <label>Quitar un axioma
+    <select id="c3e-quitar">
+      <option value="" selected>ninguno</option>
+      <option value="A1">A1 · asociativa de la suma</option>
+      <option value="A2">A2 · conmutativa de la suma</option>
+      <option value="A3">A3 · neutro de la suma</option>
+      <option value="A4">A4 · opuesto</option>
+      <option value="M1">M1 · asociativa del producto</option>
+      <option value="M2">M2 · conmutativa del producto</option>
+      <option value="M3">M3 · neutro del producto</option>
+      <option value="D">D · distributiva</option>
+    </select></label>
+</div>
+<div class="btns"><button type="button" id="c3e-ant">Anterior</button><button type="button" id="c3e-sig" class="primary">Siguiente</button><button type="button" id="c3e-reset">Empezar de nuevo</button></div>
+<canvas id="c3e-c" role="img" aria-label="Cadena de seis pasos que va de 0 igual a 0 por menos 1 hasta menos 1 por menos 1 igual a 1. Cada paso es una caja con su igualdad y el axioma que lo justifica; el paso actual está encendido y los pasos que usan el axioma quitado aparecen rotos"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>paso actual</span><span><i style="background:var(--good)"></i>pasos ya recorridos</span><span><i style="background:var(--warm)"></i>paso roto</span></div>
+<div class="readout texto" id="c3e-out" aria-live="polite"></div></div></section>
+<section><h2>Divisibilidad, primos y congruencias están en Matemáticas discretas</h2><div class="prose"><p>Con el anillo ordenado y la <a class="ref" href="#c03-minimo">Proposición 3.17</a> ya se puede dividir con resto. El enunciado es el que se aprende en la escuela, ahora para enteros cualesquiera.</p></div><div class="enunciado enunciado-teorema" id="c03-division"><p class="enunciado-t"><b>Teorema 3.21</b> <span class="nombre">(división con resto)</span></p><p>Sean <span class="math">a,b\in\mathbb{Z}</span> con <span class="math">b&gt;0</span>. Existen enteros únicos <span class="math">q</span> y <span class="math">r</span> con <span class="math">a=qb+r</span> y <span class="math">0\le r&lt;b</span>.</p></div><div class="prose"><p>La demostración toma <span class="math">r</span> como el mínimo del conjunto <span class="math">\{a-kb:k\in\mathbb{Z},\ a-kb\ge0\}</span>, que existe por la <a class="ref" href="#c03-minimo">Proposición 3.17</a> (está acotado inferiormente por 0), y está completa en el <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">capítulo de teoría de números de Matemáticas discretas</a>. Fíjate en el resto de un negativo: <span class="math">-17=(-4)\cdot5+3</span>, con resto 3 y no <span class="math">-2</span>, porque el resto tiene que estar entre 0 y <span class="math">b-1</span>.</p><p>A partir de ahí, la aritmética de los enteros es de <a href="https://aaramirez.github.io/matematicas-discretas/temario.html" target="_blank" rel="noopener">Matemáticas discretas</a>: la divisibilidad, los primos y su infinitud, el teorema fundamental de la aritmética, el máximo común divisor con el algoritmo de Euclides y la identidad de Bézout están en su <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">capítulo 12</a>, y las congruencias, el pequeño teorema de Fermat y los enteros módulo <span class="math">n</span>, en su <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">capítulo 13</a>. Los enteros módulo <span class="math">n</span> son otro cociente, ahora de <span class="math">\mathbb{Z}</span> por la congruencia, como explica el capítulo 6 de Lógica y conjuntos: forman un anillo, pero no un anillo ordenado, y tienen divisores de cero cuando <span class="math">n</span> no es primo.</p></div><figure class="fig fig-mapa" id="03-diagrama-8"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:720px" role="img" aria-label="Mapa con ℤ, los enteros, en el centro. Desde la izquierda llega N por N, los pares de naturales, con la flecha pares con el mismo saldo, a más d igual a b más c. De los enteros salen tres flechas: hacia arriba, a los enteros módulo n, cociente por la congruencia, de Matemáticas discretas; hacia la derecha, a los racionales, pares con b distinto de 0 y a d igual a b c, capítulo 4; hacia abajo, a anillos e ideales, de Álgebra. Debajo del nombre de cada conjunto, una ecuación que ya se puede resolver: x más 5 igual a 3 en los enteros, 4x igual a 3 en los racionales">
+<defs><marker id="m03-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-tra" text-anchor="start">DE DÓNDE VIENEN LOS ENTEROS Y ADÓNDE VAN</text>
+<rect x="20" y="150" width="190" height="90" rx="12" class="c-red" style="stroke-width:2"/>
+<text x="115" y="178" class="t t-b" text-anchor="middle" style="font-size:17px">ℕ × ℕ</text>
+<text x="115" y="196" class="t t-s t-m" text-anchor="middle">pares de naturales</text>
+<text x="115" y="228" class="t t-mono t-s t-b" text-anchor="middle">x + 3 = 5 → x = 2</text>
+<rect x="380" y="150" width="150" height="90" rx="12" class="c-apl" style="stroke-width:2"/>
+<text x="455" y="178" class="t t-b" text-anchor="middle" style="font-size:17px">ℤ</text>
+<text x="455" y="196" class="t t-s t-m" text-anchor="middle">los enteros</text>
+<text x="455" y="228" class="t t-mono t-s t-b" text-anchor="middle">x + 5 = 3 → x = −2</text>
+<rect x="700" y="150" width="180" height="90" rx="12" class="c-enl" style="stroke-width:2"/>
+<text x="790" y="178" class="t t-b" text-anchor="middle" style="font-size:17px">ℚ</text>
+<text x="790" y="196" class="t t-s t-m" text-anchor="middle">los racionales</text>
+<text x="790" y="228" class="t t-mono t-s t-b" text-anchor="middle">4x = 3 → x = 3/4</text>
+<rect x="340" y="14" width="230" height="80" rx="12" class="c-fis" style="stroke-width:2"/>
+<text x="455" y="42" class="t t-b" text-anchor="middle" style="font-size:17px">ℤ módulo n</text>
+<text x="455" y="82" class="t t-mono t-s t-b" text-anchor="middle">3x ≡ 1 (mód 7) → x = 5</text>
+<rect x="340" y="356" width="230" height="70" rx="12" class="caja" style="stroke-width:2"/>
+<text x="455" y="384" class="t t-b" text-anchor="middle" style="font-size:17px">anillos e ideales</text>
+<text x="455" y="402" class="t t-s t-m" text-anchor="middle">el álgebra general</text>
+<path d="M214 195 L376 195" style="stroke:var(--muted);stroke-width:2.2;fill:none" marker-end="url(#m03-mut)"/>
+<text x="295" y="180" class="t t-s t-b" text-anchor="middle">pares con el mismo saldo</text>
+<text x="295" y="217" class="t t-s t-mono t-m" text-anchor="middle">a + d = b + c</text>
+<path d="M534 195 L696 195" style="stroke:var(--muted);stroke-width:2.2;fill:none" marker-end="url(#m03-mut)"/>
+<text x="615" y="180" class="t t-s t-b" text-anchor="middle">pares con b ≠ 0</text>
+<text x="615" y="217" class="t t-s t-mono t-m" text-anchor="middle">ad = bc · capítulo 4</text>
+<path d="M455 146 L455 98" style="stroke:var(--muted);stroke-width:2.2;fill:none" marker-end="url(#m03-mut)"/>
+<text x="468" y="116" class="t t-s t-b" text-anchor="start">cociente por la congruencia</text>
+<text x="468" y="132" class="t t-s t-m" text-anchor="start">Matemáticas discretas</text>
+<path d="M455 244 L455 352" style="stroke:var(--muted);stroke-width:2.2;fill:none" marker-end="url(#m03-mut)"/>
+<text x="468" y="296" class="t t-s t-b" text-anchor="start">ℤ es un anillo conmutativo</text>
+<text x="468" y="312" class="t t-s t-m" text-anchor="start">curso de Álgebra</text>
+</svg></div><figcaption><b>De dónde vienen los enteros y adónde van.</b> En el centro, <span class="math">\mathbb{Z}</span>. Desde la izquierda llega <span class="math">\mathbb{N}\times\mathbb{N}</span> con la flecha «pares con el mismo saldo, <span class="math">a+d=b+c</span>». Desde <span class="math">\mathbb{Z}</span> salen tres flechas: hacia arriba, a los enteros módulo <span class="math">n</span>, «cociente por la congruencia» (Matemáticas discretas); hacia la derecha, a <span class="math">\mathbb{Q}</span>, «pares con <span class="math">b\ne0</span> y <span class="math">ad=bc</span>» (capítulo 4); hacia abajo, a «anillos e ideales» (Álgebra). Debajo de cada conjunto, la ecuación que ya se puede resolver: <span class="math">x+5=3</span> en <span class="math">\mathbb{Z}</span>, <span class="math">4x=3</span> en <span class="math">\mathbb{Q}</span>.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Los enteros de la computadora.</b> Python usa enteros de precisión arbitraria: <code>2**100 - 3**70</code> se calcula exacto, con tantos dígitos como haga falta. La mayoría de los lenguajes, en cambio, usan enteros de tamaño fijo, como los de 32 bits de Java, que van de <span class="math">-2^{31}</span> a <span class="math">2^{31}-1</span>. En Java, <code>Integer.MAX_VALUE + 1</code> da <code>-2147483648</code>: la suma «da la vuelta». Esos enteros no son <span class="math">\mathbb{Z}</span>, sino los enteros módulo <span class="math">2^{32}</span> con representantes elegidos entre <span class="math">-2^{31}</span> y <span class="math">2^{31}-1</span>. Forman un anillo, pero no un anillo ordenado: dos positivos pueden sumar un negativo, y falla la parte (2) del <a class="ref" href="#c03-orden">Teorema 3.14</a>. El desbordamiento tiene historia: el primer vuelo del Ariane 5, el 4 de junio de 1996, terminó con la destrucción del cohete después de que la conversión de un número en coma flotante de 64 bits a un entero con signo de 16 bits se desbordara. En los verificadores de demostraciones, la construcción de este capítulo está a la vista: en Lean 4, el tipo <code>Int</code> tiene dos constructores, <code>Int.ofNat n</code>, que es el entero <span class="math">n</span>, e <code>Int.negSucc n</code>, que es <span class="math">-(n+1)</span>; es la forma canónica de la <a class="ref" href="#c03-canonica">Proposición 3.5</a>, con el 0 contado una sola vez.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c03-ejr-1"><p class="enunciado-t"><b>Ejercicio 3.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide si los pares son equivalentes: (a) <span class="math">(7,2)</span> y <span class="math">(12,7)</span>; (b) <span class="math">(4,9)</span> y <span class="math">(9,4)</span>; (c) <span class="math">(0,0)</span> y <span class="math">(5,5)</span>. Después, encuentra el representante canónico de <span class="math">(13,20)</span> y de <span class="math">(20,13)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">a+d=b+c</span>, sin restar. Para el canónico, quita a las dos coordenadas la menor de ellas.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Sí: <span class="math">7+7=2+12</span>. (b) No: <span class="math">4+4\ne9+9</span>. (c) Sí: <span class="math">0+5=0+5</span>. El canónico de <span class="math">(13,20)</span> es <span class="math">(0,7)</span>, el entero <span class="math">-7</span>; el de <span class="math">(20,13)</span> es <span class="math">(7,0)</span>, el entero <span class="math">7</span>.</p></details><div class="ejercicio" id="c03-ejr-2"><p class="enunciado-t"><b>Ejercicio 3.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula con pares <span class="math">[2,6]+[5,1]</span> y <span class="math">[2,6]\cdot[5,1]</span>, reduce los resultados a su forma canónica y comprueba que coinciden con <span class="math">(-4)+4</span> y <span class="math">(-4)\cdot4</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">[a,b]\cdot[c,d]=[ac+bd,\ ad+bc]</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">[2,6]+[5,1]=[7,7]=[0,0]=0</span>. <span class="math">[2,6]\cdot[5,1]=[2\cdot5+6\cdot1,\ 2\cdot1+6\cdot5]=[16,32]=[0,16]=-16</span>. Coinciden con <span class="math">-4+4=0</span> y <span class="math">(-4)\cdot4=-16</span>.</p></details><div class="ejercicio" id="c03-ejr-3"><p class="enunciado-t"><b>Ejercicio 3.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra directamente que la regla «<span class="math">[a,b]\le[c,d]</span> si <span class="math">a+d\le b+c</span>» no depende del representante del primer entero: si <span class="math">(a,b)\sim(a',b')</span>, entonces <span class="math">a+d\le b+c</span> si y solo si <span class="math">a'+d\le b'+c</span>.</p></div><details class="pista"><summary>Pista</summary><p>Suma <span class="math">b'</span> a los dos lados de <span class="math">a+d\le b+c</span> y usa <span class="math">a+b'=b+a'</span>. En <span class="math">\mathbb{N}</span>, <span class="math">u\le v</span> si y solo si <span class="math">u+w\le v+w</span> (el «solo si» sale de la cancelación de la suma, capítulo 1).</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a+d\le b+c</span> equivale a <span class="math">a+d+b'\le b+c+b'</span>. Como <span class="math">a+b'=b+a'</span>, el lado izquierdo es <span class="math">b+a'+d</span>, así que la desigualdad es <span class="math">b+(a'+d)\le b+(b'+c)</span>, que equivale a <span class="math">a'+d\le b'+c</span> cancelando <span class="math">b</span>.</p></details><div class="ejercicio" id="c03-ejr-4"><p class="enunciado-t"><b>Ejercicio 3.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra la asociativa del producto de enteros (M1) calculando con pares <span class="math">([a,b][c,d])[e,f]</span> y <span class="math">[a,b]([c,d][e,f])</span>.</p></div><details class="pista"><summary>Pista</summary><p>Desarrolla los dos lados hasta tener cuatro sumandos en cada coordenada y compáralos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">[a,b][c,d]=[ac+bd,\ ad+bc]</span>, y multiplicado por <span class="math">[e,f]</span> da <span class="math">[ace+bde+adf+bcf,\ acf+bdf+ade+bce]</span>. Por otro lado, <span class="math">[c,d][e,f]=[ce+df,\ cf+de]</span>, y <span class="math">[a,b]</span> por eso da <span class="math">[ace+adf+bcf+bde,\ acf+ade+bce+bdf]</span>. Las primeras coordenadas tienen los mismos cuatro sumandos, y también las segundas: los pares son iguales, no solo equivalentes.</p></details><div class="ejercicio" id="c03-ejr-5"><p class="enunciado-t"><b>Ejercicio 3.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Cuáles de estas reglas definen una función de <span class="math">\mathbb{Z}</span> en <span class="math">\mathbb{Z}</span>? (a) <span class="math">f([a,b])=[b,a]</span>; (b) <span class="math">g([a,b])=[a+1,\ b]</span>; (c) <span class="math">h([a,b])=[a^2,\ b^2]</span>; (d) <span class="math">k([a,b])=[a^2+b^2,\ 2ab]</span>. Para cada una que no lo sea, da dos representantes del mismo entero con imágenes distintas.</p></div><details class="pista"><summary>Pista</summary><p>Compara cada regla con operaciones que ya sabes bien definidas. Para (c), prueba con <span class="math">(1,0)</span> y <span class="math">(2,1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Sí: es el opuesto, <span class="math">x\mapsto-x</span>. (b) Sí: es <span class="math">[a,b]+[1,0]</span>, es decir, <span class="math">x\mapsto x+1</span>. (c) No: <span class="math">(1,0)\sim(2,1)</span>, pero <span class="math">h</span> da <span class="math">[1,0]=1</span> y <span class="math">[4,1]=3</span>. (d) Sí: <span class="math">[a,b]\cdot[a,b]=[a^2+b^2,\ 2ab]</span>, así que <span class="math">k(x)=x^2</span>, bien definida por el <a class="ref" href="#c03-bien-definidas">Teorema 3.7</a>.</p></details><div class="ejercicio" id="c03-ejr-6"><p class="enunciado-t"><b>Ejercicio 3.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\big||x|-|y|\big|\le|x-y|</span> para todos los enteros <span class="math">x</span> e <span class="math">y</span>.</p></div><details class="pista"><summary>Pista</summary><p>Aplica la desigualdad triangular a <span class="math">x=(x-y)+y</span> y a <span class="math">y=(y-x)+x</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">|x|=|(x-y)+y|\le|x-y|+|y|</span>, así que <span class="math">|x|-|y|\le|x-y|</span>. Del mismo modo, <span class="math">|y|-|x|\le|y-x|=|x-y|</span>. Entonces <span class="math">-|x-y|\le|x|-|y|\le|x-y|</span>, y la parte (3) de la <a class="ref" href="#c03-abs">Proposición 3.19</a> da la desigualdad.</p></details><div class="ejercicio" id="c03-ejr-7"><p class="enunciado-t"><b>Ejercicio 3.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usando solo los axiomas de anillo y el <a class="ref" href="#c03-signos">Teorema 3.20</a>, demuestra que <span class="math">(x+y)(x-y)=x^2-y^2</span> y que <span class="math">(-x)^2=x^2</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x-y=x+(-y)</span>. Aplica la distributiva dos veces y la parte (3) del teorema.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(x+y)(x+(-y))=x^2+x(-y)+yx+y(-y)=x^2-xy+xy-y^2=x^2-y^2</span>, usando (D), (M2), la parte (3) del teorema y que <span class="math">-xy+xy=0</span>. Y <span class="math">(-x)^2=(-x)(-x)=xx=x^2</span> por la parte (4).</p></details><div class="ejercicio" id="c03-ejr-8"><p class="enunciado-t"><b>Ejercicio 3.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el orden de <span class="math">\mathbb{Z}</span> es el único que lo hace un anillo ordenado: si <span class="math">P'\subseteq\mathbb{Z}</span> cumple la tricotomía y es cerrado bajo la suma y el producto, entonces <span class="math">P'=P</span>.</p></div><details class="pista"><summary>Pista</summary><p>Primero prueba que todo cuadrado no nulo está en <span class="math">P'</span>, y de ahí que <span class="math">1\in P'</span>. Después usa la inducción.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">w\ne0</span>, por la tricotomía <span class="math">w\in P'</span> o <span class="math">-w\in P'</span>, y en los dos casos <span class="math">w^2=w\cdot w=(-w)(-w)\in P'</span> por la cerradura. Como <span class="math">1=1^2\ne0</span>, <span class="math">1\in P'</span>. Por inducción, <span class="math">n=1+\dots+1\in P'</span> para todo <span class="math">n\ge1</span>: el paso es <span class="math">n+1\in P'</span> por la cerradura bajo la suma. Así <span class="math">P\subseteq P'</span>. Si hubiera un <span class="math">x\in P'</span> con <span class="math">x\notin P</span>, sería <span class="math">x\ne0</span> (el 0 no está en <span class="math">P'</span>) y, por la tricotomía de <span class="math">P</span>, <span class="math">-x\in P\subseteq P'</span>: <span class="math">x</span> y <span class="math">-x</span> estarían los dos en <span class="math">P'</span>, contra su tricotomía. Luego <span class="math">P'=P</span>.</p></details><div class="ejercicio" id="c03-ejr-9"><p class="enunciado-t"><b>Ejercicio 3.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que los enteros módulo 5 no se pueden convertir en un anillo ordenado: no existe un <span class="math">P\subseteq\mathbb{Z}_5</span> con la tricotomía y cerrado bajo la suma y el producto. ¿Qué dice esto de los enteros de 32 bits de Java?</p></div><details class="pista"><summary>Pista</summary><p>El argumento del ejercicio anterior da <span class="math">1\in P</span>. Suma 1 cinco veces.</p></details><details class="solucion"><summary>Solución</summary><p>Como en el ejercicio anterior, <span class="math">1\in P</span>, y por la cerradura <span class="math">1+1+1+1+1\in P</span>. Pero esa suma es 0 en <span class="math">\mathbb{Z}_5</span>, y el 0 no puede estar en <span class="math">P</span> por la tricotomía. Lo mismo pasa en todo <span class="math">\mathbb{Z}_n</span>: sumar 1 <span class="math">n</span> veces da 0. Los enteros de 32 bits son <span class="math">\mathbb{Z}_{2^{32}}</span>, así que ninguna elección de «positivos» los hace un anillo ordenado: el desbordamiento no es un defecto de diseño que se pueda arreglar eligiendo mejor, es inevitable en un anillo finito.</p></details><div class="ejercicio" id="c03-ejr-10"><p class="enunciado-t"><b>Ejercicio 3.10</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Aplica la misma construcción a la multiplicación: sobre <span class="math">\mathbb{N}_{\ge1}\times\mathbb{N}_{\ge1}</span>, define <span class="math">(a,b)\approx(c,d)</span> si <span class="math">ad=bc</span>. Demuestra que es una equivalencia, define un producto de clases bien definido y muestra que cada clase tiene un inverso. ¿Qué conjunto conocido obtienes?</p></div><details class="pista"><summary>Pista</summary><p>Repite la demostración de la <a class="ref" href="#c03-equivalencia">Proposición 3.3</a> cambiando sumas por productos; para cancelar, usa que en <span class="math">\mathbb{N}</span> se puede cancelar un factor no nulo.</p></details><details class="solucion"><summary>Solución</summary><p>Reflexiva y simétrica, por la conmutativa del producto. Transitiva: de <span class="math">ad=bc</span> y <span class="math">cf=de</span>, multiplicando, <span class="math">adcf=bcde</span>, y cancelando <span class="math">cd\ne0</span>, <span class="math">af=be</span>. El producto <span class="math">[a,b]\cdot[c,d]=[ac,\ bd]</span> está bien definido: si <span class="math">ab'=ba'</span> y <span class="math">cd'=dc'</span>, entonces <span class="math">(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')</span>. La clase <span class="math">[1,1]</span> es el neutro y <span class="math">[b,a]</span> es el inverso de <span class="math">[a,b]</span>, porque <span class="math">[ab,\ ba]=[1,1]</span>. Son los racionales positivos, <span class="math">\frac ab</span>, con su producto: es la construcción del <a href="04-racionales.html">capítulo 4</a> restringida a los positivos.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración con pares</h3></div><div class="code-copia"><pre><code>Voy a demostrar, usando los enteros como clases $[a,b]$ de pares de naturales, una propiedad de la suma, el producto o el orden. Revisa cada paso y dime si en algún momento resté dos naturales sin saber que el resultado existe, si confundí igualdad de pares con equivalencia de pares o si usé una propiedad de los enteros que todavía no estaba demostrada. No me des la demostración correcta hasta que yo corrija la mía.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Bien definida o no?</h3></div><div class="code-copia"><pre><code>Dame seis reglas escritas con representantes sobre los enteros como pares $[a,b]$ (por ejemplo $[a,b]\mapsto[a+b,\ 0]$ o $[a,b]\mapsto[2a,\ 2b]$). No me digas cuáles definen una función. Para cada una que yo diga que no está bien definida, pídeme dos representantes del mismo entero con imágenes distintas; para las que diga que sí, pídeme la demostración.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>En los naturales, <span class="math">a-b</span> solo existe cuando <span class="math">b\le a</span>. Para restar siempre, un entero se define como una clase de pares de naturales: <span class="math">(a,b)</span> representa «<span class="math">a-b</span>», y dos pares son el mismo entero cuando <span class="math">a+d=b+c</span>, una condición que no usa la resta. Cada clase tiene un representante canónico, <span class="math">(n,0)</span> o <span class="math">(0,n)</span>, que da los nombres <span class="math">n</span> y <span class="math">-n</span>. La suma y el producto se definen con representantes y se demuestra que no dependen de ellos; así <span class="math">\mathbb{Z}</span> es un anillo conmutativo con unidad, ordenado por los positivos, sin divisores de cero, y en él <span class="math">3-5=[3,5]=-2</span>. La regla de los signos no es una convención: la impone la distributiva en cualquier anillo. Para ampliar un sistema numérico se toman pares y se identifican los que deben ser iguales.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la definición de <span class="math">\sim</span> usa <span class="math">a+d=b+c</span> y no <span class="math">a-b=c-d</span>?</summary><p>Porque la resta de naturales no siempre existe; <span class="math">a+d=b+c</span> dice lo mismo usando solo la suma, que siempre existe.</p></details><details><summary>¿Qué entero representa el par <span class="math">(8,13)</span> y cuál es su representante canónico?</summary><p>El <span class="math">-5</span>; su representante canónico es <span class="math">(0,5)</span>.</p></details><details><summary>¿Qué significa que la suma de enteros esté bien definida?</summary><p>Que el resultado, como clase, no depende de los representantes elegidos para sumar.</p></details><details><summary>¿Por qué <span class="math">[a,b]\circledast[c,d]=[ac,\ bd]</span> no es una operación entre enteros?</summary><p>Porque <span class="math">(1,0)\sim(2,1)</span> y, operadas con <span class="math">(1,0)</span>, dan <span class="math">1</span> y <span class="math">2</span>.</p></details><details><summary>Si <span class="math">x&lt;y</span> y <span class="math">z&lt;0</span>, ¿qué relación hay entre <span class="math">xz</span> e <span class="math">yz</span>?</summary><p><span class="math">xz&gt;yz</span>: multiplicar por un negativo invierte la desigualdad.</p></details><details><summary>¿Qué axioma de anillo obliga a que <span class="math">(-1)(-1)=1</span>?</summary><p>La distributiva, junto con el neutro y el opuesto; sin la distributiva la demostración se corta.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el complemento a dos y por qué con él un mismo circuito sumador sirve para enteros con signo y sin signo?<small>Pista: busca «two's complement» y relaciónalo con los enteros módulo <span class="math">2^n</span>.</small></li><li>¿Por qué en C y C++ el desbordamiento de un entero con signo es «comportamiento indefinido», mientras que en Java da la vuelta de forma garantizada?<small>Pista: busca «signed integer overflow undefined behavior» y la especificación del lenguaje Java.</small></li><li>La construcción de este capítulo se llama, en general, el <b>grupo de Grothendieck</b> de un monoide conmutativo. ¿Qué pasa si el monoide no cumple la cancelación?<small>Pista: busca «Grothendieck group» y mira el papel de la transitividad.</small></li><li>¿Cómo justificaban los matemáticos europeos de los siglos XVI a XVIII los números negativos, y por qué algunos seguían desconfiando de ellos?<small>Pista: busca «history of negative numbers» en MacTutor.</small></li><li>¿Qué son los enteros de Gauss <span class="math">\mathbb{Z}[i]</span> y por qué tampoco son un anillo ordenado?<small>Pista: busca «Gaussian integers» y piensa en el cuadrado de <span class="math">i</span>.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/" target="_blank" rel="noopener">Brahmagupta en MacTutor <small>su vida y sus reglas para fortunas y deudas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Negative_number" target="_blank" rel="noopener">Negative number <small>la historia de los números negativos, de los <i>Nueve capítulos</i> a la Europa moderna, en inglés</small></a><a class="vid" href="https://lean-lang.org/doc/reference/latest/Basic-Types/Integers/" target="_blank" rel="noopener">Integers en la referencia de Lean <small>el tipo <code>Int</code>, con sus constructores <code>ofNat</code> y <code>negSucc</code>, en inglés</small></a><a class="vid" href="https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex" target="_blank" rel="noopener">Tipos numéricos de Python <small>la documentación de <code>int</code>, con su precisión ilimitada, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Teoría de números en Matemáticas discretas <small>la división con resto, los primos y Euclides, a continuación de este capítulo</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const A=()=>+$('#c3b-a').value,B=()=>+$('#c3b-b').value,M=()=>+$('#c3b-m').value;
+  const neg=v=>v<0?'−'+(-v):String(v);
+  const dibujar=canvasWidget($('#c3b-c'),w=>w<520?.5:.27,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A(),b=B(),m=M();
+    const L=18,R=w-18,y=h*.66,X=v=>L+(R-L)*(v+10)/20;
+    const sp=X(1)-X(0);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(L-6,y);ctx.lineTo(R+6,y);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    const cada=w<520?2:1;
+    for(let v=-10;v<=10;v++){
+      const existe=v>=0||-v<=m;
+      ctx.beginPath();ctx.arc(X(v),y,existe?5:3.5,0,7);
+      if(existe){ctx.fillStyle=v>=0?tok('--c-tra'):tok('--c-apl');ctx.fill();}
+      else{ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=tok('--line');ctx.stroke();}
+      if(v%cada===0){ctx.fillStyle=existe?tok('--muted'):tok('--line');ctx.fillText(neg(v),X(v),y+15);}
+    }
+    // saltos
+    const hh=Math.min(h*.34,sp*.8+8);
+    for(let k=0;k<b;k++){
+      const p0=a-k,p1=a-k-1,ok=p1>=-m;
+      const x0=X(p0),x1=X(p1),xm=(x0+x1)/2;
+      ctx.strokeStyle=ok?tok('--accent'):tok('--warm');ctx.fillStyle=ok?tok('--accent'):tok('--warm');
+      ctx.lineWidth=2;ctx.setLineDash(ok?[]:[4,3]);
+      ctx.beginPath();ctx.moveTo(x0,y-7);ctx.quadraticCurveTo(xm,y-hh*2+7,x1,y-8);ctx.stroke();ctx.setLineDash([]);
+      ctx.beginPath();ctx.moveTo(x1,y-7);ctx.lineTo(x1+5,y-15);ctx.lineTo(x1-3,y-14);ctx.fill();
+    }
+    // salida y llegada
+    ctx.lineWidth=3;ctx.strokeStyle=tok('--accent');ctx.beginPath();ctx.arc(X(a),y,10,0,7);ctx.stroke();
+    ctx.font='600 12px '+tok('--f-display');ctx.textBaseline='bottom';ctx.textAlign='center';
+    ctx.fillStyle=tok('--accent');ctx.fillText('a = '+a,X(a),y-hh-8>12?y-hh-8:12);
+    const r=a-b,ok=r>=-m;
+    ctx.lineWidth=3;ctx.strokeStyle=ok?tok('--good'):tok('--warm');ctx.beginPath();ctx.arc(X(r),y,10,0,7);ctx.stroke();
+    if(!ok){ctx.beginPath();ctx.moveTo(X(r)-5,y-5);ctx.lineTo(X(r)+5,y+5);ctx.moveTo(X(r)+5,y-5);ctx.lineTo(X(r)-5,y+5);ctx.stroke();}
+    ctx.font='600 12px '+tok('--f-mono');ctx.fillStyle=ok?tok('--good'):tok('--warm');ctx.textBaseline='top';
+    ctx.fillText(ok?neg(r):'sin lugar',X(r),y+34);
+  });
+  function leer(){
+    const a=A(),b=B(),m=M();
+    $('#c3b-a-o').textContent=a;$('#c3b-b-o').textContent=b;$('#c3b-m-o').textContent=m;
+    dibujar();
+    const r=a-b;let s='';
+    if(b<=a){
+      s+='<span class="ok">'+a+' − '+b+' = '+r+': la flecha aterriza en un natural.</span>';
+      s+='<span>Es la solución de la ecuación '+b+' + x = '+a+', con x = '+r+': existe porque '+b+' ≤ '+a+'.</span>';
+    }else{
+      const n=b-a;
+      if(n<=m){
+        s+='<span class="ok">'+a+' − '+b+' = −'+n+': la flecha aterriza en el entero agregado −'+n+'.</span>';
+        s+='<span>Su par canónico es (0, '+n+'), y (' +a+', '+b+') es de la misma clase: '+a+' + '+n+' = '+b+' + 0.</span>';
+        if(m>n)s+='<span>Sobran '+(m-n)+' clases agregadas más a la izquierda: esta cuenta no las necesita.</span>';
+      }else{
+        const f=n-m;
+        s+='<span class="warn">'+a+' − '+b+' no tiene lugar: '+f+(f===1?' salto queda':' saltos quedan')+' sin lugar a la izquierda.</span>';
+        if(m===0)s+='<span>En ℕ, la ecuación '+b+' + x = '+a+' no tiene solución: ningún natural sumado a '+b+' da '+a+', porque '+a+' &lt; '+b+'.</span>';
+        else s+='<span>Con '+m+' clases agregadas el borde llega a −'+m+'; para esta cuenta hace falta llegar a −'+n+'. Agrega '+f+' más.</span>';
+      }
+    }
+    $('#c3b-out').innerHTML=s;
+  }
+  ['#c3b-a','#c3b-b','#c3b-m'].forEach(i=>$(i).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const N=10;
+  const A=()=>+$('#c3a-a').value,B=()=>+$('#c3a-b').value;
+  const neg=v=>v<0?'−'+(-v):String(v);
+  let vistos=new Set();
+  let G=null;
+  const dibujar=canvasWidget($('#c3a-c'),w=>w<520?1.12:.74,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A(),b=B(),k=a-b;
+    const lineH=h*.17,top=22,left=34;
+    const side=Math.min(h-lineH-top-30,w-left-14);
+    const s=side/N,ox=left+(w-left-14-side)/2,oy=top+side;
+    const X=v=>ox+v*s,Y=v=>oy-v*s;
+    G={X,Y,s,ox,oy};
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=0;v<=N;v++){ctx.fillText(v,X(v),oy+8);}
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=0;v<=N;v++){ctx.fillText(v,ox-9,Y(v));}
+    ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('a',X(N)+16,oy+4);
+    ctx.fillText('b',ox-24,Y(N)-8);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(ox-4,oy);ctx.lineTo(X(N)+6,oy);ctx.moveTo(ox,oy+4);ctx.lineTo(ox,Y(N)-6);ctx.stroke();
+    // puntos
+    for(let x=0;x<=N;x++)for(let y=0;y<=N;y++){
+      const en=(x-y===k);
+      ctx.beginPath();ctx.arc(X(x),Y(y),en?5:2.6,0,7);ctx.fillStyle=en?tok('--accent'):tok('--line');ctx.fill();
+    }
+    // diagonal
+    const x0=Math.max(0,k),x1=Math.min(N,N+k);
+    ctx.strokeStyle=tok('--accent');ctx.globalAlpha=.45;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(x0),Y(x0-k));ctx.lineTo(X(x1),Y(x1-k));ctx.stroke();ctx.globalAlpha=1;
+    // canónico
+    const cx=k>=0?k:0,cy=k>=0?0:-k;
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=3;ctx.beginPath();ctx.arc(X(cx),Y(cy),10,0,7);ctx.stroke();
+    // par elegido
+    ctx.beginPath();ctx.arc(X(a),Y(b),7,0,7);ctx.fillStyle=tok('--warm');ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();
+    // recta de abajo
+    const yl=oy+30+lineH*.6,L=ox,R=ox+side,V=v=>L+(R-L)*(v+N)/(2*N);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(L,yl);ctx.lineTo(R,yl);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=-N;v<=N;v++){
+      ctx.beginPath();ctx.arc(V(v),yl,v===k?0:2,0,7);ctx.fillStyle=tok('--line');ctx.fill();
+      if(v%5===0){ctx.fillStyle=tok('--muted');ctx.fillText(neg(v),V(v),yl+8);}
+    }
+    ctx.beginPath();ctx.arc(V(k),yl,8,0,7);ctx.fillStyle=tok('--good');ctx.fill();
+    ctx.font='600 12px '+tok('--f-mono');ctx.textBaseline='bottom';ctx.fillStyle=tok('--good');
+    ctx.fillText(neg(k),V(k),yl-11);
+  });
+  function leer(){
+    const a=A(),b=B(),k=a-b;
+    $('#c3a-a-o').textContent=a;$('#c3a-b-o').textContent=b;
+    vistos.add(a+','+b);
+    const cx=k>=0?k:0,cy=k>=0?0:-k;
+    const enClase=N+1-Math.abs(k);
+    // reto
+    const m4=[...vistos].filter(p=>{const [x,y]=p.split(',').map(Number);return x-y===-4;}).length;
+    const z=[...vistos].filter(p=>{const [x,y]=p.split(',').map(Number);return x-y===0&&!(x===0&&y===0);}).length;
+    let s='<span class="big">('+a+', '+b+') es el entero '+neg(k)+': «'+a+' − '+b+'».</span>';
+    s+='<span>Representante canónico: ('+cx+', '+cy+'), que se escribe '+neg(k)+'. Comprobación sin restar: '+a+' + '+cy+' = '+(a+cy)+' y '+b+' + '+cx+' = '+(b+cx)+'.</span>';
+    s+='<span>Pares de la ventana (0 a '+N+') en la misma clase: <b>'+enClase+'</b>.</span>';
+    s+='<span class="'+(m4>=3&&z>=1?'ok':'')+'">Reto: pares distintos de −4 visitados, '+Math.min(m4,3)+' de 3; un par de 0 distinto de (0, 0), '+Math.min(z,1)+' de 1.'+(m4>=3&&z>=1?' ¡Reto cumplido!':'')+'</span>';
+    $('#c3a-out').innerHTML=s;
+    dibujar();
+  }
+  $('#c3a-a').addEventListener('input',leer);$('#c3a-b').addEventListener('input',leer);
+  $('#c3a-reset').addEventListener('click',()=>{vistos=new Set();leer();});
+  const cv=$('#c3a-c');
+  cv.addEventListener('pointerdown',ev=>{
+    if(!G)return;
+    const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const x=Math.round((px-G.ox)/G.s),y=Math.round((G.oy-py)/G.s);
+    if(x<0||x>N||y<0||y>N)return;
+    $('#c3a-a').value=x;$('#c3a-b').value=y;leer();
+  });
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const neg=v=>v<0?'−'+(-v):String(v);
+  const par=n=>n>=0?[n,0]:[0,-n];
+  const OP=()=>$('#c3c-op').value;
+  const X_=()=>+$('#c3c-x').value,Y_=()=>+$('#c3c-y').value,K=()=>+$('#c3c-k').value,Lm=()=>+$('#c3c-l').value;
+  let todos=false;
+  function rep(n,k){const p=par(n);return [p[0]+k,p[1]+k];}
+  function oper(op,p,q){
+    const [a,b]=p,[c,d]=q;
+    if(op==='suma')return [a+c,b+d];
+    if(op==='prod')return [a*c+b*d,a*d+b*c];
+    return [a*c,b*d];
+  }
+  const nombre=op=>op==='suma'?'suma':op==='prod'?'producto':'regla «columna con columna»';
+  function calc(){
+    const x=X_(),y=Y_(),op=OP();
+    const base=oper(op,rep(x,0),rep(y,0));
+    const e=base[0]-base[1];
+    const pts=[];
+    const ks=todos?[0,1,2,3,4,5]:[K()],ls=todos?[0,1,2,3,4,5]:[Lm()];
+    for(const k of ks)for(const l of ls){const p=rep(x,k),q=rep(y,l),r=oper(op,p,q);pts.push({k,l,p,q,r,ok:r[0]-r[1]===e});}
+    return {x,y,op,base,e,pts};
+  }
+  const dibujar=canvasWidget($('#c3c-c'),w=>w<520?.95:.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const S=calc();
+    let mx=Math.max(4,S.base[0],S.base[1]);
+    const cur=S.pts;cur.forEach(t=>{mx=Math.max(mx,t.r[0],t.r[1]);});
+    const paso=mx<=12?1:mx<=30?5:mx<=80?10:mx<=200?20:50;
+    mx=Math.ceil((mx+1)/paso)*paso;
+    const l=38,t=14,rr=16,bb=26;
+    const side=Math.min(w-l-rr,h-t-bb),s=side/mx,ox=l+(w-l-rr-side)/2,oy=t+side;
+    const X=v=>ox+v*s,Y=v=>oy-v*s;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    for(let v=0;v<=mx;v+=paso){ctx.beginPath();ctx.moveTo(X(v),Y(0));ctx.lineTo(X(v),Y(mx));ctx.moveTo(X(0),Y(v));ctx.lineTo(X(mx),Y(v));ctx.stroke();}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(mx),Y(0));ctx.moveTo(X(0),Y(0));ctx.lineTo(X(0),Y(mx));ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=0;v<=mx;v+=paso)ctx.fillText(v,X(v),oy+6);
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=0;v<=mx;v+=paso)ctx.fillText(v,ox-7,Y(v));
+    ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('u',X(mx)-10,oy-6);ctx.textAlign='center';ctx.fillText('v',ox+12,t+10);
+    // diagonal u - v = e
+    const e=S.e,u0=Math.max(0,e),u1=Math.min(mx,mx+e);
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=3;ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(X(u0),Y(u0-e));ctx.lineTo(X(u1),Y(u1-e));ctx.stroke();ctx.globalAlpha=1;
+    // resultados
+    S.pts.forEach(p=>{
+      ctx.beginPath();ctx.arc(X(p.r[0]),Y(p.r[1]),S.pts.length>1?5:8,0,7);
+      ctx.fillStyle=p.ok?tok('--good'):tok('--warm');ctx.fill();
+      ctx.lineWidth=1.5;ctx.strokeStyle=tok('--card');ctx.stroke();
+    });
+    if(todos){const c=S.pts.find(p=>p.k===K()&&p.l===Lm());
+      if(c){ctx.lineWidth=2.5;ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.arc(X(c.r[0]),Y(c.r[1]),9,0,7);ctx.stroke();}}
+  });
+  function leer(){
+    const x=X_(),y=Y_(),k=K(),l=Lm();
+    $('#c3c-x-o').textContent=neg(x);$('#c3c-y-o').textContent=neg(y);$('#c3c-k-o').textContent=k;$('#c3c-l-o').textContent=l;
+    $('#c3c-todos').setAttribute('aria-pressed',todos);
+    dibujar();
+    const S=calc(),op=OP();
+    const f=p=>'('+p[0]+', '+p[1]+')';
+    let s='';
+    const pk=rep(x,k),ql=rep(y,l),rk=oper(op,pk,ql);
+    s+='<span>x = '+neg(x)+' como '+f(pk)+'; y = '+neg(y)+' como '+f(ql)+'. La '+nombre(op)+' da '+f(rk)+', de clase '+neg(rk[0]-rk[1])+'.</span>';
+    s+='<span>Con los representantes canónicos '+f(rep(x,0))+' y '+f(rep(y,0))+' da '+f(S.base)+', de clase <b>'+neg(S.e)+'</b>'+(op==='suma'?' = '+neg(x)+' + '+neg(y):op==='prod'?' = '+neg(x)+' · '+neg(y):'')+'.</span>';
+    if(!todos){
+      const ok=rk[0]-rk[1]===S.e;
+      s+=ok?'<span class="ok">Cae en la misma clase.</span>':'<span class="warn">Cae en otra clase: '+neg(rk[0]-rk[1])+' en lugar de '+neg(S.e)+'.</span>';
+      s+='<span>Prueba otros desplazamientos, o pulsa «Probar todos».</span>';
+    }else{
+      const mal=S.pts.filter(p=>!p.ok);
+      if(!mal.length){
+        s+='<span class="ok">Los 36 resultados caen en la diagonal de la clase '+neg(S.e)+': para x = '+neg(x)+' e y = '+neg(y)+', la '+nombre(op)+' está bien definida.</span>';
+      }else{
+        const m=mal[0],b0=S.pts[0];
+        s+='<span class="warn">'+mal.length+' de 36 resultados se salen de la diagonal: la '+nombre(op)+' no está bien definida.</span>';
+        s+='<span>Dos representantes de las mismas clases, con resultados distintos: '+f(b0.p)+' y '+f(b0.q)+' dan '+f(b0.r)+' (clase '+neg(b0.r[0]-b0.r[1])+'); '+f(m.p)+' y '+f(m.q)+' dan '+f(m.r)+' (clase '+neg(m.r[0]-m.r[1])+').</span>';
+      }
+      if(op==='suma'||op==='prod')s+='<span>Es lo que demuestra el teorema de la sección: cambiar representantes nunca cambia la clase.</span>';
+    }
+    $('#c3c-out').innerHTML=s;
+  }
+  ['#c3c-x','#c3c-y','#c3c-k','#c3c-l'].forEach(i=>$(i).addEventListener('input',leer));
+  $('#c3c-op').addEventListener('change',leer);
+  $('#c3c-todos').addEventListener('click',()=>{todos=!todos;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const neg=v=>v<0?'−'+(-v):String(v);
+  const A=()=>+$('#c3d-a').value,B=()=>+$('#c3d-b').value,C=()=>+$('#c3d-c').value;
+  let G=null,arr=null;
+  const dibujar=canvasWidget($('#c3d-cv'),w=>w<520?.78:.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A(),b=B(),c=C();
+    const R=Math.max(6,6*Math.abs(c))+1;
+    const L=16,Rr=w-16,y1=h*.2,y2=h*.8,X=v=>(L+Rr)/2+v*(Rr-L)/(2*R);
+    G={X,R,y1,L,Rr};
+    const cada=R<=8?1:R<=16?2:R<=30?5:10;
+    const eje=(y,rot)=>{
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(Rr,y);ctx.stroke();
+      ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline=rot?'bottom':'top';
+      for(let v=-R+1;v<R;v++){ctx.beginPath();ctx.moveTo(X(v),y-3);ctx.lineTo(X(v),y+3);ctx.stroke();if(v%cada===0)ctx.fillText(neg(v),X(v),rot?y-9:y+9);}
+      ctx.fillStyle=tok('--ink');ctx.beginPath();ctx.arc(X(0),y,2.5,0,7);ctx.fill();
+    };
+    eje(y1,true);eje(y2,false);
+    // flechas
+    const cruz=c<0&&a!==b;
+    [[a,a*c,'--c-red'],[b,b*c,'--c-fis']].forEach(([p,q,col])=>{
+      const x0=X(p),x1=X(q),ya=y1+7,yb=y2-7;
+      ctx.strokeStyle=tok(col);ctx.fillStyle=tok(col);ctx.lineWidth=2.4;
+      ctx.beginPath();ctx.moveTo(x0,ya);ctx.lineTo(x1,yb);ctx.stroke();
+      const ang=Math.atan2(yb-ya,x1-x0);
+      ctx.beginPath();ctx.moveTo(x1,yb);ctx.lineTo(x1-10*Math.cos(ang-.4),yb-10*Math.sin(ang-.4));ctx.lineTo(x1-10*Math.cos(ang+.4),yb-10*Math.sin(ang+.4));ctx.closePath();ctx.fill();
+    });
+    // puntos
+    ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';
+    const pt=(v,y,col,t,up)=>{ctx.beginPath();ctx.arc(X(v),y,8,0,7);ctx.fillStyle=tok(col);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();};
+    pt(a,y1,'--c-red');pt(b,y1,'--c-fis');pt(a*c,y2,'--c-red');pt(b*c,y2,'--c-fis');
+    ctx.textBaseline='bottom';
+    const ldist=Math.abs(X(a)-X(b))<84;
+    ctx.fillStyle=tok('--c-red');ctx.textAlign=ldist&&a<=b?'right':'center';ctx.fillText('a = '+neg(a),X(a)+(ldist&&a<=b?-4:0),y1-30);
+    ctx.fillStyle=tok('--c-fis');ctx.textAlign=ldist&&a<=b?'left':'center';ctx.fillText('b = '+neg(b),X(b)+(ldist&&a<=b?4:0),y1-30);
+    ctx.textBaseline='top';
+    const pd=Math.abs(X(a*c)-X(b*c))<84;
+    ctx.fillStyle=tok('--c-red');ctx.textAlign=pd&&a*c<=b*c?'right':'center';ctx.fillText('ac = '+neg(a*c),X(a*c)+(pd&&a*c<=b*c?-4:0),y2+30);
+    ctx.fillStyle=tok('--c-fis');ctx.textAlign=pd&&a*c<=b*c?'left':'center';ctx.fillText('bc = '+neg(b*c),X(b*c)+(pd&&a*c<=b*c?4:0),y2+30);
+    if(cruz){ctx.fillStyle=tok('--warm');ctx.textAlign='center';ctx.textBaseline='middle';
+      // punto de cruce
+      const t=(X(a)-X(b))/((X(a)-X(b))-(X(a*c)-X(b*c)));
+      const cx=X(a)+t*(X(a*c)-X(a)),cy=y1+7+t*((y2-7)-(y1+7));
+      ctx.lineWidth=2;ctx.strokeStyle=tok('--warm');ctx.beginPath();ctx.arc(cx,cy,9,0,7);ctx.stroke();}
+  });
+  const sig=(p,q)=>p<q?'<':p>q?'>':'=';
+  function leer(){
+    const a=A(),b=B(),c=C();
+    $('#c3d-a-o').textContent=neg(a);$('#c3d-b-o').textContent=neg(b);$('#c3d-c-o').textContent=neg(c);
+    dibujar();
+    const ac=a*c,bc=b*c;
+    let s='<span>Arriba: a = '+neg(a)+' '+sig(a,b)+' b = '+neg(b)+'. Abajo: ac = '+neg(ac)+' '+sig(ac,bc)+' bc = '+neg(bc)+'.</span>';
+    if(a===b)s+='<span>a = b: los dos productos son iguales, sea cual sea c.</span>';
+    else if(c>0)s+='<span class="ok">c &gt; 0: el orden se conserva ('+neg(a)+' '+sig(a,b)+' '+neg(b)+' y '+neg(ac)+' '+sig(ac,bc)+' '+neg(bc)+'). Las flechas no se cruzan.</span>';
+    else if(c<0)s+='<span class="warn">c &lt; 0: el orden se invierte ('+neg(a)+' '+sig(a,b)+' '+neg(b)+' pero '+neg(ac)+' '+sig(ac,bc)+' '+neg(bc)+'). Las flechas se cruzan: el producto refleja la recta respecto del 0 y la estira '+Math.abs(c)+' veces.</span>';
+    else s+='<span>c = 0: los dos productos coinciden en 0, así que la desigualdad estricta se pierde.</span>';
+    $('#c3d-out').innerHTML=s;
+  }
+  ['#c3d-a','#c3d-b','#c3d-c'].forEach(i=>$(i).addEventListener('input',leer));
+  const cv=$('#c3d-cv');
+  const val=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left;return Math.max(-6,Math.min(6,Math.round((px-(G.L+G.Rr)/2)/((G.Rr-G.L)/(2*G.R)))));};
+  cv.addEventListener('pointerdown',ev=>{
+    if(!G)return;const r=cv.getBoundingClientRect(),py=ev.clientY-r.top;
+    if(py>r.height*.5)return;
+    const px=ev.clientX-r.left;
+    arr=Math.abs(px-G.X(A()))<=Math.abs(px-G.X(B()))?'a':'b';
+    $('#c3d-'+arr).value=val(ev);leer();
+  });
+  window.addEventListener('pointermove',ev=>{if(arr){$('#c3d-'+arr).value=val(ev);leer();}});
+  window.addEventListener('pointerup',()=>{arr=null;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const NOM={A1:'asociativa de la suma (A1)',A2:'conmutativa de la suma (A2)',A3:'neutro de la suma (A3)',A4:'opuesto (A4)',M1:'asociativa del producto (M1)',M2:'conmutativa del producto (M2)',M3:'neutro del producto (M3)',D:'distributiva (D)'};
+  const P=[
+    {eq:'0 = 0 · (−1)',ax:['A1','A3','A4','D','M2'],txt:'parte 1 del teorema, 0 · x = 0 (su demostración usa D, A3, A4, A1 y M2)',nota:'Un cero por cualquier número es cero.'},
+    {eq:'0 · (−1) = (1 + (−1)) · (−1)',ax:['A4'],txt:'opuesto: 1 + (−1) = 0',nota:'El 0 de adentro se reemplaza por 1 + (−1).'},
+    {eq:'(1 + (−1)) · (−1) = 1·(−1) + (−1)(−1)',ax:['D','M2'],txt:'distributiva (D); como se aplica por la derecha, también la conmutativa del producto (M2)',nota:'Único paso donde la suma y el producto se tocan.'},
+    {eq:'1·(−1) + (−1)(−1) = (−1) + (−1)(−1)',ax:['M2','M3'],txt:'neutro del producto: 1 · (−1) = −1 (M3 dice x · 1 = x, y la conmutativa M2 lo lleva a 1 · x = x)',nota:'Queda 0 = (−1) + (−1)(−1).'},
+    {eq:'1 + 0 = 1 + (−1) + (−1)(−1)',ax:['A1','A2','A3','A4'],txt:'sumar 1 a los dos lados y reagrupar (A1, A2, A4, A3)',nota:'A la derecha, 1 + (−1) = 0 y 0 + x = x.'},
+    {eq:'1 = (−1)(−1)',ax:[],txt:'conclusión: es la lectura del paso anterior',nota:'(−1)(−1) = 1, sin usar pares.'}
+  ];
+  let paso=0;
+  const Q=()=>$('#c3e-quitar').value;
+  const roto=i=>Q()&&P[i].ax.includes(Q());
+  const primero=()=>{for(let i=0;i<P.length;i++)if(roto(i))return i;return -1;};
+  const dibujar=canvasWidget($('#c3e-c'),w=>(w<520?430:370)/w,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const n=P.length,gap=14,bh=(h-12-gap*(n-1))/n,x0=8,bw=w-16;
+    for(let i=0;i<n;i++){
+      const y=6+i*(bh+gap),act=(i+1===paso),hecho=(i+1<paso),rt=roto(i),vis=(i+1<=paso);
+      const col=rt?tok('--warm'):act?tok('--accent'):hecho?tok('--good'):tok('--line');
+      ctx.beginPath();ctx.roundRect(x0,y,bw,bh,9);
+      ctx.fillStyle=(rt&&vis)?tok('--warm-soft'):act?tok('--accent-soft'):tok('--card');ctx.fill();
+      ctx.lineWidth=act?3:rt?2:1.5;ctx.strokeStyle=col;if(rt&&!vis)ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+      ctx.globalAlpha=vis||rt?1:.55;
+      ctx.textBaseline='middle';ctx.textAlign='left';
+      ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-mono');ctx.fillText(String(i+1),x0+10,y+bh*.36);
+      let fs=14;const mono=s=>s+'px '+tok('--f-mono');
+      ctx.font='600 '+mono(fs);const maxw=bw-46;let tw=ctx.measureText(P[i].eq).width;
+      if(tw>maxw){fs=Math.max(9,Math.floor(fs*maxw/tw));ctx.font='600 '+mono(fs);}
+      ctx.fillStyle=rt?tok('--warm'):tok('--ink');ctx.fillText(P[i].eq,x0+34,y+bh*.36);
+      ctx.font='11.5px '+tok('--f-display');
+      const lab=P[i].ax.length?P[i].ax.join(', '):'conclusión';
+      ctx.fillStyle=rt?tok('--warm'):tok('--muted');
+      let etq=(rt?'✕ roto: usa '+Q()+' · ':'axioma: ')+lab;
+      while(ctx.measureText(etq).width>maxw&&etq.length>10)etq=etq.slice(0,-2);
+      ctx.fillText(etq,x0+34,y+bh*.74);
+      ctx.globalAlpha=1;
+      if(i<n-1){ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.6;const xm=x0+bw/2;ctx.beginPath();ctx.moveTo(xm,y+bh+1);ctx.lineTo(xm,y+bh+gap-4);ctx.stroke();
+        ctx.fillStyle=tok('--muted');ctx.beginPath();ctx.moveTo(xm,y+bh+gap-1);ctx.lineTo(xm-4,y+bh+gap-6);ctx.lineTo(xm+4,y+bh+gap-6);ctx.fill();}
+    }
+  });
+  function leer(){
+    $('#c3e-ant').disabled=paso<=0;$('#c3e-sig').disabled=paso>=P.length;
+    dibujar();
+    const q=Q(),pr=primero();let s='';
+    if(paso===0){
+      s+='<span>Pulsa «Siguiente» para recorrer la cadena. Va de 0 = 0 · (−1) a (−1)(−1) = 1, y cada paso usa un axioma de anillo.</span>';
+    }else{
+      const p=P[paso-1];
+      s+='<span class="big">Paso '+paso+': '+p.eq+'</span>';
+      if(roto(paso-1))s+='<span class="warn">Paso roto: justificado por '+p.txt+', y quitaste '+NOM[q]+'. Aquí se corta la demostración.</span>';
+      else s+='<span>Axioma: '+p.txt+'. '+p.nota+'</span>';
+    }
+    if(q){
+      const rotos=P.map((p,i)=>roto(i)?i+1:0).filter(Boolean);
+      if(rotos.length){
+        s+='<span class="warn">Sin '+NOM[q]+', los pasos '+rotos.join(', ')+' quedan rotos'+(paso>=rotos[0]?'':' (todavía no llegaste)')+': la cadena se corta en el paso '+rotos[0]+' y no se llega a (−1)(−1) = 1.</span>';
+        if(q==='D')s+='<span>¿Queda algún camino? Los demás axiomas hablan de la suma por un lado y del producto por otro; sin la distributiva ninguno une (−1)(−1) con 1, y también cae el paso 1, que sale de ella.</span>';
+        else if(q==='M3')s+='<span>Sin el neutro del producto no se puede pasar de 1 · (−1) a −1, y la cadena se detiene.</span>';
+        else if(q==='M2')s+='<span>Sin la conmutativa del producto la distributiva solo vale por la izquierda, x(y + z), y la cadena la usa por la derecha, (y + z)x; tampoco se puede pasar de 1 · (−1) a −1.</span>';
+      }else s+='<span class="ok">'+NOM[q]+' no se usa en ningún paso: la cadena sigue en pie. Prueba con A4, D o M3.</span>';
+    }else if(paso===P.length)s+='<span class="ok">Cadena completa: (−1)(−1) = 1 se obtiene solo con los axiomas de anillo. Ahora quita uno y mira qué pasos se rompen.</span>';
+    $('#c3e-out').innerHTML=s;
+  }
+  $('#c3e-sig').addEventListener('click',()=>{if(paso<P.length)paso++;leer();});
+  $('#c3e-ant').addEventListener('click',()=>{if(paso>0)paso--;leer();});
+  $('#c3e-reset').addEventListener('click',()=>{paso=0;$('#c3e-quitar').value='';leer();});
+  $('#c3e-quitar').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

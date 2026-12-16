@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El supremo · Sistemas numéricos · Sistemas numéricos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="De los naturales a los complejos, construidos uno sobre otro: axiomas de Peano e inducción, enteros y racionales como cocientes, irracionales, el axioma del supremo, la construcción de los reales, decimales y aproximación, y los números complejos en forma polar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="supremo">
+<header class="topbar"><a class="brand" href="index.html">Sistemas <b>numéricos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 11</span><h1>El axioma del supremo</h1><p class="lede">Los racionales llenan la recta de puntos y aun así dejan huecos: el conjunto de las fracciones con cuadrado menor que 2 no tiene una menor cota racional. Un solo axioma tapa todos los huecos a la vez: todo conjunto de reales no vacío y acotado tiene una menor cota superior. De esa frase salen la propiedad arquimediana, la densidad de los racionales y de los irracionales, la existencia de √2 y de todas las raíces, y la parte entera.</p><p class="descargas"><a href="07-supremo.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Conjuntos acotados, cotas superiores e inferiores</h2><div class="prose"><p>Imagina un ascensor con un cartel que dice «carga máxima: 600 kg». Ese número es un techo: ningún grupo que entre puede pesar más. Pero 700 kg también sería un techo verdadero, y 1.000 kg también. Lo que interesa del cartel no es cualquier techo, sino el más ajustado. En la recta numérica pasa lo mismo: un conjunto de números puede tener muchos techos, y la pregunta de este capítulo es si siempre hay uno que sea el más bajo de todos.</p><p>En los <a href="05-irracionales.html">capítulos 5</a> y <a href="06-axiomas-de-los-reales.html">6</a> la recta quedó a medio llenar. Los racionales están por todas partes, pero el conjunto de las fracciones cuyo cuadrado es menor que 2 se acerca a un punto que no es una fracción. Los reales se presentaron como un <b>cuerpo ordenado</b> (<i>ordered field</i>) con un axioma más, el de completitud, que quedó anunciado. Aquí se enuncia, se entiende y se usa.</p></div><div class="enunciado enunciado-definicion" id="c07-cotas"><p class="enunciado-t"><b>Definición 7.1</b> <span class="nombre">(cotas y conjuntos acotados)</span></p><p>Sea <span class="math">A\subseteq\mathbb{R}</span>.</p><ul><li>Un número <span class="math">u\in\mathbb{R}</span> es una <b>cota superior</b> (<i>upper bound</i>) de <span class="math">A</span> si <span class="math">a\le u</span> para todo <span class="math">a\in A</span>. Si <span class="math">A</span> tiene alguna cota superior, se dice <b>acotado superiormente</b> (<i>bounded above</i>).</li><li>Un número <span class="math">\ell\in\mathbb{R}</span> es una <b>cota inferior</b> (<i>lower bound</i>) de <span class="math">A</span> si <span class="math">\ell\le a</span> para todo <span class="math">a\in A</span>. Si tiene alguna, se dice <b>acotado inferiormente</b> (<i>bounded below</i>).</li><li><span class="math">A</span> es <b>acotado</b> (<i>bounded</i>) si lo es superior e inferiormente.</li></ul></div><div class="prose"><p>Es la misma definición que en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/08-ordenes.html" target="_blank" rel="noopener">capítulo de órdenes de Lógica y conjuntos</a>, ahora dentro de <span class="math">\mathbb{R}</span> con su orden usual. Ejemplo: <span class="math">A=[1,3)</span> tiene como cotas superiores a todos los <span class="math">u\ge3</span> y como cotas inferiores a todos los <span class="math">\ell\le1</span>; es acotado. Contraejemplo: <span class="math">\mathbb{N}=\{0,1,2,\dots\}</span> está acotado inferiormente por <span class="math">0</span> (y por <span class="math">-5</span>), pero no superiormente, como se demostrará en la sección de Arquímedes. Y el conjunto vacío es un caso raro: todo número es cota superior de <span class="math">\varnothing</span>, porque no hay ningún elemento que lo contradiga.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 230" style="min-width:600px" role="img" aria-label="La recta de menos 1 a 5. El intervalo A de 1 a 3, cerrado en 1 y abierto en 3, en azul. A la derecha, en rosa, la semirrecta de cotas superiores desde 3; a la izquierda, en verde, la semirrecta de cotas inferiores hasta 1. Flechas señalan el 3, la menor cota superior, que no está en A, y el 1, la mayor cota inferior, que sí está en A.">
+<defs><marker id="c7d1---c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c7d1---c-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c7d1---muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="30.0" class="t t-xs t-b k-red">A = [1, 3) Y SUS COTAS</text>
+<path d="M30.0 120.0 L740.0 120.0" class="ln" marker-end="url(#c7d1---muted)"/>
+<path d="M30.0 120.0 L30.0 120.0" class="ln"/>
+<rect x="500.0" y="104.0" width="232.0" height="32.0" rx="6" class="c-apl"/>
+<rect x="30.0" y="104.0" width="250.0" height="32.0" rx="6" class="c-enl"/>
+<path d="M280.0 120.0 L500.0 120.0" class="ln" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="280.0" cy="120.0" r="7" style="fill:var(--accent)"/>
+<circle cx="500.0" cy="120.0" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M60.0 138.0 L60.0 144.0" class="ln"/>
+<text x="60.0" y="160.0" class="t t-s t-mono" text-anchor="middle">−1</text>
+<path d="M170.0 138.0 L170.0 144.0" class="ln"/>
+<text x="170.0" y="160.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M280.0 138.0 L280.0 144.0" class="ln"/>
+<text x="280.0" y="160.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M390.0 138.0 L390.0 144.0" class="ln"/>
+<text x="390.0" y="160.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M500.0 138.0 L500.0 144.0" class="ln"/>
+<text x="500.0" y="160.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<path d="M610.0 138.0 L610.0 144.0" class="ln"/>
+<text x="610.0" y="160.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<path d="M720.0 138.0 L720.0 144.0" class="ln"/>
+<text x="720.0" y="160.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="390.0" y="94.0" class="t t-b k-red" text-anchor="middle">A</text>
+<text x="620.0" y="94.0" class="t t-s t-b k-apl" text-anchor="middle">cotas superiores: [3, ∞)</text>
+<text x="155.0" y="94.0" class="t t-s t-b k-enl" text-anchor="middle">cotas inferiores: (−∞, 1]</text>
+<path d="M550.0 200.0 L504.0 150.0" class="ln" style="stroke:var(--c-apl)" marker-end="url(#c7d1---c-apl)"/>
+<text x="556.0" y="205.0" class="t t-s k-apl">sup A = 3, fuera de A</text>
+<path d="M220.0 200.0 L276.0 150.0" class="ln" style="stroke:var(--c-enl)" marker-end="url(#c7d1---c-enl)"/>
+<text x="214.0" y="205.0" class="t t-s k-enl" text-anchor="end">inf A = 1 = min A</text>
+</svg></div><figcaption><b>Las cotas de <span class="math">A=[1,3)</span> sobre la recta.</b> El intervalo <span class="math">A</span> va pintado en azul, con un punto lleno en 1 y un círculo vacío en 3. A la derecha, en rosa, la semirrecta <span class="math">[3,\infty)</span> de todas las cotas superiores; a la izquierda, en verde, la semirrecta <span class="math">(-\infty,1]</span> de todas las cotas inferiores. Las flechas marcan las dos cotas más ajustadas: el 3, que no pertenece a <span class="math">A</span>, y el 1, que sí pertenece.</figcaption></figure><div class="prose"><p>Fíjate en que las cotas superiores forman una semirrecta: si <span class="math">u</span> es cota superior, todo número mayor que <span class="math">u</span> también lo es. Por eso no tiene sentido buscar la cota superior más grande, sino la más pequeña.</p></div></section>
+<section><h2>Supremo e ínfimo: la menor de las cotas</h2><div class="enunciado enunciado-definicion" id="c07-supremo"><p class="enunciado-t"><b>Definición 7.2</b> <span class="nombre">(supremo, ínfimo, máximo y mínimo)</span></p><p>Sea <span class="math">A\subseteq\mathbb{R}</span>.</p><ul><li>Un número <span class="math">s</span> es el <b>supremo</b> (<i>supremum</i>, <i>least upper bound</i>) de <span class="math">A</span>, y se escribe <span class="math">s=\sup A</span>, si (i) <span class="math">s</span> es cota superior de <span class="math">A</span> y (ii) <span class="math">s\le u</span> para toda cota superior <span class="math">u</span> de <span class="math">A</span>.</li><li>Un número <span class="math">t</span> es el <b>ínfimo</b> (<i>infimum</i>, <i>greatest lower bound</i>) de <span class="math">A</span>, <span class="math">t=\inf A</span>, si es cota inferior y <span class="math">\ell\le t</span> para toda cota inferior <span class="math">\ell</span>.</li><li>Si el supremo pertenece a <span class="math">A</span>, se llama <b>máximo</b> (<i>maximum</i>), <span class="math">\max A</span>; si el ínfimo pertenece a <span class="math">A</span>, <b>mínimo</b> (<i>minimum</i>), <span class="math">\min A</span>.</li></ul></div><div class="prose"><p>Ejemplo: <span class="math">\sup[1,3)=3</span> e <span class="math">\inf[1,3)=1</span>; el ínfimo es mínimo y el supremo no es máximo. Otro: <span class="math">\sup\{1-\tfrac1n : n\in\mathbb{N}_{\ge1}\}=1</span>, y tampoco es máximo, porque <span class="math">1-\tfrac1n&lt;1</span> para todo <span class="math">n</span>. Contraejemplo: <span class="math">\mathbb{N}</span> no tiene supremo en <span class="math">\mathbb{R}</span>, porque no tiene ninguna cota superior.</p></div><div class="enunciado enunciado-proposicion" id="c07-unico"><p class="enunciado-t"><b>Proposición 7.3</b> <span class="nombre">(el supremo es único)</span></p><p>Un conjunto tiene a lo sumo un supremo y a lo sumo un ínfimo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-unico">Proposición 7.3</a></summary><p>Si <span class="math">s</span> y <span class="math">s'</span> son supremos de <span class="math">A</span>, los dos son cotas superiores. Por (ii) aplicado a <span class="math">s</span>, <span class="math">s\le s'</span>; aplicado a <span class="math">s'</span>, <span class="math">s'\le s</span>. Por la antisimetría del orden, <span class="math">s=s'</span>. Para el ínfimo es igual. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 300" style="min-width:640px" role="img" aria-label="Tres filas. Primera, el intervalo de 0 a 1 cerrado: tiene cota, supremo 1 y máximo 1. Segunda, el intervalo de 0 a 1 abierto en 1: tiene cota y supremo 1, pero no máximo. Tercera, la semirrecta desde 0 con una flecha sin fin: no tiene cota superior, ni supremo, ni máximo.">
+<defs><marker id="c7d2---accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="15.0" y="20.0" width="770.0" height="80.0" rx="10" class="caja"/>
+<text x="30.0" y="66.0" class="t t-b t-mono">[0, 1]</text>
+<path d="M90.0 60.0 L560.0 60.0" class="ln"/>
+<path d="M110.0 68.0 L110.0 74.0" class="ln"/>
+<text x="110.0" y="90.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M370.0 68.0 L370.0 74.0" class="ln"/>
+<text x="370.0" y="90.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M110.0 60.0 L370.0 60.0" class="ln" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="110.0" cy="60.0" r="6.5" style="fill:var(--accent)"/>
+<circle cx="370.0" cy="60.0" r="6.5" style="fill:var(--accent)"/>
+<text x="370.0" y="44.0" class="t t-s t-b k-apl" text-anchor="middle">sup</text>
+<text x="600.0" y="44.0" class="t t-s k-enl">cota: sí</text>
+<text x="600.0" y="64.0" class="t t-s k-enl">sup = 1</text>
+<text x="600.0" y="84.0" class="t t-s k-enl">máximo: 1</text>
+<rect x="15.0" y="112.0" width="770.0" height="80.0" rx="10" class="caja"/>
+<text x="30.0" y="158.0" class="t t-b t-mono">[0, 1)</text>
+<path d="M90.0 152.0 L560.0 152.0" class="ln"/>
+<path d="M110.0 160.0 L110.0 166.0" class="ln"/>
+<text x="110.0" y="182.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M370.0 160.0 L370.0 166.0" class="ln"/>
+<text x="370.0" y="182.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M110.0 152.0 L370.0 152.0" class="ln" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="110.0" cy="152.0" r="6.5" style="fill:var(--accent)"/>
+<circle cx="370.0" cy="152.0" r="6.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="370.0" y="136.0" class="t t-s t-b k-apl" text-anchor="middle">sup</text>
+<text x="600.0" y="136.0" class="t t-s k-red">cota: sí</text>
+<text x="600.0" y="156.0" class="t t-s k-red">sup = 1</text>
+<text x="600.0" y="176.0" class="t t-s k-red">máximo: no</text>
+<rect x="15.0" y="204.0" width="770.0" height="80.0" rx="10" class="caja"/>
+<text x="30.0" y="250.0" class="t t-b t-mono">[0, ∞)</text>
+<path d="M90.0 244.0 L560.0 244.0" class="ln"/>
+<path d="M110.0 252.0 L110.0 258.0" class="ln"/>
+<text x="110.0" y="274.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M370.0 252.0 L370.0 258.0" class="ln"/>
+<text x="370.0" y="274.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M110.0 244.0 L556.0 244.0" class="ln" style="stroke:var(--accent);stroke-width:6" marker-end="url(#c7d2---accent)"/>
+<circle cx="110.0" cy="244.0" r="6.5" style="fill:var(--accent)"/>
+<text x="470.0" y="228.0" class="t t-s t-m" text-anchor="middle">sigue sin fin</text>
+<text x="600.0" y="228.0" class="t t-s k-fis">cota: no</text>
+<text x="600.0" y="248.0" class="t t-s k-fis">sup: no hay</text>
+<text x="600.0" y="268.0" class="t t-s k-fis">máximo: no</text>
+</svg></div><figcaption><b>Tres conjuntos, tres situaciones.</b> Arriba, <span class="math">[0,1]</span>: tiene supremo 1 y además es máximo (punto lleno). En el medio, <span class="math">[0,1)</span>: el supremo sigue siendo 1, pero queda fuera del conjunto (círculo vacío). Abajo, <span class="math">[0,\infty)</span>: la flecha sigue sin fin hacia la derecha; no hay cota superior y por eso no hay supremo. En cada fila, la columna de la derecha resume si hay cota, supremo y máximo.</figcaption></figure><div class="prose"><p>La condición (ii) es difícil de comprobar directamente, porque habla de todas las cotas. La forma práctica es mirar desde adentro: <span class="math">s</span> es el supremo cuando ningún número menor que <span class="math">s</span> es cota, es decir, cuando por debajo de <span class="math">s</span>, tan cerca como se quiera, siempre hay elementos de <span class="math">A</span>.</p></div><div class="enunciado enunciado-proposicion" id="c07-eps"><p class="enunciado-t"><b>Proposición 7.4</b> <span class="nombre">(caracterización del supremo con ε)</span></p><p>Sea <span class="math">s</span> una cota superior de <span class="math">A</span>. Entonces <span class="math">s=\sup A</span> si y solo si para todo <span class="math">\varepsilon&gt;0</span> existe <span class="math">a\in A</span> con <span class="math">s-\varepsilon&lt;a</span>.</p></div><div class="prose"><p>La idea de la demostración: «<span class="math">s-\varepsilon</span> no es cota» y «hay un elemento de <span class="math">A</span> por encima de <span class="math">s-\varepsilon</span>» dicen exactamente lo mismo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-eps">Proposición 7.4</a></summary><p>(<span class="math">\Rightarrow</span>) Si <span class="math">s=\sup A</span> y <span class="math">\varepsilon&gt;0</span>, entonces <span class="math">s-\varepsilon&lt;s</span>, así que <span class="math">s-\varepsilon</span> no es cota superior (si lo fuera, (ii) daría <span class="math">s\le s-\varepsilon</span>). Que no sea cota quiere decir que algún <span class="math">a\in A</span> cumple <span class="math">a&gt;s-\varepsilon</span>.</p><p>(<span class="math">\Leftarrow</span>) Sea <span class="math">u</span> una cota superior y supongamos <span class="math">u&lt;s</span>. Con <span class="math">\varepsilon=s-u&gt;0</span>, la hipótesis da <span class="math">a\in A</span> con <span class="math">a&gt;s-\varepsilon=u</span>, y <span class="math">u</span> no sería cota. Luego <span class="math">s\le u</span> para toda cota <span class="math">u</span>: se cumple (ii). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 290" style="min-width:640px" role="img" aria-label="Dos rectas que muestran los puntos 1 menos 1 sobre n amontonándose contra s igual a 1. En la de arriba, la franja rosa de s menos 0,15 a s; el primer punto que entra es 1 menos un séptimo, aproximadamente 0,857, y desde ahí entran todos. En la de abajo, la franja con épsilon 0,06; el primero que entra es 1 menos 1 sobre 17, aproximadamente 0,941.">
+<defs><marker id="c7d3---good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="520.0" y="73.0" width="180.0" height="44.0" rx="4" class="c-apl" style="opacity:.75"/>
+<path d="M30.0 95.0 L770.0 95.0" class="ln"/>
+<circle cx="100.0" cy="95.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="300.0" cy="95.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="400.0" cy="95.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="460.0" cy="95.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="500.0" cy="95.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="528.6" cy="95.0" r="6" style="fill:var(--good)"/>
+<circle cx="550.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="566.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="580.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="590.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="600.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="607.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="614.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="620.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="625.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="629.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="633.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="636.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="640.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="642.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="645.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="647.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="650.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="652.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="653.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="655.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="657.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="658.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="660.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="661.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="662.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="663.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="664.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="665.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="666.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="667.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="668.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="669.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="670.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="670.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="671.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="672.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="672.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="673.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="673.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="674.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="675.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="675.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="676.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="676.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="676.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="677.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="677.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="678.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="678.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="678.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="679.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="679.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="680.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="680.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="680.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="681.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="681.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="681.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="681.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="682.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="682.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="682.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="682.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="683.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="683.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="683.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="683.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="95.0" r="3.6" style="fill:var(--good)"/>
+<path d="M100.0 119.0 L100.0 125.0" class="ln"/>
+<text x="100.0" y="141.0" class="t t-s t-mono" text-anchor="middle">0,5</text>
+<path d="M400.0 119.0 L400.0 125.0" class="ln"/>
+<text x="400.0" y="141.0" class="t t-s t-mono" text-anchor="middle">0,75</text>
+<path d="M700.0 119.0 L700.0 125.0" class="ln"/>
+<text x="700.0" y="141.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="520.0" y="65.0" class="t t-s k-apl" text-anchor="middle">s − ε = 0,85</text>
+<text x="704.0" y="65.0" class="t t-s t-b k-apl">s = 1</text>
+<path d="M458.6 41.0 L522.6 87.0" class="ln" style="stroke:var(--good)" marker-end="url(#c7d3---good)"/>
+<text x="454.6" y="39.0" class="t t-s t-b k-enl" text-anchor="end">primero que entra: 1 − 1/7 ≈ 0,857</text>
+<text x="40.0" y="35.0" class="t t-b">ε = 0,15</text>
+<rect x="628.0" y="203.0" width="72.0" height="44.0" rx="4" class="c-apl" style="opacity:.75"/>
+<path d="M30.0 225.0 L770.0 225.0" class="ln"/>
+<circle cx="100.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="300.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="400.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="460.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="500.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="528.6" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="550.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="566.7" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="580.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="590.9" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="600.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="607.7" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="614.3" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="620.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="625.0" cy="225.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="629.4" cy="225.0" r="6" style="fill:var(--good)"/>
+<circle cx="633.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="636.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="640.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="642.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="645.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="647.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="650.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="652.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="653.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="655.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="657.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="658.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="660.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="661.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="662.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="663.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="664.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="665.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="666.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="667.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="668.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="669.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="670.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="670.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="671.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="672.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="672.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="673.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="673.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="674.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="675.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="675.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="676.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="676.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="676.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="677.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="677.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="678.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="678.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="678.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="679.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="679.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="680.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="680.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="680.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="681.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="681.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="681.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="681.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="682.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="682.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="682.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="682.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="683.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="683.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="683.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="683.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="684.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="685.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="686.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="687.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="688.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="689.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="690.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="691.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="692.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="693.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="694.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="695.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.1" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.2" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.3" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.4" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.5" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.6" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.7" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.8" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="696.9" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<circle cx="697.0" cy="225.0" r="3.6" style="fill:var(--good)"/>
+<path d="M100.0 249.0 L100.0 255.0" class="ln"/>
+<text x="100.0" y="271.0" class="t t-s t-mono" text-anchor="middle">0,5</text>
+<path d="M400.0 249.0 L400.0 255.0" class="ln"/>
+<text x="400.0" y="271.0" class="t t-s t-mono" text-anchor="middle">0,75</text>
+<path d="M700.0 249.0 L700.0 255.0" class="ln"/>
+<text x="700.0" y="271.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="628.0" y="195.0" class="t t-s k-apl" text-anchor="middle">s − ε = 0,94</text>
+<text x="704.0" y="195.0" class="t t-s t-b k-apl">s = 1</text>
+<path d="M559.4 171.0 L623.4 217.0" class="ln" style="stroke:var(--good)" marker-end="url(#c7d3---good)"/>
+<text x="555.4" y="169.0" class="t t-s t-b k-enl" text-anchor="end">primero que entra: 1 − 1/17 ≈ 0,941</text>
+<text x="40.0" y="169.0" class="t t-b">ε = 0,06</text>
+</svg></div><figcaption><b>La franja de ancho ε debajo del supremo.</b> Los puntos <span class="math">1-\tfrac1n</span> se amontonan contra <span class="math">s=1</span>. La franja rosa es <span class="math">(s-\varepsilon,s]</span> con <span class="math">\varepsilon=0{,}15</span>: el primer punto que entra es <span class="math">1-\tfrac17\approx0{,}857</span>, y desde ahí entran todos los siguientes. Debajo, la misma franja con <span class="math">\varepsilon=0{,}06</span>: ahora el primero que entra es <span class="math">1-\tfrac1{17}\approx0{,}941</span>. Por pequeña que sea la franja, nunca queda vacía.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c07-ej-1-1n"><p class="enunciado-t"><b>Ejemplo 7.5</b> <span class="nombre">(el supremo de 1 − 1/n)</span></p><p>Sea <span class="math">A=\{1-\tfrac1n : n\in\mathbb{N}_{\ge1}\}=\{0,\tfrac12,\tfrac23,\tfrac34,\dots\}</span>. El 1 es cota superior, porque <span class="math">1-\tfrac1n&lt;1</span>. Dado <span class="math">\varepsilon&gt;0</span>, si se encuentra un <span class="math">n</span> con <span class="math">\tfrac1n&lt;\varepsilon</span>, entonces <span class="math">1-\tfrac1n&gt;1-\varepsilon</span>, y por la <a class="ref" href="#c07-eps">Proposición 7.4</a> <span class="math">\sup A=1</span>. Que ese <span class="math">n</span> exista para todo <span class="math">\varepsilon</span> parece evidente, pero no se sigue de los axiomas de cuerpo ordenado: es la <b>propiedad arquimediana</b> (<i>Archimedean property</i>), que se demuestra más abajo con el axioma del supremo.</p></div><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La franja del supremo: en {1 − 1/n}, mueve ε y mira el primer elemento que entra en (s − ε, s]</h3></div><p class="hint">Elige el conjunto y mueve <span class="math">\varepsilon</span> con el deslizador. La franja <span class="math">(s-\varepsilon,s]</span> se pinta sobre la recta, los elementos que caen adentro se encienden y la lectura dice cuál es el primer <span class="math">n</span> que entra, calculado con aritmética exacta, y por qué todos los siguientes también entran. Lleva <span class="math">\varepsilon</span> a su valor más pequeño: el <span class="math">n</span> crece, pero siempre existe.</p><div class="opciones">
+  <label>Conjunto (todos con supremo s = 1)
+    <select id="c7c-set">
+      <option value="a" selected>{1 − 1/n : n ≥ 1}</option>
+      <option value="b">{1 − 1/2ⁿ : n ≥ 1}</option>
+      <option value="c">{(−1)ⁿ (1 − 1/n) : n ≥ 1}</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Ancho de la franja ε <output id="c7c-e-o"></output>
+    <input id="c7c-e" type="range" min="1" max="500" step="1" value="150"></label>
+</div>
+<canvas id="c7c-cv" role="img" aria-label="Arriba, la recta de menos 1 a 1,1 con los elementos del conjunto y la franja de s menos épsilon a s; abajo, una lupa sobre la franja con los elementos que entran encendidos y el primero marcado"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>elementos fuera de la franja</span><span><i style="background:var(--good)"></i>elementos dentro de (s − ε, s]</span><span><i style="background:var(--c-apl)"></i>la franja</span></div>
+<div class="readout texto" id="c7c-out" aria-live="polite"></div></div><div class="prose"><p>Ínfimo y supremo son simétricos: al mirar la recta en un espejo, uno se convierte en el otro. Si <span class="math">-A=\{-a : a\in A\}</span>, las cotas inferiores de <span class="math">A</span> son exactamente los opuestos de las cotas superiores de <span class="math">-A</span>, porque <span class="math">\ell\le a\Leftrightarrow -a\le-\ell</span>. Por eso <span class="math">\inf A=-\sup(-A)</span> cada vez que uno de los dos existe, y todo lo que se diga del supremo vale, dado vuelta, para el ínfimo.</p></div></section>
+<section><h2>El axioma del supremo</h2><div class="prose"><p>¿Tiene supremo todo conjunto no vacío y acotado superiormente? En <span class="math">\mathbb{Q}</span>, no. El <a href="05-irracionales.html">capítulo 5</a> mostró que <span class="math">\{x\in\mathbb{Q} : x^2&lt;2\}</span> está acotado por 2, pero que cualquier cota racional se puede mejorar con otra cota racional más pequeña: no hay una menor. La recta racional tiene un hueco justo donde debería estar <span class="math">\sqrt2</span>, y en el cuerpo ordenado <span class="math">\mathbb{Q}</span> nada lo prohíbe. Hace falta pedirlo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una regla de carpintero que solo tuviera marcas en las fracciones. Por densas que sean las marcas, una diagonal de un cuadrado de lado 1 no cae en ninguna: siempre queda entre dos. El axioma del supremo es la promesa de que la regla verdadera no tiene esos huecos: si una fila de marcas se acerca a un punto desde la izquierda sin pasarlo, ese punto existe en la regla.</p></div><div class="enunciado enunciado-definicion" id="c07-axioma"><p class="enunciado-t"><b>Definición 7.6</b> <span class="nombre">(axioma del supremo)</span></p><p>Todo subconjunto <span class="math">A\subseteq\mathbb{R}</span> no vacío y acotado superiormente tiene supremo en <span class="math">\mathbb{R}</span>.</p></div><div class="prose"><p>Este es el <b>axioma del supremo</b> o <b>axioma de completitud</b> (<i>least upper bound property</i>, <i>completeness axiom</i>). Con los axiomas de cuerpo y de orden del <a href="06-axiomas-de-los-reales.html">capítulo 6</a>, completa la definición: los reales son un <b>cuerpo ordenado completo</b> (<i>complete ordered field</i>). Las dos hipótesis son necesarias: <span class="math">\varnothing</span> no tiene supremo (todo real es cota, y no hay una menor) y <span class="math">\mathbb{N}</span> tampoco (no tiene cotas).</p></div><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 820 300" style="min-width:660px" role="img" aria-label="Dos rectas. Arriba, la recta racional: puntos azules del conjunto de racionales con cuadrado menor que 2 suben hacia la derecha y cotas racionales rosas 1,5; 1,42; 1,415; 1,4143 bajan hacia ellos; en medio queda un círculo vacío con un signo de interrogación. Abajo, la recta real con el mismo conjunto y las mismas cotas, y en el lugar del hueco un punto lleno: el supremo, raíz de 2.">
+<defs><marker id="c7d4---accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="c7d4---c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c7d4---good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="30.0" y="40.0" class="t t-xs t-b k-fis">EN ℚ: NINGUNA COTA RACIONAL ES LA MENOR</text>
+<path d="M30.0 100.0 L790.0 100.0" class="ln"/>
+<circle cx="60.0" cy="100.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="310.0" cy="100.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="435.0" cy="100.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="510.0" cy="100.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="547.5" cy="100.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="566.2" cy="100.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="573.8" cy="100.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="576.9" cy="100.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="685.0" cy="100.0" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="585.0" cy="100.0" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="578.8" cy="100.0" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="577.9" cy="100.0" r="4.5" style="fill:var(--c-apl)"/>
+<text x="685.0" y="124.0" class="t t-s t-mono k-apl" text-anchor="middle">1,5</text>
+<text x="591.0" y="124.0" class="t t-s t-mono k-apl" text-anchor="start">1,42</text>
+<text x="60.0" y="124.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="435.0" y="124.0" class="t t-s t-mono" text-anchor="middle">1,3</text>
+<circle cx="577.8" cy="100.0" r="7" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="577.8" y="84.0" class="t t-b k-warm" text-anchor="middle">?</text>
+<path d="M310.0 70.0 Q 472.5 56.0 560.0 70.0" class="ln" style="stroke:var(--accent)" marker-end="url(#c7d4---accent)"/>
+<path d="M747.5 70.0 Q 672.5 56.0 597.5 70.0" class="ln" style="stroke:var(--c-apl)" marker-end="url(#c7d4---c-apl)"/>
+<text x="30.0" y="180.0" class="t t-xs t-b k-enl">EN ℝ: EL AXIOMA PONE UN PUNTO EN EL HUECO</text>
+<path d="M30.0 240.0 L790.0 240.0" class="ln"/>
+<circle cx="60.0" cy="240.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="310.0" cy="240.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="435.0" cy="240.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="510.0" cy="240.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="547.5" cy="240.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="566.2" cy="240.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="573.8" cy="240.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="576.9" cy="240.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="685.0" cy="240.0" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="585.0" cy="240.0" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="578.8" cy="240.0" r="4.5" style="fill:var(--c-apl)"/>
+<circle cx="577.9" cy="240.0" r="4.5" style="fill:var(--c-apl)"/>
+<text x="685.0" y="264.0" class="t t-s t-mono k-apl" text-anchor="middle">1,5</text>
+<text x="591.0" y="264.0" class="t t-s t-mono k-apl" text-anchor="start">1,42</text>
+<text x="60.0" y="264.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="435.0" y="264.0" class="t t-s t-mono" text-anchor="middle">1,3</text>
+<circle cx="577.8" cy="240.0" r="7" style="fill:var(--good)"/>
+<path d="M577.8 206.0 L577.8 230.0" class="ln" style="stroke:var(--good)" marker-end="url(#c7d4---good)"/>
+<text x="577.8" y="202.0" class="t t-s t-b k-enl" text-anchor="middle">sup = √2</text>
+<path d="M310.0 210.0 Q 472.5 196.0 560.0 210.0" class="ln" style="stroke:var(--accent)" marker-end="url(#c7d4---accent)"/>
+<path d="M747.5 210.0 Q 672.5 196.0 597.5 210.0" class="ln" style="stroke:var(--c-apl)" marker-end="url(#c7d4---c-apl)"/>
+<text x="310.0" y="52.0" class="t t-s k-red" text-anchor="middle">elementos: suben</text>
+<text x="735.0" y="52.0" class="t t-s k-apl" text-anchor="middle">cotas: bajan</text>
+</svg></div><figcaption><b>El hueco de los racionales y el axioma que lo tapa.</b> Arriba, la recta racional: los puntos azules de <span class="math">A=\{x\in\mathbb{Q}:x^2&lt;2\}</span> suben hacia la derecha y las cotas racionales en rosa, <span class="math">1{,}5</span>, <span class="math">1{,}42</span>, <span class="math">1{,}415</span>, <span class="math">1{,}4143</span>, bajan hacia ellos; en medio queda un círculo vacío con un signo de interrogación, porque ninguna cota racional es la menor. Abajo, la recta real: el mismo conjunto y las mismas cotas, y en el lugar del hueco un punto lleno, <span class="math">\sup A=\sqrt2</span>.</figcaption></figure><div class="enunciado enunciado-corolario" id="c07-infimo"><p class="enunciado-t"><b>Corolario 7.7</b> <span class="nombre">(la versión del ínfimo)</span></p><p>Todo subconjunto de <span class="math">\mathbb{R}</span> no vacío y acotado inferiormente tiene ínfimo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-infimo">Corolario 7.7</a></summary><p>Si <span class="math">A</span> es no vacío y acotado inferiormente por <span class="math">\ell</span>, entonces <span class="math">-A</span> es no vacío y acotado superiormente por <span class="math">-\ell</span>. Por el axioma tiene supremo <span class="math">s</span>, y <span class="math">-s</span> es el ínfimo de <span class="math">A</span> por la simetría de la sección anterior. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Busca el supremo: arrastra una cota hacia abajo hasta que deja de ser cota</h3></div><p class="hint">Elige un conjunto y arrastra la línea rosa (o usa el deslizador) desde la derecha hacia la izquierda. Mientras es cota, la lectura lo confirma; cuando deja de serlo, señala un elemento concreto del conjunto que la supera. Compara los conjuntos con máximo, donde la última cota es un elemento, con los que no lo tienen, donde la última cota queda fuera, y con <span class="math">\{x : x^2&lt;2\}</span>, donde ninguna marca del deslizador es exactamente el supremo.</p><div class="opciones">
+  <label>Conjunto A
+    <select id="c7a-set">
+      <option value="cerrado">[0, 1]</option>
+      <option value="abierto" selected>[0, 1)</option>
+      <option value="sucesion">{1 − 1/n : n ≥ 1}</option>
+      <option value="raiz">{x : x² &lt; 2}</option>
+      <option value="finito">{1/2, 3/4, 7/8}</option>
+      <option value="salto">(0, 1) ∪ {2}</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Cota candidata c <output id="c7a-c-o"></output>
+    <input id="c7a-c" type="range" min="-500" max="2500" step="1" value="2200"></label>
+</div>
+<canvas id="c7a-cv" role="img" aria-label="La recta de menos 0,5 a 2,5 con el conjunto A pintado en azul y la cota candidata c como una línea vertical rosa que se puede arrastrar"></canvas>
+<p class="hint">Arrastra sobre la recta para mover la cota, o usa el deslizador (con el teclado, de a una milésima).</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el conjunto A</span><span><i style="background:var(--c-apl)"></i>la cota candidata c</span><span><i style="background:var(--warm)"></i>un elemento que supera a c</span></div>
+<div class="readout texto" id="c7a-out" aria-live="polite"></div></div><div class="prose"><p>La palabra «completo» se ganó su lugar en la historia del cálculo. En el siglo XIX, Bernard Bolzano, Augustin Cauchy y otros demostraban teoremas como el del valor intermedio sin una definición precisa de los números reales, apoyados en la idea de que la recta «no tiene agujeros». Richard Dedekind contó que la idea de definir esa continuidad con precisión se le ocurrió el 24 de noviembre de 1858, mientras preparaba sus primeras clases de cálculo, y la publicó en 1872 en <i>Continuidad y números irracionales</i>. Allí no la pide como axioma: construye los reales y demuestra que no tienen huecos. Esa construcción es el tema del <a href="08-construccion-de-los-reales.html">capítulo 8</a>.</p><p>Todo el análisis descansa sobre este axioma. Que una sucesión creciente y acotada converja, que una función continua que cambia de signo tenga un cero o que una función continua en <span class="math">[a,b]</span> alcance su máximo son, en el fondo, el axioma del supremo aplicado a un conjunto bien elegido. Esos teoremas están en <a href="https://aaramirez.github.io/mate-analisis-real/temario.html" target="_blank" rel="noopener">Análisis real</a> y en <a href="https://aaramirez.github.io/mate-sucesiones-y-series/temario.html" target="_blank" rel="noopener">Sucesiones y series</a>. Aquí se sacan las cuatro consecuencias que necesita cualquier curso: Arquímedes, densidad, raíces y parte entera.</p></div></section>
+<section><h2>La propiedad arquimediana</h2><div class="prose"><p>Con una regla de 30 cm se puede medir la distancia a la Luna si uno tiene paciencia: basta colocarla una vez detrás de otra suficientes veces. Con un paso de un milímetro también se pasa cualquier distancia. Esa certeza, que un paso fijo repetido muchas veces supera cualquier medida, tiene nombre propio. Aparece en los <i>Elementos</i> de Euclides (libro V, definición 4) y Arquímedes la toma como postulado en <i>Sobre la esfera y el cilindro</i>, atribuyéndola a Eudoxo; el nombre «arquimediana» se lo dio Otto Stolz en la década de 1880.</p></div><div class="enunciado enunciado-teorema" id="c07-arquimedes"><p class="enunciado-t"><b>Teorema 7.8</b> <span class="nombre">(propiedad arquimediana)</span></p><p><span class="math">\mathbb{N}</span> no está acotado superiormente en <span class="math">\mathbb{R}</span>. Equivalentemente, para todo <span class="math">\varepsilon&gt;0</span> y todo <span class="math">M\in\mathbb{R}</span> existe <span class="math">n\in\mathbb{N}</span> con <span class="math">n\varepsilon&gt;M</span>.</p></div><div class="prose"><p>La idea de la demostración: si los naturales tuvieran un techo, tendrían uno más bajo, el supremo <span class="math">s</span>; pero entonces algún natural estaría por encima de <span class="math">s-1</span>, y su siguiente estaría por encima de <span class="math">s</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-arquimedes">Teorema 7.8</a></summary><p>Supongamos que <span class="math">\mathbb{N}</span> está acotado superiormente. Como no es vacío, el axioma del supremo da <span class="math">s=\sup\mathbb{N}</span>. Por la <a class="ref" href="#c07-eps">Proposición 7.4</a> con <span class="math">\varepsilon=1</span>, existe <span class="math">n\in\mathbb{N}</span> con <span class="math">n&gt;s-1</span>. Entonces <span class="math">n+1&gt;s</span> y <span class="math">n+1\in\mathbb{N}</span>, así que <span class="math">s</span> no es cota: contradicción.</p><p>Para la segunda forma: dados <span class="math">\varepsilon&gt;0</span> y <span class="math">M</span>, el número <span class="math">M/\varepsilon</span> no es cota de <span class="math">\mathbb{N}</span>, así que hay <span class="math">n\in\mathbb{N}</span> con <span class="math">n&gt;M/\varepsilon</span>, es decir, <span class="math">n\varepsilon&gt;M</span>. Recíprocamente, con <span class="math">\varepsilon=1</span> la segunda forma dice que ningún <span class="math">M</span> es cota de <span class="math">\mathbb{N}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c07-1n"><p class="enunciado-t"><b>Corolario 7.9</b> <span class="nombre">(formas de usar a Arquímedes)</span></p><p>(1) Para todo <span class="math">\varepsilon&gt;0</span> existe <span class="math">n\in\mathbb{N}_{\ge1}</span> con <span class="math">\tfrac1n&lt;\varepsilon</span>. (2) Si <span class="math">x\ge0</span> y <span class="math">x\le\tfrac1n</span> para todo <span class="math">n\in\mathbb{N}_{\ge1}</span>, entonces <span class="math">x=0</span>. (3) <span class="math">\inf\{\tfrac1n : n\in\mathbb{N}_{\ge1}\}=0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-1n">Corolario 7.9</a></summary><p>(1) Por el <a class="ref" href="#c07-arquimedes">Teorema 7.8</a> con <span class="math">M=1</span> hay <span class="math">n</span> con <span class="math">n\varepsilon&gt;1</span>; ese <span class="math">n</span> no es 0, y <span class="math">\tfrac1n&lt;\varepsilon</span>. (2) Si fuera <span class="math">x&gt;0</span>, por (1) con <span class="math">\varepsilon=x</span> habría <span class="math">n</span> con <span class="math">\tfrac1n&lt;x</span>. (3) El 0 es cota inferior, y por (1) ningún <span class="math">\varepsilon&gt;0</span> lo es; aplica la <a class="ref" href="#c07-eps">Proposición 7.4</a> a <span class="math">-A</span> (por simetría, <span class="math">\inf A=-\sup(-A)</span>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La parte (2) es la que más se usa en análisis: para probar que dos números <span class="math">x</span> e <span class="math">y</span> son iguales, basta probar que <span class="math">|x-y|</span> es menor que cualquier <span class="math">\tfrac1n</span>. Y con (1) queda cerrado el <a class="ref" href="#c07-ej-1-1n">Ejemplo 7.5</a>: el supremo de <span class="math">\{1-\tfrac1n\}</span> es 1.</p></div><figure class="fig fig-esquema" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 820 330" style="min-width:660px" role="img" aria-label="Arriba, la recta de 0 a M igual a 1 con siete arcos rosados de tamaño 0,15: el sexto termina en 0,9, antes de M, y el séptimo, en verde, termina en 1,05, después de M. Abajo, tres cajas con el razonamiento: si N tuviera techo, tendría supremo s; algún n cae en la franja de s menos 1 a s; entonces n más 1 queda a la derecha de s, contradicción.">
+<defs><marker id="c7d5---muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="30.0" class="t t-xs t-b k-apl">PASOS DE TAMAÑO ε = 0,15 HASTA PASAR M = 1</text>
+<path d="M30.0 110.0 L790.0 110.0" class="ln"/>
+<path d="M50.0 110 Q 97.0 60.0 143.9 110" class="ln" style="stroke:var(--c-apl);stroke-width:2.2"/>
+<text x="97.0" y="78.0" class="t t-s t-b k-apl" text-anchor="middle">1</text>
+<path d="M143.9 110 Q 190.9 60.0 237.8 110" class="ln" style="stroke:var(--c-apl);stroke-width:2.2"/>
+<text x="190.9" y="78.0" class="t t-s t-b k-apl" text-anchor="middle">2</text>
+<path d="M237.8 110 Q 284.8 60.0 331.7 110" class="ln" style="stroke:var(--c-apl);stroke-width:2.2"/>
+<text x="284.8" y="78.0" class="t t-s t-b k-apl" text-anchor="middle">3</text>
+<path d="M331.7 110 Q 378.7 60.0 425.7 110" class="ln" style="stroke:var(--c-apl);stroke-width:2.2"/>
+<text x="378.7" y="78.0" class="t t-s t-b k-apl" text-anchor="middle">4</text>
+<path d="M425.7 110 Q 472.6 60.0 519.6 110" class="ln" style="stroke:var(--c-apl);stroke-width:2.2"/>
+<text x="472.6" y="78.0" class="t t-s t-b k-apl" text-anchor="middle">5</text>
+<path d="M519.6 110 Q 566.5 60.0 613.5 110" class="ln" style="stroke:var(--c-apl);stroke-width:2.2"/>
+<text x="566.5" y="78.0" class="t t-s t-b k-apl" text-anchor="middle">6</text>
+<path d="M613.5 110 Q 660.4 60.0 707.4 110" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<text x="660.4" y="78.0" class="t t-s t-b k-enl" text-anchor="middle">7</text>
+<path d="M676.1 80.0 L676.1 130.0" class="ln" style="stroke:var(--warm);stroke-width:2.5"/>
+<text x="676.1" y="146.0" class="t t-s t-b k-warm" text-anchor="middle">M = 1</text>
+<text x="50.0" y="146.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="613.5" y="146.0" class="t t-s t-mono" text-anchor="middle">6ε = 0,9</text>
+<text x="715.4" y="162.0" class="t t-s t-mono k-enl" text-anchor="middle">7ε = 1,05</text>
+<rect x="20.0" y="200.0" width="248.0" height="70.0" rx="10" class="c-red"/>
+<text x="144.0" y="230.0" class="t t-s t-b" text-anchor="middle">Si ℕ tuviera techo,</text>
+<text x="144.0" y="250.0" class="t t-s t-b" text-anchor="middle">tendría supremo s</text>
+<path d="M270.0 235.0 L286.0 235.0" class="ln" marker-end="url(#c7d5---muted)"/>
+<rect x="288.0" y="200.0" width="248.0" height="70.0" rx="10" class="c-red"/>
+<text x="412.0" y="230.0" class="t t-s t-b" text-anchor="middle">Algún n ∈ ℕ</text>
+<text x="412.0" y="250.0" class="t t-s t-b" text-anchor="middle">cae en (s − 1, s]</text>
+<path d="M538.0 235.0 L554.0 235.0" class="ln" marker-end="url(#c7d5---muted)"/>
+<rect x="556.0" y="200.0" width="248.0" height="70.0" rx="10" class="c-apl"/>
+<text x="680.0" y="230.0" class="t t-s t-b" text-anchor="middle">Entonces n + 1</text>
+<text x="680.0" y="250.0" class="t t-s t-b" text-anchor="middle">&gt; s: s no es cota</text>
+<text x="410.0" y="300.0" class="t t-s t-m" text-anchor="middle">contradicción: ℕ no tiene techo, y por eso n·ε pasa cualquier M</text>
+</svg></div><figcaption><b>Pasos de tamaño ε hasta pasar a M.</b> Sobre la recta de 0 a <span class="math">M=1</span>, pasos rosados de tamaño <span class="math">\varepsilon=0{,}15</span> uno detrás de otro: con 6 pasos se llega a <span class="math">0{,}9</span>, todavía antes de <span class="math">M</span>, y el séptimo cae en <span class="math">1{,}05</span>, ya pasado. Debajo, el razonamiento de la demostración en tres cajas: si <span class="math">\mathbb{N}</span> tuviera techo, tendría supremo <span class="math">s</span>; algún <span class="math">n</span> cae en la franja <span class="math">(s-1,s]</span>; y entonces <span class="math">n+1</span> queda a la derecha de <span class="math">s</span>.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arquímedes: elige un ε pequeño y mira cuántos pasos de tamaño ε hacen falta para pasar a M</h3></div><p class="hint">Elige <span class="math">\varepsilon=a\cdot10^{-d}</span> con los dos deslizadores y la distancia <span class="math">M</span> con el tercero. La recta muestra los pasos (si son demasiados para dibujarlos, una banda con la cuenta de pasos, y el final se ve en la lupa) y la lectura da el menor <span class="math">n</span> con <span class="math">n\varepsilon&gt;M</span>, calculado con enteros exactos, junto con <span class="math">(n-1)\varepsilon\le M</span>. Lleva <span class="math">d</span> al extremo: el número de pasos tiene muchas cifras, pero siempre es un natural.</p><div class="ctls">
+  <label class="ctl">Cifra a de ε = a · 10⁻ᵈ <output id="c7b-a-o"></output>
+    <input id="c7b-a" type="range" min="1" max="9" step="1" value="3"></label>
+  <label class="ctl">Exponente d <output id="c7b-d-o"></output>
+    <input id="c7b-d" type="range" min="0" max="15" step="1" value="1"></label>
+  <label class="ctl">Distancia M <output id="c7b-m-o"></output>
+    <input id="c7b-m" type="range" min="1" max="1000" step="1" value="2"></label>
+</div>
+<canvas id="c7b-cv" role="img" aria-label="Arriba, la recta de 0 a M con los pasos de tamaño épsilon; abajo, una lupa sobre M con los dos últimos pasos: el que queda antes de M y el que lo pasa"></canvas>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>pasos de tamaño ε</span><span><i style="background:var(--warm)"></i>la distancia M</span><span><i style="background:var(--good)"></i>el paso n, el primero que pasa a M</span></div>
+<div class="readout" id="c7b-out" aria-live="polite"></div></div><div class="enunciado enunciado-observacion" id="c07-no-arquimediano"><p class="enunciado-t"><b>Observación 7.10</b> <span class="nombre">(cuerpos ordenados que no son arquimedianos)</span></p><p>La propiedad arquimediana no sale de los axiomas de cuerpo ordenado solos. Hay cuerpos ordenados que contienen elementos «infinitamente grandes», mayores que todo natural, como el de las fracciones de polinomios <span class="math">p(t)/q(t)</span> ordenadas por su comportamiento cuando <span class="math">t</span> crece: allí <span class="math">t&gt;n</span> para todo <span class="math">n</span>. En ese cuerpo el conjunto de los naturales está acotado por <span class="math">t</span> y no tiene supremo, así que tampoco es completo. Los números infinitesimales del análisis no estándar viven en cuerpos así.</p></div></section>
+<section><h2>Densidad de los racionales y de los irracionales en la recta</h2><div class="prose"><p>El <a href="04-racionales.html">capítulo 4</a> mostró que entre dos fracciones siempre hay otra. Ahora la pregunta es más fuerte: entre dos <b>reales</b> cualesquiera, por cercanos que estén, ¿hay siempre una fracción? Piensa en una regla con marcas cada <span class="math">\tfrac1n</span>: si el intervalo <span class="math">(a,b)</span> es más ancho que la separación entre marcas, alguna marca tiene que caer adentro. Arquímedes dice que siempre se puede achicar la separación lo suficiente.</p></div><div class="enunciado enunciado-teorema" id="c07-densidad"><p class="enunciado-t"><b>Teorema 7.11</b> <span class="nombre">(densidad de los racionales)</span></p><p>Si <span class="math">a&lt;b</span> son reales, existe <span class="math">r\in\mathbb{Q}</span> con <span class="math">a&lt;r&lt;b</span>.</p></div><div class="prose"><p>La idea de la demostración: se eligen marcas con separación <span class="math">\tfrac1n&lt;b-a</span> y se toma la primera marca a la derecha de <span class="math">a</span>; no puede saltarse el intervalo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-densidad">Teorema 7.11</a></summary><p>Por el <a class="ref" href="#c07-1n">Corolario 7.9</a> hay <span class="math">n\in\mathbb{N}_{\ge1}</span> con <span class="math">\tfrac1n&lt;b-a</span>. Sea <span class="math">m=\lfloor na\rfloor+1</span>, donde <span class="math">\lfloor\cdot\rfloor</span> es la parte entera, cuya existencia se demuestra al final del capítulo sin usar este teorema. Entonces <span class="math">m-1\le na&lt;m</span>, y dividiendo por <span class="math">n</span>,</p><div class="math-display">a&lt;\frac mn\le a+\frac1n&lt;a+(b-a)=b.</div><p>El racional <span class="math">r=m/n</span> cumple <span class="math">a&lt;r&lt;b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c07-densidad-irr"><p class="enunciado-t"><b>Corolario 7.12</b> <span class="nombre">(densidad de los irracionales)</span></p><p>Si <span class="math">a&lt;b</span> son reales, existe un irracional <span class="math">t</span> con <span class="math">a&lt;t&lt;b</span>. En consecuencia, todo intervalo abierto no vacío contiene infinitos racionales e infinitos irracionales.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-densidad-irr">Corolario 7.12</a></summary><p>Aplica el <a class="ref" href="#c07-densidad">Teorema 7.11</a> a <span class="math">a-\sqrt2&lt;b-\sqrt2</span>: hay un racional <span class="math">r</span> con <span class="math">a-\sqrt2&lt;r&lt;b-\sqrt2</span>, y <span class="math">t=r+\sqrt2</span> cumple <span class="math">a&lt;t&lt;b</span>. Es irracional, porque si lo fuera, <span class="math">\sqrt2=t-r</span> sería racional, y el <a href="05-irracionales.html">capítulo 5</a> demostró que no lo es. (La existencia de <span class="math">\sqrt2</span> como real se demuestra en la sección siguiente.) Para la segunda parte, si solo hubiera finitos racionales en <span class="math">(a,b)</span>, entre <span class="math">a</span> y el menor de ellos no habría ninguno. Lo mismo con los irracionales. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 820 330" style="min-width:660px" role="img" aria-label="Arriba, la recta de 1 a 2 con el intervalo de a igual a 1,4142 a b igual a 1,4143, tan angosto que parece un punto, encerrado en una lupa. Abajo, la lupa agrandada: la regla con marcas de paso 1 sobre 10001, y la primera marca a la derecha de a, 14144 sobre 10001, aproximadamente 1,414259, adentro, en verde. En rosa, raíz de 2, aproximadamente 1,414214, también adentro.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red">ENTRE a = 1,4142 Y b = 1,4143 HAY UN RACIONAL Y UN IRRACIONAL</text>
+<path d="M40.0 70.0 L780.0 70.0" class="ln"/>
+<path d="M60.0 65.0 L60.0 75.0" class="ln"/>
+<text x="60.0" y="56.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M410.0 65.0 L410.0 75.0" class="ln"/>
+<text x="410.0" y="56.0" class="t t-s t-mono" text-anchor="middle">1,5</text>
+<path d="M760.0 65.0 L760.0 75.0" class="ln"/>
+<text x="760.0" y="56.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="350.0" cy="70" r="14" class="caja" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<path d="M336.0 84.0 L60.0 140.0" class="ln ln-d"/>
+<path d="M364.0 84.0 L760.0 140.0" class="ln ln-d"/>
+<rect x="40.0" y="140.0" width="740.0" height="170.0" rx="12" class="caja"/>
+<path d="M60.0 230.0 L760.0 230.0" class="ln"/>
+<rect x="232.2" y="200.0" width="355.6" height="60.0" rx="4" class="c-red" style="opacity:.6"/>
+<path d="M440.5 222.0 L440.5 238.0" class="ln"/>
+<path d="M440.5 204.0 L440.5 256.0" class="ln" style="stroke:var(--good);stroke-width:3"/>
+<text x="446.5" y="276.0" class="t t-s t-b k-enl" text-anchor="middle">m/n = 14144/10001 ≈ 1,414259</text>
+<path d="M280.4 204.0 L280.4 256.0" class="ln" style="stroke:var(--c-apl);stroke-width:3"/>
+<text x="276.4" y="194.0" class="t t-s t-b k-apl" text-anchor="middle">√2 ≈ 1,414214</text>
+<text x="232.2" y="276.0" class="t t-b k-red" text-anchor="middle">a</text>
+<text x="587.8" y="296.0" class="t t-b k-red" text-anchor="middle">b</text>
+<text x="60.0" y="162.0" class="t t-s t-m">lupa: marcas k/10001, separadas 0,0000999… &lt; b − a = 0,0001</text>
+</svg></div><figcaption><b>Un racional y un irracional entre <span class="math">a=1{,}4142</span> y <span class="math">b=1{,}4143</span>, con lupa.</b> Arriba, la recta de 1 a 2 con el intervalo <span class="math">(a,b)</span> tan angosto que parece un punto. La lupa lo agranda: las marcas de la regla de paso <span class="math">\tfrac1{10001}</span>, más fino que <span class="math">b-a=0{,}0001</span>, y la primera marca a la derecha de <span class="math">a</span>, <span class="math">m/n=14144/10001\approx1{,}414259</span>, adentro. En rosa, el irracional <span class="math">r+\sqrt2</span> que da el corolario: como <span class="math">a-\sqrt2&lt;0&lt;b-\sqrt2</span>, sirve <span class="math">r=0</span>, y el irracional es el propio <span class="math">\sqrt2\approx1{,}414214</span>.</figcaption></figure><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un racional entre dos reales: arrastra a &lt; b, achica el paso 1/n hasta que cabe y mira el racional m/n que cae entre ellos</h3></div><p class="hint">Arrastra los puntos <span class="math">a</span> y <span class="math">b</span> sobre la recta (o usa sus deslizadores) y elige el denominador <span class="math">n</span>. Las marcas <span class="math">k/n</span> aparecen como una regla. La lectura dice si alguna marca cae en <span class="math">(a,b)</span>, cuál es <span class="math">m=\lfloor na\rfloor+1</span> y el <span class="math">n</span> que garantiza Arquímedes, <span class="math">n&gt;1/(b-a)</span>. Acerca mucho <span class="math">a</span> y <span class="math">b</span> y busca el <span class="math">n</span> más chico que funciona: a veces alcanza con uno menor que el garantizado.</p><div class="ctls">
+  <label class="ctl">a <output id="c7d-a-o"></output>
+    <input id="c7d-a" type="range" min="0" max="1999" step="1" value="1300"></label>
+  <label class="ctl">b <output id="c7d-b-o"></output>
+    <input id="c7d-b" type="range" min="1" max="2000" step="1" value="1360"></label>
+  <label class="ctl">Denominador n (paso 1/n) <output id="c7d-n-o"></output>
+    <input id="c7d-n" type="range" min="1" max="1200" step="1" value="5"></label>
+</div>
+<div class="btns"><button type="button" id="c7d-garant">Usar el n de Arquímedes</button><button type="button" id="c7d-minimo">Usar el menor n que funciona</button></div>
+<canvas id="c7d-cv" role="img" aria-label="Arriba, la recta de 0 a 2 con los puntos a y b que se pueden arrastrar; abajo, una lupa sobre el intervalo de a a b con las marcas k sobre n de la regla y el racional m sobre n que cae adentro"></canvas>
+<p class="hint">Arrastra a o b sobre la recta de arriba; los deslizadores mueven de a una milésima.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>a y b</span><span><i style="background:var(--muted)"></i>marcas k/n</span><span><i style="background:var(--good)"></i>m/n, la primera marca a la derecha de a</span><span><i style="background:var(--warm)"></i>m/n se salió del intervalo</span></div>
+<div class="readout" id="c7d-out" aria-live="polite"></div></div><div class="prose"><p>La densidad tiene una consecuencia que choca con la intuición. Entre dos racionales hay un irracional y entre dos irracionales hay un racional, así que los dos conjuntos están completamente entremezclados. Pero el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">capítulo de cardinalidad de Lógica y conjuntos</a> mostró que los racionales caben en una lista y los irracionales no: son muchísimos más, aunque ninguno de los dos deje un hueco libre para el otro.</p></div></section>
+<section><h2>Existencia de √2 y de las raíces n-ésimas</h2><div class="prose"><p>Hasta aquí se usó <span class="math">\sqrt2</span> como si existiera. En <span class="math">\mathbb{Q}</span> no existe, y los axiomas de cuerpo ordenado no la crean. El axioma del supremo sí: <span class="math">\sqrt2</span> es el supremo del conjunto de los números con cuadrado menor que 2, y hay que demostrar que ese supremo, al cuadrado, da exactamente 2.</p></div><div class="enunciado enunciado-teorema" id="c07-raiz2"><p class="enunciado-t"><b>Teorema 7.13</b> <span class="nombre">(existencia de √2)</span></p><p>Existe un único real <span class="math">s&gt;0</span> con <span class="math">s^2=2</span>.</p></div><div class="prose"><p>La idea de la demostración: sea <span class="math">s</span> el supremo de <span class="math">A=\{x\in\mathbb{R}:x^2&lt;2\}</span>. Si <span class="math">s^2&lt;2</span>, un poco más a la derecha sigue habiendo cuadrados menores que 2, y <span class="math">s</span> no sería cota. Si <span class="math">s^2&gt;2</span>, un poco más a la izquierda todavía hay una cota, y <span class="math">s</span> no sería la menor. Solo queda <span class="math">s^2=2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-raiz2">Teorema 7.13</a></summary><p><span class="math">A</span> no es vacío (<span class="math">1\in A</span>) y está acotado por 2: si <span class="math">x&gt;2</span>, entonces <span class="math">x^2&gt;4&gt;2</span>. Sea <span class="math">s=\sup A</span>; como <span class="math">1\in A</span>, <span class="math">s\ge1</span>.</p><p><i>Si <span class="math">s^2&lt;2</span>.</i> Sea <span class="math">h=\dfrac{2-s^2}{2s+1}</span>. Es positivo y menor que 1, porque <span class="math">2-s^2\le1&lt;2s+1</span>. Como <span class="math">h^2&lt;h</span>,</p><div class="math-display">(s+h)^2=s^2+2sh+h^2&lt;s^2+h(2s+1)=2.</div><p>Entonces <span class="math">s+h\in A</span> y <span class="math">s+h&gt;s</span>: <span class="math">s</span> no es cota. Contradicción.</p><p><i>Si <span class="math">s^2&gt;2</span>.</i> Sea <span class="math">k=\dfrac{s^2-2}{2s}</span>. Es positivo y <span class="math">k&lt;s</span>, porque <span class="math">s^2-2&lt;2s^2</span>. Entonces</p><div class="math-display">(s-k)^2=s^2-2sk+k^2&gt;s^2-2sk=2.</div><p>Si algún <span class="math">x\in A</span> cumpliera <span class="math">x&gt;s-k&gt;0</span>, sería <span class="math">x^2&gt;(s-k)^2&gt;2</span>, contra <span class="math">x\in A</span>. Así que <span class="math">s-k</span> es una cota superior menor que <span class="math">s</span>. Contradicción.</p><p>Por la tricotomía, <span class="math">s^2=2</span>. Para la unicidad, si <span class="math">0&lt;s&lt;s'</span>, entonces <span class="math">s^2&lt;s s'&lt;s'^2</span>, y no pueden ser los dos iguales a 2. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 820 340" style="min-width:660px" role="img" aria-label="Diagrama de flujo. Arriba, la caja s igual al supremo del conjunto de x con x al cuadrado menor que 2. Se abre en tres ramas por tricotomía. Izquierda: si s al cuadrado es menor que 2, el número s más h, con h igual a 2 menos s al cuadrado sobre 2s más 1, todavía está en el conjunto, así que s no es cota: contradicción. Derecha: si s al cuadrado es mayor que 2, el número s menos k, con k igual a s al cuadrado menos 2 sobre 2s, todavía es cota, así que s no es la menor: contradicción. Centro: la única rama que sobrevive, s al cuadrado igual a 2.">
+<defs><marker id="c7d7---muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="260.0" y="15.0" width="300.0" height="50.0" rx="10" class="c-red"/>
+<text x="410.0" y="46.0" class="t t-b" text-anchor="middle">s = sup {x : x² &lt; 2}</text>
+<text x="410.0" y="88.0" class="t t-s t-m" text-anchor="middle">tricotomía: una de tres</text>
+<path d="M410.0 66.0 L140.0 110.0" class="ln" marker-end="url(#c7d7---muted)"/>
+<path d="M410.0 66.0 L410.0 110.0" class="ln" marker-end="url(#c7d7---muted)"/>
+<path d="M410.0 66.0 L680.0 110.0" class="ln" marker-end="url(#c7d7---muted)"/>
+<rect x="20.0" y="115.0" width="240.0" height="160.0" rx="10" class="c-fis"/>
+<text x="140.0" y="142.0" class="t t-s t-b" text-anchor="middle">s² &lt; 2</text>
+<text x="140.0" y="169.0" class="t t-s" text-anchor="middle">h = (2 − s²)/(2s + 1)</text>
+<text x="140.0" y="196.0" class="t t-s" text-anchor="middle">(s + h)² &lt; 2</text>
+<text x="140.0" y="223.0" class="t t-s" text-anchor="middle">s + h está en el conjunto</text>
+<text x="140.0" y="250.0" class="t t-s" text-anchor="middle">s no es cota</text>
+<text x="140.0" y="302.0" class="t t-b k-fis" text-anchor="middle">contradicción</text>
+<rect x="290.0" y="115.0" width="240.0" height="160.0" rx="10" class="c-enl"/>
+<text x="410.0" y="142.0" class="t t-s t-b" text-anchor="middle">s² = 2</text>
+<text x="410.0" y="196.0" class="t t-s" text-anchor="middle">la única rama</text>
+<text x="410.0" y="223.0" class="t t-s" text-anchor="middle">que sobrevive</text>
+<text x="410.0" y="302.0" class="t t-b k-enl" text-anchor="middle">√2 existe</text>
+<rect x="560.0" y="115.0" width="240.0" height="160.0" rx="10" class="c-fis"/>
+<text x="680.0" y="142.0" class="t t-s t-b" text-anchor="middle">s² &gt; 2</text>
+<text x="680.0" y="169.0" class="t t-s" text-anchor="middle">k = (s² − 2)/(2s)</text>
+<text x="680.0" y="196.0" class="t t-s" text-anchor="middle">(s − k)² &gt; 2</text>
+<text x="680.0" y="223.0" class="t t-s" text-anchor="middle">s − k sigue siendo cota</text>
+<text x="680.0" y="250.0" class="t t-s" text-anchor="middle">s no es la menor</text>
+<text x="680.0" y="302.0" class="t t-b k-fis" text-anchor="middle">contradicción</text>
+</svg></div><figcaption><b>Las dos ramas de la demostración de <span class="math">\sqrt2</span>.</b> Arriba, la caja «<span class="math">s=\sup\{x:x^2&lt;2\}</span>» se abre en tres ramas por tricotomía. A la izquierda, si <span class="math">s^2&lt;2</span>, el número <span class="math">s+h</span> con <span class="math">h=(2-s^2)/(2s+1)</span> todavía está en el conjunto: <span class="math">s</span> no es cota, contradicción. A la derecha, si <span class="math">s^2&gt;2</span>, el número <span class="math">s-k</span> con <span class="math">k=(s^2-2)/(2s)</span> todavía es cota: <span class="math">s</span> no es la menor, contradicción. En el centro, la única rama que sobrevive: <span class="math">s^2=2</span>.</figcaption></figure><div class="lab" id="07-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>√2 existe: sigue las dos ramas de la prueba sobre el supremo s de {x : x² &lt; 2} y mira cómo s² &lt; 2 y s² &gt; 2 llevan a contradicción</h3></div><p class="hint">Elige con el deslizador un candidato racional <span class="math">s</span> a supremo. Si <span class="math">s^2&lt;2</span>, el laboratorio calcula el <span class="math">h</span> de la demostración y muestra que <span class="math">s+h</span> sigue en el conjunto; si <span class="math">s^2&gt;2</span>, calcula el <span class="math">k</span> y muestra que <span class="math">s-k</span> sigue siendo cota. Todo con fracciones exactas. Pulsa «Reemplazar <span class="math">s</span>» para tomar el número nuevo como candidato y repítelo: los candidatos se acercan a <span class="math">\sqrt2</span> sin tocarlo nunca, porque ningún racional tiene cuadrado 2.</p><div class="ctls">
+  <label class="ctl">Candidato inicial s <output id="c7e-s-o"></output>
+    <input id="c7e-s" type="range" min="1000" max="2000" step="1" value="2000"></label>
+</div>
+<div class="btns"><button type="button" id="c7e-paso">Reemplazar s por el número nuevo</button><button type="button" id="c7e-reset">Volver al candidato del deslizador</button></div>
+<canvas id="c7e-cv" role="img" aria-label="Arriba, la recta de 1 a 2 con √2 marcado y los candidatos s probados; abajo, una lupa alrededor de √2 donde los candidatos por debajo van en azul y los de arriba en rosa"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>s² &lt; 2: s + h sigue en el conjunto</span><span><i style="background:var(--c-apl)"></i>s² &gt; 2: s − k sigue siendo cota</span><span><i style="background:var(--muted)"></i>√2 (línea punteada)</span></div>
+<div class="readout" id="c7e-out" aria-live="polite"></div></div><div class="prose"><p>La rama <span class="math">s^2&gt;2</span> esconde un algoritmo famoso. El reemplazo <span class="math">s\mapsto s-k=s-\frac{s^2-2}{2s}=\frac12\left(s+\frac2s\right)</span> es el <b>método babilónico</b> o de Herón para calcular raíces cuadradas, que hoy se reconoce como el método de Newton aplicado a <span class="math">x^2-2</span>. Cada vez que se aplica, el número de cifras correctas se duplica, aproximadamente. En el laboratorio se ve: <span class="math">\tfrac32</span>, <span class="math">\tfrac{17}{12}</span>, <span class="math">\tfrac{577}{408}</span>, <span class="math">\tfrac{665857}{470832}</span>.</p><p>La misma idea, con una desigualdad más, da todas las raíces.</p></div><div class="enunciado enunciado-teorema" id="c07-raices"><p class="enunciado-t"><b>Teorema 7.14</b> <span class="nombre">(raíces n-ésimas)</span></p><p>Para todo real <span class="math">a&gt;0</span> y todo <span class="math">n\in\mathbb{N}_{\ge1}</span> existe un único real <span class="math">s&gt;0</span> con <span class="math">s^n=a</span>. Se escribe <span class="math">s=\sqrt[n]a</span> o <span class="math">a^{1/n}</span>.</p></div><div class="prose"><p>La idea de la demostración: la misma que para <span class="math">\sqrt2</span>, con la factorización <span class="math">z^n-y^n=(z-y)(z^{n-1}+z^{n-2}y+\dots+y^{n-1})</span>, que para <span class="math">0\le y&lt;z</span> da</p><div class="math-display" id="eq:c07-cota">z^n-y^n\le(z-y)\,n\,z^{n-1}.\tag{7.1}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-raices">Teorema 7.14</a></summary><p>Sea <span class="math">A=\{x\ge0 : x^n&lt;a\}</span>. Contiene a <span class="math">0</span> y a <span class="math">t=\frac a{1+a}</span>, que cumple <span class="math">0&lt;t&lt;1</span> y <span class="math">t&lt;a</span>, así que <span class="math">t^n\le t&lt;a</span>. Está acotado por <span class="math">\max(1,a)</span>: si <span class="math">x&gt;\max(1,a)</span>, entonces <span class="math">x^n\ge x&gt;a</span>. Sea <span class="math">s=\sup A\ge t&gt;0</span>.</p><p><i>Si <span class="math">s^n&lt;a</span>.</i> Elige <span class="math">h</span> con <span class="math">0&lt;h&lt;1</span> y <span class="math">h&lt;\dfrac{a-s^n}{n(s+1)^{n-1}}</span>. Por <a class="ref" href="#eq:c07-cota">(7.1)</a> con <span class="math">y=s</span> y <span class="math">z=s+h</span>, <span class="math">(s+h)^n-s^n\le h\,n(s+h)^{n-1}\le h\,n(s+1)^{n-1}&lt;a-s^n</span>. Así <span class="math">(s+h)^n&lt;a</span> y <span class="math">s+h\in A</span>: <span class="math">s</span> no es cota.</p><p><i>Si <span class="math">s^n&gt;a</span>.</i> Sea <span class="math">k=\dfrac{s^n-a}{n s^{n-1}}</span>, que cumple <span class="math">0&lt;k&lt;\frac sn\le s</span>. Si <span class="math">s-k\le x&lt;s</span>, por <a class="ref" href="#eq:c07-cota">(7.1)</a> con <span class="math">y=x</span> y <span class="math">z=s</span>, <span class="math">s^n-x^n\le(s-x)\,n s^{n-1}\le k\,n s^{n-1}=s^n-a</span>, así que <span class="math">x^n\ge a</span> y <span class="math">x\notin A</span>. Si <span class="math">x\ge s</span>, también <span class="math">x^n\ge s^n&gt;a</span>. Entonces <span class="math">s-k</span> es cota de <span class="math">A</span> y es menor que <span class="math">s</span>.</p><p>Las dos ramas son imposibles, así que <span class="math">s^n=a</span>. La unicidad sale de que <span class="math">x\mapsto x^n</span> es estrictamente creciente en <span class="math">[0,\infty)</span>: si <span class="math">0\le y&lt;z</span>, multiplicando la desigualdad <span class="math">n</span> veces, <span class="math">y^n&lt;z^n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con las raíces se definen las potencias racionales, <span class="math">a^{m/n}=(\sqrt[n]a)^m</span>, y con supremos, las potencias reales: para <span class="math">a&gt;1</span>, <span class="math">a^x=\sup\{a^r : r\in\mathbb{Q},\ r&lt;x\}</span>. Esa definición, junto con las funciones exponencial y logaritmo, se estudia en <a href="https://aaramirez.github.io/mate-funciones/temario.html" target="_blank" rel="noopener">Funciones</a>.</p></div></section>
+<section><h2>La parte entera</h2><div class="prose"><p>Un estacionamiento cobra por hora completa empezada; una edad se cuenta en años cumplidos; un programa reparte 17 tareas entre 5 procesos y le toca 3 a cada uno. Detrás de las tres cuentas está la misma operación: redondear hacia abajo al entero más cercano.</p></div><div class="enunciado enunciado-teorema" id="c07-parte-entera"><p class="enunciado-t"><b>Teorema 7.15</b> <span class="nombre">(parte entera)</span></p><p>Para todo <span class="math">x\in\mathbb{R}</span> existe un único <span class="math">m\in\mathbb{Z}</span> con <span class="math">m\le x&lt;m+1</span>. Ese entero se llama <b>parte entera</b> o <b>piso</b> (<i>floor</i>) de <span class="math">x</span> y se escribe <span class="math">\lfloor x\rfloor</span>.</p></div><div class="prose"><p>La idea de la demostración: Arquímedes pone a <span class="math">x</span> entre dos enteros, y el buen orden de los naturales elige el primer entero que lo pasa.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-parte-entera">Teorema 7.15</a></summary><p>Por el <a class="ref" href="#c07-arquimedes">Teorema 7.8</a> hay <span class="math">N\in\mathbb{N}</span> con <span class="math">N&gt;|x|</span>, así que <span class="math">-N&lt;x&lt;N</span>. Sea <span class="math">T=\{j\in\mathbb{N} : j-N&gt;x\}</span>. No es vacío, porque <span class="math">2N-N=N&gt;x</span>. Por el principio del buen orden del <a href="02-induccion.html">capítulo 2</a>, <span class="math">T</span> tiene un mínimo <span class="math">j_0</span>. No es <span class="math">0</span>, porque <span class="math">0-N=-N&lt;x</span>. Entonces <span class="math">j_0-1\in\mathbb{N}</span> y no está en <span class="math">T</span>: <span class="math">(j_0-1)-N\le x</span>. Con <span class="math">m=j_0-1-N\in\mathbb{Z}</span> queda <span class="math">m\le x&lt;m+1</span>.</p><p>Si <span class="math">m'</span> es otro entero con <span class="math">m'\le x&lt;m'+1</span>, restando las desigualdades se obtiene <span class="math">-1&lt;m-m'&lt;1</span>, y el único entero en ese intervalo es el 0. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplos: <span class="math">\lfloor3{,}5\rfloor=3</span>, <span class="math">\lfloor5\rfloor=5</span> y <span class="math">\lfloor-3{,}5\rfloor=-4</span>, no <span class="math">-3</span>: el piso redondea hacia abajo, también en los negativos. El <b>techo</b> (<i>ceiling</i>) <span class="math">\lceil x\rceil=-\lfloor-x\rfloor</span> es el menor entero mayor o igual que <span class="math">x</span>. Y la <b>parte fraccionaria</b> (<i>fractional part</i>) <span class="math">x-\lfloor x\rfloor</span> siempre está en <span class="math">[0,1)</span>.</p></div><figure class="fig fig-esquema" id="07-diagrama-8"><div class="lienzo"><svg viewBox="0 0 560 440" style="min-width:420px" role="img" aria-label="Gráfica de y igual a la parte entera de x entre x igual a menos 3 y 3: seis escalones horizontales, cada uno con un punto lleno a la izquierda y un círculo vacío a la derecha. Marcados: la parte entera de menos 2,5 es menos 3, la de 0,7 es 0 y la de 2 es 2. En gris punteado, la recta y igual a x.">
+<defs><marker id="c7d8---muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M30.0 210.0 L530.0 210.0" class="ln" marker-end="url(#c7d8---muted)"/>
+<path d="M280.0 400.0 L280.0 20.0" class="ln" marker-end="url(#c7d8---muted)"/>
+<text x="536.0" y="214.0" class="t t-s t-m">x</text>
+<text x="288.0" y="26.0" class="t t-s t-m">y</text>
+<path d="M40.0 206.0 L40.0 214.0" class="ln"/>
+<text x="40.0" y="228.0" class="t t-s t-mono" text-anchor="middle">−3</text>
+<path d="M120.0 206.0 L120.0 214.0" class="ln"/>
+<text x="120.0" y="228.0" class="t t-s t-mono" text-anchor="middle">−2</text>
+<path d="M200.0 206.0 L200.0 214.0" class="ln"/>
+<text x="200.0" y="228.0" class="t t-s t-mono" text-anchor="middle">−1</text>
+<path d="M280.0 206.0 L280.0 214.0" class="ln"/>
+<path d="M360.0 206.0 L360.0 214.0" class="ln"/>
+<text x="360.0" y="228.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M440.0 206.0 L440.0 214.0" class="ln"/>
+<text x="440.0" y="228.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M520.0 206.0 L520.0 214.0" class="ln"/>
+<text x="520.0" y="228.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<path d="M276.0 375.0 L284.0 375.0" class="ln"/>
+<text x="262.0" y="379.0" class="t t-s t-mono" text-anchor="end">−3</text>
+<path d="M276.0 320.0 L284.0 320.0" class="ln"/>
+<text x="262.0" y="324.0" class="t t-s t-mono" text-anchor="end">−2</text>
+<path d="M276.0 265.0 L284.0 265.0" class="ln"/>
+<text x="262.0" y="269.0" class="t t-s t-mono" text-anchor="end">−1</text>
+<path d="M276.0 155.0 L284.0 155.0" class="ln"/>
+<text x="262.0" y="159.0" class="t t-s t-mono" text-anchor="end">1</text>
+<path d="M276.0 100.0 L284.0 100.0" class="ln"/>
+<text x="262.0" y="104.0" class="t t-s t-mono" text-anchor="end">2</text>
+<path d="M276.0 45.0 L284.0 45.0" class="ln"/>
+<text x="262.0" y="49.0" class="t t-s t-mono" text-anchor="end">3</text>
+<path d="M16.0 391.5 L544.0 28.5" class="ln ln-d"/>
+<path d="M40.0 375.0 L120.0 375.0" class="ln" style="stroke:var(--accent);stroke-width:3.5"/>
+<circle cx="40.0" cy="375.0" r="5.5" style="fill:var(--accent)"/>
+<circle cx="120.0" cy="375.0" r="5.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M120.0 320.0 L200.0 320.0" class="ln" style="stroke:var(--accent);stroke-width:3.5"/>
+<circle cx="120.0" cy="320.0" r="5.5" style="fill:var(--accent)"/>
+<circle cx="200.0" cy="320.0" r="5.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M200.0 265.0 L280.0 265.0" class="ln" style="stroke:var(--accent);stroke-width:3.5"/>
+<circle cx="200.0" cy="265.0" r="5.5" style="fill:var(--accent)"/>
+<circle cx="280.0" cy="265.0" r="5.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M280.0 210.0 L360.0 210.0" class="ln" style="stroke:var(--accent);stroke-width:3.5"/>
+<circle cx="280.0" cy="210.0" r="5.5" style="fill:var(--accent)"/>
+<circle cx="360.0" cy="210.0" r="5.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M360.0 155.0 L440.0 155.0" class="ln" style="stroke:var(--accent);stroke-width:3.5"/>
+<circle cx="360.0" cy="155.0" r="5.5" style="fill:var(--accent)"/>
+<circle cx="440.0" cy="155.0" r="5.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M440.0 100.0 L520.0 100.0" class="ln" style="stroke:var(--accent);stroke-width:3.5"/>
+<circle cx="440.0" cy="100.0" r="5.5" style="fill:var(--accent)"/>
+<circle cx="520.0" cy="100.0" r="5.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<circle cx="80.0" cy="375.0" r="6" style="fill:var(--c-apl)"/>
+<text x="80.0" y="399.0" class="t t-s t-b k-apl" text-anchor="middle">⌊−2,5⌋ = −3</text>
+<circle cx="336.0" cy="210.0" r="6" style="fill:var(--c-apl)"/>
+<text x="342.0" y="196.0" class="t t-s t-b k-apl">⌊0,7⌋ = 0</text>
+<circle cx="440.0" cy="100.0" r="6" style="fill:var(--c-apl)"/>
+<text x="430.0" y="86.0" class="t t-s t-b k-apl" text-anchor="end">⌊2⌋ = 2</text>
+<text x="488.0" y="32.5" class="t t-s t-m">y = x</text>
+</svg></div><figcaption><b>La escalera de la parte entera.</b> La gráfica de <span class="math">y=\lfloor x\rfloor</span> entre <span class="math">x=-3</span> y <span class="math">x=3</span>: seis escalones horizontales, cada uno con un punto lleno a la izquierda (el valor se alcanza) y un círculo vacío a la derecha (el salto). Marcados, <span class="math">\lfloor-2{,}5\rfloor=-3</span>, <span class="math">\lfloor0{,}7\rfloor=0</span> y <span class="math">\lfloor2\rfloor=2</span>. En gris punteado, la recta <span class="math">y=x</span>, siempre por encima o tocando cada escalón y nunca a distancia 1 o más.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c07-piso-prop"><p class="enunciado-t"><b>Proposición 7.16</b> <span class="nombre">(propiedades de la parte entera)</span></p><p>Para <span class="math">x\in\mathbb{R}</span> y <span class="math">k\in\mathbb{Z}</span>: (1) <span class="math">\lfloor x+k\rfloor=\lfloor x\rfloor+k</span>; (2) <span class="math">x-1&lt;\lfloor x\rfloor\le x</span>; (3) <span class="math">\lfloor x\rfloor+\lfloor y\rfloor\le\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-piso-prop">Proposición 7.16</a></summary><p>(1) De <span class="math">\lfloor x\rfloor\le x&lt;\lfloor x\rfloor+1</span> sale <span class="math">\lfloor x\rfloor+k\le x+k&lt;\lfloor x\rfloor+k+1</span>, y por la unicidad, <span class="math">\lfloor x+k\rfloor=\lfloor x\rfloor+k</span>. (2) Es la definición reescrita. (3) Sumando <span class="math">\lfloor x\rfloor\le x</span> y <span class="math">\lfloor y\rfloor\le y</span>, el entero <span class="math">\lfloor x\rfloor+\lfloor y\rfloor</span> es menor o igual que <span class="math">x+y</span>, y por eso que <span class="math">\lfloor x+y\rfloor</span>, que es el mayor entero con esa propiedad. Sumando <span class="math">x&lt;\lfloor x\rfloor+1</span> e <span class="math">y&lt;\lfloor y\rfloor+1</span>, <span class="math">x+y&lt;\lfloor x\rfloor+\lfloor y\rfloor+2</span>, así que <span class="math">\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La división con resto de los enteros, <span class="math">a=qb+r</span> con <span class="math">0\le r&lt;b</span>, es la parte entera disfrazada: <span class="math">q=\lfloor a/b\rfloor</span>. Sus usos en divisibilidad y congruencias están en <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Supremos, Arquímedes y parte entera con fracciones exactas y SymPy</h3></div><p>Vas a encerrar <span class="math">\sup\{x : x^2&lt;2\}</span> entre dos fracciones por <b>bisección</b> (<i>bisection</i>), a calcular el <span class="math">n</span> de Arquímedes, a encontrar un racional entre dos números muy cercanos, a probar la parte entera con negativos y a preguntarle supremos a SymPy. Entra a la carpeta <code>numeros</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-naturales.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/numeros</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>supremo.py</code> dentro de <code>numeros</code>. En la bisección, <code>lo</code> siempre está en el conjunto y <code>hi</code> siempre es cota: es la demostración de <span class="math">\sqrt2</span> convertida en algoritmo.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El supremo de {x : x^2 &lt; 2} por bisección, Arquímedes, un racional entre dos reales y la parte entera.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python supremo.py</span>
+<span class="ln">"""</span>
+<span class="ln">from fractions import Fraction</span>
+<span class="ln">from math import floor</span>
+<span class="ln">from sympy import Interval, Union, FiniteSet, Lambda, S, Symbol, imageset, solveset</span>
+<span class="ln"></span>
+<span class="ln"># 1. Bisección exacta: lo siempre está en A = {x : x^2 &lt; 2} y hi siempre es cota superior</span>
+<span class="ln">lo, hi = Fraction(1), Fraction(2)</span>
+<span class="ln">for paso in range(1, 31):</span>
+<span class="ln">    medio = (lo + hi) / 2</span>
+<span class="ln">    if medio * medio &lt; 2:</span>
+<span class="ln">        lo = medio</span>
+<span class="ln">    else:</span>
+<span class="ln">        hi = medio</span>
+<span class="ln">    if paso in (1, 2, 3, 10, 20, 30):</span>
+<span class="ln">        print(f"paso {paso:2}: {float(lo):.10f} &lt; sup &lt; {float(hi):.10f}   ancho = 1/{(hi - lo).denominator}")</span>
+<span class="ln">print("¿lo^2 &lt; 2 &lt; hi^2?", lo * lo &lt; 2 &lt; hi * hi)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Arquímedes: el menor n con n * eps &gt; M</span>
+<span class="ln">def arquimedes(eps, M):</span>
+<span class="ln">    return floor(M / eps) + 1</span>
+<span class="ln"></span>
+<span class="ln">for eps, M in [(Fraction(1, 10), 1), (Fraction(1, 1000), 50), (Fraction(3, 10**9), 7)]:</span>
+<span class="ln">    n = arquimedes(eps, M)</span>
+<span class="ln">    print(f"eps = {eps}, M = {M}: n = {n}, n*eps = {n * eps} &gt; M, (n-1)*eps = {(n - 1) * eps} &lt;= M")</span>
+<span class="ln"></span>
+<span class="ln"># 3. Un racional entre a y b: n &gt; 1/(b - a), m = floor(n a) + 1</span>
+<span class="ln">a, b = Fraction(14142, 10000), Fraction(14143, 10000)</span>
+<span class="ln">n = floor(1 / (b - a)) + 1</span>
+<span class="ln">m = floor(n * a) + 1</span>
+<span class="ln">print(f"entre {float(a)} y {float(b)}: n = {n}, m = {m}, m/n = {Fraction(m, n)}, ¿a &lt; m/n &lt; b? {a &lt; Fraction(m, n) &lt; b}")</span>
+<span class="ln"></span>
+<span class="ln"># 4. La parte entera, también de negativos</span>
+<span class="ln">for x in [Fraction(7, 2), Fraction(-7, 2), Fraction(5), Fraction(-1, 3)]:</span>
+<span class="ln">    print(f"floor({x}) = {floor(x)}")</span>
+<span class="ln"></span>
+<span class="ln"># 5. SymPy calcula supremos de intervalos y uniones</span>
+<span class="ln">x = Symbol("x", real=True)</span>
+<span class="ln">print("sup [0, 1) =", Interval.Ropen(0, 1).sup, "  ¿está 1 en [0, 1)?", Interval.Ropen(0, 1).contains(1))</span>
+<span class="ln">print("sup ([0, 1] U {2}) =", Union(Interval(0, 1), FiniteSet(2)).sup)</span>
+<span class="ln">A = solveset(x**2 &lt; 2, x, S.Reals)</span>
+<span class="ln">print("{x : x^2 &lt; 2} =", A, "  sup =", A.sup, "~", A.sup.evalf(15))</span>
+<span class="ln">n = Symbol("n", integer=True, positive=True)</span>
+<span class="ln">B = imageset(Lambda(n, 1 - 1 / n), S.Naturals)</span>
+<span class="ln">try:</span>
+<span class="ln">    print("sup {1 - 1/n} =", B.sup)</span>
+<span class="ln">except NotImplementedError:</span>
+<span class="ln">    print("sup {1 - 1/n}: SymPy no sabe calcularlo (NotImplementedError)")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 50 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python supremo.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 supremo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">paso  1: 1.0000000000 &lt; sup &lt; 1.5000000000   ancho = 1/2</span>
+<span class="ln">paso  2: 1.2500000000 &lt; sup &lt; 1.5000000000   ancho = 1/4</span>
+<span class="ln">paso  3: 1.3750000000 &lt; sup &lt; 1.5000000000   ancho = 1/8</span>
+<span class="ln">paso 10: 1.4140625000 &lt; sup &lt; 1.4150390625   ancho = 1/1024</span>
+<span class="ln">paso 20: 1.4142131805 &lt; sup &lt; 1.4142141342   ancho = 1/1048576</span>
+<span class="ln">paso 30: 1.4142135615 &lt; sup &lt; 1.4142135624   ancho = 1/1073741824</span>
+<span class="ln">¿lo^2 &lt; 2 &lt; hi^2? True</span>
+<span class="ln">eps = 1/10, M = 1: n = 11, n*eps = 11/10 &gt; M, (n-1)*eps = 1 &lt;= M</span>
+<span class="ln">eps = 1/1000, M = 50: n = 50001, n*eps = 50001/1000 &gt; M, (n-1)*eps = 50 &lt;= M</span>
+<span class="ln">eps = 3/1000000000, M = 7: n = 2333333334, n*eps = 3500000001/500000000 &gt; M, (n-1)*eps = 6999999999/1000000000 &lt;= M</span>
+<span class="ln">entre 1.4142 y 1.4143: n = 10001, m = 14144, m/n = 14144/10001, ¿a &lt; m/n &lt; b? True</span>
+<span class="ln">floor(7/2) = 3</span>
+<span class="ln">floor(-7/2) = -4</span>
+<span class="ln">floor(5) = 5</span>
+<span class="ln">floor(-1/3) = -1</span>
+<span class="ln">sup [0, 1) = 1   ¿está 1 en [0, 1)? False</span>
+<span class="ln">sup ([0, 1] U {2}) = 2</span>
+<span class="ln">{x : x^2 &lt; 2} = Interval.open(-sqrt(2), sqrt(2))   sup = sqrt(2) ~ 1.41421356237310</span>
+<span class="ln">sup {1 - 1/n}: SymPy no sabe calcularlo (NotImplementedError)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> después de 30 pasos, <code>lo</code> y <code>hi</code> son fracciones exactas separadas por <span class="math">1/2^{30}</span>, una con cuadrado menor que 2 y otra con cuadrado mayor: el supremo queda encerrado, pero ninguna fracción lo alcanza. El <span class="math">n</span> de Arquímedes es siempre <span class="math">\lfloor M/\varepsilon\rfloor+1</span>, y con <span class="math">(n-1)\varepsilon\le M</span> se ve que es el menor. Entre <span class="math">1{,}4142</span> y <span class="math">1{,}4143</span> el método de la demostración encuentra <span class="math">14144/10001</span>, con denominador <span class="math">n=10001&gt;1/(b-a)</span>. La parte entera de <span class="math">-7/2</span> es <span class="math">-4</span>. SymPy conoce el supremo de un intervalo, de una unión y del conjunto <span class="math">\{x:x^2&lt;2\}</span>, que resuelve como el intervalo abierto <span class="math">(-\sqrt2,\sqrt2)</span>; el de <span class="math">\{1-1/n\}</span> no lo sabe calcular, aunque la <a class="ref" href="#c07-1n">Corolario 7.9</a> lo da en una línea.</p></div><div class="ml"><b>En la práctica</b><p><b>El supremo como algoritmo.</b> La bisección de la práctica es la forma en que muchas bibliotecas buscan un número que no pueden escribir: <code>scipy.optimize.bisect</code> encierra un cero de una función continua entre un punto donde es negativa y otro donde es positiva, y en programación competitiva la «búsqueda binaria sobre la respuesta» encuentra el menor valor que cumple una condición que, una vez cierta, sigue siéndolo. La <b>aritmética de intervalos</b> (<i>interval arithmetic</i>) lleva la idea a cada cuenta: en lugar de un número aproximado guarda un intervalo <span class="math">[\ell,u]</span> con cotas garantizadas, y la biblioteca <code>mpmath</code>, que se instala con SymPy, la ofrece en su contexto <code>iv</code>. La parte entera está en cada lenguaje (<code>math.floor</code> en Python, <code>Math.floor</code> en JavaScript) y en las finanzas, al redondear centavos hacia abajo con <code>Decimal.quantize(..., rounding=ROUND_FLOOR)</code>. En Lean, la biblioteca Mathlib tiene la densidad como <code>exists_rat_btwn</code> y <code>exists_irrational_btwn</code>, y la parte entera como <code>Int.floor</code>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c07-ejr-1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Para cada conjunto, di si es acotado superior e inferiormente y, cuando existan, da su supremo, su ínfimo, su máximo y su mínimo: (a) <span class="math">(-2,5]</span>; (b) <span class="math">\{\tfrac{(-1)^n}{n} : n\in\mathbb{N}_{\ge1}\}</span>; (c) <span class="math">\{x\in\mathbb{R} : x^2\le9\}</span>; (d) <span class="math">\{2^{-n} : n\in\mathbb{N}\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe los primeros elementos de (b) y (d) y ubícalos en la recta. Para los ínfimos que no son mínimos, usa la <a class="ref" href="#c07-1n">Corolario 7.9</a>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Acotado; <span class="math">\sup=\max=5</span>, <span class="math">\inf=-2</span>, sin mínimo. (b) Los elementos son <span class="math">-1,\tfrac12,-\tfrac13,\tfrac14,\dots</span>; <span class="math">\max=\sup=\tfrac12</span> (en <span class="math">n=2</span>) y <span class="math">\min=\inf=-1</span> (en <span class="math">n=1</span>). (c) Es <span class="math">[-3,3]</span>: máximo 3, mínimo <span class="math">-3</span>. (d) Es <span class="math">\{1,\tfrac12,\tfrac14,\dots\}</span>: <span class="math">\max=\sup=1</span>; <span class="math">\inf=0</span> sin mínimo, porque <span class="math">2^{-n}\le\tfrac1n</span> para <span class="math">n\ge1</span> y por la <a class="ref" href="#c07-1n">Corolario 7.9</a> ningún <span class="math">\varepsilon&gt;0</span> es cota inferior.</p></details><div class="ejercicio" id="c07-ejr-2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra con la <a class="ref" href="#c07-eps">Proposición 7.4</a> que <span class="math">\sup\{\tfrac n{n+1} : n\in\mathbb{N}\}=1</span>. Para <span class="math">\varepsilon=0{,}01</span>, ¿cuál es el primer <span class="math">n</span> cuyo elemento entra en <span class="math">(1-\varepsilon,1]</span>?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\tfrac n{n+1}=1-\tfrac1{n+1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Todos los elementos son menores que 1. Dado <span class="math">\varepsilon&gt;0</span>, por Arquímedes hay <span class="math">n</span> con <span class="math">\tfrac1{n+1}&lt;\varepsilon</span>, y entonces <span class="math">\tfrac n{n+1}&gt;1-\varepsilon</span>. Con <span class="math">\varepsilon=0{,}01</span> hace falta <span class="math">n+1&gt;100</span>, es decir <span class="math">n\ge100</span>: el primero es <span class="math">\tfrac{100}{101}</span>.</p></details><div class="ejercicio" id="c07-ejr-3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\lfloor-0{,}2\rfloor</span>, <span class="math">\lfloor\sqrt{50}\rfloor</span>, <span class="math">\lceil-2{,}7\rceil</span> y <span class="math">\lfloor\tfrac{-17}5\rfloor</span>. Comprueba que <span class="math">\lfloor x\rfloor+\lfloor -x\rfloor</span> vale <span class="math">0</span> si <span class="math">x</span> es entero y <span class="math">-1</span> si no.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">7^2=49&lt;50&lt;64=8^2</span>. Para la última parte, usa la <a class="ref" href="#c07-piso-prop">Proposición 7.16</a> (1) con <span class="math">x=m+f</span>, <span class="math">0\le f&lt;1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lfloor-0{,}2\rfloor=-1</span>, <span class="math">\lfloor\sqrt{50}\rfloor=7</span>, <span class="math">\lceil-2{,}7\rceil=-2</span>, <span class="math">\lfloor-3{,}4\rfloor=-4</span>. Si <span class="math">x=m+f</span> con <span class="math">m=\lfloor x\rfloor</span> y <span class="math">0\le f&lt;1</span>: si <span class="math">f=0</span>, <span class="math">\lfloor x\rfloor+\lfloor-x\rfloor=m-m=0</span>; si <span class="math">0&lt;f&lt;1</span>, <span class="math">-x=-m-1+(1-f)</span> con <span class="math">0&lt;1-f&lt;1</span>, así que <span class="math">\lfloor-x\rfloor=-m-1</span> y la suma es <span class="math">-1</span>.</p></details><div class="ejercicio" id="c07-ejr-4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sean <span class="math">A,B\subseteq\mathbb{R}</span> no vacíos y acotados superiormente, y <span class="math">A+B=\{a+b : a\in A,\ b\in B\}</span>. Demuestra que <span class="math">\sup(A+B)=\sup A+\sup B</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la cota es directo. Para «es la menor», usa la <a class="ref" href="#c07-eps">Proposición 7.4</a> con <span class="math">\varepsilon/2</span> en cada conjunto.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">s=\sup A</span> y <span class="math">t=\sup B</span>. Para <span class="math">a\in A</span>, <span class="math">b\in B</span>, <span class="math">a+b\le s+t</span>: es cota. Dado <span class="math">\varepsilon&gt;0</span>, hay <span class="math">a\in A</span> con <span class="math">a&gt;s-\varepsilon/2</span> y <span class="math">b\in B</span> con <span class="math">b&gt;t-\varepsilon/2</span>, así que <span class="math">a+b&gt;(s+t)-\varepsilon</span>. Por la <a class="ref" href="#c07-eps">Proposición 7.4</a>, <span class="math">\sup(A+B)=s+t</span>.</p></details><div class="ejercicio" id="c07-ejr-5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">A</span> no vacío y acotado, y <span class="math">c&lt;0</span>. Demuestra que <span class="math">\sup(cA)=c\inf A</span>, donde <span class="math">cA=\{ca : a\in A\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Multiplicar por un negativo invierte las desigualdades: las cotas inferiores de <span class="math">A</span> se vuelven cotas superiores de <span class="math">cA</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">t=\inf A</span>. Para <span class="math">a\in A</span>, <span class="math">t\le a</span> y, al multiplicar por <span class="math">c&lt;0</span>, <span class="math">ca\le ct</span>: <span class="math">ct</span> es cota superior de <span class="math">cA</span>. Si <span class="math">u</span> es cota superior de <span class="math">cA</span>, para todo <span class="math">a</span> es <span class="math">ca\le u</span>, es decir <span class="math">a\ge u/c</span>; así <span class="math">u/c</span> es cota inferior de <span class="math">A</span> y <span class="math">u/c\le t</span>, de donde <span class="math">u\ge ct</span>. Luego <span class="math">ct</span> es la menor cota: <span class="math">\sup(cA)=c\inf A</span>.</p></details><div class="ejercicio" id="c07-ejr-6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\sqrt[3]{5}</span> con dos cifras decimales encerrándola entre racionales, siguiendo la demostración del <a class="ref" href="#c07-raices">Teorema 7.14</a>. Después demuestra que entre <span class="math">\sqrt2</span> y <span class="math">\sqrt3</span> hay un racional con denominador 3 y di cuál.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">1{,}7^3=4{,}913</span> y <span class="math">1{,}71^3=5{,}000211</span>. Para la segunda parte, prueba <span class="math">\tfrac43</span> y <span class="math">\tfrac53</span> elevando al cuadrado.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">1{,}70^3=4{,}913&lt;5</span> y <span class="math">1{,}71^3=5{,}000211&gt;5</span>, así que <span class="math">1{,}70&lt;\sqrt[3]5&lt;1{,}71</span> (de hecho <span class="math">\sqrt[3]5\approx1{,}70998</span>). Para la segunda: <span class="math">(\tfrac43)^2=\tfrac{16}9\approx1{,}78&lt;2</span> y <span class="math">(\tfrac53)^2=\tfrac{25}9\approx2{,}78</span>, que está entre 2 y 3. Como <span class="math">x\mapsto x^2</span> es creciente en los positivos, <span class="math">\sqrt2&lt;\tfrac53&lt;\sqrt3</span>.</p></details><div class="ejercicio" id="c07-ejr-7"><p class="enunciado-t"><b>Ejercicio 7.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">x&gt;0</span>, existe <span class="math">n\in\mathbb{N}</span> con <span class="math">n-1\le x&lt;n</span>, sin usar la parte entera, solo el axioma del supremo aplicado al conjunto <span class="math">\{k\in\mathbb{N} : k\le x\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Ese conjunto es no vacío y acotado; su supremo <span class="math">s</span> cumple que algún <span class="math">k</span> está en <span class="math">(s-1,s]</span>. Muestra que ese <span class="math">k</span> es el máximo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">K=\{k\in\mathbb{N}:k\le x\}</span> contiene al 0 y está acotado por <span class="math">x</span>. Sea <span class="math">s=\sup K</span>; hay <span class="math">k\in K</span> con <span class="math">k&gt;s-1</span>. Entonces <span class="math">k+1&gt;s</span>, así que <span class="math">k+1\notin K</span>, es decir <span class="math">k+1&gt;x</span>; y como <span class="math">k\in K</span>, <span class="math">k\le x</span>. Con <span class="math">n=k+1</span> queda <span class="math">n-1\le x&lt;n</span>.</p></details><div class="ejercicio" id="c07-ejr-8"><p class="enunciado-t"><b>Ejercicio 7.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el axioma del supremo equivale, en un cuerpo ordenado, al <b>principio de los intervalos encajados</b> (<i>nested intervals principle</i>) junto con la propiedad arquimediana: si <span class="math">[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots</span>, la intersección no es vacía. Haz al menos la dirección supremo ⇒ intervalos encajados.</p></div><details class="pista"><summary>Pista</summary><p>Toma <span class="math">s=\sup\{a_n\}</span>. Cada <span class="math">b_m</span> es cota superior de todos los <span class="math">a_n</span>, porque <span class="math">a_n\le a_{\max(n,m)}\le b_{\max(n,m)}\le b_m</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Las <span class="math">a_n</span> crecen y las <span class="math">b_n</span> decrecen, y <span class="math">a_n\le b_n</span>. Para <span class="math">n,m</span> cualesquiera, con <span class="math">p=\max(n,m)</span>, <span class="math">a_n\le a_p\le b_p\le b_m</span>. Así <span class="math">\{a_n\}</span> es no vacío y acotado por cada <span class="math">b_m</span>; sea <span class="math">s</span> su supremo. Entonces <span class="math">a_n\le s</span> para todo <span class="math">n</span>, y <span class="math">s\le b_m</span> para todo <span class="math">m</span>, porque <span class="math">s</span> es la menor cota y <span class="math">b_m</span> es una cota. Luego <span class="math">s\in[a_n,b_n]</span> para todo <span class="math">n</span>. (La otra dirección construye el supremo por bisección, como en la práctica, y usa Arquímedes para que los intervalos se achiquen hasta un punto.)</p></details><div class="ejercicio" id="c07-ejr-9"><p class="enunciado-t"><b>Ejercicio 7.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en el cuerpo <span class="math">\mathbb{Q}</span> el conjunto <span class="math">\{x\in\mathbb{Q} : x^3&lt;2\}</span> no tiene supremo, adaptando la demostración del <a class="ref" href="#c07-raices">Teorema 7.14</a>.</p></div><details class="pista"><summary>Pista</summary><p>Si existiera un supremo racional <span class="math">s</span>, la demostración del teorema muestra que <span class="math">s^3=2</span>, y se usan solo operaciones de cuerpo ordenado. ¿Puede un racional tener cubo 2?</p></details><details class="solucion"><summary>Solución</summary><p>Supón que <span class="math">s\in\mathbb{Q}</span> es el supremo en <span class="math">\mathbb{Q}</span>. Las dos ramas de la demostración construyen <span class="math">s+h</span> y <span class="math">s-k</span> con <span class="math">h</span> y <span class="math">k</span> dados por fórmulas racionales en <span class="math">s</span> (se puede elegir <span class="math">h</span> racional por la densidad), así que siguen siendo válidas dentro de <span class="math">\mathbb{Q}</span> y descartan <span class="math">s^3&lt;2</span> y <span class="math">s^3&gt;2</span>. Queda <span class="math">s^3=2</span>. Pero si <span class="math">s=p/q</span> en términos mínimos, <span class="math">p^3=2q^3</span> hace par a <span class="math">p</span>, luego <span class="math">8\mid 2q^3</span> y <span class="math">q</span> es par: contradicción, como con <span class="math">\sqrt2</span> en el <a href="05-irracionales.html">capítulo 5</a>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración con ε</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que $\sup\{1-\frac{1}{n^2} : n\ge1\}=1$. No la reescribas: dime si probé las dos condiciones del supremo, en qué paso usé la propiedad arquimediana y si mi elección de $n$ en función de $\varepsilon$ funciona para todo $\varepsilon&gt;0$, también los muy grandes.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Donde se usa el axioma</h3></div><div class="code-copia"><pre><code>Muéstrame tres teoremas del cálculo (por ejemplo el del valor intermedio o el de las sucesiones monótonas) y, para cada uno, el conjunto concreto al que se le aplica el axioma del supremo en su demostración. Después dame un ejemplo en $\mathbb{Q}$ donde el teorema falla por culpa del hueco. Pregúntame cuál quiero ver completo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un conjunto acotado tiene muchas cotas superiores, y el supremo es la menor de ellas: una cota tal que, por debajo de ella, tan cerca como se quiera, siempre hay elementos del conjunto. En los racionales esa menor cota puede faltar, y eso es un hueco en la recta. El axioma del supremo pide que en los reales nunca falte, y con eso basta para demostrar que los naturales no tienen techo (Arquímedes), que entre dos reales siempre hay un racional y un irracional, que <span class="math">\sqrt2</span> y todas las raíces <span class="math">n</span>-ésimas de positivos existen, y que todo real está entre dos enteros consecutivos. El supremo es la menor cota superior; el axioma dice que en los reales siempre existe.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es la diferencia entre supremo y máximo?</summary><p>El supremo es la menor cota superior y puede estar fuera del conjunto; el máximo es un supremo que pertenece al conjunto. <span class="math">[0,1)</span> tiene supremo 1 y no tiene máximo.</p></details><details><summary>¿Qué hay que comprobar para decir que <span class="math">s=\sup A</span>, usando ε?</summary><p>Que <span class="math">s</span> es cota superior y que para todo <span class="math">\varepsilon&gt;0</span> hay un elemento de <span class="math">A</span> mayor que <span class="math">s-\varepsilon</span>.</p></details><details><summary>¿Por qué el axioma exige que el conjunto sea no vacío?</summary><p>Porque todo real es cota superior de <span class="math">\varnothing</span>, y no hay una menor.</p></details><details><summary>¿Qué natural da Arquímedes para <span class="math">\varepsilon=0{,}3</span> y <span class="math">M=2</span>?</summary><p>El menor <span class="math">n</span> con <span class="math">0{,}3n&gt;2</span> es <span class="math">n=7</span>, porque <span class="math">0{,}3\cdot6=1{,}8</span> y <span class="math">0{,}3\cdot7=2{,}1</span>.</p></details><details><summary>¿Cuánto vale <span class="math">\lfloor-1{,}5\rfloor</span>?</summary><p><span class="math">-2</span>: la parte entera redondea hacia abajo.</p></details><details><summary>En la demostración de <span class="math">\sqrt2</span>, ¿qué número contradice <span class="math">s^2&lt;2</span>?</summary><p><span class="math">s+h</span> con <span class="math">h=(2-s^2)/(2s+1)</span>, que sigue teniendo cuadrado menor que 2 y es mayor que <span class="math">s</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el teorema de Bolzano-Weierstrass y por qué también se usa como forma de la completitud de los reales?<small>Pista: busca «Bolzano-Weierstrass equivalent completeness axiom».</small></li><li>¿Qué son los números hiperreales del análisis no estándar de Abraham Robinson y cómo conviven con un cuerpo no arquimediano?<small>Pista: busca «hiperreales Robinson análisis no estándar».</small></li><li>¿Qué es un retículo completo y por qué <span class="math">[0,1]</span> lo es, mientras <span class="math">\mathbb{R}</span> no?<small>Pista: busca «complete lattice» y «conditionally complete lattice».</small></li><li>¿Por qué el método de Newton duplica las cifras correctas en cada paso, y qué quiere decir «convergencia cuadrática»?<small>Pista: busca «convergencia cuadrática método de Newton».</small></li><li>¿Qué norma fija los modos de redondeo hacia abajo, hacia arriba y al par más cercano en los procesadores, y por qué existen cuatro?<small>Pista: busca «IEEE 754 rounding modes».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/" target="_blank" rel="noopener">Richard Dedekind en MacTutor <small>su vida, la idea del 24 de noviembre de 1858 y el libro de 1872 sobre la continuidad, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Archimedean_property" target="_blank" rel="noopener">Archimedean property <small>la propiedad en Euclides y en Arquímedes, el nombre de Stolz y los cuerpos que no la cumplen, en inglés</small></a><a class="vid" href="https://classicalrealanalysis.info/com/Elementary-Real-Analysis.php" target="_blank" rel="noopener">Elementary Real Analysis <small>el libro abierto de Thomson, Bruckner y Bruckner, con un primer capítulo dedicado al axioma del supremo, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/sets.html" target="_blank" rel="noopener">Conjuntos en SymPy <small>la documentación de <code>Interval</code>, <code>Union</code> y la propiedad <code>sup</code> que usa la práctica, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/Defs.html" target="_blank" rel="noopener">Parte entera en Mathlib <small>la definición formal de <code>Int.floor</code> en Lean, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const K=()=>+$('#c7c-e').value; // ε = K/1000
+  const coma=k=>{const e=Math.floor(k/1000),f=String(k%1000).padStart(3,'0').replace(/0+$/,'');return e+(f?','+f:'');};
+  const S={
+    a:{val:n=>1-1/n,txt:n=>'1 − 1/'+n,
+       // 1 − 1/n > 1 − K/1000  ⇔  n·K > 1000
+       primero:k=>Math.floor(1000/k)+1,
+       por:(n,k)=>'1/'+n+' &lt; ε porque '+n+' · '+k+' = '+(n*k)+' &gt; 1000; en cambio 1/'+(n-1)+' ≥ ε porque '+(n-1)+' · '+k+' = '+((n-1)*k)+' ≤ 1000.',
+       todos:'Como 1/n decrece, todos los n ≥ N también entran.'},
+    b:{val:n=>1-Math.pow(2,-n),txt:n=>'1 − 1/2^'+n,
+       primero:k=>{let n=1;while(Math.pow(2,n)*k<=1000)n++;return n;},
+       por:(n,k)=>'2^'+n+' · '+k+' = '+(Math.pow(2,n)*k)+' &gt; 1000, pero 2^'+(n-1)+' · '+k+' = '+(Math.pow(2,n-1)*k)+' ≤ 1000.',
+       todos:'Como 1/2ⁿ decrece, todos los n ≥ N también entran. Aquí N crece muy despacio: los elementos se acercan a 1 mucho más rápido.'},
+    c:{val:n=>(n%2?-1:1)*(1-1/n),txt:n=>(n%2?'−':'')+'(1 − 1/'+n+')',
+       primero:k=>{let n=Math.floor(1000/k)+1;if(n%2)n++;return n;},
+       por:(n,k)=>'n tiene que ser par (los impares son negativos) y cumplir n · '+k+' &gt; 1000: el menor par así es '+n+'.',
+       todos:'Entran todos los pares n ≥ N; los impares nunca entran, porque son negativos. La franja no necesita a todos los elementos, le basta uno.'}
+  };
+  const set=()=>S[$('#c7c-set').value];
+  const dibujar=canvasWidget($('#c7c-cv'),w=>w<520?.66:.36,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const d=set(),k=K(),eps=k/1000,N=d.primero(k),pl=16,pr=16,W=w-pl-pr;
+    const verde=tok('--good'),azul=tok('--accent'),rosa=tok('--c-apl'),gris=tok('--muted');
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';
+    const fila=(y,x0,x1,etq,detalle)=>{
+      const X=x=>pl+(x-x0)/(x1-x0)*W;
+      ctx.fillStyle=rosa;ctx.globalAlpha=.18;ctx.fillRect(X(1-eps),y-16,X(1)-X(1-eps),32);ctx.globalAlpha=1;
+      ctx.strokeStyle=rosa;ctx.lineWidth=1.5;[1-eps,1].forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),y-16);ctx.lineTo(X(v),y+16);ctx.stroke();});
+      ctx.strokeStyle=gris;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(w-pr,y);ctx.stroke();
+      const tope=detalle?Math.max(N+400,2000):400;
+      for(let n=1;n<=tope;n++){const v=d.val(n);if(v<x0||v>x1)continue;const dentro=v>1-eps;ctx.beginPath();ctx.arc(X(v),y,n===N?6:3.5,0,7);ctx.fillStyle=dentro?verde:azul;ctx.fill();}
+      ctx.fillStyle=gris;ctx.textAlign='left';ctx.fillText(etq,pl,y-28);
+      return X;
+    };
+    const X1=fila(h*.3,-1.05,1.1,'toda la recta, de −1 a 1,1',false);
+    ctx.fillStyle=gris;ctx.textAlign='center';[-1,0,1].forEach(v=>ctx.fillText(String(v),X1(v),h*.3+26));
+    const lo=Math.max(-1.05,1-3.2*eps),hi=1+.35*eps;
+    const X2=fila(h*.76,lo,hi,'lupa: de '+String((Math.round(lo*1000)/1000)).replace('.',',')+' a 1',true);
+    ctx.textAlign='center';ctx.fillStyle=rosa;ctx.fillText('s − ε',X2(1-eps),h*.76+26);ctx.fillText('s = 1',X2(1),h*.76+26);
+    const vN=d.val(N);ctx.fillStyle=verde;ctx.font='600 12px '+tok('--f-mono');ctx.fillText('n = '+N,Math.min(w-30,Math.max(30,X2(vN))),h*.76-26);
+  });
+  function leer(){
+    const d=set(),k=K(),N=d.primero(k),v=d.val(N);
+    $('#c7c-e-o').textContent=coma(k);dibujar();
+    let s='<span class="big">ε = '+coma(k)+': el primer elemento en (1 − ε, 1] es el de n = '+N+', '+d.txt(N)+' ≈ '+v.toFixed(6).replace('.',',')+'.</span>';
+    s+='<span>Por qué es el primero: '+d.por(N,k)+'</span>';
+    s+='<span>'+d.todos+'</span>';
+    s+='<span class="ok">Para cada ε hay un elemento por encima de 1 − ε, y ninguno pasa de 1: por la caracterización con ε, el supremo es 1. Que N exista para todo ε es la propiedad arquimediana.</span>';
+    $('#c7c-out').innerHTML=s;
+  }
+  $('#c7c-e').addEventListener('input',leer);$('#c7c-set').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const X0=-0.5,X1=2.5;
+  // c = k/1000. Cada conjunto sabe si c es cota y, si no, da un testigo (un elemento mayor que c), con aritmética entera.
+  const coma=(k,d)=>{const neg=k<0;k=Math.abs(k);const p=Math.pow(10,d);const e=Math.floor(k/p),f=String(k%p).padStart(d,'0');return (neg?'−':'')+e+(d?','+f:'');};
+  const C={
+    cerrado:{nombre:'[0, 1]',sup:'1',max:true,supK:1000,
+      cota:k=>k>=1000,testigo:k=>({x:1,t:'1'})},
+    abierto:{nombre:'[0, 1)',sup:'1',max:false,supK:1000,
+      cota:k=>k>=1000,testigo:k=>k<0?{x:0,t:'0'}:{x:(k+1000)/2000,t:'(c + 1)/2 = '+coma((k+1000)*5,4)}},
+    sucesion:{nombre:'{1 − 1/n}',sup:'1',max:false,supK:1000,
+      cota:k=>k>=1000,testigo:k=>{if(k<0)return {x:0,t:'1 − 1/1 = 0'};const n=Math.floor(1000/(1000-k))+1;return {x:1-1/n,t:'1 − 1/'+n+' (n = '+n+', el primero con 1/n < 1 − c)'};}},
+    raiz:{nombre:'{x : x² < 2}',sup:'√2 ≈ 1,41421356',max:false,supK:null,
+      cota:k=>k>0&&k*k>=2000000,testigo:k=>({x:1.4142,t:'1,4142 (porque 1,4142² = 1,99996164 < 2)'})},
+    finito:{nombre:'{1/2, 3/4, 7/8}',sup:'7/8 = 0,875',max:true,supK:875,
+      cota:k=>k>=875,testigo:k=>({x:.875,t:'7/8 = 0,875'})},
+    salto:{nombre:'(0, 1) ∪ {2}',sup:'2',max:true,supK:2000,
+      cota:k=>k>=2000,testigo:k=>({x:2,t:'2'})}
+  };
+  const set=()=>C[$('#c7a-set').value],K=()=>+$('#c7a-c').value;
+  let Fx=null;
+  const dibujar=canvasWidget($('#c7a-cv'),w=>w<520?.42:.24,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const pl=14,pr=14,X=x=>pl+(x-X0)/(X1-X0)*(w-pl-pr),y=h*.55;Fx={X,inv:px=>X0+(px-pl)/(w-pl-pr)*(X1-X0)};
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(w-pr,y);ctx.stroke();
+    ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let t=0;t<=2;t+=.5){ctx.beginPath();ctx.moveTo(X(t),y-4);ctx.lineTo(X(t),y+4);ctx.stroke();ctx.fillText(String(t).replace('.',','),X(t),y+10);}
+    const s=$('#c7a-set').value,azul=tok('--accent');
+    const seg=(a,b,ca,cb)=>{ctx.strokeStyle=azul;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(X(a),y);ctx.lineTo(X(b),y);ctx.stroke();
+      [[a,ca],[b,cb]].forEach(([v,lleno])=>{ctx.beginPath();ctx.arc(X(v),y,6,0,7);ctx.fillStyle=lleno?azul:tok('--card');ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=azul;ctx.stroke();});};
+    const pt=v=>{ctx.beginPath();ctx.arc(X(v),y,4.5,0,7);ctx.fillStyle=azul;ctx.fill();};
+    if(s==='cerrado')seg(0,1,true,true);
+    if(s==='abierto')seg(0,1,true,false);
+    if(s==='sucesion'){for(let n=1;n<=400;n++)pt(1-1/n);}
+    if(s==='raiz')seg(-Math.SQRT2,Math.SQRT2,false,false);
+    if(s==='finito'){[.5,.75,.875].forEach(pt);}
+    if(s==='salto'){seg(0,1,false,false);pt(2);}
+    const k=K(),c=k/1000,d=set(),es=d.cota(k);
+    if(!es){const tg=d.testigo(k);ctx.beginPath();ctx.arc(X(tg.x),y,7,0,7);ctx.lineWidth=3;ctx.strokeStyle=tok('--warm');ctx.stroke();}
+    ctx.strokeStyle=tok('--c-apl');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(c),12);ctx.lineTo(X(c),h-6);ctx.stroke();
+    ctx.fillStyle=tok('--c-apl');ctx.font='600 12px '+tok('--f-mono');ctx.textBaseline='top';
+    ctx.textAlign=X(c)>w-70?'right':'left';ctx.fillText('c = '+coma(k,3),X(c)+(X(c)>w-70?-6:6),4);
+  });
+  function leer(){
+    const k=K(),d=set(),es=d.cota(k);
+    $('#c7a-c-o').textContent=coma(k,3);dibujar();
+    let s='';
+    if(es){
+      s+='<span class="ok">c = '+coma(k,3)+' es cota superior de '+d.nombre+': ningún elemento la supera.</span>';
+      const sigue=d.cota(k-1);
+      if(d.supK!==null&&k===d.supK)s+='<span class="big">c es el supremo: un milésimo más abajo ya no es cota. '+(d.max?'Además pertenece al conjunto: es el máximo.':'No pertenece al conjunto: es supremo pero no máximo.')+'</span>';
+      else if(d.supK===null&&!sigue)s+='<span class="big">'+coma(k,3)+' es cota y '+coma(k-1,3)+' no lo es: el supremo está entre las dos marcas. Es √2 ≈ 1,41421356, que no es ninguna marca del deslizador ni ningún racional.</span>';
+      else s+='<span>Sigue bajando: todavía hay cotas más pequeñas. El supremo es '+d.sup+'.</span>';
+    }else{
+      const tg=d.testigo(k);
+      s+='<span class="warn">c = '+coma(k,3)+' no es cota: el elemento '+tg.t+' está en el conjunto y es mayor que c.</span>';
+      s+='<span>Sube la cota hasta que ningún elemento la supere. La menor posición donde lo logra es el supremo, '+d.sup+'.</span>';
+    }
+    $('#c7a-out').innerHTML=s;
+  }
+  let arr=false;
+  const mover=ev=>{if(!Fx)return;const r=$('#c7a-cv').getBoundingClientRect();let k=Math.round(Fx.inv(ev.clientX-r.left)*1000);k=Math.max(-500,Math.min(2500,k));$('#c7a-c').value=k;leer();};
+  $('#c7a-cv').addEventListener('pointerdown',ev=>{arr=true;mover(ev);});
+  window.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  window.addEventListener('pointerup',()=>{arr=false;});
+  $('#c7a-c').addEventListener('input',leer);$('#c7a-set').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const A=()=>+$('#c7b-a').value,D=()=>+$('#c7b-d').value,M=()=>+$('#c7b-m').value;
+  const miles=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  // Escribe el entero N dividido entre 10^d como decimal con coma (exacto).
+  function decimal(N,d){let s=N.toString();if(d===0)return miles(s);s=s.padStart(d+1,'0');const e=s.slice(0,-d),f=s.slice(-d).replace(/0+$/,'');return miles(e)+(f?','+f:'');}
+  function calcular(){
+    const a=BigInt(A()),d=D(),m=BigInt(M()),P=10n**BigInt(d);
+    const num=m*P;            // M / ε = M·10^d / a
+    const q=num/a,r=num%a;     // n = q + 1
+    return {a,d,m,P,q,r,n:q+1n};
+  }
+  const dibujar=canvasWidget($('#c7b-cv'),w=>w<520?.62:.34,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const c=calcular(),pl=16,pr=16,W=w-pl-pr;
+    const rosa=tok('--c-apl'),verde=tok('--good'),rojo=tok('--warm'),gris=tok('--muted');
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';
+    // Fila 1: la recta completa de 0 a 1,15·M
+    const y1=h*.27,L=Number(c.m)*1.15,X=x=>pl+x/L*W;
+    ctx.strokeStyle=gris;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y1);ctx.lineTo(w-pr,y1);ctx.stroke();
+    const eps=Number(c.a)/Math.pow(10,c.d),n=Number(c.n);
+    if(n<=80){
+      for(let k=0;k<n;k++){const x0=X(k*eps),x1=X((k+1)*eps);ctx.strokeStyle=k===n-1?verde:rosa;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(x0,y1);ctx.quadraticCurveTo((x0+x1)/2,y1-Math.min(26,(x1-x0)*.8+4),x1,y1);ctx.stroke();}
+    }else{
+      ctx.fillStyle=rosa;ctx.globalAlpha=.35;ctx.fillRect(pl,y1-7,X(n*eps)-pl,14);ctx.globalAlpha=1;
+      ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.fillText(miles(c.n.toString())+' pasos: demasiados para dibujarlos uno por uno',pl,y1-20);
+    }
+    ctx.strokeStyle=rojo;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(Number(c.m)),y1-14);ctx.lineTo(X(Number(c.m)),y1+14);ctx.stroke();
+    ctx.fillStyle=gris;ctx.textAlign='center';ctx.fillText('0',X(0),y1+24);ctx.fillStyle=rojo;ctx.fillText('M = '+M(),X(Number(c.m)),y1+24);
+    // Fila 2: lupa alrededor de M, en unidades de ε. (n−1)ε − M = −(r/a)ε  y  nε − M = (1 − r/a)ε
+    const y2=h*.74,fr=Number(c.r)/Number(c.a),U=W/4.2,cx=pl+W*.55,XZ=t=>cx+t*U; // t = posición relativa a M, en pasos
+    ctx.strokeStyle=gris;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y2);ctx.lineTo(w-pr,y2);ctx.stroke();
+    ctx.fillStyle=gris;ctx.textAlign='left';ctx.fillText('lupa sobre M (cada arco es un paso ε):',pl,y2-46);
+    const marcas=[[-fr-1,'n − 2'],[-fr,'n − 1'],[1-fr,'n']];
+    if(n>=3){const x0=XZ(-fr-2),x1=XZ(-fr-1);ctx.strokeStyle=rosa;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(x0,y2);ctx.quadraticCurveTo((x0+x1)/2,y2-28,x1,y2);ctx.stroke();}
+    for(let i=0;i<2;i++){const t0=marcas[i][0],t1=marcas[i+1][0];if(n-2+i<1)continue;const x0=XZ(t0),x1=XZ(t1);ctx.strokeStyle=i===1?verde:rosa;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(x0,y2);ctx.quadraticCurveTo((x0+x1)/2,y2-28,x1,y2);ctx.stroke();}
+    marcas.forEach(([t,lab],i)=>{if(n-2+i<0)return;ctx.fillStyle=i===2?verde:tok('--ink');ctx.beginPath();ctx.arc(XZ(t),y2,4,0,7);ctx.fill();ctx.textAlign='center';ctx.fillText(lab,XZ(t),y2+18);});
+    ctx.strokeStyle=rojo;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(XZ(0),y2-16);ctx.lineTo(XZ(0),y2+30);ctx.stroke();
+    ctx.fillStyle=rojo;ctx.textAlign='center';ctx.fillText('M',XZ(0),y2+38);
+  });
+  function leer(){
+    const c=calcular();
+    $('#c7b-a-o').textContent=A();$('#c7b-d-o').textContent=D();$('#c7b-m-o').textContent=M();
+    dibujar();
+    const eps=decimal(c.a,c.d);
+    const antes=decimal(c.q*c.a,c.d),despues=decimal(c.n*c.a,c.d);
+    let s='<span>ε = '+eps+'   M = '+M()+'</span>';
+    s+='<span class="big">n = ⌊M/ε⌋ + 1 = '+miles(c.n.toString())+' pasos</span>';
+    s+='<span class="ok">n·ε = '+despues+' &gt; '+M()+'</span>';
+    s+='<span>(n − 1)·ε = '+antes+' ≤ '+M()+(c.r===0n?'  (cae justo en M: por eso hace falta un paso más)':'')+'</span>';
+    s+='<span>El número n tiene '+c.n.toString().length+' cifras. Ningún ε &gt; 0, por pequeño que sea, deja a M fuera de alcance: los naturales no tienen techo.</span>';
+    $('#c7b-out').innerHTML=s;
+  }
+  ['#c7b-a','#c7b-d','#c7b-m'].forEach(id=>$(id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  // a = KA/1000, b = KB/1000, todo con enteros exactos.
+  const KA=()=>+$('#c7d-a').value,KB=()=>+$('#c7d-b').value,N=()=>+$('#c7d-n').value;
+  const coma=k=>{const e=Math.floor(k/1000),f=String(k%1000).padStart(3,'0');return e+','+f;};
+  const fl=(p,q)=>Math.floor(p/q); // p, q enteros positivos
+  function marcas(ka,kb,n){ // enteros m con n·ka < 1000·m < n·kb
+    const lo=fl(n*ka,1000)+1,hi=fl(n*kb-1,1000);
+    return {lo,hi,cuantas:Math.max(0,hi-lo+1)};
+  }
+  const garant=(ka,kb)=>fl(1000,kb-ka)+1; // n > 1/(b − a) = 1000/(kb − ka)
+  function menor(ka,kb){for(let n=1;n<=1001;n++)if(marcas(ka,kb,n).cuantas>0)return n;return null;}
+  let geo=null;
+  const dibujar=canvasWidget($('#c7d-cv'),w=>w<520?.66:.36,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const ka=KA(),kb=KB(),n=N(),a=ka/1000,b=kb/1000,pl=18,pr=18,W=w-pl-pr;
+    const azul=tok('--accent'),gris=tok('--muted'),verde=tok('--good'),rojo=tok('--warm');
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';ctx.textAlign='center';
+    // Fila 1: de 0 a 2
+    const y1=h*.24,X=x=>pl+x/2*W;geo={X,inv:px=>(px-pl)/W*2,y1};
+    ctx.strokeStyle=gris;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y1);ctx.lineTo(w-pr,y1);ctx.stroke();
+    ctx.fillStyle=gris;[0,1,2].forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),y1-4);ctx.lineTo(X(v),y1+4);ctx.stroke();ctx.fillText(String(v),X(v),y1+18);});
+    ctx.fillStyle=azul;ctx.globalAlpha=.25;ctx.fillRect(X(a),y1-8,Math.max(1,X(b)-X(a)),16);ctx.globalAlpha=1;
+    [[a,'a'],[b,'b']].forEach(([v,t],i)=>{ctx.beginPath();ctx.arc(X(v),y1,7,0,7);ctx.fillStyle=azul;ctx.fill();ctx.fillText(t,X(v)+(i?10:-10),y1-16);});
+    // Fila 2: lupa sobre [a − (b−a)/2, b + (b−a)/2]
+    const y2=h*.7,ancho=b-a,z0=a-ancho*.5,z1=b+ancho*.5,XZ=x=>pl+(x-z0)/(z1-z0)*W;
+    ctx.strokeStyle=gris;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y2);ctx.lineTo(w-pr,y2);ctx.stroke();
+    ctx.fillStyle=azul;ctx.globalAlpha=.18;ctx.fillRect(XZ(a),y2-22,XZ(b)-XZ(a),44);ctx.globalAlpha=1;
+    const k0=Math.ceil(z0*n),k1=Math.floor(z1*n),sep=W/((z1-z0)*n);
+    if(k1-k0<=400){for(let k=k0;k<=k1;k++){ctx.strokeStyle=gris;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(XZ(k/n),y2-8);ctx.lineTo(XZ(k/n),y2+8);ctx.stroke();}}
+    const m=fl(n*ka,1000)+1,dentro=1000*m<n*kb,xm=XZ(m/n);
+    if(xm<=w-pr+1){ctx.strokeStyle=dentro?verde:rojo;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(xm,y2-18);ctx.lineTo(xm,y2+18);ctx.stroke();ctx.fillStyle=dentro?verde:rojo;ctx.fillText(m+'/'+n,Math.min(w-30,Math.max(30,xm)),y2-30);}
+    else{ctx.fillStyle=rojo;ctx.textAlign='right';ctx.fillText(m+'/'+n+' →',w-pr,y2-30);ctx.textAlign='center';}
+    ctx.fillStyle=azul;ctx.fillText('a',XZ(a),y2+32);ctx.fillText('b',XZ(b),y2+32);
+    ctx.fillStyle=gris;ctx.textAlign='left';ctx.fillText('lupa sobre (a, b): '+(k1-k0>400?'marcas demasiado juntas para dibujarlas':'separación entre marcas '+(sep<1?'menor que un píxel':Math.round(sep)+' px')),pl,h-10);
+  });
+  function leer(src){
+    let ka=KA(),kb=KB();
+    if(ka>=kb){if(src==='b'){ka=kb-1;$('#c7d-a').value=ka;}else{kb=ka+1;$('#c7d-b').value=kb;}}
+    const n=N(),g=garant(ka,kb),mn=menor(ka,kb),mk=marcas(ka,kb,n),m=fl(n*ka,1000)+1,dentro=1000*m<n*kb;
+    $('#c7d-a-o').textContent=coma(ka);$('#c7d-b-o').textContent=coma(kb);$('#c7d-n-o').textContent=n;
+    dibujar();
+    let s='<span>a = '+coma(ka)+'   b = '+coma(kb)+'   b − a = '+coma(kb-ka)+'   1/n = 1/'+n+'</span>';
+    s+='<span>m = ⌊n·a⌋ + 1 = ⌊'+(n*ka/1000).toString().replace('.',',')+'⌋ + 1 = '+m+'</span>';
+    if(dentro)s+='<span class="ok">m/n = '+m+'/'+n+' cae entre a y b: a &lt; '+m+'/'+n+' &lt; b. Hay '+mk.cuantas+' marca'+(mk.cuantas>1?'s':'')+' k/n adentro.</span>';
+    else s+='<span class="warn">m/n = '+m+'/'+n+' ya no es menor que b: con paso 1/'+n+' la regla salta por encima del intervalo.</span>';
+    s+='<span>Arquímedes garantiza que sirve todo n &gt; 1/(b − a): el menor así es n = '+g+(n>=g?' (tu n lo cumple)':'')+'.</span>';
+    s+='<span>El menor n que de verdad funciona es '+mn+(mn<g?': a veces alcanza con menos de lo garantizado, porque a puede estar justo antes de una marca.':'.')+'</span>';
+    $('#c7d-out').innerHTML=s;
+  }
+  $('#c7d-garant').addEventListener('click',()=>{$('#c7d-n').value=garant(KA(),KB());leer();});
+  $('#c7d-minimo').addEventListener('click',()=>{$('#c7d-n').value=menor(KA(),KB());leer();});
+  let arr=null;
+  const pos=ev=>{const r=$('#c7d-cv').getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top};};
+  $('#c7d-cv').addEventListener('pointerdown',ev=>{if(!geo)return;const p=pos(ev);if(Math.abs(p.y-geo.y1)>30)return;
+    const da=Math.abs(p.x-geo.X(KA()/1000)),db=Math.abs(p.x-geo.X(KB()/1000));arr=da<=db?'a':'b';mover(ev);});
+  const mover=ev=>{const p=pos(ev);let k=Math.round(geo.inv(p.x)*1000);
+    if(arr==='a'){k=Math.max(0,Math.min(KB()-1,k));$('#c7d-a').value=k;}else{k=Math.max(KA()+1,Math.min(2000,k));$('#c7d-b').value=k;}leer(arr);};
+  window.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  window.addEventListener('pointerup',()=>{arr=null;});
+  $('#c7d-a').addEventListener('input',()=>leer('a'));$('#c7d-b').addEventListener('input',()=>leer('b'));$('#c7d-n').addEventListener('input',()=>leer());
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const gcd=(a,b)=>{a=a<0n?-a:a;while(b){[a,b]=[b,a%b];}return a;};
+  const red=(p,q)=>{const g=gcd(p,q);return [p/g,q/g];};
+  // decimal exacto truncado de p/q (p, q > 0), con coma
+  function dec(p,q,d){const e=p/q;let r=p%q,s='';for(let i=0;i<d;i++){r*=10n;s+=(r/q).toString();r%=q;}return e.toString()+','+s;}
+  const corto=x=>{const s=x.toString();return s.length>40?s.slice(0,18)+'…'+s.slice(-18)+' ('+s.length+' cifras)':s;};
+  let hist=[],p=2000n,q=1000n;
+  function inicio(){const k=BigInt(+$('#c7e-s').value);[p,q]=red(k,1000n);hist=[[p,q]];}
+  function rama(p,q){ // devuelve el número nuevo según la demostración
+    const s2n=p*p,s2d=q*q;
+    if(s2n<2n*s2d){ // s² < 2: h = (2q² − p²)/(q(2p + q)), s + h = (p² + pq + 2q²)/(q(2p + q))
+      const [hn,hd]=red(2n*q*q-p*p,q*(2n*p+q));const [np,nq]=red(p*p+p*q+2n*q*q,q*(2n*p+q));
+      return {tipo:'abajo',hn,hd,np,nq};
+    }
+    // s² > 2: k = (p² − 2q²)/(2pq), s − k = (p² + 2q²)/(2pq)
+    const [kn,kd]=red(p*p-2n*q*q,2n*p*q);const [np,nq]=red(p*p+2n*q*q,2n*p*q);
+    return {tipo:'arriba',hn:kn,hd:kd,np,nq};
+  }
+  const R2=Math.SQRT2;
+  const dibujar=canvasWidget($('#c7e-cv'),w=>w<520?.62:.32,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    if(!hist.length)return;
+    const pl=18,pr=18,W=w-pl-pr,gris=tok('--muted'),azul=tok('--accent'),rosa=tok('--c-apl');
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';ctx.textAlign='center';
+    const val=([a,b])=>Number(a*1000000000000n/b)/1e12;
+    const fila=(y,x0,x1,etq)=>{const X=x=>pl+(x-x0)/(x1-x0)*W;
+      ctx.strokeStyle=gris;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(w-pr,y);ctx.stroke();
+      ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(R2),y-22);ctx.lineTo(X(R2),y+22);ctx.stroke();ctx.setLineDash([]);
+      hist.forEach((f,i)=>{const v=val(f);if(v<x0||v>x1)return;const ult=i===hist.length-1;ctx.beginPath();ctx.arc(X(v),y,ult?6.5:4,0,7);ctx.fillStyle=f[0]*f[0]<2n*f[1]*f[1]?azul:rosa;ctx.fill();});
+      ctx.fillStyle=gris;ctx.textAlign='left';ctx.fillText(etq,pl,y-32);ctx.textAlign='center';return X;};
+    const X=fila(h*.3,1,2,'la recta de 1 a 2');
+    ctx.fillStyle=gris;ctx.fillText('1',X(1),h*.3+20);ctx.fillText('2',X(2),h*.3+20);ctx.fillText('√2',X(R2),h*.3+30);
+    const ult=val(hist[hist.length-1]);let wz=Math.max(Math.abs(ult-R2)*1.6,2e-12);
+    const XZ=fila(h*.76,R2-wz,R2+wz,'lupa alrededor de √2 (ancho '+(2*wz).toExponential(1).replace('.',',')+')');
+    ctx.fillStyle=gris;ctx.fillText('√2',XZ(R2),h*.76+30);
+  });
+  function leer(){
+    $('#c7e-s-o').textContent=dec(BigInt(+$('#c7e-s').value),1000n,3);
+    dibujar();
+    const r=rama(p,q),cifras=q.toString().length;
+    let s='<span>Paso '+(hist.length-1)+'. s = '+corto(p)+' / '+corto(q)+' ≈ '+dec(p,q,15)+'</span>';
+    s+='<span>s² ≈ '+dec(p*p,q*q,15)+(r.tipo==='abajo'?'  &lt; 2':'  &gt; 2')+'</span>';
+    if(r.tipo==='abajo'){
+      s+='<span>Rama s² &lt; 2: h = (2 − s²)/(2s + 1) ≈ '+dec(r.hn,r.hd,15)+'</span>';
+      s+='<span class="big">s + h ≈ '+dec(r.np,r.nq,15)+' y (s + h)² ≈ '+dec(r.np*r.np,r.nq*r.nq,15)+' &lt; 2</span>';
+      s+='<span class="warn">s + h está en el conjunto y es mayor que s: s no es cota. Contradicción.</span>';
+    }else{
+      s+='<span>Rama s² &gt; 2: k = (s² − 2)/(2s) ≈ '+dec(r.hn,r.hd,15)+'</span>';
+      s+='<span class="big">s − k ≈ '+dec(r.np,r.nq,15)+' y (s − k)² ≈ '+dec(r.np*r.np,r.nq*r.nq,15)+' &gt; 2</span>';
+      s+='<span class="warn">s − k sigue siendo cota y es menor que s: s no es la menor. Contradicción.</span>';
+    }
+    s+='<span>El denominador de s tiene '+cifras+' cifra'+(cifras>1?'s':'')+'. Ningún racional tiene cuadrado exactamente 2, así que siempre cae en una de las dos ramas: el supremo no es racional.</span>';
+    $('#c7e-out').innerHTML=s;
+    const tope=cifras>300;$('#c7e-paso').disabled=tope;
+    if(tope)$('#c7e-out').innerHTML+='<span>Las fracciones ya tienen más de 300 cifras: el laboratorio se detiene aquí, pero la rama siguiente existiría igual.</span>';
+  }
+  $('#c7e-s').addEventListener('input',()=>{inicio();leer();});
+  $('#c7e-reset').addEventListener('click',()=>{inicio();leer();});
+  $('#c7e-paso').addEventListener('click',()=>{const r=rama(p,q);p=r.np;q=r.nq;hist.push([p,q]);leer();});
+  inicio();leer();
+})();
+</script>
+</body>
+</html>
