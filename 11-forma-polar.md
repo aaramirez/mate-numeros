@@ -185,7 +185,7 @@ Con $s^2 = 1 - c^2$ salen las versiones conocidas: $\cos 3\theta = 4\cos^3\theta
 
 ## Raíces n-ésimas de un complejo
 
-Una **raíz n-ésima** (*n-th root*) de $z$ es un número $w$ con $w^n = z$. En los reales positivos hay una sola raíz positiva ([Teorema 7.14](https://aaramirez.github.io/mate-numeros/07-supremo.html.html#c07-raices)). En los complejos la situación es otra, y es justo la que el [capítulo 10](https://aaramirez.github.io/mate-numeros/10-complejos.html) prometió resolver: las dos raíces cuadradas de $-1$, las tres raíces cúbicas de $2 + 11i$. La fórmula de De Moivre las encuentra todas: si $w^n = z$, el módulo de $w$ es la raíz $n$-ésima real de $|z|$ y el ángulo de $w$ es una $n$-ésima parte de un ángulo de $z$. Como $z$ tiene infinitos ángulos, hay varios candidatos, y resultan ser exactamente $n$.
+Una **raíz n-ésima** (*n-th root*) de $z$ es un número $w$ con $w^n = z$. En los reales positivos hay una sola raíz positiva ([Teorema 7.14](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-raices)). En los complejos la situación es otra, y es justo la que el [capítulo 10](https://aaramirez.github.io/mate-numeros/10-complejos.html) prometió resolver: las dos raíces cuadradas de $-1$, las tres raíces cúbicas de $2 + 11i$. La fórmula de De Moivre las encuentra todas: si $w^n = z$, el módulo de $w$ es la raíz $n$-ésima real de $|z|$ y el ángulo de $w$ es una $n$-ésima parte de un ángulo de $z$. Como $z$ tiene infinitos ángulos, hay varios candidatos, y resultan ser exactamente $n$.
 
 **Teorema 11.9** (las n raíces n-ésimas). Sea $z = r(\cos\theta + i\operatorname{sen}\theta) \ne 0$ y $n \ge 1$. Entonces $z$ tiene exactamente $n$ raíces $n$-ésimas distintas:
 
@@ -436,7 +436,7 @@ Para polinomios reales hay una versión más cercana a lo que se estudia en cál
 
 **Corolario 11.19** (factores reales de grado 1 o 2). Todo polinomio con coeficientes **reales** es un producto de polinomios reales de grado 1 o 2.
 
-**Demostración · [Corolario 11.19](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-real).** Por el [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion) se factoriza en lineales complejas. Las raíces reales dan factores reales $z - c$. Una raíz no real $z_0$ viene acompañada de su conjugada $\bar z_0$ (por el [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html.html#c10-raices-conjugadas)), y el producto $(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2$ tiene coeficientes reales. $\blacksquare$
+**Demostración · [Corolario 11.19](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-real).** Por el [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion) se factoriza en lineales complejas. Las raíces reales dan factores reales $z - c$. Una raíz no real $z_0$ viene acompañada de su conjugada $\bar z_0$ (por el [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas)), y el producto $(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2$ tiene coeficientes reales. $\blacksquare$
 
 ∎
 

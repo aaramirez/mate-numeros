@@ -37,7 +37,7 @@ $$
 A = \{n \in \mathbb{N} : \text{ningún } k \le n \text{ pertenece a } C\}.
 $$
 
-El $0 \in A$: si $0 \in C$, sería el mínimo, porque $0 \le c$ para todo $c$. Supongamos $n \in A$. Un $k \le S(n)$ cumple $k \le n$ o $k = S(n)$: si fuera $n < k$, por la [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html.html#c01-compatible) sería $S(n) \le k$ y, junto con $k \le S(n)$, $k = S(n)$. Entonces los únicos candidatos nuevos son $S(n)$ mismo, y si $S(n)$ estuviera en $C$ sería su mínimo (todo lo menor que él es $\le n$ y está fuera de $C$). Luego $S(n) \notin C$ y $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. Pero $C$ no es vacío: si $c \in C$, entonces $c \in A$ y $c \le c$ es un elemento de $C$ menor o igual que $c$, contra la definición de $A$. $\blacksquare$
+El $0 \in A$: si $0 \in C$, sería el mínimo, porque $0 \le c$ para todo $c$. Supongamos $n \in A$. Un $k \le S(n)$ cumple $k \le n$ o $k = S(n)$: si fuera $n < k$, por la [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible) sería $S(n) \le k$ y, junto con $k \le S(n)$, $k = S(n)$. Entonces los únicos candidatos nuevos son $S(n)$ mismo, y si $S(n)$ estuviera en $C$ sería su mínimo (todo lo menor que él es $\le n$ y está fuera de $C$). Luego $S(n) \notin C$ y $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. Pero $C$ no es vacío: si $c \in C$, entonces $c \in A$ y $c \le c$ es un elemento de $C$ menor o igual que $c$, contra la definición de $A$. $\blacksquare$
 
 ∎
 

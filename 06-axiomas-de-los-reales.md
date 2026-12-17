@@ -21,7 +21,7 @@ En los capítulos anteriores cada sistema numérico se **construyó** a partir d
 
 > **Imagínalo así.** Para jugar al ajedrez no importa si las piezas son de madera, de plástico o píxeles en una pantalla. Importa cómo se mueve cada una. Un tablero de madera y una aplicación son «el mismo juego» porque cumplen las mismas reglas. Los axiomas de los reales son las reglas del juego: cualquier objeto que las cumpla sirve como recta real, y todo lo que se demuestre desde las reglas vale en todos ellos.
 
-Las reglas se agrupan en tres bloques. El primero dice cómo se suma y se multiplica. Es la misma definición de cuerpo del capítulo 4 ([Definición 4.8](https://aaramirez.github.io/mate-numeros/04-racionales.html.html#c04-def-cuerpo)); se repite aquí porque este capítulo numera sus axiomas y los usa uno por uno.
+Las reglas se agrupan en tres bloques. El primero dice cómo se suma y se multiplica. Es la misma definición de cuerpo del capítulo 4 ([Definición 4.8](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-def-cuerpo)); se repite aquí porque este capítulo numera sus axiomas y los usa uno por uno.
 
 **Definición 6.1** (cuerpo). Un **cuerpo** (*field*) es un conjunto $K$ con dos operaciones, suma $+$ y producto $\cdot$, y dos elementos distintos $0$ y $1$, que cumplen para todos $a, b, c \in K$:
 

@@ -831,7 +831,7 @@ $$
 A = \{n \in \mathbb{N} : \text{ningún } k \le n \text{ pertenece a } C\}.
 $$
 
-El $0 \in A$: si $0 \in C$, sería el mínimo, porque $0 \le c$ para todo $c$. Supongamos $n \in A$. Un $k \le S(n)$ cumple $k \le n$ o $k = S(n)$: si fuera $n < k$, por la [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html.html#c01-compatible) sería $S(n) \le k$ y, junto con $k \le S(n)$, $k = S(n)$. Entonces los únicos candidatos nuevos son $S(n)$ mismo, y si $S(n)$ estuviera en $C$ sería su mínimo (todo lo menor que él es $\le n$ y está fuera de $C$). Luego $S(n) \notin C$ y $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. Pero $C$ no es vacío: si $c \in C$, entonces $c \in A$ y $c \le c$ es un elemento de $C$ menor o igual que $c$, contra la definición de $A$. $\blacksquare$
+El $0 \in A$: si $0 \in C$, sería el mínimo, porque $0 \le c$ para todo $c$. Supongamos $n \in A$. Un $k \le S(n)$ cumple $k \le n$ o $k = S(n)$: si fuera $n < k$, por la [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible) sería $S(n) \le k$ y, junto con $k \le S(n)$, $k = S(n)$. Entonces los únicos candidatos nuevos son $S(n)$ mismo, y si $S(n)$ estuviera en $C$ sería su mínimo (todo lo menor que él es $\le n$ y está fuera de $C$). Luego $S(n) \notin C$ y $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. Pero $C$ no es vacío: si $c \in C$, entonces $c \in A$ y $c \le c$ es un elemento de $C$ menor o igual que $c$, contra la definición de $A$. $\blacksquare$
 
 ∎
 
@@ -3048,7 +3048,7 @@ En los capítulos anteriores cada sistema numérico se **construyó** a partir d
 
 > **Imagínalo así.** Para jugar al ajedrez no importa si las piezas son de madera, de plástico o píxeles en una pantalla. Importa cómo se mueve cada una. Un tablero de madera y una aplicación son «el mismo juego» porque cumplen las mismas reglas. Los axiomas de los reales son las reglas del juego: cualquier objeto que las cumpla sirve como recta real, y todo lo que se demuestre desde las reglas vale en todos ellos.
 
-Las reglas se agrupan en tres bloques. El primero dice cómo se suma y se multiplica. Es la misma definición de cuerpo del capítulo 4 ([Definición 4.8](https://aaramirez.github.io/mate-numeros/04-racionales.html.html#c04-def-cuerpo)); se repite aquí porque este capítulo numera sus axiomas y los usa uno por uno.
+Las reglas se agrupan en tres bloques. El primero dice cómo se suma y se multiplica. Es la misma definición de cuerpo del capítulo 4 ([Definición 4.8](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-def-cuerpo)); se repite aquí porque este capítulo numera sus axiomas y los usa uno por uno.
 
 **Definición 6.1** (cuerpo). Un **cuerpo** (*field*) es un conjunto $K$ con dos operaciones, suma $+$ y producto $\cdot$, y dos elementos distintos $0$ y $1$, que cumplen para todos $a, b, c \in K$:
 
@@ -4111,7 +4111,7 @@ Una oferta de trabajo dice: «Se busca persona de 25 años, con 40 años de expe
 Quedan dos preguntas abiertas, y cada una pesa.
 
 - **Existencia.** ¿Hay algún cuerpo ordenado completo? Si no lo hubiera, «para todo real…» sería una frase sobre nada, y todos los teoremas de los capítulos 6 y 7 serían ciertos de manera vacía.
-- **Unicidad.** Si hay uno, ¿hay uno solo, salvo cambiar los nombres de los elementos? Si hubiera dos esencialmente distintos, «los reales» no designaría un objeto. El [capítulo 1](https://aaramirez.github.io/mate-numeros/01-naturales.html) tuvo la misma pregunta con los naturales y la respondió con el [Corolario 1.6](https://aaramirez.github.io/mate-numeros/01-naturales.html.html#c01-categoricidad): todos los sistemas de Peano son iguales.
+- **Unicidad.** Si hay uno, ¿hay uno solo, salvo cambiar los nombres de los elementos? Si hubiera dos esencialmente distintos, «los reales» no designaría un objeto. El [capítulo 1](https://aaramirez.github.io/mate-numeros/01-naturales.html) tuvo la misma pregunta con los naturales y la respondió con el [Corolario 1.6](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-categoricidad): todos los sistemas de Peano son iguales.
 
 La respuesta a la existencia es una **construcción**: partir de los racionales, que ya existen, y fabricar con ellos un cuerpo ordenado completo. Es el tercer escalón de una escalera que ya conoces. Los enteros fueron clases de pares de naturales, y los racionales, clases de pares de enteros. Con los reales el material cambia: un par de racionales, o cualquier cantidad finita de ellos, solo produce una lista numerable de objetos, y la última sección de este capítulo mostrará que los reales no caben en una lista. Cada real tiene que estar hecho de **infinitos** racionales: un conjunto de racionales (una cortadura) o una sucesión infinita de racionales (una sucesión de Cauchy).
 
@@ -4145,7 +4145,7 @@ La condición (C3) evita contar dos veces un mismo corte (sin ella, $\{q\le 1\}$
 
 **Ejemplo 8.3** (la cortadura de una fracción). Para cada $r\in\mathbb{Q}$, el conjunto $r^*=\{q\in\mathbb{Q}:q<r\}$ es una cortadura. (C1): $r-1\in r^*$ y $r\notin r^*$. (C2) es transitividad. (C3): si $p<r$, el promedio $\tfrac{p+r}2$ está entre $p$ y $r$ (densidad de los racionales, [capítulo 4](https://aaramirez.github.io/mate-numeros/04-racionales.html)). Así cada racional produce una cortadura; $0^*$ y $1^*$ serán el cero y el uno de $\mathcal{D}$.
 
-**Ejemplo 8.4** (la cortadura de √2). $S=\{q\in\mathbb{Q}:q<0\text{ o }q^2<2\}$ es una cortadura. (C1): $1\in S$ y $2\notin S$. (C2): si $p\in S$ y $q<p$, o $q<0$, o $0\le q<p$ y entonces $q^2<p^2<2$. (C3): si $p<0$, el número $0$ está en $S$ y es mayor; si $p\ge0$, el [Lema 5.7](https://aaramirez.github.io/mate-numeros/05-irracionales.html.html#c05-funcion-mejora) da una fracción $f(p)>p$ con $f(p)^2<2$. Y no es de la forma $r^*$ para ningún $r$: por el [Teorema 5.8](https://aaramirez.github.io/mate-numeros/05-irracionales.html.html#c05-sin-supremo), los elementos de $S$ no tienen una menor cota racional. Es un corte en un hueco.
+**Ejemplo 8.4** (la cortadura de √2). $S=\{q\in\mathbb{Q}:q<0\text{ o }q^2<2\}$ es una cortadura. (C1): $1\in S$ y $2\notin S$. (C2): si $p\in S$ y $q<p$, o $q<0$, o $0\le q<p$ y entonces $q^2<p^2<2$. (C3): si $p<0$, el número $0$ está en $S$ y es mayor; si $p\ge0$, el [Lema 5.7](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-funcion-mejora) da una fracción $f(p)>p$ con $f(p)^2<2$. Y no es de la forma $r^*$ para ningún $r$: por el [Teorema 5.8](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-sin-supremo), los elementos de $S$ no tienen una menor cota racional. Es un corte en un hueco.
 
 Contraejemplos, uno por condición. $\varnothing$ y $\mathbb{Q}$ fallan (C1). $\{q:q>1\}$ falla (C2): contiene a $2$ pero no a $0$. $\{q:q\le1\}$ falla (C3): su máximo es $1$.
 
@@ -4351,9 +4351,9 @@ Primera consecuencia: **cada real es el supremo de los racionales que tiene a su
 
 ∎
 
-La segunda: la cortadura $S$ del hueco de $\sqrt2$ es, de verdad, la raíz de $2$ en $\mathcal{D}$. El [Teorema 7.13](https://aaramirez.github.io/mate-numeros/07-supremo.html.html#c07-raiz2) ya demostró que en un cuerpo ordenado completo existe un único $t>0$ con $t^2=2$, así que existe en $\mathcal{D}$. Ese $t$ es la cortadura $S$ del [Ejemplo 8.4](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ej-raiz2): para un racional positivo $q$, $q\in t$ equivale a $q^*<t$, que equivale a $q^2<t^2=2$ porque elevar al cuadrado respeta el orden entre positivos; y los $q\le0$ están en $t$ porque $t>0^*$. El hueco ya no es un hueco: es un punto de $\mathcal{D}$.
+La segunda: la cortadura $S$ del hueco de $\sqrt2$ es, de verdad, la raíz de $2$ en $\mathcal{D}$. El [Teorema 7.13](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-raiz2) ya demostró que en un cuerpo ordenado completo existe un único $t>0$ con $t^2=2$, así que existe en $\mathcal{D}$. Ese $t$ es la cortadura $S$ del [Ejemplo 8.4](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ej-raiz2): para un racional positivo $q$, $q\in t$ equivale a $q^*<t$, que equivale a $q^2<t^2=2$ porque elevar al cuadrado respeta el orden entre positivos; y los $q\le0$ están en $t$ porque $t>0^*$. El hueco ya no es un hueco: es un punto de $\mathcal{D}$.
 
-**Observación 8.19** (el ínfimo no es la intersección). En $\mathcal{D}$ hay ínfimos (el [Corolario 7.7](https://aaramirez.github.io/mate-numeros/07-supremo.html.html#c07-infimo) vale en cualquier cuerpo ordenado completo), pero no son simplemente la intersección. Por ejemplo, las cortaduras $(1+\tfrac1k)^*$ se intersecan en $\{q:q\le1\}$, que tiene máximo y no es cortadura; su ínfimo es $1^*$, la intersección sin su máximo. Es una asimetría de la definición, que usa solo el lado izquierdo.
+**Observación 8.19** (el ínfimo no es la intersección). En $\mathcal{D}$ hay ínfimos (el [Corolario 7.7](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-infimo) vale en cualquier cuerpo ordenado completo), pero no son simplemente la intersección. Por ejemplo, las cortaduras $(1+\tfrac1k)^*$ se intersecan en $\{q:q\le1\}$, que tiene máximo y no es cortadura; su ínfimo es $1^*$, la intersección sin su máximo. Es una asimetría de la definición, que usa solo el lado izquierdo.
 
 ### Práctica (en la terminal): El supremo es la unión: dos familias de cortaduras con fracciones exactas
 
@@ -4515,7 +4515,7 @@ Hay dos construcciones, cortaduras y sucesiones, y una definición axiomática. 
 
 La idea: un cuerpo ordenado completo $K$ contiene una copia de $\mathbb{Q}$, y cada elemento $x$ queda determinado por qué racionales hay a su izquierda. Eso lo manda a una cortadura, y a todo $K$ en $\mathcal{D}$, así que dos cuerpos completos son copias de $\mathcal{D}$ y por tanto uno del otro.
 
-Lo que hace falta primero. En un cuerpo ordenado $K$, los elementos $1,1+1,1+1+1,\dots$ son todos distintos ([Corolario 6.10](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html.html#c06-finito-no-ordenado)), así que $K$ contiene una copia de $\mathbb{Z}$ y de $\mathbb{Q}$: $\tfrac mn$ es $(m\cdot1)(n\cdot1)^{-1}$, y se escribe $r$ en lugar de $r\cdot1$. Si $K$ es completo, es arquimediano ([Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html.html#c07-arquimedes)) y $\mathbb{Q}$ es denso en $K$ ([Teorema 7.11](https://aaramirez.github.io/mate-numeros/07-supremo.html.html#c07-densidad)); ambos resultados se demostraron desde los axiomas de cuerpo ordenado completo, así que valen en $K$.
+Lo que hace falta primero. En un cuerpo ordenado $K$, los elementos $1,1+1,1+1+1,\dots$ son todos distintos ([Corolario 6.10](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-finito-no-ordenado)), así que $K$ contiene una copia de $\mathbb{Z}$ y de $\mathbb{Q}$: $\tfrac mn$ es $(m\cdot1)(n\cdot1)^{-1}$, y se escribe $r$ en lugar de $r\cdot1$. Si $K$ es completo, es arquimediano ([Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes)) y $\mathbb{Q}$ es denso en $K$ ([Teorema 7.11](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad)); ambos resultados se demostraron desde los axiomas de cuerpo ordenado completo, así que valen en $K$.
 
 **Proposición 8.24** (un cuerpo completo es el de las cortaduras). Sea $K$ un cuerpo ordenado completo. La función $\psi\colon K\to\mathcal{D}$ dada por $\psi(x)=\{r\in\mathbb{Q}:r<x\}$ es una biyección que cumple $x<y\Leftrightarrow\psi(x)<\psi(y)$, $\psi(x+y)=\psi(x)+\psi(y)$ y $\psi(xy)=\psi(x)\psi(y)$.
 
@@ -4527,7 +4527,7 @@ Lo que hace falta primero. En un cuerpo ordenado $K$, los elementos $1,1+1,1+1+1
 
 *Suma.* Si $r<x$ y $s<y$, entonces $r+s<x+y$: $\psi(x)+\psi(y)\subseteq\psi(x+y)$. Recíprocamente, sea $t<x+y$ racional y $\varepsilon=\tfrac{x+y-t}2>0$. Por la densidad hay un racional $r$ con $x-\varepsilon<r<x$, y $s=t-r<t-x+\varepsilon=y-\varepsilon<y$. Así $t=r+s\in\psi(x)+\psi(y)$.
 
-*Producto.* Si $x,y>0$: un $p\le rs$ con $0<r<x$, $0<s<y$ cumple $p<xy$, así $\psi(x)\psi(y)\subseteq\psi(xy)$. Recíprocamente, sea $t<xy$ racional. Si $t\le0$, es $t\le rs$ para cualesquiera racionales positivos $r<x$, $s<y$. Si $t>0$, entonces $\tfrac ty<x$ y hay un racional $r$ con $\tfrac ty<r<x$; entonces $\tfrac tr<y$ y hay un racional $s$ con $\tfrac tr<s<y$, y $t<rs$. Para otros signos, $\psi(0)=0^*$ y la suma dan $\psi(-x)=-\psi(x)$, y las reglas de los signos ([Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html.html#c06-signos)) reducen todo al caso positivo. $\blacksquare$
+*Producto.* Si $x,y>0$: un $p\le rs$ con $0<r<x$, $0<s<y$ cumple $p<xy$, así $\psi(x)\psi(y)\subseteq\psi(xy)$. Recíprocamente, sea $t<xy$ racional. Si $t\le0$, es $t\le rs$ para cualesquiera racionales positivos $r<x$, $s<y$. Si $t>0$, entonces $\tfrac ty<x$ y hay un racional $r$ con $\tfrac ty<r<x$; entonces $\tfrac tr<y$ y hay un racional $s$ con $\tfrac tr<s<y$, y $t<rs$. Para otros signos, $\psi(0)=0^*$ y la suma dan $\psi(-x)=-\psi(x)$, y las reglas de los signos ([Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos)) reducen todo al caso positivo. $\blacksquare$
 
 ∎
 
@@ -4547,7 +4547,7 @@ Lo que hace falta primero. En un cuerpo ordenado $K$, los elementos $1,1+1,1+1+1
 
 **Corolario 8.25** (los reales no tienen simetrías). El único isomorfismo de cuerpos ordenados de $\mathbb{R}$ en sí mismo es la identidad.
 
-La demostración es la unicidad del teorema con $K=L=\mathbb{R}$: $\theta$ fija los racionales y cada real queda fijo por el orden. El orden es en realidad consecuencia de las operaciones: si $x=y^2$, entonces $\varphi(x)=\varphi(y)^2\ge0$, así que todo homomorfismo de cuerpos $\mathbb{R}\to\mathbb{R}$ es creciente, y es la identidad. En cambio, $\mathbb{C}$ sí tiene un **automorfismo** (*automorphism*, un isomorfismo de un cuerpo consigo mismo) no trivial, la conjugación $z\mapsto\bar z$ del [capítulo 10](https://aaramirez.github.io/mate-numeros/10-complejos.html), porque en $\mathbb{C}$ no hay un orden que respetar. Da igual construir los reales con cortaduras, con sucesiones o de otro modo: todo lo que se dice con operaciones y orden es lo mismo. Es el fenómeno del [Corolario 1.6](https://aaramirez.github.io/mate-numeros/01-naturales.html.html#c01-categoricidad) para los naturales.
+La demostración es la unicidad del teorema con $K=L=\mathbb{R}$: $\theta$ fija los racionales y cada real queda fijo por el orden. El orden es en realidad consecuencia de las operaciones: si $x=y^2$, entonces $\varphi(x)=\varphi(y)^2\ge0$, así que todo homomorfismo de cuerpos $\mathbb{R}\to\mathbb{R}$ es creciente, y es la identidad. En cambio, $\mathbb{C}$ sí tiene un **automorfismo** (*automorphism*, un isomorfismo de un cuerpo consigo mismo) no trivial, la conjugación $z\mapsto\bar z$ del [capítulo 10](https://aaramirez.github.io/mate-numeros/10-complejos.html), porque en $\mathbb{C}$ no hay un orden que respetar. Da igual construir los reales con cortaduras, con sucesiones o de otro modo: todo lo que se dice con operaciones y orden es lo mismo. Es el fenómeno del [Corolario 1.6](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-categoricidad) para los naturales.
 
 ## Los reales no son numerables
 
@@ -6017,7 +6017,7 @@ Con $s^2 = 1 - c^2$ salen las versiones conocidas: $\cos 3\theta = 4\cos^3\theta
 
 ## Raíces n-ésimas de un complejo
 
-Una **raíz n-ésima** (*n-th root*) de $z$ es un número $w$ con $w^n = z$. En los reales positivos hay una sola raíz positiva ([Teorema 7.14](https://aaramirez.github.io/mate-numeros/07-supremo.html.html#c07-raices)). En los complejos la situación es otra, y es justo la que el [capítulo 10](https://aaramirez.github.io/mate-numeros/10-complejos.html) prometió resolver: las dos raíces cuadradas de $-1$, las tres raíces cúbicas de $2 + 11i$. La fórmula de De Moivre las encuentra todas: si $w^n = z$, el módulo de $w$ es la raíz $n$-ésima real de $|z|$ y el ángulo de $w$ es una $n$-ésima parte de un ángulo de $z$. Como $z$ tiene infinitos ángulos, hay varios candidatos, y resultan ser exactamente $n$.
+Una **raíz n-ésima** (*n-th root*) de $z$ es un número $w$ con $w^n = z$. En los reales positivos hay una sola raíz positiva ([Teorema 7.14](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-raices)). En los complejos la situación es otra, y es justo la que el [capítulo 10](https://aaramirez.github.io/mate-numeros/10-complejos.html) prometió resolver: las dos raíces cuadradas de $-1$, las tres raíces cúbicas de $2 + 11i$. La fórmula de De Moivre las encuentra todas: si $w^n = z$, el módulo de $w$ es la raíz $n$-ésima real de $|z|$ y el ángulo de $w$ es una $n$-ésima parte de un ángulo de $z$. Como $z$ tiene infinitos ángulos, hay varios candidatos, y resultan ser exactamente $n$.
 
 **Teorema 11.9** (las n raíces n-ésimas). Sea $z = r(\cos\theta + i\operatorname{sen}\theta) \ne 0$ y $n \ge 1$. Entonces $z$ tiene exactamente $n$ raíces $n$-ésimas distintas:
 
@@ -6268,7 +6268,7 @@ Para polinomios reales hay una versión más cercana a lo que se estudia en cál
 
 **Corolario 11.19** (factores reales de grado 1 o 2). Todo polinomio con coeficientes **reales** es un producto de polinomios reales de grado 1 o 2.
 
-**Demostración · [Corolario 11.19](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-real).** Por el [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion) se factoriza en lineales complejas. Las raíces reales dan factores reales $z - c$. Una raíz no real $z_0$ viene acompañada de su conjugada $\bar z_0$ (por el [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html.html#c10-raices-conjugadas)), y el producto $(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2$ tiene coeficientes reales. $\blacksquare$
+**Demostración · [Corolario 11.19](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-real).** Por el [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion) se factoriza en lineales complejas. Las raíces reales dan factores reales $z - c$. Una raíz no real $z_0$ viene acompañada de su conjugada $\bar z_0$ (por el [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas)), y el producto $(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2$ tiene coeficientes reales. $\blacksquare$
 
 ∎
 
