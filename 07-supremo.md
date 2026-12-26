@@ -45,7 +45,7 @@ Ejemplo: $\sup[1,3)=3$ e $\inf[1,3)=1$; el ínfimo es mínimo y el supremo no es
 
 **Proposición 7.3** (el supremo es único). Un conjunto tiene a lo sumo un supremo y a lo sumo un ínfimo.
 
-**Demostración · [Proposición 7.3](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-unico).** Si $s$ y $s'$ son supremos de $A$, los dos son cotas superiores. Por (ii) aplicado a $s$, $s\le s'$; aplicado a $s'$, $s'\le s$. Por la antisimetría del orden, $s=s'$. Para el ínfimo es igual. $\blacksquare$
+**Demostración · [Proposición 7.3](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-unico).** Si $s$ y $s'$ son supremos de $A$, los dos son cotas superiores. Por (ii) aplicado a $s$, $s\le s'$; aplicado a $s'$, $s'\le s$. Por la antisimetría del orden, $s=s'$. Para el ínfimo es igual.
 
 ∎
 
@@ -59,7 +59,7 @@ La idea de la demostración: «$s-\varepsilon$ no es cota» y «hay un elemento 
 
 **Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-eps).** ($\Rightarrow$) Si $s=\sup A$ y $\varepsilon>0$, entonces $s-\varepsilon<s$, así que $s-\varepsilon$ no es cota superior (si lo fuera, (ii) daría $s\le s-\varepsilon$). Que no sea cota quiere decir que algún $a\in A$ cumple $a>s-\varepsilon$.
 
-($\Leftarrow$) Sea $u$ una cota superior y supongamos $u<s$. Con $\varepsilon=s-u>0$, la hipótesis da $a\in A$ con $a>s-\varepsilon=u$, y $u$ no sería cota. Luego $s\le u$ para toda cota $u$: se cumple (ii). $\blacksquare$
+($\Leftarrow$) Sea $u$ una cota superior y supongamos $u<s$. Con $\varepsilon=s-u>0$, la hipótesis da $a\in A$ con $a>s-\varepsilon=u$, y $u$ no sería cota. Luego $s\le u$ para toda cota $u$: se cumple (ii).
 
 ∎
 
@@ -89,7 +89,7 @@ Este es el **axioma del supremo** o **axioma de completitud** (*least upper boun
 
 **Corolario 7.7** (la versión del ínfimo). Todo subconjunto de $\mathbb{R}$ no vacío y acotado inferiormente tiene ínfimo.
 
-**Demostración · [Corolario 7.7](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-infimo).** Si $A$ es no vacío y acotado inferiormente por $\ell$, entonces $-A$ es no vacío y acotado superiormente por $-\ell$. Por el axioma tiene supremo $s$, y $-s$ es el ínfimo de $A$ por la simetría de la sección anterior. $\blacksquare$
+**Demostración · [Corolario 7.7](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-infimo).** Si $A$ es no vacío y acotado inferiormente por $\ell$, entonces $-A$ es no vacío y acotado superiormente por $-\ell$. Por el axioma tiene supremo $s$, y $-s$ es el ínfimo de $A$ por la simetría de la sección anterior.
 
 ∎
 
@@ -115,13 +115,13 @@ La idea de la demostración: si los naturales tuvieran un techo, tendrían uno m
 
 **Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes).** Supongamos que $\mathbb{N}$ está acotado superiormente. Como no es vacío, el axioma del supremo da $s=\sup\mathbb{N}$. Por la [Proposición 7.4](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-eps) con $\varepsilon=1$, existe $n\in\mathbb{N}$ con $n>s-1$. Entonces $n+1>s$ y $n+1\in\mathbb{N}$, así que $s$ no es cota: contradicción.
 
-Para la segunda forma: dados $\varepsilon>0$ y $M$, el número $M/\varepsilon$ no es cota de $\mathbb{N}$, así que hay $n\in\mathbb{N}$ con $n>M/\varepsilon$, es decir, $n\varepsilon>M$. Recíprocamente, con $\varepsilon=1$ la segunda forma dice que ningún $M$ es cota de $\mathbb{N}$. $\blacksquare$
+Para la segunda forma: dados $\varepsilon>0$ y $M$, el número $M/\varepsilon$ no es cota de $\mathbb{N}$, así que hay $n\in\mathbb{N}$ con $n>M/\varepsilon$, es decir, $n\varepsilon>M$. Recíprocamente, con $\varepsilon=1$ la segunda forma dice que ningún $M$ es cota de $\mathbb{N}$.
 
 ∎
 
 **Corolario 7.9** (formas de usar a Arquímedes). (1) Para todo $\varepsilon>0$ existe $n\in\mathbb{N}_{\ge1}$ con $\tfrac1n<\varepsilon$. (2) Si $x\ge0$ y $x\le\tfrac1n$ para todo $n\in\mathbb{N}_{\ge1}$, entonces $x=0$. (3) $\inf\{\tfrac1n : n\in\mathbb{N}_{\ge1}\}=0$.
 
-**Demostración · [Corolario 7.9](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-1n).** (1) Por el [Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes) con $M=1$ hay $n$ con $n\varepsilon>1$; ese $n$ no es 0, y $\tfrac1n<\varepsilon$. (2) Si fuera $x>0$, por (1) con $\varepsilon=x$ habría $n$ con $\tfrac1n<x$. (3) El 0 es cota inferior, y por (1) ningún $\varepsilon>0$ lo es; aplica la [Proposición 7.4](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-eps) a $-A$ (por simetría, $\inf A=-\sup(-A)$). $\blacksquare$
+**Demostración · [Corolario 7.9](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-1n).** (1) Por el [Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes) con $M=1$ hay $n$ con $n\varepsilon>1$; ese $n$ no es 0, y $\tfrac1n<\varepsilon$. (2) Si fuera $x>0$, por (1) con $\varepsilon=x$ habría $n$ con $\tfrac1n<x$. (3) El 0 es cota inferior, y por (1) ningún $\varepsilon>0$ lo es; aplica la [Proposición 7.4](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-eps) a $-A$ (por simetría, $\inf A=-\sup(-A)$).
 
 ∎
 
@@ -151,13 +151,13 @@ $$
 a<\frac mn\le a+\frac1n<a+(b-a)=b.
 $$
 
-El racional $r=m/n$ cumple $a<r<b$. $\blacksquare$
+El racional $r=m/n$ cumple $a<r<b$.
 
 ∎
 
 **Corolario 7.12** (densidad de los irracionales). Si $a<b$ son reales, existe un irracional $t$ con $a<t<b$. En consecuencia, todo intervalo abierto no vacío contiene infinitos racionales e infinitos irracionales.
 
-**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad-irr).** Aplica el [Teorema 7.11](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad) a $a-\sqrt2<b-\sqrt2$: hay un racional $r$ con $a-\sqrt2<r<b-\sqrt2$, y $t=r+\sqrt2$ cumple $a<t<b$. Es irracional, porque si lo fuera, $\sqrt2=t-r$ sería racional, y el [capítulo 5](https://aaramirez.github.io/mate-numeros/05-irracionales.html) demostró que no lo es. (La existencia de $\sqrt2$ como real se demuestra en la sección siguiente.) Para la segunda parte, si solo hubiera finitos racionales en $(a,b)$, entre $a$ y el menor de ellos no habría ninguno. Lo mismo con los irracionales. $\blacksquare$
+**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad-irr).** Aplica el [Teorema 7.11](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad) a $a-\sqrt2<b-\sqrt2$: hay un racional $r$ con $a-\sqrt2<r<b-\sqrt2$, y $t=r+\sqrt2$ cumple $a<t<b$. Es irracional, porque si lo fuera, $\sqrt2=t-r$ sería racional, y el [capítulo 5](https://aaramirez.github.io/mate-numeros/05-irracionales.html) demostró que no lo es. (La existencia de $\sqrt2$ como real se demuestra en la sección siguiente.) Para la segunda parte, si solo hubiera finitos racionales en $(a,b)$, entre $a$ y el menor de ellos no habría ninguno. Lo mismo con los irracionales.
 
 ∎
 
@@ -199,7 +199,7 @@ $$
 
 Si algún $x\in A$ cumpliera $x>s-k>0$, sería $x^2>(s-k)^2>2$, contra $x\in A$. Así que $s-k$ es una cota superior menor que $s$. Contradicción.
 
-Por la tricotomía, $s^2=2$. Para la unicidad, si $0<s<s'$, entonces $s^2<s s'<s'^2$, y no pueden ser los dos iguales a 2. $\blacksquare$
+Por la tricotomía, $s^2=2$. Para la unicidad, si $0<s<s'$, entonces $s^2<s s'<s'^2$, y no pueden ser los dos iguales a 2.
 
 ∎
 
@@ -229,7 +229,7 @@ $$
 
 *Si $s^n>a$.* Sea $k=\dfrac{s^n-a}{n s^{n-1}}$, que cumple $0<k<\frac sn\le s$. Si $s-k\le x<s$, por [(7.1)](https://aaramirez.github.io/mate-numeros/07-supremo.html#eq:c07-cota) con $y=x$ y $z=s$, $s^n-x^n\le(s-x)\,n s^{n-1}\le k\,n s^{n-1}=s^n-a$, así que $x^n\ge a$ y $x\notin A$. Si $x\ge s$, también $x^n\ge s^n>a$. Entonces $s-k$ es cota de $A$ y es menor que $s$.
 
-Las dos ramas son imposibles, así que $s^n=a$. La unicidad sale de que $x\mapsto x^n$ es estrictamente creciente en $[0,\infty)$: si $0\le y<z$, multiplicando la desigualdad $n$ veces, $y^n<z^n$. $\blacksquare$
+Las dos ramas son imposibles, así que $s^n=a$. La unicidad sale de que $x\mapsto x^n$ es estrictamente creciente en $[0,\infty)$: si $0\le y<z$, multiplicando la desigualdad $n$ veces, $y^n<z^n$.
 
 ∎
 
@@ -245,7 +245,7 @@ La idea de la demostración: Arquímedes pone a $x$ entre dos enteros, y el buen
 
 **Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-parte-entera).** Por el [Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes) hay $N\in\mathbb{N}$ con $N>|x|$, así que $-N<x<N$. Sea $T=\{j\in\mathbb{N} : j-N>x\}$. No es vacío, porque $2N-N=N>x$. Por el principio del buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), $T$ tiene un mínimo $j_0$. No es $0$, porque $0-N=-N<x$. Entonces $j_0-1\in\mathbb{N}$ y no está en $T$: $(j_0-1)-N\le x$. Con $m=j_0-1-N\in\mathbb{Z}$ queda $m\le x<m+1$.
 
-Si $m'$ es otro entero con $m'\le x<m'+1$, restando las desigualdades se obtiene $-1<m-m'<1$, y el único entero en ese intervalo es el 0. $\blacksquare$
+Si $m'$ es otro entero con $m'\le x<m'+1$, restando las desigualdades se obtiene $-1<m-m'<1$, y el único entero en ese intervalo es el 0.
 
 ∎
 
@@ -255,7 +255,7 @@ Ejemplos: $\lfloor3{,}5\rfloor=3$, $\lfloor5\rfloor=5$ y $\lfloor-3{,}5\rfloor=-
 
 **Proposición 7.16** (propiedades de la parte entera). Para $x\in\mathbb{R}$ y $k\in\mathbb{Z}$: (1) $\lfloor x+k\rfloor=\lfloor x\rfloor+k$; (2) $x-1<\lfloor x\rfloor\le x$; (3) $\lfloor x\rfloor+\lfloor y\rfloor\le\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1$.
 
-**Demostración · [Proposición 7.16](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-piso-prop).** (1) De $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ sale $\lfloor x\rfloor+k\le x+k<\lfloor x\rfloor+k+1$, y por la unicidad, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$. (2) Es la definición reescrita. (3) Sumando $\lfloor x\rfloor\le x$ y $\lfloor y\rfloor\le y$, el entero $\lfloor x\rfloor+\lfloor y\rfloor$ es menor o igual que $x+y$, y por eso que $\lfloor x+y\rfloor$, que es el mayor entero con esa propiedad. Sumando $x<\lfloor x\rfloor+1$ e $y<\lfloor y\rfloor+1$, $x+y<\lfloor x\rfloor+\lfloor y\rfloor+2$, así que $\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1$. $\blacksquare$
+**Demostración · [Proposición 7.16](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-piso-prop).** (1) De $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ sale $\lfloor x\rfloor+k\le x+k<\lfloor x\rfloor+k+1$, y por la unicidad, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$. (2) Es la definición reescrita. (3) Sumando $\lfloor x\rfloor\le x$ y $\lfloor y\rfloor\le y$, el entero $\lfloor x\rfloor+\lfloor y\rfloor$ es menor o igual que $x+y$, y por eso que $\lfloor x+y\rfloor$, que es el mayor entero con esa propiedad. Sumando $x<\lfloor x\rfloor+1$ e $y<\lfloor y\rfloor+1$, $x+y<\lfloor x\rfloor+\lfloor y\rfloor+2$, así que $\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1$.
 
 ∎
 

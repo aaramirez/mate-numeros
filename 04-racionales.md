@@ -37,7 +37,7 @@ Ejemplo: $(3,4)\sim(6,8)\sim(-9,-12)$, porque $3\cdot8=4\cdot6$ y $3\cdot(-12)=4
 
 La idea: la transitiva se obtiene multiplicando las dos igualdades y cancelando un factor que no es cero, lo que en $\mathbb{Z}$ se puede hacer porque no hay divisores de cero.
 
-**Demostración · [Proposición 4.2](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-equivalencia).** Reflexiva: $ab=ba$. Simétrica: si $ad=bc$, entonces $cb=da$. Transitiva: si $ad=bc$ y $cf=de$, multiplicando la primera por $f$ y usando la segunda, $adf=bcf=bde$, es decir, $d\,(af-be)=0$. Como $d\ne0$, el [corolario de integridad del capítulo 3](https://aaramirez.github.io/mate-numeros/03-enteros.html) da $af=be$: $(a,b)\sim(e,f)$. $\blacksquare$
+**Demostración · [Proposición 4.2](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-equivalencia).** Reflexiva: $ab=ba$. Simétrica: si $ad=bc$, entonces $cb=da$. Transitiva: si $ad=bc$ y $cf=de$, multiplicando la primera por $f$ y usando la segunda, $adf=bcf=bde$, es decir, $d\,(af-be)=0$. Como $d\ne0$, el [corolario de integridad del capítulo 3](https://aaramirez.github.io/mate-numeros/03-enteros.html) da $af=be$: $(a,b)\sim(e,f)$.
 
 ∎
 
@@ -73,7 +73,7 @@ La idea: se divide por el máximo común divisor; si hubiera dos formas irreduci
 
 **Demostración · [Proposición 4.4](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-irreducible).** Existencia. Sea $(a,b)$ un representante. Si $b<0$, cambiamos a $(-a,-b)$, equivalente porque $a(-b)=b(-a)$. Con $b\ge1$, sea $g=\gcd(a,b)\ge1$ y $p=a/g$, $q=b/g$. Entonces $q\ge1$, $\gcd(p,q)=1$ y $(p,q)\sim(a,b)$, porque $pb=\frac{ab}{g}=qa$.
 
-Unicidad. Si $(p,q)$ y $(p',q')$ son irreducibles y equivalentes, $pq'=qp'$. Entonces $q$ divide a $pq'$ y $\gcd(q,p)=1$, así que, por el lema de Euclides, $q$ divide a $q'$. Por simetría, $q'$ divide a $q$, y como los dos son positivos, $q=q'$. Cancelando $q\ne0$ en $pq'=qp'$, queda $p=p'$. $\blacksquare$
+Unicidad. Si $(p,q)$ y $(p',q')$ son irreducibles y equivalentes, $pq'=qp'$. Entonces $q$ divide a $pq'$ y $\gcd(q,p)=1$, así que, por el lema de Euclides, $q$ divide a $q'$. Por simetría, $q'$ divide a $q$, y como los dos son positivos, $q=q'$. Cancelando $q\ne0$ en $pq'=qp'$, queda $p=p'$.
 
 ∎
 
@@ -97,7 +97,7 @@ Los denominadores de los resultados no son cero, porque $b\ne0$ y $d\ne0$ implic
 
 La idea: se cambia un representante a la vez y se usa $ab'=ba'$ para pasar de uno al otro.
 
-**Demostración · [Teorema 4.6](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-bien-definidas).** Las hipótesis son $ab'=ba'$ y $cd'=dc'$. Para el producto: $(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')$. Para la suma, cambiando solo el primer racional, hay que ver $(ad+bc)\,b'd=(a'd+b'c)\,bd$. El lado izquierdo es $ab'd^2+bb'cd$ y el derecho es $a'bd^2+bb'cd$; son iguales porque $ab'=a'b$. Cambiar el segundo es lo mismo con los papeles cambiados, porque la fórmula de la suma es simétrica, y la transitiva encadena los dos cambios. $\blacksquare$
+**Demostración · [Teorema 4.6](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-bien-definidas).** Las hipótesis son $ab'=ba'$ y $cd'=dc'$. Para el producto: $(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')$. Para la suma, cambiando solo el primer racional, hay que ver $(ad+bc)\,b'd=(a'd+b'c)\,bd$. El lado izquierdo es $ab'd^2+bb'cd$ y el derecho es $a'bd^2+bb'cd$; son iguales porque $ab'=a'b$. Cambiar el segundo es lo mismo con los papeles cambiados, porque la fórmula de la suma es simétrica, y la transitiva encadena los dos cambios.
 
 ∎
 
@@ -121,7 +121,7 @@ $$
 \frac ab\Big(\frac cd+\frac ef\Big)=\frac{a(cf+de)}{bdf}\qquad\text{y}\qquad \frac{ac}{bd}+\frac{ae}{bf}=\frac{acbf+bdae}{b^2df}=\frac{b\,a(cf+de)}{b\cdot bdf},
 $$
 
-que son el mismo racional (se cancela $b$ en el segundo: $(bx,\ by)\sim(x,y)$ siempre). Las asociativas y conmutativas son cuentas parecidas. $1\ne0$ porque $1\cdot1\ne1\cdot0$. Inverso: $\frac ab\ne\frac01$ quiere decir $a\cdot1\ne b\cdot0$, es decir, $a\ne0$; entonces $(b,a)$ es un par permitido y $\frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11$. $\blacksquare$
+que son el mismo racional (se cancela $b$ en el segundo: $(bx,\ by)\sim(x,y)$ siempre). Las asociativas y conmutativas son cuentas parecidas. $1\ne0$ porque $1\cdot1\ne1\cdot0$. Inverso: $\frac ab\ne\frac01$ quiere decir $a\cdot1\ne b\cdot0$, es decir, $a\ne0$; entonces $(b,a)$ es un par permitido y $\frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11$.
 
 ∎
 
@@ -139,7 +139,7 @@ La última frase es una cuenta: con $b,d>0$, $\frac cd-\frac ab=\frac{bc-ad}{bd}
 
 **Teorema 4.11** (cuerpo ordenado). Los racionales positivos cumplen la tricotomía (cada racional es positivo, cero o su opuesto es positivo, y solo una de las tres) y son cerrados bajo la suma y el producto. Por eso $\mathbb{Q}$ es un **cuerpo ordenado** (*ordered field*), y su orden extiende al de $\mathbb{Z}$.
 
-**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-orden).** Tomemos el representante con denominador positivo, $\frac ab$ con $b\ge1$. Por la tricotomía de $\mathbb{Z}$, $a>0$, $a=0$ o $a<0$, y entonces el racional es positivo, cero o tiene opuesto $\frac{-a}{b}$ positivo; esto no depende del representante elegido con $b\ge1$, porque dos de ellos, $(a,b)$ y $(a',b')$, cumplen $ab'=ba'$ con $b,b'>0$, y así $a$ y $a'$ tienen el mismo signo. Si $\frac ab$ y $\frac cd$ son positivos con $a,b,c,d>0$, la suma $\frac{ad+bc}{bd}$ y el producto $\frac{ac}{bd}$ tienen numerador y denominador positivos. Para enteros, $\frac m1<\frac n1$ si y solo si $m\cdot1<1\cdot n$. $\blacksquare$
+**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-orden).** Tomemos el representante con denominador positivo, $\frac ab$ con $b\ge1$. Por la tricotomía de $\mathbb{Z}$, $a>0$, $a=0$ o $a<0$, y entonces el racional es positivo, cero o tiene opuesto $\frac{-a}{b}$ positivo; esto no depende del representante elegido con $b\ge1$, porque dos de ellos, $(a,b)$ y $(a',b')$, cumplen $ab'=ba'$ con $b,b'>0$, y así $a$ y $a'$ tienen el mismo signo. Si $\frac ab$ y $\frac cd$ son positivos con $a,b,c,d>0$, la suma $\frac{ad+bc}{bd}$ y el producto $\frac{ac}{bd}$ tienen numerador y denominador positivos. Para enteros, $\frac m1<\frac n1$ si y solo si $m\cdot1<1\cdot n$.
 
 ∎
 
@@ -157,13 +157,13 @@ $$
 \frac{a+c}{b+d}-\frac ab=\frac{b(a+c)-a(b+d)}{b(b+d)}=\frac{bc-ad}{b(b+d)}>0,
 $$
 
-y del mismo modo $\frac cd-\frac{a+c}{b+d}=\frac{bc-ad}{d(b+d)}>0$. $\blacksquare$
+y del mismo modo $\frac cd-\frac{a+c}{b+d}=\frac{bc-ad}{d(b+d)}>0$.
 
 ∎
 
 **Corolario 4.13** (infinitos entre dos). Entre dos racionales distintos hay infinitos racionales. En particular, ningún racional tiene un siguiente.
 
-**Demostración · [Corolario 4.13](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-infinitos).** Si entre $x<y$ hubiera solo una cantidad finita, sea $z$ el menor de ellos, o $z=y$ si no hay ninguno: el promedio de $x$ y $z$ estaría entre $x$ y $y$ y sería menor que $z$, una contradicción. Si $y$ fuera el siguiente de $x$, el promedio estaría en medio. $\blacksquare$
+**Demostración · [Corolario 4.13](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-infinitos).** Si entre $x<y$ hubiera solo una cantidad finita, sea $z$ el menor de ellos, o $z=y$ si no hay ninguno: el promedio de $x$ y $z$ estaría entre $x$ y $y$ y sería menor que $z$, una contradicción. Si $y$ fuera el siguiente de $x$, el promedio estaría en medio.
 
 ∎
 
@@ -201,7 +201,7 @@ $$
 
 En particular, el decimal $0{,}d_1d_2\dots d_n$ aproxima a $\frac pq$ por defecto con un error menor que $\frac1{10^n}$.
 
-**Demostración · [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga).** Por inducción en $n$. Con $n=0$ dice $\frac pq=\frac{r_0}{q}$, cierto. Si vale para $n$, por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso), $\frac{r_n}{q\,10^n}=\frac{q\,d_{n+1}+r_{n+1}}{q\,10^{n+1}}=\frac{d_{n+1}}{10^{n+1}}+\frac{r_{n+1}}{q\,10^{n+1}}$, que da la igualdad para $n+1$. El error es $\frac{r_n}{q\,10^n}$, que está entre 0 y $\frac1{10^n}$ porque $0\le r_n<q$. $\blacksquare$
+**Demostración · [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga).** Por inducción en $n$. Con $n=0$ dice $\frac pq=\frac{r_0}{q}$, cierto. Si vale para $n$, por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso), $\frac{r_n}{q\,10^n}=\frac{q\,d_{n+1}+r_{n+1}}{q\,10^{n+1}}=\frac{d_{n+1}}{10^{n+1}}+\frac{r_{n+1}}{q\,10^{n+1}}$, que da la igualdad para $n+1$. El error es $\frac{r_n}{q\,10^n}$, que está entre 0 y $\frac1{10^n}$ porque $0\le r_n<q$.
 
 ∎
 
@@ -213,7 +213,7 @@ La idea: los restos solo pueden tomar $q$ valores, así que alguno se repite, y 
 
 **Demostración · [Teorema 4.15](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-periodico).** Los restos $r_0,r_1,\dots,r_q$ son $q+1$ números en $\{0,1,\dots,q-1\}$, así que, por el principio del palomar, hay dos iguales: $r_i=r_{i+k}$ con $k\ge1$ e $i+k\le q$. Por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso), el resto $r_n$ determina $d_{n+1}$ y $r_{n+1}$; por inducción, $r_{n+k}=r_n$ y $d_{n+1+k}=d_{n+1}$ para todo $n\ge i$.
 
-Si algún resto es 0, todos los siguientes son 0 y el decimal es finito. Supón que $r_n=0$; por el [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga), $\frac pq=\frac D{10^n}$ con $D$ entero, es decir, $p\cdot10^n=qD$. Entonces $q$ divide a $p\cdot10^n$ y, como $\gcd(q,p)=1$, divide a $10^n=2^n5^n$: por el teorema fundamental de la aritmética, $q=2^\alpha5^\beta$. Recíprocamente, si $q=2^\alpha5^\beta$ y $n=\max(\alpha,\beta)$, entonces $q$ divide a $10^n$ y $\frac pq=\frac N{10^n}$ con $N$ entero. El lema da $\frac{r_n}{q\,10^n}=\frac{N-D}{10^n}$, con $D=d_1d_2\dots d_n$ leído como entero; así $\frac{r_n}q=N-D$ es un entero entre 0 y 1, sin llegar a 1: es 0, y $r_n=0$. $\blacksquare$
+Si algún resto es 0, todos los siguientes son 0 y el decimal es finito. Supón que $r_n=0$; por el [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga), $\frac pq=\frac D{10^n}$ con $D$ entero, es decir, $p\cdot10^n=qD$. Entonces $q$ divide a $p\cdot10^n$ y, como $\gcd(q,p)=1$, divide a $10^n=2^n5^n$: por el teorema fundamental de la aritmética, $q=2^\alpha5^\beta$. Recíprocamente, si $q=2^\alpha5^\beta$ y $n=\max(\alpha,\beta)$, entonces $q$ divide a $10^n$ y $\frac pq=\frac N{10^n}$ con $N$ entero. El lema da $\frac{r_n}{q\,10^n}=\frac{N-D}{10^n}$, con $D=d_1d_2\dots d_n$ leído como entero; así $\frac{r_n}q=N-D$ es un entero entre 0 y 1, sin llegar a 1: es 0, y $r_n=0$.
 
 ∎
 
@@ -249,7 +249,7 @@ produce exactamente las cifras $0{,}a_1\dots a_m\,b_1\dots b_k\,b_1\dots b_k\dot
 
 La idea: el racional $y=\frac B{10^k-1}$ cumple $10^k\,y=B+y$; correr la coma $k$ lugares devuelve las mismas cifras $B$ y otra vez $y$, y eso es un periodo.
 
-**Demostración · [Proposición 4.16](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-reciproco).** Por el [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga), $10^n\,x=D_n+\frac{r_n}{q}$ con $D_n$ el entero $d_1\dots d_n$ y $0\le\frac{r_n}q<1$; así $D_n$ es la parte entera de $10^nx$, y las cifras de cualquier racional entre 0 y 1 quedan determinadas por las partes enteras de $10^nx$. Sea $y=\frac B{10^k-1}$. Como $B<10^k-1$, es $0\le y<1$, y $10^k\,y=B+y$. Entonces la parte entera de $10^k y$ es $B$: las primeras $k$ cifras de $y$ son las de $B$, completadas con ceros a la izquierda; y como después de esas $k$ cifras lo que queda es otra vez $y$, por inducción las cifras de $y$ son $B$ repetido. Por último, [(4.4)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-reciproco) es $x=\frac{A+y}{10^m}$: las primeras $m$ cifras de $x$ son las de $A$ y las siguientes son las de $y$. $\blacksquare$
+**Demostración · [Proposición 4.16](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-reciproco).** Por el [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga), $10^n\,x=D_n+\frac{r_n}{q}$ con $D_n$ el entero $d_1\dots d_n$ y $0\le\frac{r_n}q<1$; así $D_n$ es la parte entera de $10^nx$, y las cifras de cualquier racional entre 0 y 1 quedan determinadas por las partes enteras de $10^nx$. Sea $y=\frac B{10^k-1}$. Como $B<10^k-1$, es $0\le y<1$, y $10^k\,y=B+y$. Entonces la parte entera de $10^k y$ es $B$: las primeras $k$ cifras de $y$ son las de $B$, completadas con ceros a la izquierda; y como después de esas $k$ cifras lo que queda es otra vez $y$, por inducción las cifras de $y$ son $B$ repetido. Por último, [(4.4)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-reciproco) es $x=\frac{A+y}{10^m}$: las primeras $m$ cifras de $x$ son las de $A$ y las siguientes son las de $y$.
 
 ∎
 
@@ -269,7 +269,7 @@ Con $x=0{,}1(27)$: $A=1$, $m=1$, $B=27$, $k=2$, y $x=\frac{1\cdot99+27}{10\cdot9
 
 La idea: el resto del paso $n$ es $10^n$ módulo $q$; el periodo se cierra cuando una potencia de 10 vuelve a dar resto 1, y el pequeño teorema de Fermat dice que $10^{q-1}$ lo da.
 
-**Demostración · [Proposición 4.17](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-periodo).** Por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso) y por inducción, $r_n\equiv10^n\pmod q$, y como $0\le r_n<q$, $r_n$ es el resto de $10^n$ al dividir entre $q$. Si $r_i=r_j$ con $i<j$, entonces $q$ divide a $10^i(10^{j-i}-1)$ y, como $q$ es primo y no divide a 10, divide a $10^{j-i}-1$: $r_{j-i}=1=r_0$. Así que el primer resto que se repite es $r_0$, el periodo empieza en la primera cifra y su largo es el menor $k\ge1$ con $10^k\equiv1\pmod q$. Por el pequeño teorema de Fermat, del [capítulo de congruencias de Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/13-congruencias.html), $10^{q-1}\equiv1\pmod q$. Divide $q-1=sk+t$ con $0\le t<k$; entonces $10^t\cdot(10^k)^s\equiv1$ y, como $10^k\equiv1$, $10^t\equiv1\pmod q$. Si fuera $t\ge1$, contradiría que $k$ es el menor; luego $t=0$ y $k$ divide a $q-1$. $\blacksquare$
+**Demostración · [Proposición 4.17](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-periodo).** Por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso) y por inducción, $r_n\equiv10^n\pmod q$, y como $0\le r_n<q$, $r_n$ es el resto de $10^n$ al dividir entre $q$. Si $r_i=r_j$ con $i<j$, entonces $q$ divide a $10^i(10^{j-i}-1)$ y, como $q$ es primo y no divide a 10, divide a $10^{j-i}-1$: $r_{j-i}=1=r_0$. Así que el primer resto que se repite es $r_0$, el periodo empieza en la primera cifra y su largo es el menor $k\ge1$ con $10^k\equiv1\pmod q$. Por el pequeño teorema de Fermat, del [capítulo de congruencias de Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/13-congruencias.html), $10^{q-1}\equiv1\pmod q$. Divide $q-1=sk+t$ con $0\le t<k$; entonces $10^t\cdot(10^k)^s\equiv1$ y, como $10^k\equiv1$, $10^t\equiv1\pmod q$. Si fuera $t\ge1$, contradiría que $k$ es el menor; luego $t=0$ y $k$ divide a $q-1$.
 
 ∎
 
@@ -389,7 +389,7 @@ es inyectiva. Por lo tanto $\mathbb{Q}$ es numerable.
 
 La idea: la forma irreducible da a cada racional un trío de naturales (tamaño del numerador, denominador y signo) que lo determina, y la factorización en primos guarda el trío en un solo número sin perder nada.
 
-**Demostración · [Teorema 4.18](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-numerable).** Si $f(\frac pq)=f(\frac{p'}{q'})$, por la unicidad de la factorización en primos (el teorema fundamental de la aritmética de Matemáticas discretas) los exponentes coinciden: $|p|=|p'|$, $q=q'$ y los dos tienen el mismo signo. Entonces $p=p'$, y como la forma irreducible es única ([Proposición 4.4](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-irreducible)), los racionales son iguales. Una función inyectiva hacia $\mathbb{N}$ dice que $\mathbb{Q}$ es a lo sumo numerable, por la caracterización del capítulo 9 de Lógica y conjuntos, y $\mathbb{Q}$ es infinito porque contiene a $\mathbb{N}$. $\blacksquare$
+**Demostración · [Teorema 4.18](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-numerable).** Si $f(\frac pq)=f(\frac{p'}{q'})$, por la unicidad de la factorización en primos (el teorema fundamental de la aritmética de Matemáticas discretas) los exponentes coinciden: $|p|=|p'|$, $q=q'$ y los dos tienen el mismo signo. Entonces $p=p'$, y como la forma irreducible es única ([Proposición 4.4](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-irreducible)), los racionales son iguales. Una función inyectiva hacia $\mathbb{N}$ dice que $\mathbb{Q}$ es a lo sumo numerable, por la caracterización del capítulo 9 de Lógica y conjuntos, y $\mathbb{Q}$ es infinito porque contiene a $\mathbb{N}$.
 
 ∎
 
@@ -419,7 +419,7 @@ $$
 b(a+c)-a(b+d)=bc-ad=1\qquad\text{y}\qquad(b+d)\,c-(a+c)\,d=bc-ad=1.
 $$
 
-Los demás pares de vecinas no cambian. $\blacksquare$
+Los demás pares de vecinas no cambian.
 
 ∎
 
@@ -439,7 +439,7 @@ $$
 a+b+c+d\le(c+d)(bp-aq)+(a+b)(cq-dp)=(bc-ad)(p+q)=p+q,
 $$
 
-donde la igualdad del medio es una cuenta en la que se cancelan los términos cruzados, y la última usa el lema. En la ronda siguiente, o $\frac pq$ es la mediante $\frac{a+c}{b+d}$, o queda entre dos vecinas cuya suma de numeradores y denominadores es mayor que $a+b+c+d$, porque una de ellas es la mediante. Como esas sumas crecen y no pasan de $p+q$, después de un número finito de rondas $\frac pq$ es una mediante: aparece. Y aparece una sola vez, porque desde entonces está en la lista y las rondas siguientes solo insertan fracciones estrictamente entre vecinas, por (2). $\blacksquare$
+donde la igualdad del medio es una cuenta en la que se cancelan los términos cruzados, y la última usa el lema. En la ronda siguiente, o $\frac pq$ es la mediante $\frac{a+c}{b+d}$, o queda entre dos vecinas cuya suma de numeradores y denominadores es mayor que $a+b+c+d$, porque una de ellas es la mediante. Como esas sumas crecen y no pasan de $p+q$, después de un número finito de rondas $\frac pq$ es una mediante: aparece. Y aparece una sola vez, porque desde entonces está en la lista y las rondas siguientes solo insertan fracciones estrictamente entre vecinas, por (2).
 
 ∎
 

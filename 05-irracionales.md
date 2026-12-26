@@ -45,7 +45,7 @@ La tradición cuenta que el descubrimiento ocurrió entre los pitagóricos, la e
 
 La idea: si las dos longitudes son múltiplos de la misma $u$, todos los restos también lo son, y una sucesión de múltiplos positivos de $u$ que decrece no puede durar para siempre.
 
-**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-antifairesis).** Sean $a = mu$ y $b = nu$. Restar un múltiplo de $u$ de otro deja un múltiplo de $u$, así que cada resto del proceso es de la forma $ku$ con $k \in \mathbb{N}$. Mientras el proceso sigue, los restos son positivos y cada uno es menor que el anterior, de modo que sus coeficientes $k$ forman una sucesión estrictamente decreciente de naturales positivos. Por el principio del buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), una sucesión así no puede ser infinita: el conjunto de sus coeficientes tendría un mínimo, y el siguiente coeficiente sería todavía menor. Así que algún resto es $0$ y el proceso termina. La segunda frase es la contrarrecíproca de la primera. $\blacksquare$
+**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-antifairesis).** Sean $a = mu$ y $b = nu$. Restar un múltiplo de $u$ de otro deja un múltiplo de $u$, así que cada resto del proceso es de la forma $ku$ con $k \in \mathbb{N}$. Mientras el proceso sigue, los restos son positivos y cada uno es menor que el anterior, de modo que sus coeficientes $k$ forman una sucesión estrictamente decreciente de naturales positivos. Por el principio del buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), una sucesión así no puede ser infinita: el conjunto de sus coeficientes tendría un mínimo, y el siguiente coeficiente sería todavía menor. Así que algún resto es $0$ y el proceso termina. La segunda frase es la contrarrecíproca de la primera.
 
 ∎
 
@@ -88,7 +88,7 @@ p'^2 - 2q'^2 &= (4q^2 - 4pq + p^2) - 2(p^2 - 2pq + q^2) \\
 \end{aligned}
 $$
 
-Así $(p', q')$ es un par con $p'^2 = 2q'^2$ y $q' < q$, contra la minimalidad de $q$. $\blacksquare$
+Así $(p', q')$ es un par con $p'^2 = 2q'^2$ y $q' < q$, contra la minimalidad de $q$.
 
 ∎
 
@@ -114,7 +114,7 @@ $$
 q' \cdot \frac{p}{q} = \frac{p^2 - kpq}{q} = \frac{nq^2 - kpq}{q} = nq - kp = p' .
 $$
 
-Así $p'/q' = p/q = \sqrt n$ con $0 < q' < q$ (y $p' > 0$ porque es $q'\sqrt n$), contra la minimalidad de $q$. La última frase del teorema sale de aquí: si $\sqrt n$ es racional, $n$ es un cuadrado $m^2$ y $\sqrt n = m$. $\blacksquare$
+Así $p'/q' = p/q = \sqrt n$ con $0 < q' < q$ (y $p' > 0$ porque es $q'\sqrt n$), contra la minimalidad de $q$. La última frase del teorema sale de aquí: si $\sqrt n$ es racional, $n$ es un cuadrado $m^2$ y $\sqrt n = m$.
 
 ∎
 
@@ -126,7 +126,7 @@ Hay otra demostración, más corta si se tiene a mano el **teorema fundamental d
 
 **Corolario 5.6** (los exponentes de un cuadrado son pares). Si $n \ge 1$ tiene algún primo con exponente impar en su factorización, no existen $p, q \ge 1$ con $p^2 = nq^2$.
 
-**Demostración · [Corolario 5.6](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-paridad-exponentes).** Sea $r$ un primo con exponente impar $e$ en $n$. Si $r$ aparece con exponente $a$ en $p$ y $b$ en $q$, entonces aparece con exponente $2a$ (par) en $p^2$ y con exponente $e + 2b$ (impar) en $nq^2$. Por la unicidad de la factorización, $p^2 \ne nq^2$. $\blacksquare$
+**Demostración · [Corolario 5.6](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-paridad-exponentes).** Sea $r$ un primo con exponente impar $e$ en $n$. Si $r$ aparece con exponente $a$ en $p$ y $b$ en $q$, entonces aparece con exponente $2a$ (par) en $p^2$ y con exponente $e + 2b$ (impar) en $nq^2$. Por la unicidad de la factorización, $p^2 \ne nq^2$.
 
 ∎
 
@@ -170,7 +170,7 @@ $$
 (2x+2)^2 - 2(x+2)^2 = 4x^2 + 8x + 4 - 2x^2 - 8x - 8 = 2(x^2 - 2),
 $$
 
-y se divide por $(x+2)^2$. Como $x + 2 > 0$, el signo de $f(x) - x$ es el de $2 - x^2$ y el signo de $f(x)^2 - 2$ es el de $x^2 - 2$, que es lo que dice la última frase. $\blacksquare$
+y se divide por $(x+2)^2$. Como $x + 2 > 0$, el signo de $f(x) - x$ es el de $2 - x^2$ y el signo de $f(x)^2 - 2$ es el de $x^2 - 2$, que es lo que dice la última frase.
 
 ∎
 
@@ -186,7 +186,7 @@ La idea: un supremo racional $s$ tendría que cumplir $s^2 < 2$, $s^2 = 2$ o $s^
 
 *Caso $s^2 > 2$.* Entonces $f(s) < s$ y $f(s)^2 > 2$. Para todo $a \in A$: si $a \le 0$, es $a < f(s)$; si $a > 0$ y fuera $a \ge f(s)$, sería $a^2 \ge f(s)^2 > 2$, imposible. Así $f(s)$ es una cota superior de $A$ menor que $s$, y $s$ no era la menor.
 
-En los dos casos hay contradicción. $\blacksquare$
+En los dos casos hay contradicción.
 
 ∎
 
@@ -208,7 +208,7 @@ Los racionales forman un cuerpo: sumar, restar, multiplicar y dividir (por algo 
 
 La idea: si el resultado fuera racional, se podría despejar $x$ con operaciones de cuerpo entre racionales, y $x$ sería racional.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-racional-irracional).** Si $r + x = s \in \mathbb{Q}$, entonces $x = s - r \in \mathbb{Q}$, una contradicción. Si $-x = s$, entonces $x = -s$. Si $r \ne 0$ y $rx = s$, entonces $x = s/r$. Si $x/r = s$, entonces $x = rs$. Si $1/x = s$, entonces $s \ne 0$ y $x = 1/s$. En cada caso $x$ sería racional. $\blacksquare$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-racional-irracional).** Si $r + x = s \in \mathbb{Q}$, entonces $x = s - r \in \mathbb{Q}$, una contradicción. Si $-x = s$, entonces $x = -s$. Si $r \ne 0$ y $rx = s$, entonces $x = s/r$. Si $x/r = s$, entonces $x = rs$. Si $1/x = s$, entonces $s \ne 0$ y $x = 1/s$. En cada caso $x$ sería racional.
 
 ∎
 

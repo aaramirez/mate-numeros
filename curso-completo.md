@@ -359,7 +359,7 @@ La idea: el conjunto de los naturales que son $0$ o un sucesor contiene al $0$ y
 
 **Demostración · [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor).** Sea $A = \{n \in \mathbb{N} : n = 0 \text{ o } n = S(m) \text{ para algún } m\}$. Entonces $0 \in A$, y si $n \in A$, el número $S(n)$ es un sucesor, así que $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$.
 
-Para la segunda parte, sea $B = \{n : S(n) \ne n\}$. Por el axioma 3, $S(0) \ne 0$, así que $0 \in B$. Si $n \in B$ y fuera $S(S(n)) = S(n)$, por el axioma 4 sería $S(n) = n$, contra $n \in B$; luego $S(n) \in B$. Por el axioma 5, $B = \mathbb{N}$. $\blacksquare$
+Para la segunda parte, sea $B = \{n : S(n) \ne n\}$. Por el axioma 3, $S(0) \ne 0$, así que $0 \in B$. Si $n \in B$ y fuera $S(S(n)) = S(n)$, por el axioma 4 sería $S(n) = n$, contra $n \in B$; luego $S(n) \in B$. Por el axioma 5, $B = \mathbb{N}$.
 
 ∎
 
@@ -414,7 +414,7 @@ Es el **teorema de recursión** (*recursion theorem*). La idea: la función busc
 
 **Demostración · [Teorema 1.5](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-recursion).** *Unicidad.* Si $f$ y $f'$ cumplen las dos ecuaciones, sea $A = \{n : f(n) = f'(n)\}$. Está el $0$, porque $f(0) = x_0 = f'(0)$, y si $n \in A$, $f(S(n)) = g(f(n)) = g(f'(n)) = f'(S(n))$. Por el axioma 5, $A = \mathbb{N}$.
 
-*Existencia.* Llamemos **admisible** a una relación $R \subseteq \mathbb{N} \times X$ con $(0, x_0) \in R$ y tal que $(n, x) \in R \Rightarrow (S(n), g(x)) \in R$. $\mathbb{N} \times X$ es admisible; sea $F$ la intersección de todas las admisibles, que también lo es. Probamos por inducción que para cada $n$ hay exactamente un $x$ con $(n, x) \in F$. Hay al menos uno: el conjunto de los $n$ que tienen alguno contiene al $0$ y es cerrado por $S$. Para $n = 0$ hay uno solo: si $(0, y) \in F$ con $y \ne x_0$, quitar el par $(0, y)$ deja una relación admisible, porque ningún par de la forma $(S(n), g(x))$ es $(0, y)$ (axioma 3); eso contradice que $F$ es la menor. Si para $n$ hay un único $x$, y $(S(n), y) \in F$ con $y \ne g(x)$, quitar $(S(n), y)$ deja una relación admisible: el único par que la admisibilidad exige con primera coordenada $S(n)$ es $(S(n), g(x))$, porque si $S(m) = S(n)$ entonces $m = n$ (axioma 4). Otra vez contradice que $F$ es la menor. Así $F$ es una función, y cumple las dos ecuaciones por ser admisible. $\blacksquare$
+*Existencia.* Llamemos **admisible** a una relación $R \subseteq \mathbb{N} \times X$ con $(0, x_0) \in R$ y tal que $(n, x) \in R \Rightarrow (S(n), g(x)) \in R$. $\mathbb{N} \times X$ es admisible; sea $F$ la intersección de todas las admisibles, que también lo es. Probamos por inducción que para cada $n$ hay exactamente un $x$ con $(n, x) \in F$. Hay al menos uno: el conjunto de los $n$ que tienen alguno contiene al $0$ y es cerrado por $S$. Para $n = 0$ hay uno solo: si $(0, y) \in F$ con $y \ne x_0$, quitar el par $(0, y)$ deja una relación admisible, porque ningún par de la forma $(S(n), g(x))$ es $(0, y)$ (axioma 3); eso contradice que $F$ es la menor. Si para $n$ hay un único $x$, y $(S(n), y) \in F$ con $y \ne g(x)$, quitar $(S(n), y)$ deja una relación admisible: el único par que la admisibilidad exige con primera coordenada $S(n)$ es $(S(n), g(x))$, porque si $S(m) = S(n)$ entonces $m = n$ (axioma 4). Otra vez contradice que $F$ es la menor. Así $F$ es una función, y cumple las dos ecuaciones por ser admisible.
 
 ∎
 
@@ -422,7 +422,7 @@ Para la suma, se fija $a$ y se aplica el teorema con $X = \mathbb{N}$, $x_0 = a$
 
 **Corolario 1.6** (Dedekind: todos los sistemas de Peano son iguales). Si $(\mathbb{N}, 0, S)$ y $(N', 0', S')$ son sistemas de Peano, existe una biyección $h\colon \mathbb{N} \to N'$ con $h(0) = 0'$ y $h(S(n)) = S'(h(n))$.
 
-**Demostración · [Corolario 1.6](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-categoricidad).** El teorema de recursión da $h\colon \mathbb{N} \to N'$ con $h(0) = 0'$ y $h(S(n)) = S'(h(n))$, y aplicado a $N'$ da $k\colon N' \to \mathbb{N}$ con $k(0') = 0$ y $k(S'(m)) = S(k(m))$. La composición $k \circ h$ cumple $k(h(0)) = 0$ y $k(h(S(n))) = S(k(h(n)))$, igual que la identidad de $\mathbb{N}$; por la unicidad del teorema, $k \circ h = \mathrm{id}$. Del mismo modo $h \circ k = \mathrm{id}$, así que $h$ es biyectiva. $\blacksquare$
+**Demostración · [Corolario 1.6](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-categoricidad).** El teorema de recursión da $h\colon \mathbb{N} \to N'$ con $h(0) = 0'$ y $h(S(n)) = S'(h(n))$, y aplicado a $N'$ da $k\colon N' \to \mathbb{N}$ con $k(0') = 0$ y $k(S'(m)) = S(k(m))$. La composición $k \circ h$ cumple $k(h(0)) = 0$ y $k(h(S(n))) = S(k(h(n)))$, igual que la identidad de $\mathbb{N}$; por la unicidad del teorema, $k \circ h = \mathrm{id}$. Del mismo modo $h \circ k = \mathrm{id}$, así que $h$ es biyectiva.
 
 ∎
 
@@ -572,7 +572,7 @@ $$
 (a + b) + S(c) = S((a + b) + c) = S(a + (b + c)) = a + S(b + c) = a + (b + S(c)),
 $$
 
-donde la primera, la tercera y la cuarta igualdad son la segunda regla de [(1.1)](https://aaramirez.github.io/mate-numeros/01-naturales.html#eq:c01-suma) y la segunda es la hipótesis inductiva. $\blacksquare$
+donde la primera, la tercera y la cuarta igualdad son la segunda regla de [(1.1)](https://aaramirez.github.io/mate-numeros/01-naturales.html#eq:c01-suma) y la segunda es la hipótesis inductiva.
 
 ∎
 
@@ -582,7 +582,7 @@ La conmutativa es más delicada, porque la definición no trata igual a los dos 
 
 **Demostración · [Lema 1.8](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-lemas-suma).** (1) Por inducción sobre $b$: $0 + 0 = 0$, y si $0 + b = b$, entonces $0 + S(b) = S(0 + b) = S(b)$.
 
-(2) Fijamos $a$ e inducimos sobre $b$. Para $b = 0$: $S(a) + 0 = S(a) = S(a + 0)$. Si $S(a) + b = S(a + b)$, entonces $S(a) + S(b) = S(S(a) + b) = S(S(a + b)) = S(a + S(b))$, usando la definición, la hipótesis inductiva y otra vez la definición. $\blacksquare$
+(2) Fijamos $a$ e inducimos sobre $b$. Para $b = 0$: $S(a) + 0 = S(a) = S(a + 0)$. Si $S(a) + b = S(a + b)$, entonces $S(a) + S(b) = S(S(a) + b) = S(S(a + b)) = S(a + S(b))$, usando la definición, la hipótesis inductiva y otra vez la definición.
 
 ∎
 
@@ -596,7 +596,7 @@ $$
 a + S(b) = S(a + b) = S(b + a) = S(b) + a,
 $$
 
-por la definición, la hipótesis inductiva y el lema (2). $\blacksquare$
+por la definición, la hipótesis inductiva y el lema (2).
 
 ∎
 
@@ -618,7 +618,7 @@ $$
 a \cdot (b + S(c)) = a \cdot S(b + c) = a \cdot (b + c) + a = (a \cdot b + a \cdot c) + a = a \cdot b + (a \cdot c + a) = a \cdot b + a \cdot S(c),
 $$
 
-usando la definición de la suma, la del producto, la hipótesis inductiva, la asociativa de la suma y otra vez la definición del producto. $\blacksquare$
+usando la definición de la suma, la del producto, la hipótesis inductiva, la asociativa de la suma y otra vez la definición del producto.
 
 ∎
 
@@ -626,7 +626,7 @@ Con la distributiva salen la asociativa del producto, $(a \cdot b) \cdot c = a \
 
 **Proposición 1.11** (cancelación). Para todos $a, b, c \in \mathbb{N}$: si $a + c = b + c$, entonces $a = b$. Si $a + b = 0$, entonces $a = b = 0$. Si $a \cdot b = 0$, entonces $a = 0$ o $b = 0$.
 
-**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-cancelacion).** La primera, por inducción sobre $c$: con $c = 0$ no hay nada que probar, y si $a + S(c) = b + S(c)$, entonces $S(a + c) = S(b + c)$ y, por el axioma 4, $a + c = b + c$; la hipótesis inductiva da $a = b$. Para la segunda, si $b \ne 0$, por la [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor) es $b = S(m)$ y $a + b = S(a + m) \ne 0$ por el axioma 3; así $b = 0$, y entonces $a = a + 0 = 0$. Para la tercera, si $b = S(m)$ y $a \ne 0$, entonces $a \cdot b = a \cdot m + a$, que no es $0$ por la segunda parte. $\blacksquare$
+**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-cancelacion).** La primera, por inducción sobre $c$: con $c = 0$ no hay nada que probar, y si $a + S(c) = b + S(c)$, entonces $S(a + c) = S(b + c)$ y, por el axioma 4, $a + c = b + c$; la hipótesis inductiva da $a = b$. Para la segunda, si $b \ne 0$, por la [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor) es $b = S(m)$ y $a + b = S(a + m) \ne 0$ por el axioma 3; así $b = 0$, y entonces $a = a + 0 = 0$. Para la tercera, si $b = S(m)$ y $a \ne 0$, entonces $a \cdot b = a \cdot m + a$, que no es $0$ por la segunda parte.
 
 ∎
 
@@ -649,7 +649,7 @@ Ejemplo: $3 \le 7$ con $c = 4$, y $0 \le b$ para todo $b$, con $c = b$ (lema (1)
 
 La idea: las tres primeras son cuentas con la definición; la cuarta es una inducción sobre $b$.
 
-**Demostración · [Teorema 1.13](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-orden-total).** (1) $a + 0 = a$. (2) Si $a + c = b$ y $b + d = a$, entonces $a + (c + d) = a = a + 0$, y por la cancelación $c + d = 0$, así que $c = d = 0$ y $a = b$. (3) Si $a + u = b$ y $b + v = c$, entonces $a + (u + v) = (a + u) + v = c$ por la asociativa. (4) Fijamos $a$ e inducimos sobre $b$. Para $b = 0$, $0 \le a$. Si $a \le b$ o $b \le a$: en el primer caso $a + c = b$ y $a + S(c) = S(b)$, así que $a \le S(b)$. En el segundo, $b + c = a$; si $c = 0$, entonces $a = b$ y $a \le S(b)$ con $1$; si $c = S(d)$, entonces $S(b) + d = S(b + d) = b + S(d) = a$ por el lema (2), así que $S(b) \le a$. $\blacksquare$
+**Demostración · [Teorema 1.13](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-orden-total).** (1) $a + 0 = a$. (2) Si $a + c = b$ y $b + d = a$, entonces $a + (c + d) = a = a + 0$, y por la cancelación $c + d = 0$, así que $c = d = 0$ y $a = b$. (3) Si $a + u = b$ y $b + v = c$, entonces $a + (u + v) = (a + u) + v = c$ por la asociativa. (4) Fijamos $a$ e inducimos sobre $b$. Para $b = 0$, $0 \le a$. Si $a \le b$ o $b \le a$: en el primer caso $a + c = b$ y $a + S(c) = S(b)$, así que $a \le S(b)$. En el segundo, $b + c = a$; si $c = 0$, entonces $a = b$ y $a \le S(b)$ con $1$; si $c = S(d)$, entonces $S(b) + d = S(b + d) = b + S(d) = a$ por el lema (2), así que $S(b) \le a$.
 
 ∎
 
@@ -657,7 +657,7 @@ Los órdenes totales y sus propiedades se estudian en el [capítulo 8 de Lógica
 
 **Proposición 1.14** (compatibilidad y sucesor inmediato). Para todos $a, b, d \in \mathbb{N}$: (1) si $a \le b$, entonces $a + d \le b + d$ y $a \cdot d \le b \cdot d$; (2) $a < b$ si y solo si $S(a) \le b$; en particular, no hay ningún natural $x$ con $a < x < S(a)$.
 
-**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible).** (1) Si $a + c = b$, entonces $(a + d) + c = b + d$ por la asociativa y la conmutativa, y $a \cdot d + c \cdot d = b \cdot d$ por la distributiva por la derecha (que sale de la conmutativa del producto). (2) Si $a < b$, hay $c$ con $a + c = b$ y $c \ne 0$, porque $a \ne b$; por la [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor), $c = S(d)$ y $S(a) + d = S(a + d) = a + S(d) = b$, así que $S(a) \le b$. Al revés, si $S(a) + d = b$, entonces $a + S(d) = b$, y $a \ne b$ porque $S(d) \ne 0$ y la cancelación impide $a + S(d) = a + 0$. Si fuera $a < x < S(a)$, por (2) sería $S(a) \le x$ y $x < S(a)$, contra la antisimetría. $\blacksquare$
+**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible).** (1) Si $a + c = b$, entonces $(a + d) + c = b + d$ por la asociativa y la conmutativa, y $a \cdot d + c \cdot d = b \cdot d$ por la distributiva por la derecha (que sale de la conmutativa del producto). (2) Si $a < b$, hay $c$ con $a + c = b$ y $c \ne 0$, porque $a \ne b$; por la [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor), $c = S(d)$ y $S(a) + d = S(a + d) = a + S(d) = b$, así que $S(a) \le b$. Al revés, si $S(a) + d = b$, entonces $a + S(d) = b$, y $a \ne b$ porque $S(d) \ne 0$ y la cancelación impide $a + S(d) = a + 0$. Si fuera $a < x < S(a)$, por (2) sería $S(a) \le x$ y $x < S(a)$, contra la antisimetría.
 
 ∎
 
@@ -831,7 +831,7 @@ $$
 A = \{n \in \mathbb{N} : \text{ningún } k \le n \text{ pertenece a } C\}.
 $$
 
-El $0 \in A$: si $0 \in C$, sería el mínimo, porque $0 \le c$ para todo $c$. Supongamos $n \in A$. Un $k \le S(n)$ cumple $k \le n$ o $k = S(n)$: si fuera $n < k$, por la [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible) sería $S(n) \le k$ y, junto con $k \le S(n)$, $k = S(n)$. Entonces los únicos candidatos nuevos son $S(n)$ mismo, y si $S(n)$ estuviera en $C$ sería su mínimo (todo lo menor que él es $\le n$ y está fuera de $C$). Luego $S(n) \notin C$ y $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. Pero $C$ no es vacío: si $c \in C$, entonces $c \in A$ y $c \le c$ es un elemento de $C$ menor o igual que $c$, contra la definición de $A$. $\blacksquare$
+El $0 \in A$: si $0 \in C$, sería el mínimo, porque $0 \le c$ para todo $c$. Supongamos $n \in A$. Un $k \le S(n)$ cumple $k \le n$ o $k = S(n)$: si fuera $n < k$, por la [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible) sería $S(n) \le k$ y, junto con $k \le S(n)$, $k = S(n)$. Entonces los únicos candidatos nuevos son $S(n)$ mismo, y si $S(n)$ estuviera en $C$ sería su mínimo (todo lo menor que él es $\le n$ y está fuera de $C$). Luego $S(n) \notin C$ y $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. Pero $C$ no es vacío: si $c \in C$, entonces $c \in A$ y $c \le c$ es un elemento de $C$ menor o igual que $c$, contra la definición de $A$.
 
 ∎
 
@@ -843,7 +843,7 @@ Una consecuencia que se usa mucho más adelante: no se puede bajar para siempre 
 
 **Corolario 2.4** (descenso infinito imposible). No existe una sucesión infinita estrictamente decreciente de naturales $a_0 > a_1 > a_2 > \cdots$ (el **descenso infinito**, *infinite descent*, es imposible).
 
-**Demostración · [Corolario 2.4](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-descenso).** El conjunto $\{a_0, a_1, a_2, \dots\}$ no es vacío, así que tiene un mínimo $a_j$. Pero $a_{j+1} < a_j$ también está en el conjunto: contradicción. $\blacksquare$
+**Demostración · [Corolario 2.4](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-descenso).** El conjunto $\{a_0, a_1, a_2, \dots\}$ no es vacío, así que tiene un mínimo $a_j$. Pero $a_{j+1} < a_j$ también está en el conjunto: contradicción.
 
 ∎
 
@@ -857,7 +857,7 @@ El axioma 5 de Peano ya dio un método de demostración en el capítulo 1. Escri
 
 **Teorema 2.5** (principio de inducción). Sea $P(n)$ una propiedad de los naturales. Si $P(0)$ es cierta (**paso base**, *base case*) y, para todo $n$, $P(n) \Rightarrow P(n+1)$ (**paso inductivo**, *inductive step*), entonces $P(n)$ es cierta para todo $n \in \mathbb{N}$.
 
-**Demostración · [Teorema 2.5](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion).** Sea $A = \{n \in \mathbb{N} : P(n)\}$. El paso base dice $0 \in A$ y el paso inductivo dice que $n \in A$ implica $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. $\blacksquare$
+**Demostración · [Teorema 2.5](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion).** Sea $A = \{n \in \mathbb{N} : P(n)\}$. El paso base dice $0 \in A$ y el paso inductivo dice que $n \in A$ implica $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$.
 
 ∎
 
@@ -883,7 +883,7 @@ Ahora la otra dirección. El buen orden se demostró con el axioma 5. ¿Se puede
 
 La idea es el método del menor contraejemplo: si $A$ no fuera todo, el menor natural que queda fuera sería el sucesor de uno que sí está adentro, y eso lo metería adentro.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-buen-orden-implica-induccion).** Supón $A \ne \mathbb{N}$. El conjunto $C = \mathbb{N} \setminus A$ no es vacío, y tiene un mínimo $m$. No es el $0$, porque $0 \in A$. Entonces $m = S(k)$ para algún $k$, y $k < m$. Como $m$ es el mínimo de $C$, $k \notin C$, es decir, $k \in A$. Pero $A$ es cerrado por sucesor: $m = S(k) \in A$, contra $m \in C$. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-buen-orden-implica-induccion).** Supón $A \ne \mathbb{N}$. El conjunto $C = \mathbb{N} \setminus A$ no es vacío, y tiene un mínimo $m$. No es el $0$, porque $0 \in A$. Entonces $m = S(k)$ para algún $k$, y $k < m$. Como $m$ es el mínimo de $C$, $k \notin C$, es decir, $k \in A$. Pero $A$ es cerrado por sucesor: $m = S(k) \in A$, contra $m \in C$.
 
 ∎
 
@@ -913,7 +913,7 @@ entonces $P(n)$ es cierta para todo $n \in \mathbb{N}$.
 
 La hipótesis de [(2.1)](https://aaramirez.github.io/mate-numeros/02-induccion.html#eq:c02-fuerte) para $n = 0$ no supone nada (no hay $k < 0$), así que el caso base va incluido: hay que demostrar $P(0)$ sin ayuda. En la práctica los casos base se escriben aparte, porque a menudo el argumento general no sirve para los primeros números.
 
-**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion-fuerte).** Supón que $P$ no vale para todo $n$. El conjunto $C = \{n : P(n) \text{ es falsa}\}$ no es vacío y, por el [Teorema 2.2](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-buen-orden), tiene un mínimo $m$. Para todo $k < m$, $k \notin C$: $P(k)$ es cierta. Por [(2.1)](https://aaramirez.github.io/mate-numeros/02-induccion.html#eq:c02-fuerte), $P(m)$ es cierta, contra $m \in C$. $\blacksquare$
+**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion-fuerte).** Supón que $P$ no vale para todo $n$. El conjunto $C = \{n : P(n) \text{ es falsa}\}$ no es vacío y, por el [Teorema 2.2](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-buen-orden), tiene un mínimo $m$. Para todo $k < m$, $k \notin C$: $P(k)$ es cierta. Por [(2.1)](https://aaramirez.github.io/mate-numeros/02-induccion.html#eq:c02-fuerte), $P(m)$ es cierta, contra $m \in C$.
 
 ∎
 
@@ -921,7 +921,7 @@ La demostración es el método del menor contraejemplo con otro nombre, y por es
 
 **Teorema 2.9** (inducción con base desplazada). (*induction with shifted base*) Sea $k_0 \in \mathbb{N}$ y $P(n)$ una propiedad. Si $P(k_0)$ es cierta y, para todo $n \ge k_0$, $P(n) \Rightarrow P(n+1)$, entonces $P(n)$ es cierta para todo $n \ge k_0$.
 
-**Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion-base).** Sea $Q(m)$ la propiedad « $P(k_0 + m)$ es cierta». Entonces $Q(0)$ es el paso base y $Q(m) \Rightarrow Q(m+1)$ es el paso inductivo, así que por el [Teorema 2.5](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion), $Q(m)$ vale para todo $m$, es decir, $P(n)$ vale para todo $n \ge k_0$. $\blacksquare$
+**Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion-base).** Sea $Q(m)$ la propiedad « $P(k_0 + m)$ es cierta». Entonces $Q(0)$ es el paso base y $Q(m) \Rightarrow Q(m+1)$ es el paso inductivo, así que por el [Teorema 2.5](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion), $Q(m)$ vale para todo $m$, es decir, $P(n)$ vale para todo $n \ge k_0$.
 
 ∎
 
@@ -958,7 +958,7 @@ La idea: dos escaleras de cuadritos, una al revés de la otra, forman un rectán
 **Demostración · [Proposición 2.12](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-suma-gauss).** *Base:* $n = 0$, la suma vacía es $0 = \frac{0 \cdot 1}{2}$. *Paso:* si $\sum_{k=1}^n k = \frac{n(n+1)}{2}$, entonces
 
 $$
-\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}. \qquad \blacksquare
+\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}.
 $$
 
 ∎
@@ -975,7 +975,7 @@ $$
 \sum_{k=1}^{n+1} k^2 = \frac{n(n+1)(2n+1)}{6} + (n+1)^2 = \frac{(n+1)\bigl[n(2n+1) + 6(n+1)\bigr]}{6} = \frac{(n+1)(2n^2 + 7n + 6)}{6}.
 $$
 
-Como $2n^2 + 7n + 6 = (n+2)(2n+3)$, queda $\frac{(n+1)(n+2)(2n+3)}{6}$, que es la fórmula con $n+1$. $\blacksquare$
+Como $2n^2 + 7n + 6 = (n+2)(2n+3)$, queda $\frac{(n+1)(n+2)(2n+3)}{6}$, que es la fórmula con $n+1$.
 
 ∎
 
@@ -996,7 +996,7 @@ La tercera suma es la **geométrica** (*geometric sum*), la de una razón $r$ qu
 **Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-geometrica).** *Base:* $n = 0$: $1 = \frac{r - 1}{r - 1}$. *Paso:* si vale para $n$, entonces
 
 $$
-\sum_{k=0}^{n+1} r^k = \frac{r^{n+1} - 1}{r - 1} + r^{n+1} = \frac{r^{n+1} - 1 + r^{n+2} - r^{n+1}}{r - 1} = \frac{r^{n+2} - 1}{r - 1}. \qquad \blacksquare
+\sum_{k=0}^{n+1} r^k = \frac{r^{n+1} - 1}{r - 1} + r^{n+1} = \frac{r^{n+1} - 1 + r^{n+2} - r^{n+1}}{r - 1} = \frac{r^{n+2} - 1}{r - 1}.
 $$
 
 ∎
@@ -1092,7 +1092,7 @@ $$
 (1+x)^{n+1} \ge (1+x)(1+nx) = 1 + (n+1)x + nx^2 \ge 1 + (n+1)x,
 $$
 
-porque $nx^2 \ge 0$. $\blacksquare$
+porque $nx^2 \ge 0$.
 
 ∎
 
@@ -1131,14 +1131,14 @@ Ejemplo: $\binom{5}{2} = \frac{120}{2 \cdot 6} = 10$. Contraejemplo de una confu
 **Demostración · [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal).** Si $k = n$, el lado derecho es $1 + 0 = 1 = \binom{n+1}{n+1}$. Si $k < n$, con denominador común $(k+1)!\,(n-k)!$:
 
 $$
-\frac{n!}{k!\,(n-k)!} + \frac{n!}{(k+1)!\,(n-k-1)!} = \frac{n!\,\bigl[(k+1) + (n-k)\bigr]}{(k+1)!\,(n-k)!} = \frac{(n+1)!}{(k+1)!\,(n-k)!} = \binom{n+1}{k+1}. \qquad \blacksquare
+\frac{n!}{k!\,(n-k)!} + \frac{n!}{(k+1)!\,(n-k-1)!} = \frac{n!\,\bigl[(k+1) + (n-k)\bigr]}{(k+1)!\,(n-k)!} = \frac{(n+1)!}{(k+1)!\,(n-k)!} = \binom{n+1}{k+1}.
 $$
 
 ∎
 
 **Corolario 2.19** (los combinatorios son naturales). Cada $\binom{n}{k}$ es un número natural.
 
-**Demostración · [Corolario 2.19](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-combinatorio-natural).** Por inducción sobre $n$. Para $n = 0$, $\binom00 = 1$. Si todos los $\binom{n}{k}$ son naturales, los bordes $\binom{n+1}{0} = \binom{n+1}{n+1} = 1$ lo son, y los del medio son la suma de dos naturales por la [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal). $\blacksquare$
+**Demostración · [Corolario 2.19](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-combinatorio-natural).** Por inducción sobre $n$. Para $n = 0$, $\binom00 = 1$. Si todos los $\binom{n}{k}$ son naturales, los bordes $\binom{n+1}{0} = \binom{n+1}{n+1} = 1$ lo son, y los del medio son la suma de dos naturales por la [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal).
 
 ∎
 
@@ -1166,7 +1166,7 @@ $$
 (a+b)^{n+1} = \sum_{k=0}^{n+1} \Bigl[\binom{n}{k} + \binom{n}{k-1}\Bigr] a^{n+1-k} b^k = \sum_{k=0}^{n+1} \binom{n+1}{k}\, a^{n+1-k} b^k,
 $$
 
-por la [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal). $\blacksquare$
+por la [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal).
 
 ∎
 
@@ -1380,7 +1380,7 @@ Restar es responder una pregunta sobre la suma. «¿Cuánto es $7-4$?» quiere d
 
 La idea: que exista la solución es, literalmente, la definición de $b\le a$; que sea única es la ley de cancelación de la suma.
 
-**Demostración · [Proposición 3.1](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-diferencia-n).** Por la definición del orden de $\mathbb{N}$, existe un $c$ con $b+c=a$ si y solo si $b\le a$: eso es la existencia. Si $x$ e $y$ son dos soluciones, $b+x=a=b+y$, y la cancelación de la suma, que se demuestra por inducción en el capítulo 1, da $x=y$. $\blacksquare$
+**Demostración · [Proposición 3.1](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-diferencia-n).** Por la definición del orden de $\mathbb{N}$, existe un $c$ con $b+c=a$ si y solo si $b\le a$: eso es la existencia. Si $x$ e $y$ son dos soluciones, $b+x=a=b+y$, y la cancelación de la suma, que se demuestra por inducción en el capítulo 1, da $x=y$.
 
 ∎
 
@@ -1424,7 +1424,7 @@ $$
 a+d+c+f=b+c+d+e,
 $$
 
-y cancelando $c+d$ en los dos lados queda $a+f=b+e$, es decir, $(a,b)\sim(e,f)$. $\blacksquare$
+y cancelando $c+d$ en los dos lados queda $a+f=b+e$, es decir, $(a,b)\sim(e,f)$.
 
 ∎
 
@@ -1450,7 +1450,7 @@ La idea: de las dos columnas de la libreta se resta la más pequeña, y la que e
 
 **Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-canonica).** Sea $(a,b)$ un par. Por ser total el orden de $\mathbb{N}$ (capítulo 1), o bien $b\le a$, o bien $a<b$. Si $b\le a$, la [Proposición 3.1](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-diferencia-n) da $n=a-b$ con $b+n=a$, y entonces $(a,b)\sim(n,0)$ porque $a+0=b+n$. Si $a<b$, hay un $n\ge1$ con $a+n=b$, y $(a,b)\sim(0,n)$ porque $a+n=b+0$.
 
-Unicidad: si $(m,0)\sim(n,0)$, entonces $m+0=0+n$, así que $m=n$; lo mismo para $(0,m)\sim(0,n)$. Y si $(m,0)\sim(0,n)$, entonces $m+n=0$, lo que en $\mathbb{N}$ solo pasa con $m=n=0$. $\blacksquare$
+Unicidad: si $(m,0)\sim(n,0)$, entonces $m+0=0+n$, así que $m=n$; lo mismo para $(0,m)\sim(0,n)$. Y si $(m,0)\sim(0,n)$, entonces $m+n=0$, lo que en $\mathbb{N}$ solo pasa con $m=n=0$.
 
 ∎
 
@@ -1522,7 +1522,7 @@ Agrupando por $c$ y por $d$, el lado izquierdo es $c(a+b')+d(b+a')$ y el derecho
 
 *Producto, cambiando el segundo factor.* La fórmula del producto es simétrica: $(c,d)\cdot(a,b)$ da $(ca+db,\ cb+da)$, el mismo par que $(a,b)\cdot(c,d)$. Por eso el mismo cálculo, con los papeles cambiados, da $(a'c+b'd,\ a'd+b'c)\sim(a'c'+b'd',\ a'd'+b'c')$.
 
-Por la transitiva ([Proposición 3.3](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-equivalencia)), encadenando los dos cambios se obtiene lo que se quería. $\blacksquare$
+Por la transitiva ([Proposición 3.3](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-equivalencia)), encadenando los dos cambios se obtiene lo que se quería.
 
 ∎
 
@@ -1548,7 +1548,7 @@ Los naturales viven dentro de los enteros, y con sus mismas operaciones.
 
 **Proposición 3.9** (los naturales dentro de los enteros). La función $\iota\colon\mathbb{N}\to\mathbb{Z}$, $\iota(n)=[n,0]$, es inyectiva y cumple $\iota(m+n)=\iota(m)+\iota(n)$ e $\iota(mn)=\iota(m)\,\iota(n)$.
 
-**Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-inmersion).** Es inyectiva por la unicidad de la [Proposición 3.5](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-canonica). Además, $[m,0]+[n,0]=[m+n,\ 0]$ y $[m,0]\cdot[n,0]=[mn+0\cdot0,\ m\cdot0+0\cdot n]=[mn,\ 0]$. $\blacksquare$
+**Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-inmersion).** Es inyectiva por la unicidad de la [Proposición 3.5](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-canonica). Además, $[m,0]+[n,0]=[m+n,\ 0]$ y $[m,0]\cdot[n,0]=[mn+0\cdot0,\ m\cdot0+0\cdot n]=[mn,\ 0]$.
 
 ∎
 
@@ -1582,7 +1582,7 @@ $$
 \end{aligned}
 $$
 
-que es $[a,b][c,d]+[a,b][e,f]$. La asociativa del producto (M1) es una cuenta parecida, más larga, y queda como ejercicio. Por último, $1\ne0$ porque $(1,0)\not\sim(0,0)$. $\blacksquare$
+que es $[a,b][c,d]+[a,b][e,f]$. La asociativa del producto (M1) es una cuenta parecida, más larga, y queda como ejercicio. Por último, $1\ne0$ porque $(1,0)\not\sim(0,0)$.
 
 ∎
 
@@ -1590,7 +1590,7 @@ Ahora la resta existe siempre: es sumar el opuesto.
 
 **Corolario 3.12** (restar siempre). Para $x,y\in\mathbb{Z}$, la ecuación $y+z=x$ tiene exactamente una solución, $z=x+(-y)$, que se escribe $x-y$.
 
-**Demostración · [Corolario 3.12](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-resta).** Existe: $y+\big(x+(-y)\big)=x+\big(y+(-y)\big)=x+0=x$, por (A1), (A2), (A4) y (A3). Es única: si $y+z=x$, sumando $-y$ a los dos lados, $z=(-y)+y+z=(-y)+x$. $\blacksquare$
+**Demostración · [Corolario 3.12](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-resta).** Existe: $y+\big(x+(-y)\big)=x+\big(y+(-y)\big)=x+0=x$, por (A1), (A2), (A4) y (A3). Es única: si $y+z=x$, sumando $-y$ a los dos lados, $z=(-y)+y+z=(-y)+x$.
 
 ∎
 
@@ -1615,7 +1615,7 @@ La idea: todo sale de la forma canónica, que dice que cada entero es $n$, $0$ o
 
 (3) $[c,d]-[a,b]=[c,d]+[b,a]=[c+b,\ d+a]$. Por la forma canónica, un entero $[p,q]$ está en $P$ si y solo si $q<p$. Así, $[a,b]<[c,d]$ si y solo si $d+a<c+b$, y $[a,b]=[c,d]$ si y solo si $a+d=b+c$. Juntando, $[a,b]\le[c,d]$ si y solo si $a+d\le b+c$.
 
-(4) Reflexiva, por definición. Antisimétrica: si $x<y$ y $y<x$, entonces $y-x$ y $-(y-x)=x-y$ estarían los dos en $P$, contra la tricotomía. Transitiva: si $y-x$ y $z-y$ están en $P$, su suma $z-x$ también, por (2). Total: aplicando la tricotomía a $y-x$, o $x<y$, o $x=y$, o $y<x$. Compatible con la suma: $(y+z)-(x+z)=y-x$. $\blacksquare$
+(4) Reflexiva, por definición. Antisimétrica: si $x<y$ y $y<x$, entonces $y-x$ y $-(y-x)=x-y$ estarían los dos en $P$, contra la tricotomía. Transitiva: si $y-x$ y $z-y$ están en $P$, su suma $z-x$ también, por (2). Total: aplicando la tricotomía a $y-x$, o $x<y$, o $x=y$, o $y<x$. Compatible con la suma: $(y+z)-(x+z)=y-x$.
 
 ∎
 
@@ -1625,7 +1625,7 @@ La regla más usada del orden es la que confunde en la escuela: multiplicar una 
 
 **Proposición 3.15** (multiplicar desigualdades). Sean $x,y,z\in\mathbb{Z}$ con $x<y$. Si $z>0$, entonces $xz<yz$; si $z<0$, entonces $xz>yz$. Además, $w^2>0$ para todo $w\ne0$, y en particular $1>0$.
 
-**Demostración · [Proposición 3.15](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-desigualdades).** Como el producto es conmutativo (M2), la distributiva también vale por la derecha, y $yz-xz=(y-x)z$ (usando $(-x)z=-(xz)$, parte (3) del [Teorema 3.20](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-signos)). Si $z>0$, esto es producto de dos positivos y está en $P$. Si $z<0$, entonces $-z\in P$ y $xz-yz=(y-x)(-z)$ está en $P$; aquí se usa que $(y-x)(-z)=-\big((y-x)z\big)$, que es la parte (3) del [Teorema 3.20](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-signos) de la sección siguiente, demostrada solo con los axiomas de anillo, sin usar el orden. Si $w\ne0$, por la tricotomía $w\in P$ o $-w\in P$, y $w^2=w\cdot w=(-w)(-w)$ es producto de positivos. Como $1=1^2$ y $1\ne0$, $1>0$. $\blacksquare$
+**Demostración · [Proposición 3.15](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-desigualdades).** Como el producto es conmutativo (M2), la distributiva también vale por la derecha, y $yz-xz=(y-x)z$ (usando $(-x)z=-(xz)$, parte (3) del [Teorema 3.20](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-signos)). Si $z>0$, esto es producto de dos positivos y está en $P$. Si $z<0$, entonces $-z\in P$ y $xz-yz=(y-x)(-z)$ está en $P$; aquí se usa que $(y-x)(-z)=-\big((y-x)z\big)$, que es la parte (3) del [Teorema 3.20](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-signos) de la sección siguiente, demostrada solo con los axiomas de anillo, sin usar el orden. Si $w\ne0$, por la tricotomía $w\in P$ o $-w\in P$, y $w^2=w\cdot w=(-w)(-w)$ es producto de positivos. Como $1=1^2$ y $1\ne0$, $1>0$.
 
 ∎
 
@@ -1643,7 +1643,7 @@ En $\mathbb{Z}$ un producto solo es cero si lo es algún factor. Parece obvio, p
 
 **Corolario 3.16** (sin divisores de cero). Si $x,y\in\mathbb{Z}$ y $xy=0$, entonces $x=0$ o $y=0$. En consecuencia, si $xz=yz$ y $z\ne0$, entonces $x=y$.
 
-**Demostración · [Corolario 3.16](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-integridad).** Si $x\ne0$ e $y\ne0$, por la tricotomía $\pm x\in P$ y $\pm y\in P$ para alguna elección de signos, y el producto de esos dos positivos, que es $xy$ o $-xy$ por la regla de los signos, está en $P$. Entonces $xy\ne0$. Para la cancelación: $xz=yz$ da $(x-y)z=0$, y como $z\ne0$, $x-y=0$. $\blacksquare$
+**Demostración · [Corolario 3.16](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-integridad).** Si $x\ne0$ e $y\ne0$, por la tricotomía $\pm x\in P$ y $\pm y\in P$ para alguna elección de signos, y el producto de esos dos positivos, que es $xy$ o $-xy$ por la regla de los signos, está en $P$. Entonces $xy\ne0$. Para la cancelación: $xz=yz$ da $(x-y)z=0$, y como $z\ne0$, $x-y=0$.
 
 ∎
 
@@ -1653,7 +1653,7 @@ Por último, una diferencia con $\mathbb{N}$. Los enteros no están bien ordenad
 
 **Proposición 3.17** (buen orden de los acotados inferiormente). Todo subconjunto no vacío $S\subseteq\mathbb{Z}$ acotado inferiormente (es decir, con un $m\in\mathbb{Z}$ tal que $m\le s$ para todo $s\in S$) tiene un mínimo.
 
-**Demostración · [Proposición 3.17](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-minimo).** El conjunto $T=\{s-m:s\in S\}$ está formado por enteros $\ge0$, que por la forma canónica son los naturales $[n,0]$; así que $T$ es un subconjunto no vacío de $\mathbb{N}$ y, por el buen orden, tiene un mínimo $t_0=s_0-m$. Para todo $s\in S$, $s-m\ge s_0-m$, y sumando $m$, $s\ge s_0$. Luego $s_0$ es el mínimo de $S$. $\blacksquare$
+**Demostración · [Proposición 3.17](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-minimo).** El conjunto $T=\{s-m:s\in S\}$ está formado por enteros $\ge0$, que por la forma canónica son los naturales $[n,0]$; así que $T$ es un subconjunto no vacío de $\mathbb{N}$ y, por el buen orden, tiene un mínimo $t_0=s_0-m$. Para todo $s\in S$, $s-m\ge s_0-m$, y sumando $m$, $s\ge s_0$. Luego $s_0$ es el mínimo de $S$.
 
 ∎
 
@@ -1804,7 +1804,7 @@ Ejemplo: $|-7|=7$, $|7|=7$ y $|0|=0$. Con pares, $|[a,b]|$ es el natural que que
 
 La idea de la triangular: $x+y$ queda atrapado entre $-(|x|+|y|)$ y $|x|+|y|$, y eso es lo que dice (3).
 
-**Demostración · [Proposición 3.19](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-abs).** (1) Si $x\ge0$, $|x|=x\ge0$; si $x<0$, $|x|=-x>0$. Solo el 0 da 0. (2) Por casos de signo: si $x,y\ge0$, es inmediato; si $x<0\le y$, entonces $xy\le0$ y $|xy|=-(xy)=(-x)y=|x||y|$; los demás casos son iguales, usando la regla de los signos. (3) Si $x\ge0$, $-|x|\le0\le x=|x|$; si $x<0$, $-|x|=x<0<|x|$. Para la segunda parte, si $|x|\le c$, entonces $-c\le-|x|\le x\le|x|\le c$; y si $-c\le x\le c$, entonces $x\le c$ y $-x\le c$, y $|x|$ es uno de los dos. (4) Sumando $-|x|\le x\le|x|$ y $-|y|\le y\le|y|$ queda $-(|x|+|y|)\le x+y\le|x|+|y|$, y (3) con $c=|x|+|y|$ da la desigualdad. Si $x,y\ge0$ o $x,y\le0$, hay igualdad por la definición; si tienen signos opuestos y ninguno es 0, $|x+y|$ es la diferencia de $|x|$ y $|y|$, menor que su suma. $\blacksquare$
+**Demostración · [Proposición 3.19](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-abs).** (1) Si $x\ge0$, $|x|=x\ge0$; si $x<0$, $|x|=-x>0$. Solo el 0 da 0. (2) Por casos de signo: si $x,y\ge0$, es inmediato; si $x<0\le y$, entonces $xy\le0$ y $|xy|=-(xy)=(-x)y=|x||y|$; los demás casos son iguales, usando la regla de los signos. (3) Si $x\ge0$, $-|x|\le0\le x=|x|$; si $x<0$, $-|x|=x<0<|x|$. Para la segunda parte, si $|x|\le c$, entonces $-c\le-|x|\le x\le|x|\le c$; y si $-c\le x\le c$, entonces $x\le c$ y $-x\le c$, y $|x|$ es uno de los dos. (4) Sumando $-|x|\le x\le|x|$ y $-|y|\le y\le|y|$ queda $-(|x|+|y|)\le x+y\le|x|+|y|$, y (3) con $c=|x|+|y|$ da la desigualdad. Si $x,y\ge0$ o $x,y\le0$, hay igualdad por la definición; si tienen signos opuestos y ninguno es 0, $|x+y|$ es la diferencia de $|x|$ y $|y|$, menor que su suma.
 
 ∎
 
@@ -1835,7 +1835,7 @@ Como el producto es conmutativo (M2), la distributiva también vale por la derec
 
 (3) $(-x)\,y=\big((-1)x\big)\,y=(-1)(xy)=-(xy)$, por (2) y (M1). Por (M2), lo mismo vale para $x\,(-y)$.
 
-(4) $(-x)(-y)=-\big(x\,(-y)\big)=-\big(-(xy)\big)=xy$, por (3) dos veces y $-(-z)=z$. Con $x=y=1$ queda $(-1)(-1)=1\cdot1=1$. $\blacksquare$
+(4) $(-x)(-y)=-\big(x\,(-y)\big)=-\big(-(xy)\big)=xy$, por (3) dos veces y $-(-z)=z$. Con $x=y=1$ queda $(-1)(-1)=1\cdot1=1$.
 
 ∎
 
@@ -2019,7 +2019,7 @@ Ejemplo: $(3,4)\sim(6,8)\sim(-9,-12)$, porque $3\cdot8=4\cdot6$ y $3\cdot(-12)=4
 
 La idea: la transitiva se obtiene multiplicando las dos igualdades y cancelando un factor que no es cero, lo que en $\mathbb{Z}$ se puede hacer porque no hay divisores de cero.
 
-**Demostración · [Proposición 4.2](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-equivalencia).** Reflexiva: $ab=ba$. Simétrica: si $ad=bc$, entonces $cb=da$. Transitiva: si $ad=bc$ y $cf=de$, multiplicando la primera por $f$ y usando la segunda, $adf=bcf=bde$, es decir, $d\,(af-be)=0$. Como $d\ne0$, el [corolario de integridad del capítulo 3](https://aaramirez.github.io/mate-numeros/03-enteros.html) da $af=be$: $(a,b)\sim(e,f)$. $\blacksquare$
+**Demostración · [Proposición 4.2](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-equivalencia).** Reflexiva: $ab=ba$. Simétrica: si $ad=bc$, entonces $cb=da$. Transitiva: si $ad=bc$ y $cf=de$, multiplicando la primera por $f$ y usando la segunda, $adf=bcf=bde$, es decir, $d\,(af-be)=0$. Como $d\ne0$, el [corolario de integridad del capítulo 3](https://aaramirez.github.io/mate-numeros/03-enteros.html) da $af=be$: $(a,b)\sim(e,f)$.
 
 ∎
 
@@ -2055,7 +2055,7 @@ La idea: se divide por el máximo común divisor; si hubiera dos formas irreduci
 
 **Demostración · [Proposición 4.4](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-irreducible).** Existencia. Sea $(a,b)$ un representante. Si $b<0$, cambiamos a $(-a,-b)$, equivalente porque $a(-b)=b(-a)$. Con $b\ge1$, sea $g=\gcd(a,b)\ge1$ y $p=a/g$, $q=b/g$. Entonces $q\ge1$, $\gcd(p,q)=1$ y $(p,q)\sim(a,b)$, porque $pb=\frac{ab}{g}=qa$.
 
-Unicidad. Si $(p,q)$ y $(p',q')$ son irreducibles y equivalentes, $pq'=qp'$. Entonces $q$ divide a $pq'$ y $\gcd(q,p)=1$, así que, por el lema de Euclides, $q$ divide a $q'$. Por simetría, $q'$ divide a $q$, y como los dos son positivos, $q=q'$. Cancelando $q\ne0$ en $pq'=qp'$, queda $p=p'$. $\blacksquare$
+Unicidad. Si $(p,q)$ y $(p',q')$ son irreducibles y equivalentes, $pq'=qp'$. Entonces $q$ divide a $pq'$ y $\gcd(q,p)=1$, así que, por el lema de Euclides, $q$ divide a $q'$. Por simetría, $q'$ divide a $q$, y como los dos son positivos, $q=q'$. Cancelando $q\ne0$ en $pq'=qp'$, queda $p=p'$.
 
 ∎
 
@@ -2079,7 +2079,7 @@ Los denominadores de los resultados no son cero, porque $b\ne0$ y $d\ne0$ implic
 
 La idea: se cambia un representante a la vez y se usa $ab'=ba'$ para pasar de uno al otro.
 
-**Demostración · [Teorema 4.6](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-bien-definidas).** Las hipótesis son $ab'=ba'$ y $cd'=dc'$. Para el producto: $(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')$. Para la suma, cambiando solo el primer racional, hay que ver $(ad+bc)\,b'd=(a'd+b'c)\,bd$. El lado izquierdo es $ab'd^2+bb'cd$ y el derecho es $a'bd^2+bb'cd$; son iguales porque $ab'=a'b$. Cambiar el segundo es lo mismo con los papeles cambiados, porque la fórmula de la suma es simétrica, y la transitiva encadena los dos cambios. $\blacksquare$
+**Demostración · [Teorema 4.6](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-bien-definidas).** Las hipótesis son $ab'=ba'$ y $cd'=dc'$. Para el producto: $(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')$. Para la suma, cambiando solo el primer racional, hay que ver $(ad+bc)\,b'd=(a'd+b'c)\,bd$. El lado izquierdo es $ab'd^2+bb'cd$ y el derecho es $a'bd^2+bb'cd$; son iguales porque $ab'=a'b$. Cambiar el segundo es lo mismo con los papeles cambiados, porque la fórmula de la suma es simétrica, y la transitiva encadena los dos cambios.
 
 ∎
 
@@ -2103,7 +2103,7 @@ $$
 \frac ab\Big(\frac cd+\frac ef\Big)=\frac{a(cf+de)}{bdf}\qquad\text{y}\qquad \frac{ac}{bd}+\frac{ae}{bf}=\frac{acbf+bdae}{b^2df}=\frac{b\,a(cf+de)}{b\cdot bdf},
 $$
 
-que son el mismo racional (se cancela $b$ en el segundo: $(bx,\ by)\sim(x,y)$ siempre). Las asociativas y conmutativas son cuentas parecidas. $1\ne0$ porque $1\cdot1\ne1\cdot0$. Inverso: $\frac ab\ne\frac01$ quiere decir $a\cdot1\ne b\cdot0$, es decir, $a\ne0$; entonces $(b,a)$ es un par permitido y $\frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11$. $\blacksquare$
+que son el mismo racional (se cancela $b$ en el segundo: $(bx,\ by)\sim(x,y)$ siempre). Las asociativas y conmutativas son cuentas parecidas. $1\ne0$ porque $1\cdot1\ne1\cdot0$. Inverso: $\frac ab\ne\frac01$ quiere decir $a\cdot1\ne b\cdot0$, es decir, $a\ne0$; entonces $(b,a)$ es un par permitido y $\frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11$.
 
 ∎
 
@@ -2121,7 +2121,7 @@ La última frase es una cuenta: con $b,d>0$, $\frac cd-\frac ab=\frac{bc-ad}{bd}
 
 **Teorema 4.11** (cuerpo ordenado). Los racionales positivos cumplen la tricotomía (cada racional es positivo, cero o su opuesto es positivo, y solo una de las tres) y son cerrados bajo la suma y el producto. Por eso $\mathbb{Q}$ es un **cuerpo ordenado** (*ordered field*), y su orden extiende al de $\mathbb{Z}$.
 
-**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-orden).** Tomemos el representante con denominador positivo, $\frac ab$ con $b\ge1$. Por la tricotomía de $\mathbb{Z}$, $a>0$, $a=0$ o $a<0$, y entonces el racional es positivo, cero o tiene opuesto $\frac{-a}{b}$ positivo; esto no depende del representante elegido con $b\ge1$, porque dos de ellos, $(a,b)$ y $(a',b')$, cumplen $ab'=ba'$ con $b,b'>0$, y así $a$ y $a'$ tienen el mismo signo. Si $\frac ab$ y $\frac cd$ son positivos con $a,b,c,d>0$, la suma $\frac{ad+bc}{bd}$ y el producto $\frac{ac}{bd}$ tienen numerador y denominador positivos. Para enteros, $\frac m1<\frac n1$ si y solo si $m\cdot1<1\cdot n$. $\blacksquare$
+**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-orden).** Tomemos el representante con denominador positivo, $\frac ab$ con $b\ge1$. Por la tricotomía de $\mathbb{Z}$, $a>0$, $a=0$ o $a<0$, y entonces el racional es positivo, cero o tiene opuesto $\frac{-a}{b}$ positivo; esto no depende del representante elegido con $b\ge1$, porque dos de ellos, $(a,b)$ y $(a',b')$, cumplen $ab'=ba'$ con $b,b'>0$, y así $a$ y $a'$ tienen el mismo signo. Si $\frac ab$ y $\frac cd$ son positivos con $a,b,c,d>0$, la suma $\frac{ad+bc}{bd}$ y el producto $\frac{ac}{bd}$ tienen numerador y denominador positivos. Para enteros, $\frac m1<\frac n1$ si y solo si $m\cdot1<1\cdot n$.
 
 ∎
 
@@ -2139,13 +2139,13 @@ $$
 \frac{a+c}{b+d}-\frac ab=\frac{b(a+c)-a(b+d)}{b(b+d)}=\frac{bc-ad}{b(b+d)}>0,
 $$
 
-y del mismo modo $\frac cd-\frac{a+c}{b+d}=\frac{bc-ad}{d(b+d)}>0$. $\blacksquare$
+y del mismo modo $\frac cd-\frac{a+c}{b+d}=\frac{bc-ad}{d(b+d)}>0$.
 
 ∎
 
 **Corolario 4.13** (infinitos entre dos). Entre dos racionales distintos hay infinitos racionales. En particular, ningún racional tiene un siguiente.
 
-**Demostración · [Corolario 4.13](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-infinitos).** Si entre $x<y$ hubiera solo una cantidad finita, sea $z$ el menor de ellos, o $z=y$ si no hay ninguno: el promedio de $x$ y $z$ estaría entre $x$ y $y$ y sería menor que $z$, una contradicción. Si $y$ fuera el siguiente de $x$, el promedio estaría en medio. $\blacksquare$
+**Demostración · [Corolario 4.13](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-infinitos).** Si entre $x<y$ hubiera solo una cantidad finita, sea $z$ el menor de ellos, o $z=y$ si no hay ninguno: el promedio de $x$ y $z$ estaría entre $x$ y $y$ y sería menor que $z$, una contradicción. Si $y$ fuera el siguiente de $x$, el promedio estaría en medio.
 
 ∎
 
@@ -2183,7 +2183,7 @@ $$
 
 En particular, el decimal $0{,}d_1d_2\dots d_n$ aproxima a $\frac pq$ por defecto con un error menor que $\frac1{10^n}$.
 
-**Demostración · [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga).** Por inducción en $n$. Con $n=0$ dice $\frac pq=\frac{r_0}{q}$, cierto. Si vale para $n$, por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso), $\frac{r_n}{q\,10^n}=\frac{q\,d_{n+1}+r_{n+1}}{q\,10^{n+1}}=\frac{d_{n+1}}{10^{n+1}}+\frac{r_{n+1}}{q\,10^{n+1}}$, que da la igualdad para $n+1$. El error es $\frac{r_n}{q\,10^n}$, que está entre 0 y $\frac1{10^n}$ porque $0\le r_n<q$. $\blacksquare$
+**Demostración · [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga).** Por inducción en $n$. Con $n=0$ dice $\frac pq=\frac{r_0}{q}$, cierto. Si vale para $n$, por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso), $\frac{r_n}{q\,10^n}=\frac{q\,d_{n+1}+r_{n+1}}{q\,10^{n+1}}=\frac{d_{n+1}}{10^{n+1}}+\frac{r_{n+1}}{q\,10^{n+1}}$, que da la igualdad para $n+1$. El error es $\frac{r_n}{q\,10^n}$, que está entre 0 y $\frac1{10^n}$ porque $0\le r_n<q$.
 
 ∎
 
@@ -2195,7 +2195,7 @@ La idea: los restos solo pueden tomar $q$ valores, así que alguno se repite, y 
 
 **Demostración · [Teorema 4.15](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-periodico).** Los restos $r_0,r_1,\dots,r_q$ son $q+1$ números en $\{0,1,\dots,q-1\}$, así que, por el principio del palomar, hay dos iguales: $r_i=r_{i+k}$ con $k\ge1$ e $i+k\le q$. Por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso), el resto $r_n$ determina $d_{n+1}$ y $r_{n+1}$; por inducción, $r_{n+k}=r_n$ y $d_{n+1+k}=d_{n+1}$ para todo $n\ge i$.
 
-Si algún resto es 0, todos los siguientes son 0 y el decimal es finito. Supón que $r_n=0$; por el [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga), $\frac pq=\frac D{10^n}$ con $D$ entero, es decir, $p\cdot10^n=qD$. Entonces $q$ divide a $p\cdot10^n$ y, como $\gcd(q,p)=1$, divide a $10^n=2^n5^n$: por el teorema fundamental de la aritmética, $q=2^\alpha5^\beta$. Recíprocamente, si $q=2^\alpha5^\beta$ y $n=\max(\alpha,\beta)$, entonces $q$ divide a $10^n$ y $\frac pq=\frac N{10^n}$ con $N$ entero. El lema da $\frac{r_n}{q\,10^n}=\frac{N-D}{10^n}$, con $D=d_1d_2\dots d_n$ leído como entero; así $\frac{r_n}q=N-D$ es un entero entre 0 y 1, sin llegar a 1: es 0, y $r_n=0$. $\blacksquare$
+Si algún resto es 0, todos los siguientes son 0 y el decimal es finito. Supón que $r_n=0$; por el [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga), $\frac pq=\frac D{10^n}$ con $D$ entero, es decir, $p\cdot10^n=qD$. Entonces $q$ divide a $p\cdot10^n$ y, como $\gcd(q,p)=1$, divide a $10^n=2^n5^n$: por el teorema fundamental de la aritmética, $q=2^\alpha5^\beta$. Recíprocamente, si $q=2^\alpha5^\beta$ y $n=\max(\alpha,\beta)$, entonces $q$ divide a $10^n$ y $\frac pq=\frac N{10^n}$ con $N$ entero. El lema da $\frac{r_n}{q\,10^n}=\frac{N-D}{10^n}$, con $D=d_1d_2\dots d_n$ leído como entero; así $\frac{r_n}q=N-D$ es un entero entre 0 y 1, sin llegar a 1: es 0, y $r_n=0$.
 
 ∎
 
@@ -2231,7 +2231,7 @@ produce exactamente las cifras $0{,}a_1\dots a_m\,b_1\dots b_k\,b_1\dots b_k\dot
 
 La idea: el racional $y=\frac B{10^k-1}$ cumple $10^k\,y=B+y$; correr la coma $k$ lugares devuelve las mismas cifras $B$ y otra vez $y$, y eso es un periodo.
 
-**Demostración · [Proposición 4.16](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-reciproco).** Por el [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga), $10^n\,x=D_n+\frac{r_n}{q}$ con $D_n$ el entero $d_1\dots d_n$ y $0\le\frac{r_n}q<1$; así $D_n$ es la parte entera de $10^nx$, y las cifras de cualquier racional entre 0 y 1 quedan determinadas por las partes enteras de $10^nx$. Sea $y=\frac B{10^k-1}$. Como $B<10^k-1$, es $0\le y<1$, y $10^k\,y=B+y$. Entonces la parte entera de $10^k y$ es $B$: las primeras $k$ cifras de $y$ son las de $B$, completadas con ceros a la izquierda; y como después de esas $k$ cifras lo que queda es otra vez $y$, por inducción las cifras de $y$ son $B$ repetido. Por último, [(4.4)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-reciproco) es $x=\frac{A+y}{10^m}$: las primeras $m$ cifras de $x$ son las de $A$ y las siguientes son las de $y$. $\blacksquare$
+**Demostración · [Proposición 4.16](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-reciproco).** Por el [Lema 4.14](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-division-larga), $10^n\,x=D_n+\frac{r_n}{q}$ con $D_n$ el entero $d_1\dots d_n$ y $0\le\frac{r_n}q<1$; así $D_n$ es la parte entera de $10^nx$, y las cifras de cualquier racional entre 0 y 1 quedan determinadas por las partes enteras de $10^nx$. Sea $y=\frac B{10^k-1}$. Como $B<10^k-1$, es $0\le y<1$, y $10^k\,y=B+y$. Entonces la parte entera de $10^k y$ es $B$: las primeras $k$ cifras de $y$ son las de $B$, completadas con ceros a la izquierda; y como después de esas $k$ cifras lo que queda es otra vez $y$, por inducción las cifras de $y$ son $B$ repetido. Por último, [(4.4)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-reciproco) es $x=\frac{A+y}{10^m}$: las primeras $m$ cifras de $x$ son las de $A$ y las siguientes son las de $y$.
 
 ∎
 
@@ -2251,7 +2251,7 @@ Con $x=0{,}1(27)$: $A=1$, $m=1$, $B=27$, $k=2$, y $x=\frac{1\cdot99+27}{10\cdot9
 
 La idea: el resto del paso $n$ es $10^n$ módulo $q$; el periodo se cierra cuando una potencia de 10 vuelve a dar resto 1, y el pequeño teorema de Fermat dice que $10^{q-1}$ lo da.
 
-**Demostración · [Proposición 4.17](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-periodo).** Por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso) y por inducción, $r_n\equiv10^n\pmod q$, y como $0\le r_n<q$, $r_n$ es el resto de $10^n$ al dividir entre $q$. Si $r_i=r_j$ con $i<j$, entonces $q$ divide a $10^i(10^{j-i}-1)$ y, como $q$ es primo y no divide a 10, divide a $10^{j-i}-1$: $r_{j-i}=1=r_0$. Así que el primer resto que se repite es $r_0$, el periodo empieza en la primera cifra y su largo es el menor $k\ge1$ con $10^k\equiv1\pmod q$. Por el pequeño teorema de Fermat, del [capítulo de congruencias de Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/13-congruencias.html), $10^{q-1}\equiv1\pmod q$. Divide $q-1=sk+t$ con $0\le t<k$; entonces $10^t\cdot(10^k)^s\equiv1$ y, como $10^k\equiv1$, $10^t\equiv1\pmod q$. Si fuera $t\ge1$, contradiría que $k$ es el menor; luego $t=0$ y $k$ divide a $q-1$. $\blacksquare$
+**Demostración · [Proposición 4.17](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-periodo).** Por [(4.3)](https://aaramirez.github.io/mate-numeros/04-racionales.html#eq:c04-paso) y por inducción, $r_n\equiv10^n\pmod q$, y como $0\le r_n<q$, $r_n$ es el resto de $10^n$ al dividir entre $q$. Si $r_i=r_j$ con $i<j$, entonces $q$ divide a $10^i(10^{j-i}-1)$ y, como $q$ es primo y no divide a 10, divide a $10^{j-i}-1$: $r_{j-i}=1=r_0$. Así que el primer resto que se repite es $r_0$, el periodo empieza en la primera cifra y su largo es el menor $k\ge1$ con $10^k\equiv1\pmod q$. Por el pequeño teorema de Fermat, del [capítulo de congruencias de Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/13-congruencias.html), $10^{q-1}\equiv1\pmod q$. Divide $q-1=sk+t$ con $0\le t<k$; entonces $10^t\cdot(10^k)^s\equiv1$ y, como $10^k\equiv1$, $10^t\equiv1\pmod q$. Si fuera $t\ge1$, contradiría que $k$ es el menor; luego $t=0$ y $k$ divide a $q-1$.
 
 ∎
 
@@ -2371,7 +2371,7 @@ es inyectiva. Por lo tanto $\mathbb{Q}$ es numerable.
 
 La idea: la forma irreducible da a cada racional un trío de naturales (tamaño del numerador, denominador y signo) que lo determina, y la factorización en primos guarda el trío en un solo número sin perder nada.
 
-**Demostración · [Teorema 4.18](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-numerable).** Si $f(\frac pq)=f(\frac{p'}{q'})$, por la unicidad de la factorización en primos (el teorema fundamental de la aritmética de Matemáticas discretas) los exponentes coinciden: $|p|=|p'|$, $q=q'$ y los dos tienen el mismo signo. Entonces $p=p'$, y como la forma irreducible es única ([Proposición 4.4](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-irreducible)), los racionales son iguales. Una función inyectiva hacia $\mathbb{N}$ dice que $\mathbb{Q}$ es a lo sumo numerable, por la caracterización del capítulo 9 de Lógica y conjuntos, y $\mathbb{Q}$ es infinito porque contiene a $\mathbb{N}$. $\blacksquare$
+**Demostración · [Teorema 4.18](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-numerable).** Si $f(\frac pq)=f(\frac{p'}{q'})$, por la unicidad de la factorización en primos (el teorema fundamental de la aritmética de Matemáticas discretas) los exponentes coinciden: $|p|=|p'|$, $q=q'$ y los dos tienen el mismo signo. Entonces $p=p'$, y como la forma irreducible es única ([Proposición 4.4](https://aaramirez.github.io/mate-numeros/04-racionales.html#c04-irreducible)), los racionales son iguales. Una función inyectiva hacia $\mathbb{N}$ dice que $\mathbb{Q}$ es a lo sumo numerable, por la caracterización del capítulo 9 de Lógica y conjuntos, y $\mathbb{Q}$ es infinito porque contiene a $\mathbb{N}$.
 
 ∎
 
@@ -2401,7 +2401,7 @@ $$
 b(a+c)-a(b+d)=bc-ad=1\qquad\text{y}\qquad(b+d)\,c-(a+c)\,d=bc-ad=1.
 $$
 
-Los demás pares de vecinas no cambian. $\blacksquare$
+Los demás pares de vecinas no cambian.
 
 ∎
 
@@ -2421,7 +2421,7 @@ $$
 a+b+c+d\le(c+d)(bp-aq)+(a+b)(cq-dp)=(bc-ad)(p+q)=p+q,
 $$
 
-donde la igualdad del medio es una cuenta en la que se cancelan los términos cruzados, y la última usa el lema. En la ronda siguiente, o $\frac pq$ es la mediante $\frac{a+c}{b+d}$, o queda entre dos vecinas cuya suma de numeradores y denominadores es mayor que $a+b+c+d$, porque una de ellas es la mediante. Como esas sumas crecen y no pasan de $p+q$, después de un número finito de rondas $\frac pq$ es una mediante: aparece. Y aparece una sola vez, porque desde entonces está en la lista y las rondas siguientes solo insertan fracciones estrictamente entre vecinas, por (2). $\blacksquare$
+donde la igualdad del medio es una cuenta en la que se cancelan los términos cruzados, y la última usa el lema. En la ronda siguiente, o $\frac pq$ es la mediante $\frac{a+c}{b+d}$, o queda entre dos vecinas cuya suma de numeradores y denominadores es mayor que $a+b+c+d$, porque una de ellas es la mediante. Como esas sumas crecen y no pasan de $p+q$, después de un número finito de rondas $\frac pq$ es una mediante: aparece. Y aparece una sola vez, porque desde entonces está en la lista y las rondas siguientes solo insertan fracciones estrictamente entre vecinas, por (2).
 
 ∎
 
@@ -2610,7 +2610,7 @@ La tradición cuenta que el descubrimiento ocurrió entre los pitagóricos, la e
 
 La idea: si las dos longitudes son múltiplos de la misma $u$, todos los restos también lo son, y una sucesión de múltiplos positivos de $u$ que decrece no puede durar para siempre.
 
-**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-antifairesis).** Sean $a = mu$ y $b = nu$. Restar un múltiplo de $u$ de otro deja un múltiplo de $u$, así que cada resto del proceso es de la forma $ku$ con $k \in \mathbb{N}$. Mientras el proceso sigue, los restos son positivos y cada uno es menor que el anterior, de modo que sus coeficientes $k$ forman una sucesión estrictamente decreciente de naturales positivos. Por el principio del buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), una sucesión así no puede ser infinita: el conjunto de sus coeficientes tendría un mínimo, y el siguiente coeficiente sería todavía menor. Así que algún resto es $0$ y el proceso termina. La segunda frase es la contrarrecíproca de la primera. $\blacksquare$
+**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-antifairesis).** Sean $a = mu$ y $b = nu$. Restar un múltiplo de $u$ de otro deja un múltiplo de $u$, así que cada resto del proceso es de la forma $ku$ con $k \in \mathbb{N}$. Mientras el proceso sigue, los restos son positivos y cada uno es menor que el anterior, de modo que sus coeficientes $k$ forman una sucesión estrictamente decreciente de naturales positivos. Por el principio del buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), una sucesión así no puede ser infinita: el conjunto de sus coeficientes tendría un mínimo, y el siguiente coeficiente sería todavía menor. Así que algún resto es $0$ y el proceso termina. La segunda frase es la contrarrecíproca de la primera.
 
 ∎
 
@@ -2653,7 +2653,7 @@ p'^2 - 2q'^2 &= (4q^2 - 4pq + p^2) - 2(p^2 - 2pq + q^2) \\
 \end{aligned}
 $$
 
-Así $(p', q')$ es un par con $p'^2 = 2q'^2$ y $q' < q$, contra la minimalidad de $q$. $\blacksquare$
+Así $(p', q')$ es un par con $p'^2 = 2q'^2$ y $q' < q$, contra la minimalidad de $q$.
 
 ∎
 
@@ -2679,7 +2679,7 @@ $$
 q' \cdot \frac{p}{q} = \frac{p^2 - kpq}{q} = \frac{nq^2 - kpq}{q} = nq - kp = p' .
 $$
 
-Así $p'/q' = p/q = \sqrt n$ con $0 < q' < q$ (y $p' > 0$ porque es $q'\sqrt n$), contra la minimalidad de $q$. La última frase del teorema sale de aquí: si $\sqrt n$ es racional, $n$ es un cuadrado $m^2$ y $\sqrt n = m$. $\blacksquare$
+Así $p'/q' = p/q = \sqrt n$ con $0 < q' < q$ (y $p' > 0$ porque es $q'\sqrt n$), contra la minimalidad de $q$. La última frase del teorema sale de aquí: si $\sqrt n$ es racional, $n$ es un cuadrado $m^2$ y $\sqrt n = m$.
 
 ∎
 
@@ -2691,7 +2691,7 @@ Hay otra demostración, más corta si se tiene a mano el **teorema fundamental d
 
 **Corolario 5.6** (los exponentes de un cuadrado son pares). Si $n \ge 1$ tiene algún primo con exponente impar en su factorización, no existen $p, q \ge 1$ con $p^2 = nq^2$.
 
-**Demostración · [Corolario 5.6](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-paridad-exponentes).** Sea $r$ un primo con exponente impar $e$ en $n$. Si $r$ aparece con exponente $a$ en $p$ y $b$ en $q$, entonces aparece con exponente $2a$ (par) en $p^2$ y con exponente $e + 2b$ (impar) en $nq^2$. Por la unicidad de la factorización, $p^2 \ne nq^2$. $\blacksquare$
+**Demostración · [Corolario 5.6](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-paridad-exponentes).** Sea $r$ un primo con exponente impar $e$ en $n$. Si $r$ aparece con exponente $a$ en $p$ y $b$ en $q$, entonces aparece con exponente $2a$ (par) en $p^2$ y con exponente $e + 2b$ (impar) en $nq^2$. Por la unicidad de la factorización, $p^2 \ne nq^2$.
 
 ∎
 
@@ -2735,7 +2735,7 @@ $$
 (2x+2)^2 - 2(x+2)^2 = 4x^2 + 8x + 4 - 2x^2 - 8x - 8 = 2(x^2 - 2),
 $$
 
-y se divide por $(x+2)^2$. Como $x + 2 > 0$, el signo de $f(x) - x$ es el de $2 - x^2$ y el signo de $f(x)^2 - 2$ es el de $x^2 - 2$, que es lo que dice la última frase. $\blacksquare$
+y se divide por $(x+2)^2$. Como $x + 2 > 0$, el signo de $f(x) - x$ es el de $2 - x^2$ y el signo de $f(x)^2 - 2$ es el de $x^2 - 2$, que es lo que dice la última frase.
 
 ∎
 
@@ -2751,7 +2751,7 @@ La idea: un supremo racional $s$ tendría que cumplir $s^2 < 2$, $s^2 = 2$ o $s^
 
 *Caso $s^2 > 2$.* Entonces $f(s) < s$ y $f(s)^2 > 2$. Para todo $a \in A$: si $a \le 0$, es $a < f(s)$; si $a > 0$ y fuera $a \ge f(s)$, sería $a^2 \ge f(s)^2 > 2$, imposible. Así $f(s)$ es una cota superior de $A$ menor que $s$, y $s$ no era la menor.
 
-En los dos casos hay contradicción. $\blacksquare$
+En los dos casos hay contradicción.
 
 ∎
 
@@ -2773,7 +2773,7 @@ Los racionales forman un cuerpo: sumar, restar, multiplicar y dividir (por algo 
 
 La idea: si el resultado fuera racional, se podría despejar $x$ con operaciones de cuerpo entre racionales, y $x$ sería racional.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-racional-irracional).** Si $r + x = s \in \mathbb{Q}$, entonces $x = s - r \in \mathbb{Q}$, una contradicción. Si $-x = s$, entonces $x = -s$. Si $r \ne 0$ y $rx = s$, entonces $x = s/r$. Si $x/r = s$, entonces $x = rs$. Si $1/x = s$, entonces $s \ne 0$ y $x = 1/s$. En cada caso $x$ sería racional. $\blacksquare$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-numeros/05-irracionales.html#c05-racional-irracional).** Si $r + x = s \in \mathbb{Q}$, entonces $x = s - r \in \mathbb{Q}$, una contradicción. Si $-x = s$, entonces $x = -s$. Si $r \ne 0$ y $rx = s$, entonces $x = s/r$. Si $x/r = s$, entonces $x = rs$. Si $1/x = s$, entonces $s \ne 0$ y $x = 1/s$. En cada caso $x$ sería racional.
 
 ∎
 
@@ -3161,7 +3161,7 @@ $$
 b = b + 0 = b + (a + c) = (b + a) + c = 0 + c = c,
 $$
 
-por A3, la hipótesis, A1, A2 con la hipótesis y A3. Para el $1$ y para $a^{-1}$ la cuenta es la misma con el producto. $\blacksquare$
+por A3, la hipótesis, A1, A2 con la hipótesis y A3. Para el $1$ y para $a^{-1}$ la cuenta es la misma con el producto.
 
 ∎
 
@@ -3183,7 +3183,7 @@ $$
 0 = x + (-x) = (x + x) + (-x) = x + (x + (-x)) = x + 0 = x,
 $$
 
-por A4, A1, A4 y A3. $\blacksquare$
+por A4, A1, A4 y A3.
 
 ∎
 
@@ -3203,13 +3203,13 @@ Con el $0 \cdot a = 0$ salen las reglas de los signos. En el [capítulo 3](https
 
 **Proposición 6.7** (reglas de los signos). En un cuerpo, para todos $a, b$: (1) $(-1)a = -a$; (2) $-(-a) = a$; (3) $(-a)b = -(ab)$; (4) $(-a)(-b) = ab$.
 
-**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos).** (1) $a + (-1)a = 1 \cdot a + (-1)a = (1 + (-1))a = 0 \cdot a = 0$, por M3, D, A4 y el [Teorema 6.6](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-cero-por-a); por la unicidad del opuesto, $(-1)a = -a$. (2) $-a + a = 0$, así que $a$ es el opuesto de $-a$. (3) $(-a)b = ((-1)a)b = (-1)(ab) = -(ab)$, por (1), M1 y (1). (4) $(-a)(-b) = -(a(-b)) = -(-(ab)) = ab$, por (3) dos veces (con M2) y (2). $\blacksquare$
+**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos).** (1) $a + (-1)a = 1 \cdot a + (-1)a = (1 + (-1))a = 0 \cdot a = 0$, por M3, D, A4 y el [Teorema 6.6](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-cero-por-a); por la unicidad del opuesto, $(-1)a = -a$. (2) $-a + a = 0$, así que $a$ es el opuesto de $-a$. (3) $(-a)b = ((-1)a)b = (-1)(ab) = -(ab)$, por (1), M1 y (1). (4) $(-a)(-b) = -(a(-b)) = -(-(ab)) = ab$, por (3) dos veces (con M2) y (2).
 
 ∎
 
 **Proposición 6.8** (un producto es cero solo si un factor lo es). En un cuerpo, si $ab = 0$, entonces $a = 0$ o $b = 0$.
 
-**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-sin-divisores).** Si $a \ne 0$, existe $a^{-1}$ y $b = 1 \cdot b = (a^{-1}a)b = a^{-1}(ab) = a^{-1} \cdot 0 = 0$. $\blacksquare$
+**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-sin-divisores).** Si $a \ne 0$, existe $a^{-1}$ y $b = 1 \cdot b = (a^{-1}a)b = a^{-1}(ab) = a^{-1} \cdot 0 = 0$.
 
 ∎
 
@@ -3238,7 +3238,7 @@ La idea: cada regla se traduce a «tal diferencia está en $P$» y se resuelve c
 
 (5) Si $a \in P$, $a^2 \in P$ por O3. Si $-a \in P$, $a^2 = (-a)(-a) \in P$ por el [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos). Como $1 \ne 0$, $1 = 1^2 > 0$.
 
-(6) Si $a > 0$ y fuera $a^{-1} \le 0$, como $a^{-1} \ne 0$ sería $-a^{-1} \in P$, y entonces $-1 = a \cdot (-a^{-1}) \in P$ por O3, contra (5) y O1. Si $0 < a < b$, multiplica $a < b$ por el positivo $a^{-1}b^{-1}$ usando (3): queda $b^{-1} < a^{-1}$. $\blacksquare$
+(6) Si $a > 0$ y fuera $a^{-1} \le 0$, como $a^{-1} \ne 0$ sería $-a^{-1} \in P$, y entonces $-1 = a \cdot (-a^{-1}) \in P$ por O3, contra (5) y O1. Si $0 < a < b$, multiplica $a < b$ por el positivo $a^{-1}b^{-1}$ usando (3): queda $b^{-1} < a^{-1}$.
 
 ∎
 
@@ -3250,7 +3250,7 @@ La regla 5 tiene una consecuencia que sorprende: hay cuerpos que no se pueden or
 
 **Corolario 6.10** (los cuerpos finitos no se ordenan). Un cuerpo ordenado es infinito: los elementos $1, 1 + 1, 1 + 1 + 1, \dots$ son todos distintos. En particular, $\mathbb{Z}/5$ no admite ningún orden.
 
-**Demostración · [Corolario 6.10](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-finito-no-ordenado).** Sea $n_k = 1 + \cdots + 1$ ($k$ unos). Como $1 > 0$, por O2 cada $n_k$ es positivo y $n_{k+1} - n_k = 1 > 0$, así que $n_1 < n_2 < n_3 < \cdots$ y, por la transitividad, todos son distintos. Un cuerpo finito no tiene infinitos elementos distintos. En $\mathbb{Z}/5$, concretamente, $1 + 1 + 1 + 1 + 1 = 0$, que tendría que ser positivo. $\blacksquare$
+**Demostración · [Corolario 6.10](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-finito-no-ordenado).** Sea $n_k = 1 + \cdots + 1$ ($k$ unos). Como $1 > 0$, por O2 cada $n_k$ es positivo y $n_{k+1} - n_k = 1 > 0$, así que $n_1 < n_2 < n_3 < \cdots$ y, por la transitividad, todos son distintos. Un cuerpo finito no tiene infinitos elementos distintos. En $\mathbb{Z}/5$, concretamente, $1 + 1 + 1 + 1 + 1 = 0$, que tendría que ser positivo.
 
 ∎
 
@@ -3299,7 +3299,7 @@ Ejemplos: $|3| = 3$, $|-3| = 3$, $|0| = 0$, $|1 - \sqrt 2| = \sqrt 2 - 1$, porqu
 4. $|x| \le r \Leftrightarrow -r \le x \le r$, y $|x| < r \Leftrightarrow -r < x < r$.
 5. $|x| \ge r \Leftrightarrow x \le -r$ o $x \ge r$.
 
-**Demostración · [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades).** (1) y (2) salen de la definición separando los casos $a \ge 0$ y $a < 0$. (3) En los cuatro casos de signo de $a$ y $b$ se usa el [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos); por ejemplo, si $a < 0 \le b$, entonces $ab \le 0$ y $|ab| = -(ab) = (-a)b = |a|\,|b|$. (4) Si $x \ge 0$, $|x| \le r$ es $x \le r$, y $-r \le 0 \le x$ vale siempre; si $x < 0$, $|x| \le r$ es $-x \le r$, es decir, $-r \le x$, y $x < 0 \le r$ vale siempre. En los dos casos $|x| \le r$ equivale a $-r \le x \le r$. La versión estricta es igual. (5) Es la negación de la versión estricta de (4). $\blacksquare$
+**Demostración · [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades).** (1) y (2) salen de la definición separando los casos $a \ge 0$ y $a < 0$. (3) En los cuatro casos de signo de $a$ y $b$ se usa el [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos); por ejemplo, si $a < 0 \le b$, entonces $ab \le 0$ y $|ab| = -(ab) = (-a)b = |a|\,|b|$. (4) Si $x \ge 0$, $|x| \le r$ es $x \le r$, y $-r \le 0 \le x$ vale siempre; si $x < 0$, $|x| \le r$ es $-x \le r$, es decir, $-r \le x$, y $x < 0 \le r$ vale siempre. En los dos casos $|x| \le r$ equivale a $-r \le x \le r$. La versión estricta es igual. (5) Es la negación de la versión estricta de (4).
 
 ∎
 
@@ -3323,13 +3323,13 @@ $$
 -(|a| + |b|) \le a + b \le |a| + |b|,
 $$
 
-y por la propiedad 4 eso es $|a + b| \le |a| + |b|$. Para la igualdad: los dos lados son no negativos, así que son iguales si y solo si lo son sus cuadrados (por el [Ejercicio 6.4](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-ejr-4): para $x,y\ge0$, $x=y$ equivale a $x^2=y^2$). Como $|t|^2 = t^2$, $(a + b)^2 = a^2 + 2ab + b^2$ y $(|a| + |b|)^2 = a^2 + 2|ab| + b^2$; son iguales si y solo si $ab = |ab|$, es decir, $ab \ge 0$. $\blacksquare$
+y por la propiedad 4 eso es $|a + b| \le |a| + |b|$. Para la igualdad: los dos lados son no negativos, así que son iguales si y solo si lo son sus cuadrados (por el [Ejercicio 6.4](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-ejr-4): para $x,y\ge0$, $x=y$ equivale a $x^2=y^2$). Como $|t|^2 = t^2$, $(a + b)^2 = a^2 + 2ab + b^2$ y $(|a| + |b|)^2 = a^2 + 2|ab| + b^2$; son iguales si y solo si $ab = |ab|$, es decir, $ab \ge 0$.
 
 ∎
 
 **Corolario 6.15** (desigualdad triangular inversa). Para todos los reales $a, b$, $\big|\,|a| - |b|\,\big| \le |a - b|$.
 
-**Demostración · [Corolario 6.15](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-triangular-inversa).** Por [(6.1)](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#eq:c06-triangular), $|a| = |(a - b) + b| \le |a - b| + |b|$, así que $|a| - |b| \le |a - b|$. Cambiando los papeles, $|b| - |a| \le |b - a| = |a - b|$. Las dos juntas, por la propiedad 4, dan el corolario. $\blacksquare$
+**Demostración · [Corolario 6.15](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-triangular-inversa).** Por [(6.1)](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#eq:c06-triangular), $|a| = |(a - b) + b| \le |a - b| + |b|$, así que $|a| - |b| \le |a - b|$. Cambiando los papeles, $|b| - |a| \le |b - a| = |a - b|$. Las dos juntas, por la propiedad 4, dan el corolario.
 
 ∎
 
@@ -3458,7 +3458,7 @@ El valor absoluto convierte la recta en un lugar donde se miden distancias. Es l
 
 **Proposición 6.21** (propiedades de la distancia). Para todos los reales $x, y, z$: (1) $d(x, y) \ge 0$, con $d(x, y) = 0$ si y solo si $x = y$; (2) $d(x, y) = d(y, x)$; (3) $d(x, z) \le d(x, y) + d(y, z)$.
 
-**Demostración · [Proposición 6.21](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-distancia-propiedades).** (1) y (2) son las propiedades 1 y 2 del [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades), con $x - y$ en lugar de $a$. (3) Es [(6.1)](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#eq:c06-triangular) con $a = x - y$ y $b = y - z$, porque $a + b = x - z$. $\blacksquare$
+**Demostración · [Proposición 6.21](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-distancia-propiedades).** (1) y (2) son las propiedades 1 y 2 del [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades), con $x - y$ en lugar de $a$. (3) Es [(6.1)](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#eq:c06-triangular) con $a = x - y$ y $b = y - z$, porque $a + b = x - z$.
 
 ∎
 
@@ -3472,7 +3472,7 @@ $$
 |x - a| < \varepsilon \;\Leftrightarrow\; a - \varepsilon < x < a + \varepsilon \;\Leftrightarrow\; x \in (a - \varepsilon,\, a + \varepsilon).
 $$
 
-**Demostración · [Proposición 6.22](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-entorno).** Por la propiedad 4 del [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades), $|x - a| < \varepsilon \Leftrightarrow -\varepsilon < x - a < \varepsilon$, y sumando $a$ (regla 2 del [Proposición 6.9](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-orden-reglas)) queda $a - \varepsilon < x < a + \varepsilon$. $\blacksquare$
+**Demostración · [Proposición 6.22](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-entorno).** Por la propiedad 4 del [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades), $|x - a| < \varepsilon \Leftrightarrow -\varepsilon < x - a < \varepsilon$, y sumando $a$ (regla 2 del [Proposición 6.9](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-orden-reglas)) queda $a - \varepsilon < x < a + \varepsilon$.
 
 ∎
 
@@ -3492,7 +3492,7 @@ Una consecuencia sencilla se usa en cada demostración de análisis: la única m
 
 **Proposición 6.23** (más cerca que cualquier ε). Si $|x - a| < \varepsilon$ para todo $\varepsilon > 0$, entonces $x = a$.
 
-**Demostración · [Proposición 6.23](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-cerca-de-todo).** Si $x \ne a$, el número $\varepsilon = |x - a|$ es positivo, y para él no se cumple $|x - a| < \varepsilon$. $\blacksquare$
+**Demostración · [Proposición 6.23](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-cerca-de-todo).** Si $x \ne a$, el número $\varepsilon = |x - a|$ es positivo, y para él no se cumple $|x - a| < \varepsilon$.
 
 ∎
 
@@ -3651,7 +3651,7 @@ Ejemplo: $\sup[1,3)=3$ e $\inf[1,3)=1$; el ínfimo es mínimo y el supremo no es
 
 **Proposición 7.3** (el supremo es único). Un conjunto tiene a lo sumo un supremo y a lo sumo un ínfimo.
 
-**Demostración · [Proposición 7.3](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-unico).** Si $s$ y $s'$ son supremos de $A$, los dos son cotas superiores. Por (ii) aplicado a $s$, $s\le s'$; aplicado a $s'$, $s'\le s$. Por la antisimetría del orden, $s=s'$. Para el ínfimo es igual. $\blacksquare$
+**Demostración · [Proposición 7.3](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-unico).** Si $s$ y $s'$ son supremos de $A$, los dos son cotas superiores. Por (ii) aplicado a $s$, $s\le s'$; aplicado a $s'$, $s'\le s$. Por la antisimetría del orden, $s=s'$. Para el ínfimo es igual.
 
 ∎
 
@@ -3665,7 +3665,7 @@ La idea de la demostración: «$s-\varepsilon$ no es cota» y «hay un elemento 
 
 **Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-eps).** ($\Rightarrow$) Si $s=\sup A$ y $\varepsilon>0$, entonces $s-\varepsilon<s$, así que $s-\varepsilon$ no es cota superior (si lo fuera, (ii) daría $s\le s-\varepsilon$). Que no sea cota quiere decir que algún $a\in A$ cumple $a>s-\varepsilon$.
 
-($\Leftarrow$) Sea $u$ una cota superior y supongamos $u<s$. Con $\varepsilon=s-u>0$, la hipótesis da $a\in A$ con $a>s-\varepsilon=u$, y $u$ no sería cota. Luego $s\le u$ para toda cota $u$: se cumple (ii). $\blacksquare$
+($\Leftarrow$) Sea $u$ una cota superior y supongamos $u<s$. Con $\varepsilon=s-u>0$, la hipótesis da $a\in A$ con $a>s-\varepsilon=u$, y $u$ no sería cota. Luego $s\le u$ para toda cota $u$: se cumple (ii).
 
 ∎
 
@@ -3695,7 +3695,7 @@ Este es el **axioma del supremo** o **axioma de completitud** (*least upper boun
 
 **Corolario 7.7** (la versión del ínfimo). Todo subconjunto de $\mathbb{R}$ no vacío y acotado inferiormente tiene ínfimo.
 
-**Demostración · [Corolario 7.7](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-infimo).** Si $A$ es no vacío y acotado inferiormente por $\ell$, entonces $-A$ es no vacío y acotado superiormente por $-\ell$. Por el axioma tiene supremo $s$, y $-s$ es el ínfimo de $A$ por la simetría de la sección anterior. $\blacksquare$
+**Demostración · [Corolario 7.7](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-infimo).** Si $A$ es no vacío y acotado inferiormente por $\ell$, entonces $-A$ es no vacío y acotado superiormente por $-\ell$. Por el axioma tiene supremo $s$, y $-s$ es el ínfimo de $A$ por la simetría de la sección anterior.
 
 ∎
 
@@ -3721,13 +3721,13 @@ La idea de la demostración: si los naturales tuvieran un techo, tendrían uno m
 
 **Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes).** Supongamos que $\mathbb{N}$ está acotado superiormente. Como no es vacío, el axioma del supremo da $s=\sup\mathbb{N}$. Por la [Proposición 7.4](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-eps) con $\varepsilon=1$, existe $n\in\mathbb{N}$ con $n>s-1$. Entonces $n+1>s$ y $n+1\in\mathbb{N}$, así que $s$ no es cota: contradicción.
 
-Para la segunda forma: dados $\varepsilon>0$ y $M$, el número $M/\varepsilon$ no es cota de $\mathbb{N}$, así que hay $n\in\mathbb{N}$ con $n>M/\varepsilon$, es decir, $n\varepsilon>M$. Recíprocamente, con $\varepsilon=1$ la segunda forma dice que ningún $M$ es cota de $\mathbb{N}$. $\blacksquare$
+Para la segunda forma: dados $\varepsilon>0$ y $M$, el número $M/\varepsilon$ no es cota de $\mathbb{N}$, así que hay $n\in\mathbb{N}$ con $n>M/\varepsilon$, es decir, $n\varepsilon>M$. Recíprocamente, con $\varepsilon=1$ la segunda forma dice que ningún $M$ es cota de $\mathbb{N}$.
 
 ∎
 
 **Corolario 7.9** (formas de usar a Arquímedes). (1) Para todo $\varepsilon>0$ existe $n\in\mathbb{N}_{\ge1}$ con $\tfrac1n<\varepsilon$. (2) Si $x\ge0$ y $x\le\tfrac1n$ para todo $n\in\mathbb{N}_{\ge1}$, entonces $x=0$. (3) $\inf\{\tfrac1n : n\in\mathbb{N}_{\ge1}\}=0$.
 
-**Demostración · [Corolario 7.9](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-1n).** (1) Por el [Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes) con $M=1$ hay $n$ con $n\varepsilon>1$; ese $n$ no es 0, y $\tfrac1n<\varepsilon$. (2) Si fuera $x>0$, por (1) con $\varepsilon=x$ habría $n$ con $\tfrac1n<x$. (3) El 0 es cota inferior, y por (1) ningún $\varepsilon>0$ lo es; aplica la [Proposición 7.4](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-eps) a $-A$ (por simetría, $\inf A=-\sup(-A)$). $\blacksquare$
+**Demostración · [Corolario 7.9](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-1n).** (1) Por el [Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes) con $M=1$ hay $n$ con $n\varepsilon>1$; ese $n$ no es 0, y $\tfrac1n<\varepsilon$. (2) Si fuera $x>0$, por (1) con $\varepsilon=x$ habría $n$ con $\tfrac1n<x$. (3) El 0 es cota inferior, y por (1) ningún $\varepsilon>0$ lo es; aplica la [Proposición 7.4](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-eps) a $-A$ (por simetría, $\inf A=-\sup(-A)$).
 
 ∎
 
@@ -3757,13 +3757,13 @@ $$
 a<\frac mn\le a+\frac1n<a+(b-a)=b.
 $$
 
-El racional $r=m/n$ cumple $a<r<b$. $\blacksquare$
+El racional $r=m/n$ cumple $a<r<b$.
 
 ∎
 
 **Corolario 7.12** (densidad de los irracionales). Si $a<b$ son reales, existe un irracional $t$ con $a<t<b$. En consecuencia, todo intervalo abierto no vacío contiene infinitos racionales e infinitos irracionales.
 
-**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad-irr).** Aplica el [Teorema 7.11](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad) a $a-\sqrt2<b-\sqrt2$: hay un racional $r$ con $a-\sqrt2<r<b-\sqrt2$, y $t=r+\sqrt2$ cumple $a<t<b$. Es irracional, porque si lo fuera, $\sqrt2=t-r$ sería racional, y el [capítulo 5](https://aaramirez.github.io/mate-numeros/05-irracionales.html) demostró que no lo es. (La existencia de $\sqrt2$ como real se demuestra en la sección siguiente.) Para la segunda parte, si solo hubiera finitos racionales en $(a,b)$, entre $a$ y el menor de ellos no habría ninguno. Lo mismo con los irracionales. $\blacksquare$
+**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad-irr).** Aplica el [Teorema 7.11](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-densidad) a $a-\sqrt2<b-\sqrt2$: hay un racional $r$ con $a-\sqrt2<r<b-\sqrt2$, y $t=r+\sqrt2$ cumple $a<t<b$. Es irracional, porque si lo fuera, $\sqrt2=t-r$ sería racional, y el [capítulo 5](https://aaramirez.github.io/mate-numeros/05-irracionales.html) demostró que no lo es. (La existencia de $\sqrt2$ como real se demuestra en la sección siguiente.) Para la segunda parte, si solo hubiera finitos racionales en $(a,b)$, entre $a$ y el menor de ellos no habría ninguno. Lo mismo con los irracionales.
 
 ∎
 
@@ -3805,7 +3805,7 @@ $$
 
 Si algún $x\in A$ cumpliera $x>s-k>0$, sería $x^2>(s-k)^2>2$, contra $x\in A$. Así que $s-k$ es una cota superior menor que $s$. Contradicción.
 
-Por la tricotomía, $s^2=2$. Para la unicidad, si $0<s<s'$, entonces $s^2<s s'<s'^2$, y no pueden ser los dos iguales a 2. $\blacksquare$
+Por la tricotomía, $s^2=2$. Para la unicidad, si $0<s<s'$, entonces $s^2<s s'<s'^2$, y no pueden ser los dos iguales a 2.
 
 ∎
 
@@ -3835,7 +3835,7 @@ $$
 
 *Si $s^n>a$.* Sea $k=\dfrac{s^n-a}{n s^{n-1}}$, que cumple $0<k<\frac sn\le s$. Si $s-k\le x<s$, por [(7.1)](https://aaramirez.github.io/mate-numeros/07-supremo.html#eq:c07-cota) con $y=x$ y $z=s$, $s^n-x^n\le(s-x)\,n s^{n-1}\le k\,n s^{n-1}=s^n-a$, así que $x^n\ge a$ y $x\notin A$. Si $x\ge s$, también $x^n\ge s^n>a$. Entonces $s-k$ es cota de $A$ y es menor que $s$.
 
-Las dos ramas son imposibles, así que $s^n=a$. La unicidad sale de que $x\mapsto x^n$ es estrictamente creciente en $[0,\infty)$: si $0\le y<z$, multiplicando la desigualdad $n$ veces, $y^n<z^n$. $\blacksquare$
+Las dos ramas son imposibles, así que $s^n=a$. La unicidad sale de que $x\mapsto x^n$ es estrictamente creciente en $[0,\infty)$: si $0\le y<z$, multiplicando la desigualdad $n$ veces, $y^n<z^n$.
 
 ∎
 
@@ -3851,7 +3851,7 @@ La idea de la demostración: Arquímedes pone a $x$ entre dos enteros, y el buen
 
 **Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-parte-entera).** Por el [Teorema 7.8](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-arquimedes) hay $N\in\mathbb{N}$ con $N>|x|$, así que $-N<x<N$. Sea $T=\{j\in\mathbb{N} : j-N>x\}$. No es vacío, porque $2N-N=N>x$. Por el principio del buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), $T$ tiene un mínimo $j_0$. No es $0$, porque $0-N=-N<x$. Entonces $j_0-1\in\mathbb{N}$ y no está en $T$: $(j_0-1)-N\le x$. Con $m=j_0-1-N\in\mathbb{Z}$ queda $m\le x<m+1$.
 
-Si $m'$ es otro entero con $m'\le x<m'+1$, restando las desigualdades se obtiene $-1<m-m'<1$, y el único entero en ese intervalo es el 0. $\blacksquare$
+Si $m'$ es otro entero con $m'\le x<m'+1$, restando las desigualdades se obtiene $-1<m-m'<1$, y el único entero en ese intervalo es el 0.
 
 ∎
 
@@ -3861,7 +3861,7 @@ Ejemplos: $\lfloor3{,}5\rfloor=3$, $\lfloor5\rfloor=5$ y $\lfloor-3{,}5\rfloor=-
 
 **Proposición 7.16** (propiedades de la parte entera). Para $x\in\mathbb{R}$ y $k\in\mathbb{Z}$: (1) $\lfloor x+k\rfloor=\lfloor x\rfloor+k$; (2) $x-1<\lfloor x\rfloor\le x$; (3) $\lfloor x\rfloor+\lfloor y\rfloor\le\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1$.
 
-**Demostración · [Proposición 7.16](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-piso-prop).** (1) De $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ sale $\lfloor x\rfloor+k\le x+k<\lfloor x\rfloor+k+1$, y por la unicidad, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$. (2) Es la definición reescrita. (3) Sumando $\lfloor x\rfloor\le x$ y $\lfloor y\rfloor\le y$, el entero $\lfloor x\rfloor+\lfloor y\rfloor$ es menor o igual que $x+y$, y por eso que $\lfloor x+y\rfloor$, que es el mayor entero con esa propiedad. Sumando $x<\lfloor x\rfloor+1$ e $y<\lfloor y\rfloor+1$, $x+y<\lfloor x\rfloor+\lfloor y\rfloor+2$, así que $\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1$. $\blacksquare$
+**Demostración · [Proposición 7.16](https://aaramirez.github.io/mate-numeros/07-supremo.html#c07-piso-prop).** (1) De $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ sale $\lfloor x\rfloor+k\le x+k<\lfloor x\rfloor+k+1$, y por la unicidad, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$. (2) Es la definición reescrita. (3) Sumando $\lfloor x\rfloor\le x$ y $\lfloor y\rfloor\le y$, el entero $\lfloor x\rfloor+\lfloor y\rfloor$ es menor o igual que $x+y$, y por eso que $\lfloor x+y\rfloor$, que es el mayor entero con esa propiedad. Sumando $x<\lfloor x\rfloor+1$ e $y<\lfloor y\rfloor+1$, $x+y<\lfloor x\rfloor+\lfloor y\rfloor+2$, así que $\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1$.
 
 ∎
 
@@ -4139,7 +4139,7 @@ La condición (C3) evita contar dos veces un mismo corte (sin ella, $\{q\le 1\}$
 
 **Lema 8.2** (lo que está fuera queda arriba). Sea $\alpha$ una cortadura. Si $p\in\alpha$ y $q\notin\alpha$, entonces $p<q$. En consecuencia, si $q\notin\alpha$ y $r>q$, también $r\notin\alpha$.
 
-**Demostración · [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas).** Si fuera $q\le p$, la condición (C2) (o el hecho de que $q=p$) daría $q\in\alpha$. La segunda frase es la primera dicha al revés: si $r\in\alpha$, entonces $q<r$ está en $\alpha$. $\blacksquare$
+**Demostración · [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas).** Si fuera $q\le p$, la condición (C2) (o el hecho de que $q=p$) daría $q\in\alpha$. La segunda frase es la primera dicha al revés: si $r\in\alpha$, entonces $q<r$ está en $\alpha$.
 
 ∎
 
@@ -4167,7 +4167,7 @@ Hay que fabricar el cuerpo $\mathcal{D}$ con lo único que se tiene: conjuntos d
 
 La idea de la demostración: si $\alpha$ no cabe en $\beta$, un elemento de $\alpha$ que $\beta$ no tiene deja a todo $\beta$ por debajo, y así $\beta$ cabe en $\alpha$.
 
-**Demostración · [Teorema 8.6](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-orden-total).** La transitividad es la de la inclusión. Que no pasen dos cosas a la vez es inmediato. Supón $\alpha\ne\beta$ y $\alpha\not\subseteq\beta$: hay $p\in\alpha$ con $p\notin\beta$. Para cualquier $q\in\beta$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) aplicado a $\beta$ da $q<p$, y por (C2) de $\alpha$, $q\in\alpha$. Entonces $\beta\subseteq\alpha$, y como $\alpha\ne\beta$, $\beta\subsetneq\alpha$. $\blacksquare$
+**Demostración · [Teorema 8.6](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-orden-total).** La transitividad es la de la inclusión. Que no pasen dos cosas a la vez es inmediato. Supón $\alpha\ne\beta$ y $\alpha\not\subseteq\beta$: hay $p\in\alpha$ con $p\notin\beta$. Para cualquier $q\in\beta$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) aplicado a $\beta$ da $q<p$, y por (C2) de $\alpha$, $q\in\alpha$. Entonces $\beta\subseteq\alpha$, y como $\alpha\ne\beta$, $\beta\subsetneq\alpha$.
 
 ∎
 
@@ -4179,7 +4179,7 @@ Ejemplo: $r^*+s^*=(r+s)^*$. Un $p+q$ con $p<r$ y $q<s$ es menor que $r+s$; y si 
 
 **Proposición 8.8** (la suma es una cortadura). Si $\alpha,\beta\in\mathcal{D}$, entonces $\alpha+\beta\in\mathcal{D}$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-suma-corte).** (C1) No es vacío. Elige $r\notin\alpha$ y $s\notin\beta$. Si fuera $r+s=p+q$ con $p\in\alpha$, $q\in\beta$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) daría $p<r$ y $q<s$, así que $p+q<r+s$: absurdo. Luego $r+s\notin\alpha+\beta$. (C2) Si $t<p+q$, entonces $t-q<p$, así que $t-q\in\alpha$ y $t=(t-q)+q\in\alpha+\beta$. (C3) Dado $p+q$, hay $p'\in\alpha$ con $p'>p$, y $p'+q>p+q$ está en $\alpha+\beta$. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-suma-corte).** (C1) No es vacío. Elige $r\notin\alpha$ y $s\notin\beta$. Si fuera $r+s=p+q$ con $p\in\alpha$, $q\in\beta$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) daría $p<r$ y $q<s$, así que $p+q<r+s$: absurdo. Luego $r+s\notin\alpha+\beta$. (C2) Si $t<p+q$, entonces $t-q<p$, así que $t-q\in\alpha$ y $t=(t-q)+q\in\alpha+\beta$. (C3) Dado $p+q$, hay $p'\in\alpha$ con $p'>p$, y $p'+q>p+q$ está en $\alpha+\beta$.
 
 ∎
 
@@ -4187,7 +4187,7 @@ La suma es asociativa y conmutativa porque lo son los racionales: $(\alpha+\beta
 
 **Proposición 8.9** (el neutro de la suma). $\alpha+0^*=\alpha$ para toda cortadura $\alpha$.
 
-**Demostración · [Proposición 8.9](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-neutro).** Si $p\in\alpha$ y $q<0$, entonces $p+q<p$ está en $\alpha$ por (C2): $\alpha+0^*\subseteq\alpha$. Recíprocamente, si $p\in\alpha$, por (C3) hay $r\in\alpha$ con $r>p$, y $p=r+(p-r)$ con $p-r<0$: $p\in\alpha+0^*$. $\blacksquare$
+**Demostración · [Proposición 8.9](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-neutro).** Si $p\in\alpha$ y $q<0$, entonces $p+q<p$ está en $\alpha$ por (C2): $\alpha+0^*\subseteq\alpha$. Recíprocamente, si $p\in\alpha$, por (C3) hay $r\in\alpha$ con $r>p$, y $p=r+(p-r)$ con $p-r<0$: $p\in\alpha+0^*$.
 
 ∎
 
@@ -4201,7 +4201,7 @@ La idea de la demostración: el opuesto es el reflejo de la «zona de afuera» d
 
 **Demostración · [Proposición 8.11](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-opuesto-corte).** *Es cortadura.* (C1) Si $s\notin\alpha$, el número $-s-1$ está en $-\alpha$ (con $r=1$). Y si $p\in\alpha$, entonces $-p\notin-\alpha$: de lo contrario habría $r>0$ con $p-r\notin\alpha$, y $p-r<p\in\alpha$ daría $p-r\in\alpha$. (C2) Si $p\in-\alpha$ con su $r$ y $q<p$, entonces $-q-r>-p-r\notin\alpha$, así que $-q-r\notin\alpha$ por el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas): $q\in-\alpha$. (C3) Si $p\in-\alpha$ con su $r$, el número $p'=p+\tfrac r2>p$ cumple $-p'-\tfrac r2=-p-r\notin\alpha$: $p'\in-\alpha$.
 
-*Suma cero.* Si $p\in\alpha$ y $q\in-\alpha$ con su $r$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) da $p<-q-r$, es decir, $p+q<-r<0$: $\alpha+(-\alpha)\subseteq0^*$. Recíprocamente, sea $v<0$ y $w=-\tfrac v2>0$. Los múltiplos enteros $kw$ salen de $\alpha$ al crecer $k$ y entran en $\alpha$ al decrecer (por la propiedad arquimediana de $\mathbb{Q}$ y por (C2)), así que hay un menor entero $m$ con $mw\notin\alpha$. Con $n=m-1$ queda $nw\in\alpha$. El número $q=-(n+2)w$ está en $-\alpha$, con $r=w$: $-q-w=(n+1)w\notin\alpha$. Entonces $v=-2w=nw+q\in\alpha+(-\alpha)$. $\blacksquare$
+*Suma cero.* Si $p\in\alpha$ y $q\in-\alpha$ con su $r$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) da $p<-q-r$, es decir, $p+q<-r<0$: $\alpha+(-\alpha)\subseteq0^*$. Recíprocamente, sea $v<0$ y $w=-\tfrac v2>0$. Los múltiplos enteros $kw$ salen de $\alpha$ al crecer $k$ y entran en $\alpha$ al decrecer (por la propiedad arquimediana de $\mathbb{Q}$ y por (C2)), así que hay un menor entero $m$ con $mw\notin\alpha$. Con $n=m-1$ queda $nw\in\alpha$. El número $q=-(n+2)w$ está en $-\alpha$, con $r=w$: $-q-w=(n+1)w\notin\alpha$. Entonces $v=-2w=nw+q\in\alpha+(-\alpha)$.
 
 ∎
 
@@ -4223,7 +4223,7 @@ Se necesita el «$p\le rs$» y no «$p=rs$» para que el conjunto contenga los r
 
 **Proposición 8.13** (el neutro del producto). Si $\alpha>0^*$, entonces $\alpha\cdot1^*=\alpha$.
 
-**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-uno).** Si $p\le rs$ con $r\in\alpha$, $0<s<1$ y $r>0$, entonces $p\le rs<r$, así que $p\in\alpha$. Recíprocamente, sea $p\in\alpha$. Si $p\le0$, es $p\le rs$ para cualesquiera positivos $r\in\alpha$, $s\in1^*$. Si $p>0$, por (C3) hay $r\in\alpha$ con $r>p$, y $s=\tfrac pr$ cumple $0<s<1$ y $p=rs$. $\blacksquare$
+**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-uno).** Si $p\le rs$ con $r\in\alpha$, $0<s<1$ y $r>0$, entonces $p\le rs<r$, así que $p\in\alpha$. Recíprocamente, sea $p\in\alpha$. Si $p\le0$, es $p\le rs$ para cualesquiera positivos $r\in\alpha$, $s\in1^*$. Si $p>0$, por (C3) hay $r\in\alpha$ con $r>p$, y $s=\tfrac pr$ cumple $0<s<1$ y $p=rs$.
 
 ∎
 
@@ -4233,7 +4233,7 @@ Para el inverso, si $\alpha>0^*$, $\alpha^{-1}=\{p\in\mathbb{Q} : p<\tfrac1u \te
 
 **Teorema 8.14** (las cortaduras forman un cuerpo ordenado). $(\mathcal{D},+,\cdot,<)$ es un cuerpo ordenado, con $0^*$ como cero y $1^*$ como uno, y su conjunto de positivos es $P=\{\alpha:0^*<\alpha\}$.
 
-**Demostración · [Teorema 8.14](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-cuerpo).** Los axiomas A1 a A4 están probados arriba, y M3 también para las positivas (el [Proposición 8.13](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-uno)). M1 y M2 salen para las positivas de que el producto de racionales es asociativo y conmutativo. Quedan al lector las piezas que dependen del caso positivo: el inverso (M4), que es el [Ejercicio 8.4](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ejr-4) para $\alpha>0^*$ y, para $\alpha<0^*$, sale de $\alpha\alpha^{-1}=(-\alpha)(-\alpha)^{-1}=1^*$; la distributiva (D), que es el [Ejercicio 8.7](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ejr-10) para positivas; y los casos con signo de M1, M2, M3 y D, que se reducen al positivo con $-(\alpha\beta)=(-\alpha)\beta$. Para el orden: (O1) por el [Teorema 8.6](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-orden-total) pasa $\alpha>0^*$, $\alpha=0^*$ o $\alpha<0^*$; y en el último caso, sumando $-\alpha$, $0^*<-\alpha$, así que $-\alpha\in P$. (O2) Si $\alpha,\beta>0^*$, entonces $\alpha+\beta>0^*+\beta=\beta>0^*$ porque la suma respeta el orden. (O3) Si $\alpha,\beta>0^*$, existen racionales positivos $r\in\alpha$ y $s\in\beta$, y $rs\in\alpha\beta$ es positivo: $\alpha\beta>0^*$. $\blacksquare$
+**Demostración · [Teorema 8.14](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-cuerpo).** Los axiomas A1 a A4 están probados arriba, y M3 también para las positivas (el [Proposición 8.13](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-uno)). M1 y M2 salen para las positivas de que el producto de racionales es asociativo y conmutativo. Quedan al lector las piezas que dependen del caso positivo: el inverso (M4), que es el [Ejercicio 8.4](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ejr-4) para $\alpha>0^*$ y, para $\alpha<0^*$, sale de $\alpha\alpha^{-1}=(-\alpha)(-\alpha)^{-1}=1^*$; la distributiva (D), que es el [Ejercicio 8.7](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ejr-10) para positivas; y los casos con signo de M1, M2, M3 y D, que se reducen al positivo con $-(\alpha\beta)=(-\alpha)\beta$. Para el orden: (O1) por el [Teorema 8.6](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-orden-total) pasa $\alpha>0^*$, $\alpha=0^*$ o $\alpha<0^*$; y en el último caso, sumando $-\alpha$, $0^*<-\alpha$, así que $-\alpha\in P$. (O2) Si $\alpha,\beta>0^*$, entonces $\alpha+\beta>0^*+\beta=\beta>0^*$ porque la suma respeta el orden. (O3) Si $\alpha,\beta>0^*$, existen racionales positivos $r\in\alpha$ y $s\in\beta$, y $rs\in\alpha\beta$ es positivo: $\alpha\beta>0^*$.
 
 ∎
 
@@ -4327,7 +4327,7 @@ Falta lo esencial: que $\mathcal{D}$ no tiene huecos. Para los racionales, el co
 
 La idea de la demostración: la unión de conjuntos cerrados hacia abajo y sin máximo sigue siendo cerrada hacia abajo y sin máximo, y cualquier cota de la pila contiene a todos los conjuntos, así que contiene a su unión.
 
-**Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-completo).** Sea $\beta$ una cota superior de $\mathcal{A}$: $\alpha\subseteq\beta$ para todo $\alpha\in\mathcal{A}$. (C1) $\sigma\ne\varnothing$, porque contiene los elementos de cualquier $\alpha\in\mathcal{A}$; y $\sigma\subseteq\beta\ne\mathbb{Q}$. (C2) Si $p\in\sigma$, está en algún $\alpha$, y todo $q<p$ también está en $\alpha\subseteq\sigma$. (C3) Si $p\in\alpha\subseteq\sigma$, hay $p'\in\alpha$ con $p'>p$, y $p'\in\sigma$. Así $\sigma\in\mathcal{D}$. Es cota superior de $\mathcal{A}$, porque $\alpha\subseteq\sigma$ para todo $\alpha$. Y si $\gamma$ es otra cota superior, $\alpha\subseteq\gamma$ para todo $\alpha$, luego $\sigma\subseteq\gamma$: $\sigma\le\gamma$. Es la menor cota superior. $\blacksquare$
+**Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-completo).** Sea $\beta$ una cota superior de $\mathcal{A}$: $\alpha\subseteq\beta$ para todo $\alpha\in\mathcal{A}$. (C1) $\sigma\ne\varnothing$, porque contiene los elementos de cualquier $\alpha\in\mathcal{A}$; y $\sigma\subseteq\beta\ne\mathbb{Q}$. (C2) Si $p\in\sigma$, está en algún $\alpha$, y todo $q<p$ también está en $\alpha\subseteq\sigma$. (C3) Si $p\in\alpha\subseteq\sigma$, hay $p'\in\alpha$ con $p'>p$, y $p'\in\sigma$. Así $\sigma\in\mathcal{D}$. Es cota superior de $\mathcal{A}$, porque $\alpha\subseteq\sigma$ para todo $\alpha$. Y si $\gamma$ es otra cota superior, $\alpha\subseteq\gamma$ para todo $\alpha$, luego $\sigma\subseteq\gamma$: $\sigma\le\gamma$. Es la menor cota superior.
 
 ∎
 
@@ -4347,7 +4347,7 @@ Primera consecuencia: **cada real es el supremo de los racionales que tiene a su
 
 **Corolario 8.18** (cada real es un supremo de racionales). Para toda $\alpha\in\mathcal{D}$, $\alpha=\sup\{r^*:r\in\alpha\}$. Además, para un racional $q$, $q\in\alpha$ si y solo si $q^*<\alpha$.
 
-**Demostración · [Corolario 8.18](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-sup-racionales).** La unión de las cortaduras $r^*$ con $r\in\alpha$ es $\alpha$: cada $r\in\alpha$ cumple $r\in r'^*$ para un $r'\in\alpha$ mayor (C3), y cada $r^*\subseteq\alpha$ por (C2). Por el [Teorema 8.16](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-completo), es el supremo. Si $q\in\alpha$, entonces $q^*\subseteq\alpha$ y el elemento $q$ de $\alpha$ no está en $q^*$, así que $q^*<\alpha$. Recíprocamente, si $q^*\subsetneq\alpha$, algún $p\in\alpha$ no está en $q^*$, es decir, $p\ge q$, y $q\in\alpha$ por (C2). $\blacksquare$
+**Demostración · [Corolario 8.18](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-sup-racionales).** La unión de las cortaduras $r^*$ con $r\in\alpha$ es $\alpha$: cada $r\in\alpha$ cumple $r\in r'^*$ para un $r'\in\alpha$ mayor (C3), y cada $r^*\subseteq\alpha$ por (C2). Por el [Teorema 8.16](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-completo), es el supremo. Si $q\in\alpha$, entonces $q^*\subseteq\alpha$ y el elemento $q$ de $\alpha$ no está en $q^*$, así que $q^*<\alpha$. Recíprocamente, si $q^*\subsetneq\alpha$, algún $p\in\alpha$ no está en $q^*$, es decir, $p\ge q$, y $q\in\alpha$ por (C2).
 
 ∎
 
@@ -4527,13 +4527,13 @@ Lo que hace falta primero. En un cuerpo ordenado $K$, los elementos $1,1+1,1+1+1
 
 *Suma.* Si $r<x$ y $s<y$, entonces $r+s<x+y$: $\psi(x)+\psi(y)\subseteq\psi(x+y)$. Recíprocamente, sea $t<x+y$ racional y $\varepsilon=\tfrac{x+y-t}2>0$. Por la densidad hay un racional $r$ con $x-\varepsilon<r<x$, y $s=t-r<t-x+\varepsilon=y-\varepsilon<y$. Así $t=r+s\in\psi(x)+\psi(y)$.
 
-*Producto.* Si $x,y>0$: un $p\le rs$ con $0<r<x$, $0<s<y$ cumple $p<xy$, así $\psi(x)\psi(y)\subseteq\psi(xy)$. Recíprocamente, sea $t<xy$ racional. Si $t\le0$, es $t\le rs$ para cualesquiera racionales positivos $r<x$, $s<y$. Si $t>0$, entonces $\tfrac ty<x$ y hay un racional $r$ con $\tfrac ty<r<x$; entonces $\tfrac tr<y$ y hay un racional $s$ con $\tfrac tr<s<y$, y $t<rs$. Para otros signos, $\psi(0)=0^*$ y la suma dan $\psi(-x)=-\psi(x)$, y las reglas de los signos ([Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos)) reducen todo al caso positivo. $\blacksquare$
+*Producto.* Si $x,y>0$: un $p\le rs$ con $0<r<x$, $0<s<y$ cumple $p<xy$, así $\psi(x)\psi(y)\subseteq\psi(xy)$. Recíprocamente, sea $t<xy$ racional. Si $t\le0$, es $t\le rs$ para cualesquiera racionales positivos $r<x$, $s<y$. Si $t>0$, entonces $\tfrac ty<x$ y hay un racional $r$ con $\tfrac ty<r<x$; entonces $\tfrac tr<y$ y hay un racional $s$ con $\tfrac tr<s<y$, y $t<rs$. Para otros signos, $\psi(0)=0^*$ y la suma dan $\psi(-x)=-\psi(x)$, y las reglas de los signos ([Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos)) reducen todo al caso positivo.
 
 ∎
 
 **Demostración · [Teorema 8.23](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-unicidad).** *Existencia.* Con $\psi_K\colon K\to\mathcal{D}$ y $\psi_L\colon L\to\mathcal{D}$ de la proposición, $\varphi=\psi_L^{-1}\circ\psi_K$ es una biyección que respeta suma, producto y orden.
 
-*Unicidad.* Sea $\theta\colon K\to L$ un isomorfismo cualquiera. Cumple $\theta(1)=1$: de $\theta(1)=\theta(1\cdot1)=\theta(1)^2$ sale $\theta(1)\in\{0,1\}$, y $\theta(1)=0$ contradice que sea inyectiva. Por la suma, $\theta(n)=n$, y por el producto, $\theta(\tfrac mn)=\tfrac mn$: $\theta$ fija los racionales. Como respeta el orden, $r<x\Leftrightarrow r<\theta(x)$ para todo racional $r$, es decir, $\psi_L(\theta(x))=\psi_K(x)$ y $\theta(x)=\psi_L^{-1}(\psi_K(x))=\varphi(x)$. $\blacksquare$
+*Unicidad.* Sea $\theta\colon K\to L$ un isomorfismo cualquiera. Cumple $\theta(1)=1$: de $\theta(1)=\theta(1\cdot1)=\theta(1)^2$ sale $\theta(1)\in\{0,1\}$, y $\theta(1)=0$ contradice que sea inyectiva. Por la suma, $\theta(n)=n$, y por el producto, $\theta(\tfrac mn)=\tfrac mn$: $\theta$ fija los racionales. Como respeta el orden, $r<x\Leftrightarrow r<\theta(x)$ para todo racional $r$, es decir, $\psi_L(\theta(x))=\psi_K(x)$ y $\theta(x)=\psi_L^{-1}(\psi_K(x))=\varphi(x)$.
 
 ∎
 
@@ -4555,7 +4555,7 @@ Un libro de invitados con una línea por persona siempre se puede numerar: invit
 
 **Lema 8.26** (intervalos encajados). Si $[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$ son intervalos cerrados de $\mathbb{R}$, existe un real $z$ que está en todos.
 
-**Demostración · [Lema 8.26](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-encajados).** Las $a_n$ crecen y las $b_n$ decrecen, y para cualesquiera $n,m$, con $p=\max(n,m)$, $a_n\le a_p\le b_p\le b_m$. Así $\{a_n\}$ es no vacío y acotado por cada $b_m$, y por el axioma del supremo tiene supremo $z$. Entonces $a_n\le z$ para todo $n$ y $z\le b_m$ para todo $m$ (porque $b_m$ es una cota y $z$ es la menor): $z\in[a_n,b_n]$ para todo $n$. $\blacksquare$
+**Demostración · [Lema 8.26](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-encajados).** Las $a_n$ crecen y las $b_n$ decrecen, y para cualesquiera $n,m$, con $p=\max(n,m)$, $a_n\le a_p\le b_p\le b_m$. Así $\{a_n\}$ es no vacío y acotado por cada $b_m$, y por el axioma del supremo tiene supremo $z$. Entonces $a_n\le z$ para todo $n$ y $z\le b_m$ para todo $m$ (porque $b_m$ es una cota y $z$ es la menor): $z\in[a_n,b_n]$ para todo $n$.
 
 ∎
 
@@ -4565,7 +4565,7 @@ El lema es falso en $\mathbb{Q}$. Los intervalos $[a_n,a_n+10^{-n}]$, con $a_n$ 
 
 La idea de la demostración: se construye una cadena de intervalos cada vez más chicos, de modo que el $n$-ésimo esquive al $x_n$; el real que está en todos los intervalos no es ninguno de la lista.
 
-**Demostración · [Teorema 8.27](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-no-numerable).** Dada la sucesión, sea $I_1=[x_1+1,x_1+2]$, que no contiene a $x_1$. Si ya se tiene $I_n=[a,b]$ con $a<b$, se divide en tres intervalos cerrados iguales de largo $h=\tfrac{b-a}3$: $[a,a+h]$, $[a+h,a+2h]$ y $[a+2h,b]$. El número $x_{n+1}$ está a lo sumo en dos de ellos (en dos solo si es un extremo común), así que alguno no lo contiene: ese es $I_{n+1}$. Resulta $I_1\supseteq I_2\supseteq\cdots$ y $x_n\notin I_n$ para todo $n$. Por el [Lema 8.26](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-encajados) hay un real $z$ en todos los $I_n$; como $z\in I_n$ y $x_n\notin I_n$, $z\ne x_n$ para todo $n$: $z$ no aparece en la lista. $\blacksquare$
+**Demostración · [Teorema 8.27](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-no-numerable).** Dada la sucesión, sea $I_1=[x_1+1,x_1+2]$, que no contiene a $x_1$. Si ya se tiene $I_n=[a,b]$ con $a<b$, se divide en tres intervalos cerrados iguales de largo $h=\tfrac{b-a}3$: $[a,a+h]$, $[a+h,a+2h]$ y $[a+2h,b]$. El número $x_{n+1}$ está a lo sumo en dos de ellos (en dos solo si es un extremo común), así que alguno no lo contiene: ese es $I_{n+1}$. Resulta $I_1\supseteq I_2\supseteq\cdots$ y $x_n\notin I_n$ para todo $n$. Por el [Lema 8.26](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-encajados) hay un real $z$ en todos los $I_n$; como $z\in I_n$ y $x_n\notin I_n$, $z\ne x_n$ para todo $n$: $z$ no aparece en la lista.
 
 ∎
 
@@ -4712,7 +4712,7 @@ $$
 
 Por inducción, $t_n = m_n/10^n$: vale para $n = 0$, y si vale para $n-1$, entonces $t_n = t_{n-1} + d_n/10^n = (10\,m_{n-1} + d_n)/10^n = m_n/10^n$. Dividiendo $m_n \le 10^n x < m_n + 1$ entre $10^n$ queda $t_n \le x < t_n + 10^{-n}$.
 
-Falta ver que $x = \sup_n t_n$. Ya sabemos que $x$ es cota superior de los $t_n$. Si $y < x$, la propiedad arquimediana da un $n$ con $1/n < x - y$, y como $10^n > n$, también $10^{-n} < x - y$. Entonces $t_n > x - 10^{-n} > y$, y $y$ no es cota superior. Luego $x$ es la menor cota superior. $\blacksquare$
+Falta ver que $x = \sup_n t_n$. Ya sabemos que $x$ es cota superior de los $t_n$. Si $y < x$, la propiedad arquimediana da un $n$ con $1/n < x - y$, y como $10^n > n$, también $10^{-n} < x - y$. Entonces $t_n > x - 10^{-n} > y$, y $y$ no es cota superior. Luego $x$ es la menor cota superior.
 
 ∎
 
@@ -4722,7 +4722,7 @@ Ahora el resultado que asombra a todo el que lo ve por primera vez. Todo depende
 
 **Lema 9.3** (lo que vale una cola). Para cualquier sucesión de cifras, $0 \le 0{,}d_1d_2d_3\dots \le 1$. Vale $1$ si y solo si todas las cifras son 9, y vale $0$ si y solo si todas son 0.
 
-**Demostración · [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola).** Cada truncamiento cumple $0 \le t_n \le 0{,}99\dots9 = 1 - 10^{-n} < 1$, así que el supremo está en $[0, 1]$. Si todas las cifras son 9, entonces $t_n = 1 - 10^{-n}$, y ningún $y < 1$ es cota superior: por la propiedad arquimediana hay un $n$ con $10^{-n} < 1 - y$, es decir, $t_n > y$. El supremo es 1. Si alguna cifra $d_j$ es como mucho 8, cada truncamiento con $n \ge j$ es a lo sumo $0{,}99\dots9$ con la cifra $j$ rebajada en uno, es decir, $t_n \le 1 - 10^{-n} - 10^{-j} < 1 - 10^{-j}$, y el supremo es a lo sumo $1 - 10^{-j} < 1$. Lo de los ceros es más fácil: si alguna cifra $d_j$ es positiva, $t_j \ge 10^{-j} > 0$. $\blacksquare$
+**Demostración · [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola).** Cada truncamiento cumple $0 \le t_n \le 0{,}99\dots9 = 1 - 10^{-n} < 1$, así que el supremo está en $[0, 1]$. Si todas las cifras son 9, entonces $t_n = 1 - 10^{-n}$, y ningún $y < 1$ es cota superior: por la propiedad arquimediana hay un $n$ con $10^{-n} < 1 - y$, es decir, $t_n > y$. El supremo es 1. Si alguna cifra $d_j$ es como mucho 8, cada truncamiento con $n \ge j$ es a lo sumo $0{,}99\dots9$ con la cifra $j$ rebajada en uno, es decir, $t_n \le 1 - 10^{-n} - 10^{-j} < 1 - 10^{-j}$, y el supremo es a lo sumo $1 - 10^{-j} < 1$. Lo de los ceros es más fácil: si alguna cifra $d_j$ es positiva, $t_j \ge 10^{-j} > 0$.
 
 ∎
 
@@ -4748,7 +4748,7 @@ con $d_n \le 8$ (o, si $n = 0$, $a_0{,}999\dots$ y $(a_0+1){,}000\dots$). En par
 
 La idea de la demostración: si dos desarrollos se separan en la cifra $n$, el de la cifra menor queda a la izquierda de la marca $t_n + 10^{-n}$ y el otro a la derecha; solo pueden coincidir justo en la marca.
 
-**Demostración · [Teorema 9.5](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-unicidad).** Un desarrollo se parte en su truncamiento y su cola: $a_0{,}d_1d_2\dots = t_n + 10^{-n}\cdot 0{,}d_{n+1}d_{n+2}\dots$, porque los truncamientos de la izquierda son $t_n$ más $10^{-n}$ por los de la cola, y el supremo respeta esa cuenta. Supón que dos desarrollos se separan por primera vez en la cifra $n$ (contando la parte entera como cifra 0), con $d_n < d'_n$, y que los dos tienen el mismo truncamiento $t_{n-1}$ antes de esa cifra (con $t_{-1} = 0$ si $n = 0$). Por el [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola), el primero vale como mucho $t_{n-1} + d_n 10^{-n} + 10^{-n}$ y el segundo vale al menos $t_{n-1} + d'_n 10^{-n} \ge t_{n-1} + (d_n + 1)10^{-n}$. Si son iguales, todas las desigualdades son igualdades: $d'_n = d_n + 1$, la cola del primero vale 1 (todo nueves) y la del segundo vale 0 (todo ceros). La recíproca es el [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola). El desarrollo del [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia) no termina en nueves: si $d_k = 9$ para todo $k > N$, se tendría $x \ge t_k = t_N + 10^{-N} - 10^{-k}$ para todo $k$, luego $x \ge t_N + 10^{-N}$, contra $x < t_N + 10^{-N}$. $\blacksquare$
+**Demostración · [Teorema 9.5](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-unicidad).** Un desarrollo se parte en su truncamiento y su cola: $a_0{,}d_1d_2\dots = t_n + 10^{-n}\cdot 0{,}d_{n+1}d_{n+2}\dots$, porque los truncamientos de la izquierda son $t_n$ más $10^{-n}$ por los de la cola, y el supremo respeta esa cuenta. Supón que dos desarrollos se separan por primera vez en la cifra $n$ (contando la parte entera como cifra 0), con $d_n < d'_n$, y que los dos tienen el mismo truncamiento $t_{n-1}$ antes de esa cifra (con $t_{-1} = 0$ si $n = 0$). Por el [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola), el primero vale como mucho $t_{n-1} + d_n 10^{-n} + 10^{-n}$ y el segundo vale al menos $t_{n-1} + d'_n 10^{-n} \ge t_{n-1} + (d_n + 1)10^{-n}$. Si son iguales, todas las desigualdades son igualdades: $d'_n = d_n + 1$, la cola del primero vale 1 (todo nueves) y la del segundo vale 0 (todo ceros). La recíproca es el [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola). El desarrollo del [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia) no termina en nueves: si $d_k = 9$ para todo $k > N$, se tendría $x \ge t_k = t_N + 10^{-N} - 10^{-k}$ para todo $k$, luego $x \ge t_N + 10^{-N}$, contra $x < t_N + 10^{-N}$.
 
 ∎
 
@@ -4766,7 +4766,7 @@ Ejemplo: $0{,}00304 = 3{,}04 \times 10^{-3}$. Contraejemplo: $30{,}4 \times 10^{
 
 **Proposición 9.7** (la notación científica existe y es única). Todo real $x \ne 0$ se escribe en notación científica de una sola manera.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cientifica-unica).** Basta el caso $x > 0$. El conjunto $E = \{e \in \mathbb{Z} : 10^e \le x\}$ no es vacío: por Arquímedes hay $n$ con $10^{-n} < x$. Está acotado superiormente: hay $n$ con $10^n > x$, y entonces ningún $e \ge n$ está en $E$. Un conjunto de enteros no vacío y acotado superiormente tiene máximo (es el buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), aplicado a $\{n - e : e \in E\}$). Sea $e$ ese máximo: $10^e \le x < 10^{e+1}$, y $m = x/10^e$ cumple $1 \le m < 10$. Si también $x = m'\,10^{e'}$ con $1 \le m' < 10$, entonces $10^{e'} \le x < 10^{e'+1}$; los intervalos $[10^e, 10^{e+1})$ son disjuntos para exponentes distintos, así que $e' = e$ y $m' = m$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cientifica-unica).** Basta el caso $x > 0$. El conjunto $E = \{e \in \mathbb{Z} : 10^e \le x\}$ no es vacío: por Arquímedes hay $n$ con $10^{-n} < x$. Está acotado superiormente: hay $n$ con $10^n > x$, y entonces ningún $e \ge n$ está en $E$. Un conjunto de enteros no vacío y acotado superiormente tiene máximo (es el buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), aplicado a $\{n - e : e \in E\}$). Sea $e$ ese máximo: $10^e \le x < 10^{e+1}$, y $m = x/10^e$ cumple $1 \le m < 10$. Si también $x = m'\,10^{e'}$ con $1 \le m' < 10$, entonces $10^{e'} \le x < 10^{e'+1}$; los intervalos $[10^e, 10^{e+1})$ son disjuntos para exponentes distintos, así que $e' = e$ y $m' = m$.
 
 ∎
 
@@ -4794,7 +4794,7 @@ $$
 \frac{|x - a|}{|a|} \le 5 \times 10^{-n}.
 $$
 
-**Demostración · [Proposición 9.9](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-relativo).** Con $a = \pm\, m \times 10^e$ y $1 \le m < 10$, se tiene $|a| \ge 10^e$. Entonces $|x - a|/|a| \le \tfrac12 10^{e-n+1}/10^e = \tfrac12 10^{1-n} = 5 \times 10^{-n}$. $\blacksquare$
+**Demostración · [Proposición 9.9](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-relativo).** Con $a = \pm\, m \times 10^e$ y $1 \le m < 10$, se tiene $|a| \ge 10^e$. Entonces $|x - a|/|a| \le \tfrac12 10^{e-n+1}/10^e = \tfrac12 10^{1-n} = 5 \times 10^{-n}$.
 
 ∎
 
@@ -4812,7 +4812,7 @@ Las dos formas de cortar un desarrollo decimal dan dos cotas distintas.
 
 **Proposición 9.11** (truncar y redondear). Sea $x \ge 0$ con truncamientos $t_n$ como en el [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia). Entonces $t_n$ aproxima a $x$ por defecto y $t_n + 10^{-n}$ por exceso, los dos con error a lo sumo $10^{-n}$ (menor que $10^{-n}$ el de defecto). El **redondeo** (*rounding*) $r_n$, el más cercano de los dos (el de arriba si $x$ está justo en el medio), tiene un **error de redondeo** (*rounding error*) $|x - r_n| \le \tfrac12 \times 10^{-n}$.
 
-**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-truncar).** Del [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia), $0 \le x - t_n < 10^{-n}$ y $0 < (t_n + 10^{-n}) - x \le 10^{-n}$. Las dos distancias suman $10^{-n}$, así que la menor es como mucho la mitad. $\blacksquare$
+**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-truncar).** Del [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia), $0 \le x - t_n < 10^{-n}$ y $0 < (t_n + 10^{-n}) - x \le 10^{-n}$. Las dos distancias suman $10^{-n}$, así que la menor es como mucho la mitad.
 
 ∎
 
@@ -4822,7 +4822,7 @@ Con los truncamientos, el patrón del capítulo ya se puede demostrar en su form
 
 **Teorema 9.12** (aproximar con el error que se quiera). Para todo real $x$ y todo $\varepsilon > 0$ hay racionales $a$ y $b$, con desarrollo decimal finito, tales que $a \le x \le b$ y $b - a < \varepsilon$. En particular, $|x - a| < \varepsilon$ y $|x - b| < \varepsilon$.
 
-**Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-aproximacion).** Si $x \ge 0$, toma $n$ con $10^{-n} < \varepsilon$ (Arquímedes, como antes), $a = t_n$ y $b = t_n + 10^{-n}$, y usa la [Proposición 9.11](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-truncar). Si $x < 0$, aplica lo anterior a $-x$ y cambia los signos. $\blacksquare$
+**Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-aproximacion).** Si $x \ge 0$, toma $n$ con $10^{-n} < \varepsilon$ (Arquímedes, como antes), $a = t_n$ y $b = t_n + 10^{-n}$, y usa la [Proposición 9.11](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-truncar). Si $x < 0$, aplica lo anterior a $-x$ y cambia los signos.
 
 ∎
 
@@ -4841,7 +4841,7 @@ $$
 
 En términos relativos, si $a, b \ne 0$, $\delta_1 = \alpha/|a|$ y $\delta_2 = \beta/|b|$, el error del producto relativo a $|ab|$ es como mucho $\delta_1 + \delta_2 + \delta_1\delta_2$.
 
-**Demostración · [Proposición 9.13](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-propagacion).** La primera es la desigualdad triangular. Para la segunda, $xy - ab = a(y - b) + b(x - a) + (x - a)(y - b)$, que se comprueba desarrollando, y se acota cada término con la desigualdad triangular. Dividiendo entre $|ab|$ sale la versión relativa. $\blacksquare$
+**Demostración · [Proposición 9.13](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-propagacion).** La primera es la desigualdad triangular. Para la segunda, $xy - ab = a(y - b) + b(x - a) + (x - a)(y - b)$, que se comprueba desarrollando, y se acota cada término con la desigualdad triangular. Dividiendo entre $|ab|$ sale la versión relativa.
 
 ∎
 
@@ -4871,7 +4871,7 @@ Se escribe $n = (c_L \dots c_1 c_0)_b$.
 
 La idea de la demostración: la última cifra es el resto de dividir entre $b$; el cociente es más chico que $n$ y ya tiene su escritura, por inducción fuerte.
 
-**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-base).** Inducción fuerte sobre $n$ (del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html)). Divide: $n = qb + c_0$ con $0 \le c_0 < b$. Si $q = 0$, entonces $n = c_0$ es una escritura con $L = 0$. Si $q \ge 1$, como $q \le n/b < n$, por hipótesis inductiva $q = (c_L \dots c_1)_b$ con $c_L \ne 0$, y $n = qb + c_0 = (c_L \dots c_1 c_0)_b$. Unicidad: en cualquier escritura de $n$, $n = b\,(c_L b^{L-1} + \cdots + c_1) + c_0$ con $0 \le c_0 < b$, así que $c_0$ es el resto de dividir $n$ entre $b$, que es único, y lo que multiplica a $b$ es el cociente $q$, que por hipótesis inductiva tiene una sola escritura. $\blacksquare$
+**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-base).** Inducción fuerte sobre $n$ (del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html)). Divide: $n = qb + c_0$ con $0 \le c_0 < b$. Si $q = 0$, entonces $n = c_0$ es una escritura con $L = 0$. Si $q \ge 1$, como $q \le n/b < n$, por hipótesis inductiva $q = (c_L \dots c_1)_b$ con $c_L \ne 0$, y $n = qb + c_0 = (c_L \dots c_1 c_0)_b$. Unicidad: en cualquier escritura de $n$, $n = b\,(c_L b^{L-1} + \cdots + c_1) + c_0$ con $0 \le c_0 < b$, así que $c_0$ es el resto de dividir $n$ entre $b$, que es único, y lo que multiplica a $b$ es el cociente $q$, que por hipótesis inductiva tiene una sola escritura.
 
 ∎
 
@@ -4885,7 +4885,7 @@ El ejemplo de la figura es el más famoso de la computación: **un décimo no ti
 
 **Proposición 9.15** (cuándo un desarrollo es finito). Sea $p/q$ una fracción irreducible con $q \ge 1$, y sea $b \ge 2$. El desarrollo de $p/q$ en base $b$ es finito si y solo si todo primo que divide a $q$ divide a $b$.
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-finito-base).** El desarrollo es finito si y solo si $p/q = N/b^k$ para algunos $N \in \mathbb{Z}$ y $k \in \mathbb{N}$, es decir, si y solo si $q$ divide a $p\,b^k$ para algún $k$. Como $p$ y $q$ no tienen factores comunes, eso equivale a que $q$ divida a $b^k$. Por el teorema fundamental de la aritmética (en [Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html)), $q \mid b^k$ para algún $k$ si y solo si cada primo de $q$ es primo de $b$: si un primo $r$ de $q$ no divide a $b$, tampoco divide a $b^k$; y si todos los primos de $q$ dividen a $b$, basta tomar $k$ igual al mayor exponente de la factorización de $q$. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-finito-base).** El desarrollo es finito si y solo si $p/q = N/b^k$ para algunos $N \in \mathbb{Z}$ y $k \in \mathbb{N}$, es decir, si y solo si $q$ divide a $p\,b^k$ para algún $k$. Como $p$ y $q$ no tienen factores comunes, eso equivale a que $q$ divida a $b^k$. Por el teorema fundamental de la aritmética (en [Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html)), $q \mid b^k$ para algún $k$ si y solo si cada primo de $q$ es primo de $b$: si un primo $r$ de $q$ no divide a $b$, tampoco divide a $b^k$; y si todos los primos de $q$ dividen a $b$, basta tomar $k$ igual al mayor exponente de la factorización de $q$.
 
 ∎
 
@@ -4927,7 +4927,7 @@ Como $0 < x_k - a_k < 1$, cada $x_{k+1}$ es mayor que 1, así que todos los tér
 
 **Proposición 9.17** (fracciones continuas finitas). La fracción continua de $x$ termina si y solo si $x$ es racional.
 
-**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-fc-racional).** Si termina, $x = [a_0; \dots, a_N]$ se obtiene de enteros con sumas y recíprocos, y es racional. Si $x = u/v$ con $v \ge 1$, cada $x_k$ es una fracción $u_k/v_k$ con $u_0 = u$, $v_0 = v$, y el paso es $x_{k+1} = v_k/(u_k - a_k v_k)$: el nuevo denominador es el resto de dividir $u_k$ entre $v_k$, que es menor que $v_k$. Los denominadores son naturales que bajan estrictamente mientras $x_k$ no sea entero, así que el proceso termina. Es exactamente el algoritmo de Euclides con $u$ y $v$. $\blacksquare$
+**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-fc-racional).** Si termina, $x = [a_0; \dots, a_N]$ se obtiene de enteros con sumas y recíprocos, y es racional. Si $x = u/v$ con $v \ge 1$, cada $x_k$ es una fracción $u_k/v_k$ con $u_0 = u$, $v_0 = v$, y el paso es $x_{k+1} = v_k/(u_k - a_k v_k)$: el nuevo denominador es el resto de dividir $u_k$ entre $v_k$, que es menor que $v_k$. Los denominadores son naturales que bajan estrictamente mientras $x_k$ no sea entero, así que el proceso termina. Es exactamente el algoritmo de Euclides con $u$ y $v$.
 
 ∎
 
@@ -4953,7 +4953,7 @@ $$
 [a_0; \dots, a_{n-1}, a_n, t] = [a_0; \dots, a_{n-1}, a_n + \tfrac1t] = \frac{(a_n + \frac1t)\,p_{n-1} + p_{n-2}}{(a_n + \frac1t)\,q_{n-1} + q_{n-2}} = \frac{t\,p_n + p_{n-1}}{t\,q_n + q_{n-1}},
 $$
 
-usando la hipótesis con $a_n + 1/t > 0$ en lugar de $t$, y después multiplicando arriba y abajo por $t$. Con $t = a_n$ sale $p_n/q_n$ (para $n = 0$ la fórmula vale con cualquier $t$, aunque $a_0 \le 0$). $\blacksquare$
+usando la hipótesis con $a_n + 1/t > 0$ en lugar de $t$, y después multiplicando arriba y abajo por $t$. Con $t = a_n$ sale $p_n/q_n$ (para $n = 0$ la fórmula vale con cualquier $t$, aunque $a_0 \le 0$).
 
 ∎
 
@@ -4967,7 +4967,7 @@ $$
 p_nq_{n-1} - p_{n-1}q_n = p_{n-2}q_{n-1} - p_{n-1}q_{n-2} = -(-1)^{n-2} = (-1)^{n-1}.
 $$
 
-Un divisor común de $p_n$ y $q_n$ divide a $(-1)^{n-1}$, así que es $\pm1$. $\blacksquare$
+Un divisor común de $p_n$ y $q_n$ divide a $(-1)^{n-1}$, así que es $\pm1$.
 
 ∎
 
@@ -4987,7 +4987,7 @@ $$
 
 La idea de la demostración: $x$ es una fracción continua «cortada» en $x_{n+1}$, así que la recurrencia lo escribe con $p_n, q_n, p_{n-1}, q_{n-1}$, y el lema del determinante simplifica la resta.
 
-**Demostración · [Teorema 9.20](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-error-fc).** Por la construcción, $x = [a_0; \dots, a_n, x_{n+1}]$, y por el [Teorema 9.18](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-recurrencia) con $t = x_{n+1}$, $x = (x_{n+1}p_n + p_{n-1})/(x_{n+1}q_n + q_{n-1})$. Restando $p_n/q_n$ con denominador común, el numerador es $q_np_{n-1} - p_nq_{n-1} = -(-1)^{n-1} = (-1)^n$ por el [Lema 9.19](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-determinante). Eso da la fórmula y el signo. Como $x$ es irracional, $x_{n+1}$ no es entero y $a_{n+1} < x_{n+1} < a_{n+1} + 1$; multiplicando por $q_n$ y sumando $q_{n-1}$, $q_{n+1} < x_{n+1}q_n + q_{n-1} < q_{n+1} + q_n$. Eso da las dos cotas. Por último, $q_{n+1} = a_{n+1}q_n + q_{n-1} \ge q_n$, porque $a_{n+1} \ge 1$. $\blacksquare$
+**Demostración · [Teorema 9.20](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-error-fc).** Por la construcción, $x = [a_0; \dots, a_n, x_{n+1}]$, y por el [Teorema 9.18](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-recurrencia) con $t = x_{n+1}$, $x = (x_{n+1}p_n + p_{n-1})/(x_{n+1}q_n + q_{n-1})$. Restando $p_n/q_n$ con denominador común, el numerador es $q_np_{n-1} - p_nq_{n-1} = -(-1)^{n-1} = (-1)^n$ por el [Lema 9.19](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-determinante). Eso da la fórmula y el signo. Como $x$ es irracional, $x_{n+1}$ no es entero y $a_{n+1} < x_{n+1} < a_{n+1} + 1$; multiplicando por $q_n$ y sumando $q_{n-1}$, $q_{n+1} < x_{n+1}q_n + q_{n-1} < q_{n+1} + q_n$. Eso da las dos cotas. Por último, $q_{n+1} = a_{n+1}q_n + q_{n-1} \ge q_n$, porque $a_{n+1} \ge 1$.
 
 ∎
 
@@ -4995,7 +4995,7 @@ La fórmula explica por qué $355/113$ es tan bueno. El término siguiente de $\
 
 **Corolario 9.21** (aproximación de Dirichlet). Si $x$ es irracional, hay infinitas fracciones $p/q$ con $\left|x - p/q\right| < 1/q^2$, y los convergentes tienden a $x$.
 
-**Demostración · [Corolario 9.21](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-dirichlet).** Los convergentes son distintos entre sí (alternan de lado y se acercan) y todos cumplen la cota del [Teorema 9.20](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-error-fc). Para $n \ge 1$, $q_{n+1} = a_{n+1}q_n + q_{n-1} > q_n$, así que los $q_n$ son enteros estrictamente crecientes, $q_n \to \infty$ y $1/q_n^2 \to 0$. $\blacksquare$
+**Demostración · [Corolario 9.21](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-dirichlet).** Los convergentes son distintos entre sí (alternan de lado y se acercan) y todos cumplen la cota del [Teorema 9.20](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-error-fc). Para $n \ge 1$, $q_{n+1} = a_{n+1}q_n + q_{n-1} > q_n$, así que los $q_n$ son enteros estrictamente crecientes, $q_n \to \infty$ y $1/q_n^2 \to 0$.
 
 ∎
 
@@ -5018,7 +5018,7 @@ tienen el mismo signo, y $|sx - r| \ge |u|\,|q_nx - p_n| \ge |q_nx - p_n|$ (si $
 Ahora, si $0 < s \le q_n$, como $q_n < q_{n+1}$ para $n \ge 1$, lo anterior da
 
 $$
-\left|x - \frac rs\right| = \frac{|sx - r|}{s} \ge \frac{|q_nx - p_n|}{s} \ge \frac{|q_nx - p_n|}{q_n} = \left|x - \frac{p_n}{q_n}\right|. \qquad \blacksquare
+\left|x - \frac rs\right| = \frac{|sx - r|}{s} \ge \frac{|q_nx - p_n|}{s} \ge \frac{|q_nx - p_n|}{q_n} = \left|x - \frac{p_n}{q_n}\right|.
 $$
 
 ∎
@@ -5126,7 +5126,7 @@ La mantisa empieza siempre en 1, que por eso no hace falta guardar: es el **bit 
 
 **Proposición 9.24** (la recta de los flotantes). En cada tramo $[2^e, 2^{e+1})$ con $e_{\min} \le e \le e_{\max}$ hay exactamente $2^{p-1}$ flotantes, igualmente espaciados, a distancia $2^{e-p+1}$ uno del otro. La separación se duplica en cada potencia de 2, pero relativa al tamaño del número es siempre la misma.
 
-**Demostración · [Proposición 9.24](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-espaciado).** Los flotantes del tramo son $(1{,}f_1\dots f_{p-1})_2 \times 2^e = 2^e + k \cdot 2^{e-p+1}$, donde $k = (f_1\dots f_{p-1})_2$ recorre los enteros de 0 a $2^{p-1} - 1$. Son $2^{p-1}$ y están a distancia $2^{e-p+1}$. Dividida entre $2^e$, la separación es $2^{1-p}$, que no depende de $e$. $\blacksquare$
+**Demostración · [Proposición 9.24](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-espaciado).** Los flotantes del tramo son $(1{,}f_1\dots f_{p-1})_2 \times 2^e = 2^e + k \cdot 2^{e-p+1}$, donde $k = (f_1\dots f_{p-1})_2$ recorre los enteros de 0 a $2^{p-1} - 1$. Son $2^{p-1}$ y están a distancia $2^{e-p+1}$. Dividida entre $2^e$, la separación es $2^{1-p}$, que no depende de $e$.
 
 ∎
 
@@ -5146,7 +5146,7 @@ $$
 
 El número $u$ se llama **unidad de redondeo** (*unit roundoff*).
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-unidad).** Supón $x > 0$ y sea $e$ con $2^e \le x < 2^{e+1}$. Los flotantes del tramo, junto con $2^{e+1}$ si $x$ está en el último trecho, están a distancia $2^{e-p+1}$; como $x \le \max F$, siempre hay un flotante a cada lado. El más cercano está a distancia como mucho la mitad, $2^{e-p}$. Entonces $|\operatorname{fl}(x) - x| \le 2^{e-p} \le 2^{-p}\,x$, y $\delta = (\operatorname{fl}(x) - x)/x$ cumple $|\delta| \le 2^{-p}$. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-unidad).** Supón $x > 0$ y sea $e$ con $2^e \le x < 2^{e+1}$. Los flotantes del tramo, junto con $2^{e+1}$ si $x$ está en el último trecho, están a distancia $2^{e-p+1}$; como $x \le \max F$, siempre hay un flotante a cada lado. El más cercano está a distancia como mucho la mitad, $2^{e-p}$. Entonces $|\operatorname{fl}(x) - x| \le 2^{e-p} \le 2^{-p}\,x$, y $\delta = (\operatorname{fl}(x) - x)/x$ cumple $|\delta| \le 2^{-p}$.
 
 ∎
 
@@ -5445,7 +5445,7 @@ La asociatividad del producto es una cuenta. Por un lado, $\big((a,b)(c,d)\big)(
 Para el inverso, si $(a, b) \ne (0, 0)$, entonces $a^2 + b^2 > 0$, porque es una suma de cuadrados reales con al menos uno positivo. Llamando $N = a^2 + b^2$,
 
 $$
-(a, b)\cdot\Big(\frac aN,\ \frac{-b}N\Big) = \Big(\frac{a^2 + b^2}{N},\ \frac{-ab + ba}{N}\Big) = (1, 0). \qquad \blacksquare
+(a, b)\cdot\Big(\frac aN,\ \frac{-b}N\Big) = \Big(\frac{a^2 + b^2}{N},\ \frac{-ab + ba}{N}\Big) = (1, 0).
 $$
 
 ∎
@@ -5454,7 +5454,7 @@ El teorema dice que en $\mathbb{C}$ se puede sumar, restar, multiplicar y dividi
 
 **Proposición 10.4** (los reales viven dentro de los complejos). La función $\iota\colon \mathbb{R} \to \mathbb{C}$, $\iota(a) = (a, 0)$, es inyectiva y respeta las operaciones: $\iota(a + b) = \iota(a) + \iota(b)$ e $\iota(ab) = \iota(a)\,\iota(b)$. Además, el complejo $i = (0, 1)$ cumple $i^2 = \iota(-1)$, y todo complejo se escribe de una sola manera como $(a, b) = \iota(a) + \iota(b)\, i$.
 
-**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-copia-reales).** Si $(a, 0) = (b, 0)$, entonces $a = b$. Las operaciones: $(a, 0) + (b, 0) = (a + b, 0)$ y $(a, 0)(b, 0) = (ab - 0,\ 0 + 0) = (ab, 0)$. Ya calculamos $(0,1)^2 = (-1, 0)$. Por último, $\iota(b)\,i = (b, 0)(0, 1) = (0, b)$, así que $\iota(a) + \iota(b)\,i = (a, 0) + (0, b) = (a, b)$, y la escritura es única porque un par determina sus dos coordenadas. $\blacksquare$
+**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-copia-reales).** Si $(a, 0) = (b, 0)$, entonces $a = b$. Las operaciones: $(a, 0) + (b, 0) = (a + b, 0)$ y $(a, 0)(b, 0) = (ab - 0,\ 0 + 0) = (ab, 0)$. Ya calculamos $(0,1)^2 = (-1, 0)$. Por último, $\iota(b)\,i = (b, 0)(0, 1) = (0, b)$, así que $\iota(a) + \iota(b)\,i = (a, 0) + (0, b) = (a, b)$, y la escritura es única porque un par determina sus dos coordenadas.
 
 ∎
 
@@ -5616,7 +5616,7 @@ Ejemplo: si $z = 3 + 4i$, entonces $\bar z = 3 - 4i$ y $|z| = \sqrt{9 + 16} = 5$
 3. $z + \bar z = 2\operatorname{Re} z$ y $z - \bar z = 2i\operatorname{Im} z$;
 4. $z$ es real si y solo si $z = \bar z$.
 
-**Demostración · [Proposición 10.8](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-conjugado).** Sean $z = a + bi$ y $w = c + di$. (1) $\overline{z + w} = (a + c) - (b + d)i = (a - bi) + (c - di)$. Para el producto, $zw = (ac - bd) + (ad + bc)i$, así que $\overline{zw} = (ac - bd) - (ad + bc)i$; por otro lado, $\bar z\,\bar w = (a - bi)(c - di) = (ac - bd) + (-ad - bc)i$, que es lo mismo. (2) Cambiar dos veces el signo de $b$ lo deja igual. (3) $(a + bi) + (a - bi) = 2a$ y $(a + bi) - (a - bi) = 2bi$. (4) $z = \bar z$ equivale a $bi = -bi$, es decir, a $2bi = 0$, es decir, a $b = 0$. $\blacksquare$
+**Demostración · [Proposición 10.8](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-conjugado).** Sean $z = a + bi$ y $w = c + di$. (1) $\overline{z + w} = (a + c) - (b + d)i = (a - bi) + (c - di)$. Para el producto, $zw = (ac - bd) + (ad + bc)i$, así que $\overline{zw} = (ac - bd) - (ad + bc)i$; por otro lado, $\bar z\,\bar w = (a - bi)(c - di) = (ac - bd) + (-ad - bc)i$, que es lo mismo. (2) Cambiar dos veces el signo de $b$ lo deja igual. (3) $(a + bi) + (a - bi) = 2a$ y $(a + bi) - (a - bi) = 2bi$. (4) $z = \bar z$ equivale a $bi = -bi$, es decir, a $2bi = 0$, es decir, a $b = 0$.
 
 ∎
 
@@ -5624,7 +5624,7 @@ La propiedad (1) dice que conjugar respeta las dos operaciones. Tiene una consec
 
 **Corolario 10.9** (las raíces no reales vienen en parejas). Si $P(z) = c_n z^n + \dots + c_1 z + c_0$ tiene coeficientes reales y $P(z_0) = 0$, entonces también $P(\bar z_0) = 0$.
 
-**Demostración · [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas).** Por la propiedad (1), aplicada varias veces, $\overline{P(z_0)} = \bar c_n\,\bar z_0^{\,n} + \dots + \bar c_1\,\bar z_0 + \bar c_0$. Como los $c_k$ son reales, $\bar c_k = c_k$ por la propiedad (4), y queda $\overline{P(z_0)} = P(\bar z_0)$. Como $P(z_0) = 0$, su conjugado también es $0$. $\blacksquare$
+**Demostración · [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas).** Por la propiedad (1), aplicada varias veces, $\overline{P(z_0)} = \bar c_n\,\bar z_0^{\,n} + \dots + \bar c_1\,\bar z_0 + \bar c_0$. Como los $c_k$ son reales, $\bar c_k = c_k$ por la propiedad (4), y queda $\overline{P(z_0)} = P(\bar z_0)$. Como $P(z_0) = 0$, su conjugado también es $0$.
 
 ∎
 
@@ -5639,7 +5639,7 @@ Por eso las raíces de $z^2 - 4z + 13$ del ejemplo anterior son $2 + 3i$ y $2 - 
 
 La idea: todo sale de la propiedad (2), que convierte el módulo, con su raíz cuadrada, en un producto sin raíces.
 
-**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-modulo).** Sea $z = a + bi$. (1) $a^2 + b^2 \ge 0$, y es $0$ solo si $a = b = 0$. (2) $(a + bi)(a - bi) = a^2 - abi + abi - b^2 i^2 = a^2 + b^2$. Si $z \ne 0$, entonces $z \cdot \bar z / |z|^2 = 1$, así que $\bar z / |z|^2$ es el inverso, la misma fórmula [(10.3)](https://aaramirez.github.io/mate-numeros/10-complejos.html#eq:c10-inverso). (3) Por (2) y por la [Proposición 10.8](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-conjugado), $|zw|^2 = zw\,\overline{zw} = z\bar z\,w\bar w = |z|^2|w|^2$. Los dos lados de $|zw| = |z||w|$ son reales no negativos con el mismo cuadrado, así que son iguales. La otra igualdad es inmediata: $|a - bi| = \sqrt{a^2 + b^2}$. (4) $|a| = \sqrt{a^2} \le \sqrt{a^2 + b^2}$, porque la raíz cuadrada es creciente; igual con $b$. $\blacksquare$
+**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-modulo).** Sea $z = a + bi$. (1) $a^2 + b^2 \ge 0$, y es $0$ solo si $a = b = 0$. (2) $(a + bi)(a - bi) = a^2 - abi + abi - b^2 i^2 = a^2 + b^2$. Si $z \ne 0$, entonces $z \cdot \bar z / |z|^2 = 1$, así que $\bar z / |z|^2$ es el inverso, la misma fórmula [(10.3)](https://aaramirez.github.io/mate-numeros/10-complejos.html#eq:c10-inverso). (3) Por (2) y por la [Proposición 10.8](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-conjugado), $|zw|^2 = zw\,\overline{zw} = z\bar z\,w\bar w = |z|^2|w|^2$. Los dos lados de $|zw| = |z||w|$ son reales no negativos con el mismo cuadrado, así que son iguales. La otra igualdad es inmediata: $|a - bi| = \sqrt{a^2 + b^2}$. (4) $|a| = \sqrt{a^2} \le \sqrt{a^2 + b^2}$, porque la raíz cuadrada es creciente; igual con $b$.
 
 ∎
 
@@ -5663,7 +5663,7 @@ $$
 |z + w|^2 = (z + w)(\bar z + \bar w) = z\bar z + z\bar w + w \bar z + w\bar w = |z|^2 + 2\operatorname{Re}(z\bar w) + |w|^2,
 $$
 
-porque $w\bar z = \overline{z \bar w}$ y un número más su conjugado es el doble de su parte real. Por las propiedades (4) y (3), $\operatorname{Re}(z\bar w) \le |z\bar w| = |z|\,|w|$. Entonces $|z + w|^2 \le |z|^2 + 2|z||w| + |w|^2 = (|z| + |w|)^2$, y como los dos lados son no negativos, $|z + w| \le |z| + |w|$. $\blacksquare$
+porque $w\bar z = \overline{z \bar w}$ y un número más su conjugado es el doble de su parte real. Por las propiedades (4) y (3), $\operatorname{Re}(z\bar w) \le |z\bar w| = |z|\,|w|$. Entonces $|z + w|^2 \le |z|^2 + 2|z||w| + |w|^2 = (|z| + |w|)^2$, y como los dos lados son no negativos, $|z + w| \le |z| + |w|$.
 
 ∎
 
@@ -5691,7 +5691,7 @@ Con $x < y$ definido como $y - x \in P$, estas tres condiciones equivalen a que 
 
 La idea de la demostración: en un cuerpo ordenado todo cuadrado distinto de cero es positivo; entonces $1 = 1^2$ y $-1 = i^2$ serían los dos positivos, y su suma, $0$, también.
 
-**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-no-orden).** Supongamos que existe un tal $P$. Primero, para todo $x \ne 0$, $x^2 \in P$: por tricotomía, $x \in P$ o $-x \in P$; en el primer caso $x^2 = x \cdot x \in P$, y en el segundo $x^2 = (-x)(-x) \in P$, por ser $P$ cerrado para el producto. Aplicado a $x = 1$, da $1 \in P$. Aplicado a $x = i$, que no es cero, da $i^2 = -1 \in P$. Como $P$ es cerrado para la suma, $1 + (-1) = 0 \in P$. Pero la tricotomía dice que $0$ no está en $P$ (para $x = 0$ pasa «$x = 0$», y solo una de las tres cosas puede pasar). Contradicción. $\blacksquare$
+**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-no-orden).** Supongamos que existe un tal $P$. Primero, para todo $x \ne 0$, $x^2 \in P$: por tricotomía, $x \in P$ o $-x \in P$; en el primer caso $x^2 = x \cdot x \in P$, y en el segundo $x^2 = (-x)(-x) \in P$, por ser $P$ cerrado para el producto. Aplicado a $x = 1$, da $1 \in P$. Aplicado a $x = i$, que no es cero, da $i^2 = -1 \in P$. Como $P$ es cerrado para la suma, $1 + (-1) = 0 \in P$. Pero la tricotomía dice que $0$ no está en $P$ (para $x = 0$ pasa «$x = 0$», y solo una de las tres cosas puede pasar). Contradicción.
 
 ∎
 
@@ -5875,7 +5875,7 @@ Que existe un $\theta$ se ve en el círculo: el punto $(a/r,\ b/r)$ tiene distan
 
 **Proposición 11.2** (la forma polar es única salvo vueltas). Si $r, r' > 0$, entonces $r(\cos\theta + i\operatorname{sen}\theta) = r'(\cos\theta' + i\operatorname{sen}\theta')$ si y solo si $r = r'$ y $\theta - \theta'$ es un múltiplo entero de $2\pi$.
 
-**Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar).** El módulo de $\cos\theta + i\operatorname{sen}\theta$ es $\sqrt{\cos^2\theta + \operatorname{sen}^2\theta} = 1$, así que el módulo del primer número es $r$ y el del segundo, $r'$. Si los números son iguales, también sus módulos: $r = r'$. Dividiendo entre $r$ quedan iguales el coseno y el seno de los dos ángulos, es decir, el mismo punto del círculo, y dos ángulos llevan al mismo punto solo si difieren en un número entero de vueltas. El recíproco es inmediato. $\blacksquare$
+**Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar).** El módulo de $\cos\theta + i\operatorname{sen}\theta$ es $\sqrt{\cos^2\theta + \operatorname{sen}^2\theta} = 1$, así que el módulo del primer número es $r$ y el del segundo, $r'$. Si los números son iguales, también sus módulos: $r = r'$. Dividiendo entre $r$ quedan iguales el coseno y el seno de los dos ángulos, es decir, el mismo punto del círculo, y dos ángulos llevan al mismo punto solo si difieren en un número entero de vueltas. El recíproco es inmediato.
 
 ∎
 
@@ -5923,7 +5923,7 @@ $$
 zw = rs\big[(\cos\alpha\cos\beta - \operatorname{sen}\alpha\operatorname{sen}\beta) + i(\cos\alpha\operatorname{sen}\beta + \operatorname{sen}\alpha\cos\beta)\big].
 $$
 
-Las fórmulas de la suma de ángulos de la trigonometría dicen que el primer paréntesis es $\cos(\alpha + \beta)$ y el segundo, $\operatorname{sen}(\alpha + \beta)$. $\blacksquare$
+Las fórmulas de la suma de ángulos de la trigonometría dicen que el primer paréntesis es $\cos(\alpha + \beta)$ y el segundo, $\operatorname{sen}(\alpha + \beta)$.
 
 ∎
 
@@ -5947,7 +5947,7 @@ $$
 \frac zw = \frac rs\,\big(\cos(\alpha - \beta) + i\operatorname{sen}(\alpha - \beta)\big), \qquad \frac1w = \frac1s\,\big(\cos(-\beta) + i\operatorname{sen}(-\beta)\big).
 $$
 
-**Demostración · [Corolario 11.5](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-cociente).** Sea $q$ el número del lado derecho de la primera igualdad. Por el [Teorema 11.3](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-producto), $q\,w = r(\cos\alpha + i\operatorname{sen}\alpha) = z$. Como $w \ne 0$ tiene inverso, $q = z\,w^{-1} = z/w$. La segunda fórmula es la primera con $z = 1$, que tiene $r = 1$ y $\alpha = 0$. $\blacksquare$
+**Demostración · [Corolario 11.5](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-cociente).** Sea $q$ el número del lado derecho de la primera igualdad. Por el [Teorema 11.3](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-producto), $q\,w = r(\cos\alpha + i\operatorname{sen}\alpha) = z$. Como $w \ne 0$ tiene inverso, $q = z\,w^{-1} = z/w$. La segunda fórmula es la primera con $z = 1$, que tiene $r = 1$ y $\alpha = 0$.
 
 ∎
 
@@ -5981,7 +5981,7 @@ $$
 (\cos\theta + i\operatorname{sen}\theta)^{n+1} = (\cos n\theta + i\operatorname{sen} n\theta)(\cos\theta + i\operatorname{sen}\theta) = \cos(n+1)\theta + i\operatorname{sen}(n+1)\theta.
 $$
 
-La segunda forma sale de la primera sacando $r^n$: $z^n = r^n(\cos\theta + i\operatorname{sen}\theta)^n$. $\blacksquare$
+La segunda forma sale de la primera sacando $r^n$: $z^n = r^n(\cos\theta + i\operatorname{sen}\theta)^n$.
 
 ∎
 
@@ -6033,7 +6033,7 @@ La idea de la demostración: elevar $w_k$ a la $n$ da $z$ por De Moivre; los $n$
 
 *Son distintas.* Si $w_j = w_k$ con $0 \le j < k \le n - 1$, por la [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar) los ángulos difieren en un múltiplo de $2\pi$: $\frac{2\pi(k - j)}{n} = 2\pi m$, es decir, $k - j = nm$. Pero $0 < k - j < n$, y no hay múltiplos de $n$ entre $0$ y $n$.
 
-*No hay más.* Sea $w = \rho(\cos\varphi + i\operatorname{sen}\varphi)$ con $w^n = z$. Por De Moivre, $\rho^n(\cos n\varphi + i\operatorname{sen} n\varphi) = r(\cos\theta + i\operatorname{sen}\theta)$. La [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar) da $\rho^n = r$, de donde $\rho = \sqrt[n]r$ por la unicidad de la raíz real positiva, y $n\varphi = \theta + 2\pi m$ para algún entero $m$. Se divide $m$ entre $n$: $m = qn + k$ con $0 \le k < n$, y queda $\varphi = \frac{\theta + 2\pi k}{n} + 2\pi q$, que es el ángulo de $w_k$ más $q$ vueltas. Entonces $w = w_k$. $\blacksquare$
+*No hay más.* Sea $w = \rho(\cos\varphi + i\operatorname{sen}\varphi)$ con $w^n = z$. Por De Moivre, $\rho^n(\cos n\varphi + i\operatorname{sen} n\varphi) = r(\cos\theta + i\operatorname{sen}\theta)$. La [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar) da $\rho^n = r$, de donde $\rho = \sqrt[n]r$ por la unicidad de la raíz real positiva, y $n\varphi = \theta + 2\pi m$ para algún entero $m$. Se divide $m$ entre $n$: $m = qn + k$ con $0 \le k < n$, y queda $\varphi = \frac{\theta + 2\pi k}{n} + 2\pi q$, que es el ángulo de $w_k$ más $q$ vueltas. Entonces $w = w_k$.
 
 ∎
 
@@ -6053,7 +6053,7 @@ La palabra «la raíz» es peligrosa en los complejos, porque hay $n$. Para escr
 
 **Proposición 11.11** (cuándo vale √z·√w = √(zw)). Para $z, w \ne 0$ y con raíces cuadradas principales, $\sqrt z\,\sqrt w = \sqrt{zw}$ si $-\pi < \operatorname{Arg} z + \operatorname{Arg} w \le \pi$, y $\sqrt z\,\sqrt w = -\sqrt{zw}$ en caso contrario.
 
-**Demostración · [Proposición 11.11](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-raiz-producto).** Sean $\alpha = \operatorname{Arg} z$ y $\beta = \operatorname{Arg} w$. Por el [Teorema 11.3](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-producto), $\sqrt z\,\sqrt w = \sqrt{rs}\,(\cos\tfrac{\alpha + \beta}2 + i\operatorname{sen}\tfrac{\alpha + \beta}2)$. Si $\alpha + \beta \in (-\pi, \pi]$, ese es el argumento principal de $zw$ y el número es $\sqrt{zw}$. Si no, el argumento principal de $zw$ es $\alpha + \beta \mp 2\pi$, y su mitad difiere de $\frac{\alpha + \beta}2$ en $\mp\pi$: el coseno y el seno cambian de signo. $\blacksquare$
+**Demostración · [Proposición 11.11](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-raiz-producto).** Sean $\alpha = \operatorname{Arg} z$ y $\beta = \operatorname{Arg} w$. Por el [Teorema 11.3](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-producto), $\sqrt z\,\sqrt w = \sqrt{rs}\,(\cos\tfrac{\alpha + \beta}2 + i\operatorname{sen}\tfrac{\alpha + \beta}2)$. Si $\alpha + \beta \in (-\pi, \pi]$, ese es el argumento principal de $zw$ y el número es $\sqrt{zw}$. Si no, el argumento principal de $zw$ es $\alpha + \beta \mp 2\pi$, y su mitad difiere de $\frac{\alpha + \beta}2$ en $\mp\pi$: el coseno y el seno cambian de signo.
 
 ∎
 
@@ -6180,7 +6180,7 @@ $$
 
 Son los vértices de un polígono regular de $n$ lados inscrito en el círculo unidad, con un vértice en $1$. El producto de dos de ellas es otra de ellas: $\omega^j\omega^k = \omega^{(j+k) \bmod n}$.
 
-**Demostración · [Teorema 11.12](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unidad).** Es el [Teorema 11.9](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-raices) con $r = 1$ y $\theta = 0$, escrito con De Moivre: $\omega^k = \cos\frac{2\pi k}n + i\operatorname{sen}\frac{2\pi k}n$. Para el producto, $\omega^j\omega^k = \omega^{j+k}$ y, como $\omega^n = 1$, se pueden quitar las vueltas completas: $\omega^{j+k} = \omega^{(j+k) \bmod n}$. $\blacksquare$
+**Demostración · [Teorema 11.12](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unidad).** Es el [Teorema 11.9](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-raices) con $r = 1$ y $\theta = 0$, escrito con De Moivre: $\omega^k = \cos\frac{2\pi k}n + i\operatorname{sen}\frac{2\pi k}n$. Para el producto, $\omega^j\omega^k = \omega^{j+k}$ y, como $\omega^n = 1$, se pueden quitar las vueltas completas: $\omega^{j+k} = \omega^{(j+k) \bmod n}$.
 
 ∎
 
@@ -6192,7 +6192,7 @@ Para $n = 2$ salen $\pm 1$. Para $n = 4$ salen $1, i, -1, -i$, las de la [figura
 
 **Proposición 11.13** (las raíces de la unidad suman cero). Si $n \ge 2$, entonces $1 + \omega + \omega^2 + \dots + \omega^{n-1} = 0$.
 
-**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-suma-cero).** Sea $S$ la suma. Multiplicando por $\omega$ se corre cada término: $\omega S = \omega + \omega^2 + \dots + \omega^{n-1} + \omega^n = S - 1 + \omega^n = S$, porque $\omega^n = 1$. Entonces $(\omega - 1)S = 0$, y como $\omega \ne 1$ cuando $n \ge 2$, el producto de números complejos solo es cero si un factor lo es: $S = 0$. $\blacksquare$
+**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-suma-cero).** Sea $S$ la suma. Multiplicando por $\omega$ se corre cada término: $\omega S = \omega + \omega^2 + \dots + \omega^{n-1} + \omega^n = S - 1 + \omega^n = S$, porque $\omega^n = 1$. Entonces $(\omega - 1)S = 0$, y como $\omega \ne 1$ cuando $n \ge 2$, el producto de números complejos solo es cero si un factor lo es: $S = 0$.
 
 ∎
 
@@ -6220,7 +6220,7 @@ Hay una última pieza, que dice que las raíces de la unidad son **todas** las q
 
 **Corolario 11.15** (la factorización de zⁿ − 1). $z^n - 1 = (z - 1)(z - \omega)(z - \omega^2)\cdots(z - \omega^{n-1})$.
 
-**Demostración · [Corolario 11.15](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-unidad).** La diferencia $D(z) = (z^n - 1) - \prod_k (z - \omega^k)$ tiene grado menor que $n$, porque en los dos polinomios el término de mayor grado es $z^n$ y se cancela. Pero $D$ se anula en las $n$ raíces $\omega^k$, que son distintas. Un polinomio no nulo de grado $d$ sobre un cuerpo tiene a lo sumo $d$ raíces (se prueba dividiendo por $z - c$ cada vez que $c$ es raíz, y se ve en [Álgebra](https://aaramirez.github.io/mate-algebra/temario.html)), así que $D$ es el polinomio cero. $\blacksquare$
+**Demostración · [Corolario 11.15](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-unidad).** La diferencia $D(z) = (z^n - 1) - \prod_k (z - \omega^k)$ tiene grado menor que $n$, porque en los dos polinomios el término de mayor grado es $z^n$ y se cancela. Pero $D$ se anula en las $n$ raíces $\omega^k$, que son distintas. Un polinomio no nulo de grado $d$ sobre un cuerpo tiene a lo sumo $d$ raíces (se prueba dividiendo por $z - c$ cada vez que $c$ es raíz, y se ve en [Álgebra](https://aaramirez.github.io/mate-algebra/temario.html)), así que $D$ es el polinomio cero.
 
 ∎
 
@@ -6260,7 +6260,7 @@ El teorema ya se ve en acción en las raíces: para los polinomios de la forma $
 
 **Corolario 11.18** (todo polinomio se factoriza en lineales). Todo polinomio $P(z) = a_n z^n + \dots + a_0$ de grado $n \ge 1$ con coeficientes complejos se escribe $P(z) = a_n(z - z_1)(z - z_2)\cdots(z - z_n)$, con $z_1, \dots, z_n \in \mathbb{C}$ (no necesariamente distintos). Tiene exactamente $n$ raíces contadas con **multiplicidad** (*multiplicity*: una raíz doble cuenta dos veces).
 
-**Demostración · [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion).** Por inducción sobre $n$. Si $n = 1$, $a_1 z + a_0 = a_1(z - (-a_0/a_1))$. Si $n > 1$, el [Teorema 11.17](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-tfa) da una raíz $z_1$, y por el teorema del factor $P(z) = (z - z_1)Q(z)$ con $Q$ de grado $n - 1$ y el mismo coeficiente principal; se aplica la hipótesis de inducción a $Q$. $\blacksquare$
+**Demostración · [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion).** Por inducción sobre $n$. Si $n = 1$, $a_1 z + a_0 = a_1(z - (-a_0/a_1))$. Si $n > 1$, el [Teorema 11.17](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-tfa) da una raíz $z_1$, y por el teorema del factor $P(z) = (z - z_1)Q(z)$ con $Q$ de grado $n - 1$ y el mismo coeficiente principal; se aplica la hipótesis de inducción a $Q$.
 
 ∎
 
@@ -6268,7 +6268,7 @@ Para polinomios reales hay una versión más cercana a lo que se estudia en cál
 
 **Corolario 11.19** (factores reales de grado 1 o 2). Todo polinomio con coeficientes **reales** es un producto de polinomios reales de grado 1 o 2.
 
-**Demostración · [Corolario 11.19](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-real).** Por el [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion) se factoriza en lineales complejas. Las raíces reales dan factores reales $z - c$. Una raíz no real $z_0$ viene acompañada de su conjugada $\bar z_0$ (por el [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas)), y el producto $(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2$ tiene coeficientes reales. $\blacksquare$
+**Demostración · [Corolario 11.19](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-real).** Por el [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion) se factoriza en lineales complejas. Las raíces reales dan factores reales $z - c$. Una raíz no real $z_0$ viene acompañada de su conjugada $\bar z_0$ (por el [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas)), y el producto $(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2$ tiene coeficientes reales.
 
 ∎
 

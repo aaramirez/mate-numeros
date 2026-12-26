@@ -37,7 +37,7 @@ $$
 A = \{n \in \mathbb{N} : \text{ningún } k \le n \text{ pertenece a } C\}.
 $$
 
-El $0 \in A$: si $0 \in C$, sería el mínimo, porque $0 \le c$ para todo $c$. Supongamos $n \in A$. Un $k \le S(n)$ cumple $k \le n$ o $k = S(n)$: si fuera $n < k$, por la [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible) sería $S(n) \le k$ y, junto con $k \le S(n)$, $k = S(n)$. Entonces los únicos candidatos nuevos son $S(n)$ mismo, y si $S(n)$ estuviera en $C$ sería su mínimo (todo lo menor que él es $\le n$ y está fuera de $C$). Luego $S(n) \notin C$ y $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. Pero $C$ no es vacío: si $c \in C$, entonces $c \in A$ y $c \le c$ es un elemento de $C$ menor o igual que $c$, contra la definición de $A$. $\blacksquare$
+El $0 \in A$: si $0 \in C$, sería el mínimo, porque $0 \le c$ para todo $c$. Supongamos $n \in A$. Un $k \le S(n)$ cumple $k \le n$ o $k = S(n)$: si fuera $n < k$, por la [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible) sería $S(n) \le k$ y, junto con $k \le S(n)$, $k = S(n)$. Entonces los únicos candidatos nuevos son $S(n)$ mismo, y si $S(n)$ estuviera en $C$ sería su mínimo (todo lo menor que él es $\le n$ y está fuera de $C$). Luego $S(n) \notin C$ y $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. Pero $C$ no es vacío: si $c \in C$, entonces $c \in A$ y $c \le c$ es un elemento de $C$ menor o igual que $c$, contra la definición de $A$.
 
 ∎
 
@@ -49,7 +49,7 @@ Una consecuencia que se usa mucho más adelante: no se puede bajar para siempre 
 
 **Corolario 2.4** (descenso infinito imposible). No existe una sucesión infinita estrictamente decreciente de naturales $a_0 > a_1 > a_2 > \cdots$ (el **descenso infinito**, *infinite descent*, es imposible).
 
-**Demostración · [Corolario 2.4](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-descenso).** El conjunto $\{a_0, a_1, a_2, \dots\}$ no es vacío, así que tiene un mínimo $a_j$. Pero $a_{j+1} < a_j$ también está en el conjunto: contradicción. $\blacksquare$
+**Demostración · [Corolario 2.4](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-descenso).** El conjunto $\{a_0, a_1, a_2, \dots\}$ no es vacío, así que tiene un mínimo $a_j$. Pero $a_{j+1} < a_j$ también está en el conjunto: contradicción.
 
 ∎
 
@@ -63,7 +63,7 @@ El axioma 5 de Peano ya dio un método de demostración en el capítulo 1. Escri
 
 **Teorema 2.5** (principio de inducción). Sea $P(n)$ una propiedad de los naturales. Si $P(0)$ es cierta (**paso base**, *base case*) y, para todo $n$, $P(n) \Rightarrow P(n+1)$ (**paso inductivo**, *inductive step*), entonces $P(n)$ es cierta para todo $n \in \mathbb{N}$.
 
-**Demostración · [Teorema 2.5](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion).** Sea $A = \{n \in \mathbb{N} : P(n)\}$. El paso base dice $0 \in A$ y el paso inductivo dice que $n \in A$ implica $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$. $\blacksquare$
+**Demostración · [Teorema 2.5](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion).** Sea $A = \{n \in \mathbb{N} : P(n)\}$. El paso base dice $0 \in A$ y el paso inductivo dice que $n \in A$ implica $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$.
 
 ∎
 
@@ -89,7 +89,7 @@ Ahora la otra dirección. El buen orden se demostró con el axioma 5. ¿Se puede
 
 La idea es el método del menor contraejemplo: si $A$ no fuera todo, el menor natural que queda fuera sería el sucesor de uno que sí está adentro, y eso lo metería adentro.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-buen-orden-implica-induccion).** Supón $A \ne \mathbb{N}$. El conjunto $C = \mathbb{N} \setminus A$ no es vacío, y tiene un mínimo $m$. No es el $0$, porque $0 \in A$. Entonces $m = S(k)$ para algún $k$, y $k < m$. Como $m$ es el mínimo de $C$, $k \notin C$, es decir, $k \in A$. Pero $A$ es cerrado por sucesor: $m = S(k) \in A$, contra $m \in C$. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-buen-orden-implica-induccion).** Supón $A \ne \mathbb{N}$. El conjunto $C = \mathbb{N} \setminus A$ no es vacío, y tiene un mínimo $m$. No es el $0$, porque $0 \in A$. Entonces $m = S(k)$ para algún $k$, y $k < m$. Como $m$ es el mínimo de $C$, $k \notin C$, es decir, $k \in A$. Pero $A$ es cerrado por sucesor: $m = S(k) \in A$, contra $m \in C$.
 
 ∎
 
@@ -119,7 +119,7 @@ entonces $P(n)$ es cierta para todo $n \in \mathbb{N}$.
 
 La hipótesis de [(2.1)](https://aaramirez.github.io/mate-numeros/02-induccion.html#eq:c02-fuerte) para $n = 0$ no supone nada (no hay $k < 0$), así que el caso base va incluido: hay que demostrar $P(0)$ sin ayuda. En la práctica los casos base se escriben aparte, porque a menudo el argumento general no sirve para los primeros números.
 
-**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion-fuerte).** Supón que $P$ no vale para todo $n$. El conjunto $C = \{n : P(n) \text{ es falsa}\}$ no es vacío y, por el [Teorema 2.2](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-buen-orden), tiene un mínimo $m$. Para todo $k < m$, $k \notin C$: $P(k)$ es cierta. Por [(2.1)](https://aaramirez.github.io/mate-numeros/02-induccion.html#eq:c02-fuerte), $P(m)$ es cierta, contra $m \in C$. $\blacksquare$
+**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion-fuerte).** Supón que $P$ no vale para todo $n$. El conjunto $C = \{n : P(n) \text{ es falsa}\}$ no es vacío y, por el [Teorema 2.2](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-buen-orden), tiene un mínimo $m$. Para todo $k < m$, $k \notin C$: $P(k)$ es cierta. Por [(2.1)](https://aaramirez.github.io/mate-numeros/02-induccion.html#eq:c02-fuerte), $P(m)$ es cierta, contra $m \in C$.
 
 ∎
 
@@ -127,7 +127,7 @@ La demostración es el método del menor contraejemplo con otro nombre, y por es
 
 **Teorema 2.9** (inducción con base desplazada). (*induction with shifted base*) Sea $k_0 \in \mathbb{N}$ y $P(n)$ una propiedad. Si $P(k_0)$ es cierta y, para todo $n \ge k_0$, $P(n) \Rightarrow P(n+1)$, entonces $P(n)$ es cierta para todo $n \ge k_0$.
 
-**Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion-base).** Sea $Q(m)$ la propiedad « $P(k_0 + m)$ es cierta». Entonces $Q(0)$ es el paso base y $Q(m) \Rightarrow Q(m+1)$ es el paso inductivo, así que por el [Teorema 2.5](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion), $Q(m)$ vale para todo $m$, es decir, $P(n)$ vale para todo $n \ge k_0$. $\blacksquare$
+**Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion-base).** Sea $Q(m)$ la propiedad « $P(k_0 + m)$ es cierta». Entonces $Q(0)$ es el paso base y $Q(m) \Rightarrow Q(m+1)$ es el paso inductivo, así que por el [Teorema 2.5](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-induccion), $Q(m)$ vale para todo $m$, es decir, $P(n)$ vale para todo $n \ge k_0$.
 
 ∎
 
@@ -164,7 +164,7 @@ La idea: dos escaleras de cuadritos, una al revés de la otra, forman un rectán
 **Demostración · [Proposición 2.12](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-suma-gauss).** *Base:* $n = 0$, la suma vacía es $0 = \frac{0 \cdot 1}{2}$. *Paso:* si $\sum_{k=1}^n k = \frac{n(n+1)}{2}$, entonces
 
 $$
-\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}. \qquad \blacksquare
+\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}.
 $$
 
 ∎
@@ -181,7 +181,7 @@ $$
 \sum_{k=1}^{n+1} k^2 = \frac{n(n+1)(2n+1)}{6} + (n+1)^2 = \frac{(n+1)\bigl[n(2n+1) + 6(n+1)\bigr]}{6} = \frac{(n+1)(2n^2 + 7n + 6)}{6}.
 $$
 
-Como $2n^2 + 7n + 6 = (n+2)(2n+3)$, queda $\frac{(n+1)(n+2)(2n+3)}{6}$, que es la fórmula con $n+1$. $\blacksquare$
+Como $2n^2 + 7n + 6 = (n+2)(2n+3)$, queda $\frac{(n+1)(n+2)(2n+3)}{6}$, que es la fórmula con $n+1$.
 
 ∎
 
@@ -202,7 +202,7 @@ La tercera suma es la **geométrica** (*geometric sum*), la de una razón $r$ qu
 **Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-geometrica).** *Base:* $n = 0$: $1 = \frac{r - 1}{r - 1}$. *Paso:* si vale para $n$, entonces
 
 $$
-\sum_{k=0}^{n+1} r^k = \frac{r^{n+1} - 1}{r - 1} + r^{n+1} = \frac{r^{n+1} - 1 + r^{n+2} - r^{n+1}}{r - 1} = \frac{r^{n+2} - 1}{r - 1}. \qquad \blacksquare
+\sum_{k=0}^{n+1} r^k = \frac{r^{n+1} - 1}{r - 1} + r^{n+1} = \frac{r^{n+1} - 1 + r^{n+2} - r^{n+1}}{r - 1} = \frac{r^{n+2} - 1}{r - 1}.
 $$
 
 ∎
@@ -298,7 +298,7 @@ $$
 (1+x)^{n+1} \ge (1+x)(1+nx) = 1 + (n+1)x + nx^2 \ge 1 + (n+1)x,
 $$
 
-porque $nx^2 \ge 0$. $\blacksquare$
+porque $nx^2 \ge 0$.
 
 ∎
 
@@ -337,14 +337,14 @@ Ejemplo: $\binom{5}{2} = \frac{120}{2 \cdot 6} = 10$. Contraejemplo de una confu
 **Demostración · [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal).** Si $k = n$, el lado derecho es $1 + 0 = 1 = \binom{n+1}{n+1}$. Si $k < n$, con denominador común $(k+1)!\,(n-k)!$:
 
 $$
-\frac{n!}{k!\,(n-k)!} + \frac{n!}{(k+1)!\,(n-k-1)!} = \frac{n!\,\bigl[(k+1) + (n-k)\bigr]}{(k+1)!\,(n-k)!} = \frac{(n+1)!}{(k+1)!\,(n-k)!} = \binom{n+1}{k+1}. \qquad \blacksquare
+\frac{n!}{k!\,(n-k)!} + \frac{n!}{(k+1)!\,(n-k-1)!} = \frac{n!\,\bigl[(k+1) + (n-k)\bigr]}{(k+1)!\,(n-k)!} = \frac{(n+1)!}{(k+1)!\,(n-k)!} = \binom{n+1}{k+1}.
 $$
 
 ∎
 
 **Corolario 2.19** (los combinatorios son naturales). Cada $\binom{n}{k}$ es un número natural.
 
-**Demostración · [Corolario 2.19](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-combinatorio-natural).** Por inducción sobre $n$. Para $n = 0$, $\binom00 = 1$. Si todos los $\binom{n}{k}$ son naturales, los bordes $\binom{n+1}{0} = \binom{n+1}{n+1} = 1$ lo son, y los del medio son la suma de dos naturales por la [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal). $\blacksquare$
+**Demostración · [Corolario 2.19](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-combinatorio-natural).** Por inducción sobre $n$. Para $n = 0$, $\binom00 = 1$. Si todos los $\binom{n}{k}$ son naturales, los bordes $\binom{n+1}{0} = \binom{n+1}{n+1} = 1$ lo son, y los del medio son la suma de dos naturales por la [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal).
 
 ∎
 
@@ -372,7 +372,7 @@ $$
 (a+b)^{n+1} = \sum_{k=0}^{n+1} \Bigl[\binom{n}{k} + \binom{n}{k-1}\Bigr] a^{n+1-k} b^k = \sum_{k=0}^{n+1} \binom{n+1}{k}\, a^{n+1-k} b^k,
 $$
 
-por la [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal). $\blacksquare$
+por la [Lema 2.18](https://aaramirez.github.io/mate-numeros/02-induccion.html#c02-pascal).
 
 ∎
 

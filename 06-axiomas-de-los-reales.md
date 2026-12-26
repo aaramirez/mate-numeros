@@ -134,7 +134,7 @@ $$
 b = b + 0 = b + (a + c) = (b + a) + c = 0 + c = c,
 $$
 
-por A3, la hipótesis, A1, A2 con la hipótesis y A3. Para el $1$ y para $a^{-1}$ la cuenta es la misma con el producto. $\blacksquare$
+por A3, la hipótesis, A1, A2 con la hipótesis y A3. Para el $1$ y para $a^{-1}$ la cuenta es la misma con el producto.
 
 ∎
 
@@ -156,7 +156,7 @@ $$
 0 = x + (-x) = (x + x) + (-x) = x + (x + (-x)) = x + 0 = x,
 $$
 
-por A4, A1, A4 y A3. $\blacksquare$
+por A4, A1, A4 y A3.
 
 ∎
 
@@ -176,13 +176,13 @@ Con el $0 \cdot a = 0$ salen las reglas de los signos. En el [capítulo 3](https
 
 **Proposición 6.7** (reglas de los signos). En un cuerpo, para todos $a, b$: (1) $(-1)a = -a$; (2) $-(-a) = a$; (3) $(-a)b = -(ab)$; (4) $(-a)(-b) = ab$.
 
-**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos).** (1) $a + (-1)a = 1 \cdot a + (-1)a = (1 + (-1))a = 0 \cdot a = 0$, por M3, D, A4 y el [Teorema 6.6](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-cero-por-a); por la unicidad del opuesto, $(-1)a = -a$. (2) $-a + a = 0$, así que $a$ es el opuesto de $-a$. (3) $(-a)b = ((-1)a)b = (-1)(ab) = -(ab)$, por (1), M1 y (1). (4) $(-a)(-b) = -(a(-b)) = -(-(ab)) = ab$, por (3) dos veces (con M2) y (2). $\blacksquare$
+**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos).** (1) $a + (-1)a = 1 \cdot a + (-1)a = (1 + (-1))a = 0 \cdot a = 0$, por M3, D, A4 y el [Teorema 6.6](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-cero-por-a); por la unicidad del opuesto, $(-1)a = -a$. (2) $-a + a = 0$, así que $a$ es el opuesto de $-a$. (3) $(-a)b = ((-1)a)b = (-1)(ab) = -(ab)$, por (1), M1 y (1). (4) $(-a)(-b) = -(a(-b)) = -(-(ab)) = ab$, por (3) dos veces (con M2) y (2).
 
 ∎
 
 **Proposición 6.8** (un producto es cero solo si un factor lo es). En un cuerpo, si $ab = 0$, entonces $a = 0$ o $b = 0$.
 
-**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-sin-divisores).** Si $a \ne 0$, existe $a^{-1}$ y $b = 1 \cdot b = (a^{-1}a)b = a^{-1}(ab) = a^{-1} \cdot 0 = 0$. $\blacksquare$
+**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-sin-divisores).** Si $a \ne 0$, existe $a^{-1}$ y $b = 1 \cdot b = (a^{-1}a)b = a^{-1}(ab) = a^{-1} \cdot 0 = 0$.
 
 ∎
 
@@ -211,7 +211,7 @@ La idea: cada regla se traduce a «tal diferencia está en $P$» y se resuelve c
 
 (5) Si $a \in P$, $a^2 \in P$ por O3. Si $-a \in P$, $a^2 = (-a)(-a) \in P$ por el [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos). Como $1 \ne 0$, $1 = 1^2 > 0$.
 
-(6) Si $a > 0$ y fuera $a^{-1} \le 0$, como $a^{-1} \ne 0$ sería $-a^{-1} \in P$, y entonces $-1 = a \cdot (-a^{-1}) \in P$ por O3, contra (5) y O1. Si $0 < a < b$, multiplica $a < b$ por el positivo $a^{-1}b^{-1}$ usando (3): queda $b^{-1} < a^{-1}$. $\blacksquare$
+(6) Si $a > 0$ y fuera $a^{-1} \le 0$, como $a^{-1} \ne 0$ sería $-a^{-1} \in P$, y entonces $-1 = a \cdot (-a^{-1}) \in P$ por O3, contra (5) y O1. Si $0 < a < b$, multiplica $a < b$ por el positivo $a^{-1}b^{-1}$ usando (3): queda $b^{-1} < a^{-1}$.
 
 ∎
 
@@ -223,7 +223,7 @@ La regla 5 tiene una consecuencia que sorprende: hay cuerpos que no se pueden or
 
 **Corolario 6.10** (los cuerpos finitos no se ordenan). Un cuerpo ordenado es infinito: los elementos $1, 1 + 1, 1 + 1 + 1, \dots$ son todos distintos. En particular, $\mathbb{Z}/5$ no admite ningún orden.
 
-**Demostración · [Corolario 6.10](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-finito-no-ordenado).** Sea $n_k = 1 + \cdots + 1$ ($k$ unos). Como $1 > 0$, por O2 cada $n_k$ es positivo y $n_{k+1} - n_k = 1 > 0$, así que $n_1 < n_2 < n_3 < \cdots$ y, por la transitividad, todos son distintos. Un cuerpo finito no tiene infinitos elementos distintos. En $\mathbb{Z}/5$, concretamente, $1 + 1 + 1 + 1 + 1 = 0$, que tendría que ser positivo. $\blacksquare$
+**Demostración · [Corolario 6.10](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-finito-no-ordenado).** Sea $n_k = 1 + \cdots + 1$ ($k$ unos). Como $1 > 0$, por O2 cada $n_k$ es positivo y $n_{k+1} - n_k = 1 > 0$, así que $n_1 < n_2 < n_3 < \cdots$ y, por la transitividad, todos son distintos. Un cuerpo finito no tiene infinitos elementos distintos. En $\mathbb{Z}/5$, concretamente, $1 + 1 + 1 + 1 + 1 = 0$, que tendría que ser positivo.
 
 ∎
 
@@ -272,7 +272,7 @@ Ejemplos: $|3| = 3$, $|-3| = 3$, $|0| = 0$, $|1 - \sqrt 2| = \sqrt 2 - 1$, porqu
 4. $|x| \le r \Leftrightarrow -r \le x \le r$, y $|x| < r \Leftrightarrow -r < x < r$.
 5. $|x| \ge r \Leftrightarrow x \le -r$ o $x \ge r$.
 
-**Demostración · [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades).** (1) y (2) salen de la definición separando los casos $a \ge 0$ y $a < 0$. (3) En los cuatro casos de signo de $a$ y $b$ se usa el [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos); por ejemplo, si $a < 0 \le b$, entonces $ab \le 0$ y $|ab| = -(ab) = (-a)b = |a|\,|b|$. (4) Si $x \ge 0$, $|x| \le r$ es $x \le r$, y $-r \le 0 \le x$ vale siempre; si $x < 0$, $|x| \le r$ es $-x \le r$, es decir, $-r \le x$, y $x < 0 \le r$ vale siempre. En los dos casos $|x| \le r$ equivale a $-r \le x \le r$. La versión estricta es igual. (5) Es la negación de la versión estricta de (4). $\blacksquare$
+**Demostración · [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades).** (1) y (2) salen de la definición separando los casos $a \ge 0$ y $a < 0$. (3) En los cuatro casos de signo de $a$ y $b$ se usa el [Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos); por ejemplo, si $a < 0 \le b$, entonces $ab \le 0$ y $|ab| = -(ab) = (-a)b = |a|\,|b|$. (4) Si $x \ge 0$, $|x| \le r$ es $x \le r$, y $-r \le 0 \le x$ vale siempre; si $x < 0$, $|x| \le r$ es $-x \le r$, es decir, $-r \le x$, y $x < 0 \le r$ vale siempre. En los dos casos $|x| \le r$ equivale a $-r \le x \le r$. La versión estricta es igual. (5) Es la negación de la versión estricta de (4).
 
 ∎
 
@@ -296,13 +296,13 @@ $$
 -(|a| + |b|) \le a + b \le |a| + |b|,
 $$
 
-y por la propiedad 4 eso es $|a + b| \le |a| + |b|$. Para la igualdad: los dos lados son no negativos, así que son iguales si y solo si lo son sus cuadrados (por el [Ejercicio 6.4](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-ejr-4): para $x,y\ge0$, $x=y$ equivale a $x^2=y^2$). Como $|t|^2 = t^2$, $(a + b)^2 = a^2 + 2ab + b^2$ y $(|a| + |b|)^2 = a^2 + 2|ab| + b^2$; son iguales si y solo si $ab = |ab|$, es decir, $ab \ge 0$. $\blacksquare$
+y por la propiedad 4 eso es $|a + b| \le |a| + |b|$. Para la igualdad: los dos lados son no negativos, así que son iguales si y solo si lo son sus cuadrados (por el [Ejercicio 6.4](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-ejr-4): para $x,y\ge0$, $x=y$ equivale a $x^2=y^2$). Como $|t|^2 = t^2$, $(a + b)^2 = a^2 + 2ab + b^2$ y $(|a| + |b|)^2 = a^2 + 2|ab| + b^2$; son iguales si y solo si $ab = |ab|$, es decir, $ab \ge 0$.
 
 ∎
 
 **Corolario 6.15** (desigualdad triangular inversa). Para todos los reales $a, b$, $\big|\,|a| - |b|\,\big| \le |a - b|$.
 
-**Demostración · [Corolario 6.15](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-triangular-inversa).** Por [(6.1)](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#eq:c06-triangular), $|a| = |(a - b) + b| \le |a - b| + |b|$, así que $|a| - |b| \le |a - b|$. Cambiando los papeles, $|b| - |a| \le |b - a| = |a - b|$. Las dos juntas, por la propiedad 4, dan el corolario. $\blacksquare$
+**Demostración · [Corolario 6.15](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-triangular-inversa).** Por [(6.1)](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#eq:c06-triangular), $|a| = |(a - b) + b| \le |a - b| + |b|$, así que $|a| - |b| \le |a - b|$. Cambiando los papeles, $|b| - |a| \le |b - a| = |a - b|$. Las dos juntas, por la propiedad 4, dan el corolario.
 
 ∎
 
@@ -431,7 +431,7 @@ El valor absoluto convierte la recta en un lugar donde se miden distancias. Es l
 
 **Proposición 6.21** (propiedades de la distancia). Para todos los reales $x, y, z$: (1) $d(x, y) \ge 0$, con $d(x, y) = 0$ si y solo si $x = y$; (2) $d(x, y) = d(y, x)$; (3) $d(x, z) \le d(x, y) + d(y, z)$.
 
-**Demostración · [Proposición 6.21](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-distancia-propiedades).** (1) y (2) son las propiedades 1 y 2 del [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades), con $x - y$ en lugar de $a$. (3) Es [(6.1)](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#eq:c06-triangular) con $a = x - y$ y $b = y - z$, porque $a + b = x - z$. $\blacksquare$
+**Demostración · [Proposición 6.21](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-distancia-propiedades).** (1) y (2) son las propiedades 1 y 2 del [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades), con $x - y$ en lugar de $a$. (3) Es [(6.1)](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#eq:c06-triangular) con $a = x - y$ y $b = y - z$, porque $a + b = x - z$.
 
 ∎
 
@@ -445,7 +445,7 @@ $$
 |x - a| < \varepsilon \;\Leftrightarrow\; a - \varepsilon < x < a + \varepsilon \;\Leftrightarrow\; x \in (a - \varepsilon,\, a + \varepsilon).
 $$
 
-**Demostración · [Proposición 6.22](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-entorno).** Por la propiedad 4 del [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades), $|x - a| < \varepsilon \Leftrightarrow -\varepsilon < x - a < \varepsilon$, y sumando $a$ (regla 2 del [Proposición 6.9](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-orden-reglas)) queda $a - \varepsilon < x < a + \varepsilon$. $\blacksquare$
+**Demostración · [Proposición 6.22](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-entorno).** Por la propiedad 4 del [Proposición 6.13](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-abs-propiedades), $|x - a| < \varepsilon \Leftrightarrow -\varepsilon < x - a < \varepsilon$, y sumando $a$ (regla 2 del [Proposición 6.9](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-orden-reglas)) queda $a - \varepsilon < x < a + \varepsilon$.
 
 ∎
 
@@ -465,7 +465,7 @@ Una consecuencia sencilla se usa en cada demostración de análisis: la única m
 
 **Proposición 6.23** (más cerca que cualquier ε). Si $|x - a| < \varepsilon$ para todo $\varepsilon > 0$, entonces $x = a$.
 
-**Demostración · [Proposición 6.23](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-cerca-de-todo).** Si $x \ne a$, el número $\varepsilon = |x - a|$ es positivo, y para él no se cumple $|x - a| < \varepsilon$. $\blacksquare$
+**Demostración · [Proposición 6.23](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-cerca-de-todo).** Si $x \ne a$, el número $\varepsilon = |x - a|$ es positivo, y para él no se cumple $|x - a| < \varepsilon$.
 
 ∎
 

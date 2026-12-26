@@ -43,7 +43,7 @@ Que existe un $\theta$ se ve en el círculo: el punto $(a/r,\ b/r)$ tiene distan
 
 **Proposición 11.2** (la forma polar es única salvo vueltas). Si $r, r' > 0$, entonces $r(\cos\theta + i\operatorname{sen}\theta) = r'(\cos\theta' + i\operatorname{sen}\theta')$ si y solo si $r = r'$ y $\theta - \theta'$ es un múltiplo entero de $2\pi$.
 
-**Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar).** El módulo de $\cos\theta + i\operatorname{sen}\theta$ es $\sqrt{\cos^2\theta + \operatorname{sen}^2\theta} = 1$, así que el módulo del primer número es $r$ y el del segundo, $r'$. Si los números son iguales, también sus módulos: $r = r'$. Dividiendo entre $r$ quedan iguales el coseno y el seno de los dos ángulos, es decir, el mismo punto del círculo, y dos ángulos llevan al mismo punto solo si difieren en un número entero de vueltas. El recíproco es inmediato. $\blacksquare$
+**Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar).** El módulo de $\cos\theta + i\operatorname{sen}\theta$ es $\sqrt{\cos^2\theta + \operatorname{sen}^2\theta} = 1$, así que el módulo del primer número es $r$ y el del segundo, $r'$. Si los números son iguales, también sus módulos: $r = r'$. Dividiendo entre $r$ quedan iguales el coseno y el seno de los dos ángulos, es decir, el mismo punto del círculo, y dos ángulos llevan al mismo punto solo si difieren en un número entero de vueltas. El recíproco es inmediato.
 
 ∎
 
@@ -91,7 +91,7 @@ $$
 zw = rs\big[(\cos\alpha\cos\beta - \operatorname{sen}\alpha\operatorname{sen}\beta) + i(\cos\alpha\operatorname{sen}\beta + \operatorname{sen}\alpha\cos\beta)\big].
 $$
 
-Las fórmulas de la suma de ángulos de la trigonometría dicen que el primer paréntesis es $\cos(\alpha + \beta)$ y el segundo, $\operatorname{sen}(\alpha + \beta)$. $\blacksquare$
+Las fórmulas de la suma de ángulos de la trigonometría dicen que el primer paréntesis es $\cos(\alpha + \beta)$ y el segundo, $\operatorname{sen}(\alpha + \beta)$.
 
 ∎
 
@@ -115,7 +115,7 @@ $$
 \frac zw = \frac rs\,\big(\cos(\alpha - \beta) + i\operatorname{sen}(\alpha - \beta)\big), \qquad \frac1w = \frac1s\,\big(\cos(-\beta) + i\operatorname{sen}(-\beta)\big).
 $$
 
-**Demostración · [Corolario 11.5](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-cociente).** Sea $q$ el número del lado derecho de la primera igualdad. Por el [Teorema 11.3](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-producto), $q\,w = r(\cos\alpha + i\operatorname{sen}\alpha) = z$. Como $w \ne 0$ tiene inverso, $q = z\,w^{-1} = z/w$. La segunda fórmula es la primera con $z = 1$, que tiene $r = 1$ y $\alpha = 0$. $\blacksquare$
+**Demostración · [Corolario 11.5](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-cociente).** Sea $q$ el número del lado derecho de la primera igualdad. Por el [Teorema 11.3](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-producto), $q\,w = r(\cos\alpha + i\operatorname{sen}\alpha) = z$. Como $w \ne 0$ tiene inverso, $q = z\,w^{-1} = z/w$. La segunda fórmula es la primera con $z = 1$, que tiene $r = 1$ y $\alpha = 0$.
 
 ∎
 
@@ -149,7 +149,7 @@ $$
 (\cos\theta + i\operatorname{sen}\theta)^{n+1} = (\cos n\theta + i\operatorname{sen} n\theta)(\cos\theta + i\operatorname{sen}\theta) = \cos(n+1)\theta + i\operatorname{sen}(n+1)\theta.
 $$
 
-La segunda forma sale de la primera sacando $r^n$: $z^n = r^n(\cos\theta + i\operatorname{sen}\theta)^n$. $\blacksquare$
+La segunda forma sale de la primera sacando $r^n$: $z^n = r^n(\cos\theta + i\operatorname{sen}\theta)^n$.
 
 ∎
 
@@ -201,7 +201,7 @@ La idea de la demostración: elevar $w_k$ a la $n$ da $z$ por De Moivre; los $n$
 
 *Son distintas.* Si $w_j = w_k$ con $0 \le j < k \le n - 1$, por la [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar) los ángulos difieren en un múltiplo de $2\pi$: $\frac{2\pi(k - j)}{n} = 2\pi m$, es decir, $k - j = nm$. Pero $0 < k - j < n$, y no hay múltiplos de $n$ entre $0$ y $n$.
 
-*No hay más.* Sea $w = \rho(\cos\varphi + i\operatorname{sen}\varphi)$ con $w^n = z$. Por De Moivre, $\rho^n(\cos n\varphi + i\operatorname{sen} n\varphi) = r(\cos\theta + i\operatorname{sen}\theta)$. La [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar) da $\rho^n = r$, de donde $\rho = \sqrt[n]r$ por la unicidad de la raíz real positiva, y $n\varphi = \theta + 2\pi m$ para algún entero $m$. Se divide $m$ entre $n$: $m = qn + k$ con $0 \le k < n$, y queda $\varphi = \frac{\theta + 2\pi k}{n} + 2\pi q$, que es el ángulo de $w_k$ más $q$ vueltas. Entonces $w = w_k$. $\blacksquare$
+*No hay más.* Sea $w = \rho(\cos\varphi + i\operatorname{sen}\varphi)$ con $w^n = z$. Por De Moivre, $\rho^n(\cos n\varphi + i\operatorname{sen} n\varphi) = r(\cos\theta + i\operatorname{sen}\theta)$. La [Proposición 11.2](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unicidad-polar) da $\rho^n = r$, de donde $\rho = \sqrt[n]r$ por la unicidad de la raíz real positiva, y $n\varphi = \theta + 2\pi m$ para algún entero $m$. Se divide $m$ entre $n$: $m = qn + k$ con $0 \le k < n$, y queda $\varphi = \frac{\theta + 2\pi k}{n} + 2\pi q$, que es el ángulo de $w_k$ más $q$ vueltas. Entonces $w = w_k$.
 
 ∎
 
@@ -221,7 +221,7 @@ La palabra «la raíz» es peligrosa en los complejos, porque hay $n$. Para escr
 
 **Proposición 11.11** (cuándo vale √z·√w = √(zw)). Para $z, w \ne 0$ y con raíces cuadradas principales, $\sqrt z\,\sqrt w = \sqrt{zw}$ si $-\pi < \operatorname{Arg} z + \operatorname{Arg} w \le \pi$, y $\sqrt z\,\sqrt w = -\sqrt{zw}$ en caso contrario.
 
-**Demostración · [Proposición 11.11](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-raiz-producto).** Sean $\alpha = \operatorname{Arg} z$ y $\beta = \operatorname{Arg} w$. Por el [Teorema 11.3](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-producto), $\sqrt z\,\sqrt w = \sqrt{rs}\,(\cos\tfrac{\alpha + \beta}2 + i\operatorname{sen}\tfrac{\alpha + \beta}2)$. Si $\alpha + \beta \in (-\pi, \pi]$, ese es el argumento principal de $zw$ y el número es $\sqrt{zw}$. Si no, el argumento principal de $zw$ es $\alpha + \beta \mp 2\pi$, y su mitad difiere de $\frac{\alpha + \beta}2$ en $\mp\pi$: el coseno y el seno cambian de signo. $\blacksquare$
+**Demostración · [Proposición 11.11](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-raiz-producto).** Sean $\alpha = \operatorname{Arg} z$ y $\beta = \operatorname{Arg} w$. Por el [Teorema 11.3](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-producto), $\sqrt z\,\sqrt w = \sqrt{rs}\,(\cos\tfrac{\alpha + \beta}2 + i\operatorname{sen}\tfrac{\alpha + \beta}2)$. Si $\alpha + \beta \in (-\pi, \pi]$, ese es el argumento principal de $zw$ y el número es $\sqrt{zw}$. Si no, el argumento principal de $zw$ es $\alpha + \beta \mp 2\pi$, y su mitad difiere de $\frac{\alpha + \beta}2$ en $\mp\pi$: el coseno y el seno cambian de signo.
 
 ∎
 
@@ -348,7 +348,7 @@ $$
 
 Son los vértices de un polígono regular de $n$ lados inscrito en el círculo unidad, con un vértice en $1$. El producto de dos de ellas es otra de ellas: $\omega^j\omega^k = \omega^{(j+k) \bmod n}$.
 
-**Demostración · [Teorema 11.12](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unidad).** Es el [Teorema 11.9](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-raices) con $r = 1$ y $\theta = 0$, escrito con De Moivre: $\omega^k = \cos\frac{2\pi k}n + i\operatorname{sen}\frac{2\pi k}n$. Para el producto, $\omega^j\omega^k = \omega^{j+k}$ y, como $\omega^n = 1$, se pueden quitar las vueltas completas: $\omega^{j+k} = \omega^{(j+k) \bmod n}$. $\blacksquare$
+**Demostración · [Teorema 11.12](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-unidad).** Es el [Teorema 11.9](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-raices) con $r = 1$ y $\theta = 0$, escrito con De Moivre: $\omega^k = \cos\frac{2\pi k}n + i\operatorname{sen}\frac{2\pi k}n$. Para el producto, $\omega^j\omega^k = \omega^{j+k}$ y, como $\omega^n = 1$, se pueden quitar las vueltas completas: $\omega^{j+k} = \omega^{(j+k) \bmod n}$.
 
 ∎
 
@@ -360,7 +360,7 @@ Para $n = 2$ salen $\pm 1$. Para $n = 4$ salen $1, i, -1, -i$, las de la [figura
 
 **Proposición 11.13** (las raíces de la unidad suman cero). Si $n \ge 2$, entonces $1 + \omega + \omega^2 + \dots + \omega^{n-1} = 0$.
 
-**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-suma-cero).** Sea $S$ la suma. Multiplicando por $\omega$ se corre cada término: $\omega S = \omega + \omega^2 + \dots + \omega^{n-1} + \omega^n = S - 1 + \omega^n = S$, porque $\omega^n = 1$. Entonces $(\omega - 1)S = 0$, y como $\omega \ne 1$ cuando $n \ge 2$, el producto de números complejos solo es cero si un factor lo es: $S = 0$. $\blacksquare$
+**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-suma-cero).** Sea $S$ la suma. Multiplicando por $\omega$ se corre cada término: $\omega S = \omega + \omega^2 + \dots + \omega^{n-1} + \omega^n = S - 1 + \omega^n = S$, porque $\omega^n = 1$. Entonces $(\omega - 1)S = 0$, y como $\omega \ne 1$ cuando $n \ge 2$, el producto de números complejos solo es cero si un factor lo es: $S = 0$.
 
 ∎
 
@@ -388,7 +388,7 @@ Hay una última pieza, que dice que las raíces de la unidad son **todas** las q
 
 **Corolario 11.15** (la factorización de zⁿ − 1). $z^n - 1 = (z - 1)(z - \omega)(z - \omega^2)\cdots(z - \omega^{n-1})$.
 
-**Demostración · [Corolario 11.15](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-unidad).** La diferencia $D(z) = (z^n - 1) - \prod_k (z - \omega^k)$ tiene grado menor que $n$, porque en los dos polinomios el término de mayor grado es $z^n$ y se cancela. Pero $D$ se anula en las $n$ raíces $\omega^k$, que son distintas. Un polinomio no nulo de grado $d$ sobre un cuerpo tiene a lo sumo $d$ raíces (se prueba dividiendo por $z - c$ cada vez que $c$ es raíz, y se ve en [Álgebra](https://aaramirez.github.io/mate-algebra/temario.html)), así que $D$ es el polinomio cero. $\blacksquare$
+**Demostración · [Corolario 11.15](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-unidad).** La diferencia $D(z) = (z^n - 1) - \prod_k (z - \omega^k)$ tiene grado menor que $n$, porque en los dos polinomios el término de mayor grado es $z^n$ y se cancela. Pero $D$ se anula en las $n$ raíces $\omega^k$, que son distintas. Un polinomio no nulo de grado $d$ sobre un cuerpo tiene a lo sumo $d$ raíces (se prueba dividiendo por $z - c$ cada vez que $c$ es raíz, y se ve en [Álgebra](https://aaramirez.github.io/mate-algebra/temario.html)), así que $D$ es el polinomio cero.
 
 ∎
 
@@ -428,7 +428,7 @@ El teorema ya se ve en acción en las raíces: para los polinomios de la forma $
 
 **Corolario 11.18** (todo polinomio se factoriza en lineales). Todo polinomio $P(z) = a_n z^n + \dots + a_0$ de grado $n \ge 1$ con coeficientes complejos se escribe $P(z) = a_n(z - z_1)(z - z_2)\cdots(z - z_n)$, con $z_1, \dots, z_n \in \mathbb{C}$ (no necesariamente distintos). Tiene exactamente $n$ raíces contadas con **multiplicidad** (*multiplicity*: una raíz doble cuenta dos veces).
 
-**Demostración · [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion).** Por inducción sobre $n$. Si $n = 1$, $a_1 z + a_0 = a_1(z - (-a_0/a_1))$. Si $n > 1$, el [Teorema 11.17](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-tfa) da una raíz $z_1$, y por el teorema del factor $P(z) = (z - z_1)Q(z)$ con $Q$ de grado $n - 1$ y el mismo coeficiente principal; se aplica la hipótesis de inducción a $Q$. $\blacksquare$
+**Demostración · [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion).** Por inducción sobre $n$. Si $n = 1$, $a_1 z + a_0 = a_1(z - (-a_0/a_1))$. Si $n > 1$, el [Teorema 11.17](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-tfa) da una raíz $z_1$, y por el teorema del factor $P(z) = (z - z_1)Q(z)$ con $Q$ de grado $n - 1$ y el mismo coeficiente principal; se aplica la hipótesis de inducción a $Q$.
 
 ∎
 
@@ -436,7 +436,7 @@ Para polinomios reales hay una versión más cercana a lo que se estudia en cál
 
 **Corolario 11.19** (factores reales de grado 1 o 2). Todo polinomio con coeficientes **reales** es un producto de polinomios reales de grado 1 o 2.
 
-**Demostración · [Corolario 11.19](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-real).** Por el [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion) se factoriza en lineales complejas. Las raíces reales dan factores reales $z - c$. Una raíz no real $z_0$ viene acompañada de su conjugada $\bar z_0$ (por el [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas)), y el producto $(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2$ tiene coeficientes reales. $\blacksquare$
+**Demostración · [Corolario 11.19](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion-real).** Por el [Corolario 11.18](https://aaramirez.github.io/mate-numeros/11-forma-polar.html#c11-factorizacion) se factoriza en lineales complejas. Las raíces reales dan factores reales $z - c$. Una raíz no real $z_0$ viene acompañada de su conjugada $\bar z_0$ (por el [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas)), y el producto $(z - z_0)(z - \bar z_0) = z^2 - 2\operatorname{Re}(z_0)\,z + |z_0|^2$ tiene coeficientes reales.
 
 ∎
 

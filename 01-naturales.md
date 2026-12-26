@@ -69,7 +69,7 @@ La idea: el conjunto de los naturales que son $0$ o un sucesor contiene al $0$ y
 
 **Demostración · [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor).** Sea $A = \{n \in \mathbb{N} : n = 0 \text{ o } n = S(m) \text{ para algún } m\}$. Entonces $0 \in A$, y si $n \in A$, el número $S(n)$ es un sucesor, así que $S(n) \in A$. Por el axioma 5, $A = \mathbb{N}$.
 
-Para la segunda parte, sea $B = \{n : S(n) \ne n\}$. Por el axioma 3, $S(0) \ne 0$, así que $0 \in B$. Si $n \in B$ y fuera $S(S(n)) = S(n)$, por el axioma 4 sería $S(n) = n$, contra $n \in B$; luego $S(n) \in B$. Por el axioma 5, $B = \mathbb{N}$. $\blacksquare$
+Para la segunda parte, sea $B = \{n : S(n) \ne n\}$. Por el axioma 3, $S(0) \ne 0$, así que $0 \in B$. Si $n \in B$ y fuera $S(S(n)) = S(n)$, por el axioma 4 sería $S(n) = n$, contra $n \in B$; luego $S(n) \in B$. Por el axioma 5, $B = \mathbb{N}$.
 
 ∎
 
@@ -124,7 +124,7 @@ Es el **teorema de recursión** (*recursion theorem*). La idea: la función busc
 
 **Demostración · [Teorema 1.5](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-recursion).** *Unicidad.* Si $f$ y $f'$ cumplen las dos ecuaciones, sea $A = \{n : f(n) = f'(n)\}$. Está el $0$, porque $f(0) = x_0 = f'(0)$, y si $n \in A$, $f(S(n)) = g(f(n)) = g(f'(n)) = f'(S(n))$. Por el axioma 5, $A = \mathbb{N}$.
 
-*Existencia.* Llamemos **admisible** a una relación $R \subseteq \mathbb{N} \times X$ con $(0, x_0) \in R$ y tal que $(n, x) \in R \Rightarrow (S(n), g(x)) \in R$. $\mathbb{N} \times X$ es admisible; sea $F$ la intersección de todas las admisibles, que también lo es. Probamos por inducción que para cada $n$ hay exactamente un $x$ con $(n, x) \in F$. Hay al menos uno: el conjunto de los $n$ que tienen alguno contiene al $0$ y es cerrado por $S$. Para $n = 0$ hay uno solo: si $(0, y) \in F$ con $y \ne x_0$, quitar el par $(0, y)$ deja una relación admisible, porque ningún par de la forma $(S(n), g(x))$ es $(0, y)$ (axioma 3); eso contradice que $F$ es la menor. Si para $n$ hay un único $x$, y $(S(n), y) \in F$ con $y \ne g(x)$, quitar $(S(n), y)$ deja una relación admisible: el único par que la admisibilidad exige con primera coordenada $S(n)$ es $(S(n), g(x))$, porque si $S(m) = S(n)$ entonces $m = n$ (axioma 4). Otra vez contradice que $F$ es la menor. Así $F$ es una función, y cumple las dos ecuaciones por ser admisible. $\blacksquare$
+*Existencia.* Llamemos **admisible** a una relación $R \subseteq \mathbb{N} \times X$ con $(0, x_0) \in R$ y tal que $(n, x) \in R \Rightarrow (S(n), g(x)) \in R$. $\mathbb{N} \times X$ es admisible; sea $F$ la intersección de todas las admisibles, que también lo es. Probamos por inducción que para cada $n$ hay exactamente un $x$ con $(n, x) \in F$. Hay al menos uno: el conjunto de los $n$ que tienen alguno contiene al $0$ y es cerrado por $S$. Para $n = 0$ hay uno solo: si $(0, y) \in F$ con $y \ne x_0$, quitar el par $(0, y)$ deja una relación admisible, porque ningún par de la forma $(S(n), g(x))$ es $(0, y)$ (axioma 3); eso contradice que $F$ es la menor. Si para $n$ hay un único $x$, y $(S(n), y) \in F$ con $y \ne g(x)$, quitar $(S(n), y)$ deja una relación admisible: el único par que la admisibilidad exige con primera coordenada $S(n)$ es $(S(n), g(x))$, porque si $S(m) = S(n)$ entonces $m = n$ (axioma 4). Otra vez contradice que $F$ es la menor. Así $F$ es una función, y cumple las dos ecuaciones por ser admisible.
 
 ∎
 
@@ -132,7 +132,7 @@ Para la suma, se fija $a$ y se aplica el teorema con $X = \mathbb{N}$, $x_0 = a$
 
 **Corolario 1.6** (Dedekind: todos los sistemas de Peano son iguales). Si $(\mathbb{N}, 0, S)$ y $(N', 0', S')$ son sistemas de Peano, existe una biyección $h\colon \mathbb{N} \to N'$ con $h(0) = 0'$ y $h(S(n)) = S'(h(n))$.
 
-**Demostración · [Corolario 1.6](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-categoricidad).** El teorema de recursión da $h\colon \mathbb{N} \to N'$ con $h(0) = 0'$ y $h(S(n)) = S'(h(n))$, y aplicado a $N'$ da $k\colon N' \to \mathbb{N}$ con $k(0') = 0$ y $k(S'(m)) = S(k(m))$. La composición $k \circ h$ cumple $k(h(0)) = 0$ y $k(h(S(n))) = S(k(h(n)))$, igual que la identidad de $\mathbb{N}$; por la unicidad del teorema, $k \circ h = \mathrm{id}$. Del mismo modo $h \circ k = \mathrm{id}$, así que $h$ es biyectiva. $\blacksquare$
+**Demostración · [Corolario 1.6](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-categoricidad).** El teorema de recursión da $h\colon \mathbb{N} \to N'$ con $h(0) = 0'$ y $h(S(n)) = S'(h(n))$, y aplicado a $N'$ da $k\colon N' \to \mathbb{N}$ con $k(0') = 0$ y $k(S'(m)) = S(k(m))$. La composición $k \circ h$ cumple $k(h(0)) = 0$ y $k(h(S(n))) = S(k(h(n)))$, igual que la identidad de $\mathbb{N}$; por la unicidad del teorema, $k \circ h = \mathrm{id}$. Del mismo modo $h \circ k = \mathrm{id}$, así que $h$ es biyectiva.
 
 ∎
 
@@ -282,7 +282,7 @@ $$
 (a + b) + S(c) = S((a + b) + c) = S(a + (b + c)) = a + S(b + c) = a + (b + S(c)),
 $$
 
-donde la primera, la tercera y la cuarta igualdad son la segunda regla de [(1.1)](https://aaramirez.github.io/mate-numeros/01-naturales.html#eq:c01-suma) y la segunda es la hipótesis inductiva. $\blacksquare$
+donde la primera, la tercera y la cuarta igualdad son la segunda regla de [(1.1)](https://aaramirez.github.io/mate-numeros/01-naturales.html#eq:c01-suma) y la segunda es la hipótesis inductiva.
 
 ∎
 
@@ -292,7 +292,7 @@ La conmutativa es más delicada, porque la definición no trata igual a los dos 
 
 **Demostración · [Lema 1.8](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-lemas-suma).** (1) Por inducción sobre $b$: $0 + 0 = 0$, y si $0 + b = b$, entonces $0 + S(b) = S(0 + b) = S(b)$.
 
-(2) Fijamos $a$ e inducimos sobre $b$. Para $b = 0$: $S(a) + 0 = S(a) = S(a + 0)$. Si $S(a) + b = S(a + b)$, entonces $S(a) + S(b) = S(S(a) + b) = S(S(a + b)) = S(a + S(b))$, usando la definición, la hipótesis inductiva y otra vez la definición. $\blacksquare$
+(2) Fijamos $a$ e inducimos sobre $b$. Para $b = 0$: $S(a) + 0 = S(a) = S(a + 0)$. Si $S(a) + b = S(a + b)$, entonces $S(a) + S(b) = S(S(a) + b) = S(S(a + b)) = S(a + S(b))$, usando la definición, la hipótesis inductiva y otra vez la definición.
 
 ∎
 
@@ -306,7 +306,7 @@ $$
 a + S(b) = S(a + b) = S(b + a) = S(b) + a,
 $$
 
-por la definición, la hipótesis inductiva y el lema (2). $\blacksquare$
+por la definición, la hipótesis inductiva y el lema (2).
 
 ∎
 
@@ -328,7 +328,7 @@ $$
 a \cdot (b + S(c)) = a \cdot S(b + c) = a \cdot (b + c) + a = (a \cdot b + a \cdot c) + a = a \cdot b + (a \cdot c + a) = a \cdot b + a \cdot S(c),
 $$
 
-usando la definición de la suma, la del producto, la hipótesis inductiva, la asociativa de la suma y otra vez la definición del producto. $\blacksquare$
+usando la definición de la suma, la del producto, la hipótesis inductiva, la asociativa de la suma y otra vez la definición del producto.
 
 ∎
 
@@ -336,7 +336,7 @@ Con la distributiva salen la asociativa del producto, $(a \cdot b) \cdot c = a \
 
 **Proposición 1.11** (cancelación). Para todos $a, b, c \in \mathbb{N}$: si $a + c = b + c$, entonces $a = b$. Si $a + b = 0$, entonces $a = b = 0$. Si $a \cdot b = 0$, entonces $a = 0$ o $b = 0$.
 
-**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-cancelacion).** La primera, por inducción sobre $c$: con $c = 0$ no hay nada que probar, y si $a + S(c) = b + S(c)$, entonces $S(a + c) = S(b + c)$ y, por el axioma 4, $a + c = b + c$; la hipótesis inductiva da $a = b$. Para la segunda, si $b \ne 0$, por la [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor) es $b = S(m)$ y $a + b = S(a + m) \ne 0$ por el axioma 3; así $b = 0$, y entonces $a = a + 0 = 0$. Para la tercera, si $b = S(m)$ y $a \ne 0$, entonces $a \cdot b = a \cdot m + a$, que no es $0$ por la segunda parte. $\blacksquare$
+**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-cancelacion).** La primera, por inducción sobre $c$: con $c = 0$ no hay nada que probar, y si $a + S(c) = b + S(c)$, entonces $S(a + c) = S(b + c)$ y, por el axioma 4, $a + c = b + c$; la hipótesis inductiva da $a = b$. Para la segunda, si $b \ne 0$, por la [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor) es $b = S(m)$ y $a + b = S(a + m) \ne 0$ por el axioma 3; así $b = 0$, y entonces $a = a + 0 = 0$. Para la tercera, si $b = S(m)$ y $a \ne 0$, entonces $a \cdot b = a \cdot m + a$, que no es $0$ por la segunda parte.
 
 ∎
 
@@ -359,7 +359,7 @@ Ejemplo: $3 \le 7$ con $c = 4$, y $0 \le b$ para todo $b$, con $c = b$ (lema (1)
 
 La idea: las tres primeras son cuentas con la definición; la cuarta es una inducción sobre $b$.
 
-**Demostración · [Teorema 1.13](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-orden-total).** (1) $a + 0 = a$. (2) Si $a + c = b$ y $b + d = a$, entonces $a + (c + d) = a = a + 0$, y por la cancelación $c + d = 0$, así que $c = d = 0$ y $a = b$. (3) Si $a + u = b$ y $b + v = c$, entonces $a + (u + v) = (a + u) + v = c$ por la asociativa. (4) Fijamos $a$ e inducimos sobre $b$. Para $b = 0$, $0 \le a$. Si $a \le b$ o $b \le a$: en el primer caso $a + c = b$ y $a + S(c) = S(b)$, así que $a \le S(b)$. En el segundo, $b + c = a$; si $c = 0$, entonces $a = b$ y $a \le S(b)$ con $1$; si $c = S(d)$, entonces $S(b) + d = S(b + d) = b + S(d) = a$ por el lema (2), así que $S(b) \le a$. $\blacksquare$
+**Demostración · [Teorema 1.13](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-orden-total).** (1) $a + 0 = a$. (2) Si $a + c = b$ y $b + d = a$, entonces $a + (c + d) = a = a + 0$, y por la cancelación $c + d = 0$, así que $c = d = 0$ y $a = b$. (3) Si $a + u = b$ y $b + v = c$, entonces $a + (u + v) = (a + u) + v = c$ por la asociativa. (4) Fijamos $a$ e inducimos sobre $b$. Para $b = 0$, $0 \le a$. Si $a \le b$ o $b \le a$: en el primer caso $a + c = b$ y $a + S(c) = S(b)$, así que $a \le S(b)$. En el segundo, $b + c = a$; si $c = 0$, entonces $a = b$ y $a \le S(b)$ con $1$; si $c = S(d)$, entonces $S(b) + d = S(b + d) = b + S(d) = a$ por el lema (2), así que $S(b) \le a$.
 
 ∎
 
@@ -367,7 +367,7 @@ Los órdenes totales y sus propiedades se estudian en el [capítulo 8 de Lógica
 
 **Proposición 1.14** (compatibilidad y sucesor inmediato). Para todos $a, b, d \in \mathbb{N}$: (1) si $a \le b$, entonces $a + d \le b + d$ y $a \cdot d \le b \cdot d$; (2) $a < b$ si y solo si $S(a) \le b$; en particular, no hay ningún natural $x$ con $a < x < S(a)$.
 
-**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible).** (1) Si $a + c = b$, entonces $(a + d) + c = b + d$ por la asociativa y la conmutativa, y $a \cdot d + c \cdot d = b \cdot d$ por la distributiva por la derecha (que sale de la conmutativa del producto). (2) Si $a < b$, hay $c$ con $a + c = b$ y $c \ne 0$, porque $a \ne b$; por la [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor), $c = S(d)$ y $S(a) + d = S(a + d) = a + S(d) = b$, así que $S(a) \le b$. Al revés, si $S(a) + d = b$, entonces $a + S(d) = b$, y $a \ne b$ porque $S(d) \ne 0$ y la cancelación impide $a + S(d) = a + 0$. Si fuera $a < x < S(a)$, por (2) sería $S(a) \le x$ y $x < S(a)$, contra la antisimetría. $\blacksquare$
+**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-compatible).** (1) Si $a + c = b$, entonces $(a + d) + c = b + d$ por la asociativa y la conmutativa, y $a \cdot d + c \cdot d = b \cdot d$ por la distributiva por la derecha (que sale de la conmutativa del producto). (2) Si $a < b$, hay $c$ con $a + c = b$ y $c \ne 0$, porque $a \ne b$; por la [Proposición 1.2](https://aaramirez.github.io/mate-numeros/01-naturales.html#c01-sucesor), $c = S(d)$ y $S(a) + d = S(a + d) = a + S(d) = b$, así que $S(a) \le b$. Al revés, si $S(a) + d = b$, entonces $a + S(d) = b$, y $a \ne b$ porque $S(d) \ne 0$ y la cancelación impide $a + S(d) = a + 0$. Si fuera $a < x < S(a)$, por (2) sería $S(a) \le x$ y $x < S(a)$, contra la antisimetría.
 
 ∎
 

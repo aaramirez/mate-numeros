@@ -140,7 +140,7 @@ La asociatividad del producto es una cuenta. Por un lado, $\big((a,b)(c,d)\big)(
 Para el inverso, si $(a, b) \ne (0, 0)$, entonces $a^2 + b^2 > 0$, porque es una suma de cuadrados reales con al menos uno positivo. Llamando $N = a^2 + b^2$,
 
 $$
-(a, b)\cdot\Big(\frac aN,\ \frac{-b}N\Big) = \Big(\frac{a^2 + b^2}{N},\ \frac{-ab + ba}{N}\Big) = (1, 0). \qquad \blacksquare
+(a, b)\cdot\Big(\frac aN,\ \frac{-b}N\Big) = \Big(\frac{a^2 + b^2}{N},\ \frac{-ab + ba}{N}\Big) = (1, 0).
 $$
 
 ∎
@@ -149,7 +149,7 @@ El teorema dice que en $\mathbb{C}$ se puede sumar, restar, multiplicar y dividi
 
 **Proposición 10.4** (los reales viven dentro de los complejos). La función $\iota\colon \mathbb{R} \to \mathbb{C}$, $\iota(a) = (a, 0)$, es inyectiva y respeta las operaciones: $\iota(a + b) = \iota(a) + \iota(b)$ e $\iota(ab) = \iota(a)\,\iota(b)$. Además, el complejo $i = (0, 1)$ cumple $i^2 = \iota(-1)$, y todo complejo se escribe de una sola manera como $(a, b) = \iota(a) + \iota(b)\, i$.
 
-**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-copia-reales).** Si $(a, 0) = (b, 0)$, entonces $a = b$. Las operaciones: $(a, 0) + (b, 0) = (a + b, 0)$ y $(a, 0)(b, 0) = (ab - 0,\ 0 + 0) = (ab, 0)$. Ya calculamos $(0,1)^2 = (-1, 0)$. Por último, $\iota(b)\,i = (b, 0)(0, 1) = (0, b)$, así que $\iota(a) + \iota(b)\,i = (a, 0) + (0, b) = (a, b)$, y la escritura es única porque un par determina sus dos coordenadas. $\blacksquare$
+**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-copia-reales).** Si $(a, 0) = (b, 0)$, entonces $a = b$. Las operaciones: $(a, 0) + (b, 0) = (a + b, 0)$ y $(a, 0)(b, 0) = (ab - 0,\ 0 + 0) = (ab, 0)$. Ya calculamos $(0,1)^2 = (-1, 0)$. Por último, $\iota(b)\,i = (b, 0)(0, 1) = (0, b)$, así que $\iota(a) + \iota(b)\,i = (a, 0) + (0, b) = (a, b)$, y la escritura es única porque un par determina sus dos coordenadas.
 
 ∎
 
@@ -311,7 +311,7 @@ Ejemplo: si $z = 3 + 4i$, entonces $\bar z = 3 - 4i$ y $|z| = \sqrt{9 + 16} = 5$
 3. $z + \bar z = 2\operatorname{Re} z$ y $z - \bar z = 2i\operatorname{Im} z$;
 4. $z$ es real si y solo si $z = \bar z$.
 
-**Demostración · [Proposición 10.8](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-conjugado).** Sean $z = a + bi$ y $w = c + di$. (1) $\overline{z + w} = (a + c) - (b + d)i = (a - bi) + (c - di)$. Para el producto, $zw = (ac - bd) + (ad + bc)i$, así que $\overline{zw} = (ac - bd) - (ad + bc)i$; por otro lado, $\bar z\,\bar w = (a - bi)(c - di) = (ac - bd) + (-ad - bc)i$, que es lo mismo. (2) Cambiar dos veces el signo de $b$ lo deja igual. (3) $(a + bi) + (a - bi) = 2a$ y $(a + bi) - (a - bi) = 2bi$. (4) $z = \bar z$ equivale a $bi = -bi$, es decir, a $2bi = 0$, es decir, a $b = 0$. $\blacksquare$
+**Demostración · [Proposición 10.8](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-conjugado).** Sean $z = a + bi$ y $w = c + di$. (1) $\overline{z + w} = (a + c) - (b + d)i = (a - bi) + (c - di)$. Para el producto, $zw = (ac - bd) + (ad + bc)i$, así que $\overline{zw} = (ac - bd) - (ad + bc)i$; por otro lado, $\bar z\,\bar w = (a - bi)(c - di) = (ac - bd) + (-ad - bc)i$, que es lo mismo. (2) Cambiar dos veces el signo de $b$ lo deja igual. (3) $(a + bi) + (a - bi) = 2a$ y $(a + bi) - (a - bi) = 2bi$. (4) $z = \bar z$ equivale a $bi = -bi$, es decir, a $2bi = 0$, es decir, a $b = 0$.
 
 ∎
 
@@ -319,7 +319,7 @@ La propiedad (1) dice que conjugar respeta las dos operaciones. Tiene una consec
 
 **Corolario 10.9** (las raíces no reales vienen en parejas). Si $P(z) = c_n z^n + \dots + c_1 z + c_0$ tiene coeficientes reales y $P(z_0) = 0$, entonces también $P(\bar z_0) = 0$.
 
-**Demostración · [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas).** Por la propiedad (1), aplicada varias veces, $\overline{P(z_0)} = \bar c_n\,\bar z_0^{\,n} + \dots + \bar c_1\,\bar z_0 + \bar c_0$. Como los $c_k$ son reales, $\bar c_k = c_k$ por la propiedad (4), y queda $\overline{P(z_0)} = P(\bar z_0)$. Como $P(z_0) = 0$, su conjugado también es $0$. $\blacksquare$
+**Demostración · [Corolario 10.9](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-raices-conjugadas).** Por la propiedad (1), aplicada varias veces, $\overline{P(z_0)} = \bar c_n\,\bar z_0^{\,n} + \dots + \bar c_1\,\bar z_0 + \bar c_0$. Como los $c_k$ son reales, $\bar c_k = c_k$ por la propiedad (4), y queda $\overline{P(z_0)} = P(\bar z_0)$. Como $P(z_0) = 0$, su conjugado también es $0$.
 
 ∎
 
@@ -334,7 +334,7 @@ Por eso las raíces de $z^2 - 4z + 13$ del ejemplo anterior son $2 + 3i$ y $2 - 
 
 La idea: todo sale de la propiedad (2), que convierte el módulo, con su raíz cuadrada, en un producto sin raíces.
 
-**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-modulo).** Sea $z = a + bi$. (1) $a^2 + b^2 \ge 0$, y es $0$ solo si $a = b = 0$. (2) $(a + bi)(a - bi) = a^2 - abi + abi - b^2 i^2 = a^2 + b^2$. Si $z \ne 0$, entonces $z \cdot \bar z / |z|^2 = 1$, así que $\bar z / |z|^2$ es el inverso, la misma fórmula [(10.3)](https://aaramirez.github.io/mate-numeros/10-complejos.html#eq:c10-inverso). (3) Por (2) y por la [Proposición 10.8](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-conjugado), $|zw|^2 = zw\,\overline{zw} = z\bar z\,w\bar w = |z|^2|w|^2$. Los dos lados de $|zw| = |z||w|$ son reales no negativos con el mismo cuadrado, así que son iguales. La otra igualdad es inmediata: $|a - bi| = \sqrt{a^2 + b^2}$. (4) $|a| = \sqrt{a^2} \le \sqrt{a^2 + b^2}$, porque la raíz cuadrada es creciente; igual con $b$. $\blacksquare$
+**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-modulo).** Sea $z = a + bi$. (1) $a^2 + b^2 \ge 0$, y es $0$ solo si $a = b = 0$. (2) $(a + bi)(a - bi) = a^2 - abi + abi - b^2 i^2 = a^2 + b^2$. Si $z \ne 0$, entonces $z \cdot \bar z / |z|^2 = 1$, así que $\bar z / |z|^2$ es el inverso, la misma fórmula [(10.3)](https://aaramirez.github.io/mate-numeros/10-complejos.html#eq:c10-inverso). (3) Por (2) y por la [Proposición 10.8](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-prop-conjugado), $|zw|^2 = zw\,\overline{zw} = z\bar z\,w\bar w = |z|^2|w|^2$. Los dos lados de $|zw| = |z||w|$ son reales no negativos con el mismo cuadrado, así que son iguales. La otra igualdad es inmediata: $|a - bi| = \sqrt{a^2 + b^2}$. (4) $|a| = \sqrt{a^2} \le \sqrt{a^2 + b^2}$, porque la raíz cuadrada es creciente; igual con $b$.
 
 ∎
 
@@ -358,7 +358,7 @@ $$
 |z + w|^2 = (z + w)(\bar z + \bar w) = z\bar z + z\bar w + w \bar z + w\bar w = |z|^2 + 2\operatorname{Re}(z\bar w) + |w|^2,
 $$
 
-porque $w\bar z = \overline{z \bar w}$ y un número más su conjugado es el doble de su parte real. Por las propiedades (4) y (3), $\operatorname{Re}(z\bar w) \le |z\bar w| = |z|\,|w|$. Entonces $|z + w|^2 \le |z|^2 + 2|z||w| + |w|^2 = (|z| + |w|)^2$, y como los dos lados son no negativos, $|z + w| \le |z| + |w|$. $\blacksquare$
+porque $w\bar z = \overline{z \bar w}$ y un número más su conjugado es el doble de su parte real. Por las propiedades (4) y (3), $\operatorname{Re}(z\bar w) \le |z\bar w| = |z|\,|w|$. Entonces $|z + w|^2 \le |z|^2 + 2|z||w| + |w|^2 = (|z| + |w|)^2$, y como los dos lados son no negativos, $|z + w| \le |z| + |w|$.
 
 ∎
 
@@ -386,7 +386,7 @@ Con $x < y$ definido como $y - x \in P$, estas tres condiciones equivalen a que 
 
 La idea de la demostración: en un cuerpo ordenado todo cuadrado distinto de cero es positivo; entonces $1 = 1^2$ y $-1 = i^2$ serían los dos positivos, y su suma, $0$, también.
 
-**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-no-orden).** Supongamos que existe un tal $P$. Primero, para todo $x \ne 0$, $x^2 \in P$: por tricotomía, $x \in P$ o $-x \in P$; en el primer caso $x^2 = x \cdot x \in P$, y en el segundo $x^2 = (-x)(-x) \in P$, por ser $P$ cerrado para el producto. Aplicado a $x = 1$, da $1 \in P$. Aplicado a $x = i$, que no es cero, da $i^2 = -1 \in P$. Como $P$ es cerrado para la suma, $1 + (-1) = 0 \in P$. Pero la tricotomía dice que $0$ no está en $P$ (para $x = 0$ pasa «$x = 0$», y solo una de las tres cosas puede pasar). Contradicción. $\blacksquare$
+**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-numeros/10-complejos.html#c10-no-orden).** Supongamos que existe un tal $P$. Primero, para todo $x \ne 0$, $x^2 \in P$: por tricotomía, $x \in P$ o $-x \in P$; en el primer caso $x^2 = x \cdot x \in P$, y en el segundo $x^2 = (-x)(-x) \in P$, por ser $P$ cerrado para el producto. Aplicado a $x = 1$, da $1 \in P$. Aplicado a $x = i$, que no es cero, da $i^2 = -1 \in P$. Como $P$ es cerrado para la suma, $1 + (-1) = 0 \in P$. Pero la tricotomía dice que $0$ no está en $P$ (para $x = 0$ pasa «$x = 0$», y solo una de las tres cosas puede pasar). Contradicción.
 
 ∎
 

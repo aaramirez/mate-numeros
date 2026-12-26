@@ -52,7 +52,7 @@ La condición (C3) evita contar dos veces un mismo corte (sin ella, $\{q\le 1\}$
 
 **Lema 8.2** (lo que está fuera queda arriba). Sea $\alpha$ una cortadura. Si $p\in\alpha$ y $q\notin\alpha$, entonces $p<q$. En consecuencia, si $q\notin\alpha$ y $r>q$, también $r\notin\alpha$.
 
-**Demostración · [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas).** Si fuera $q\le p$, la condición (C2) (o el hecho de que $q=p$) daría $q\in\alpha$. La segunda frase es la primera dicha al revés: si $r\in\alpha$, entonces $q<r$ está en $\alpha$. $\blacksquare$
+**Demostración · [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas).** Si fuera $q\le p$, la condición (C2) (o el hecho de que $q=p$) daría $q\in\alpha$. La segunda frase es la primera dicha al revés: si $r\in\alpha$, entonces $q<r$ está en $\alpha$.
 
 ∎
 
@@ -80,7 +80,7 @@ Hay que fabricar el cuerpo $\mathcal{D}$ con lo único que se tiene: conjuntos d
 
 La idea de la demostración: si $\alpha$ no cabe en $\beta$, un elemento de $\alpha$ que $\beta$ no tiene deja a todo $\beta$ por debajo, y así $\beta$ cabe en $\alpha$.
 
-**Demostración · [Teorema 8.6](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-orden-total).** La transitividad es la de la inclusión. Que no pasen dos cosas a la vez es inmediato. Supón $\alpha\ne\beta$ y $\alpha\not\subseteq\beta$: hay $p\in\alpha$ con $p\notin\beta$. Para cualquier $q\in\beta$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) aplicado a $\beta$ da $q<p$, y por (C2) de $\alpha$, $q\in\alpha$. Entonces $\beta\subseteq\alpha$, y como $\alpha\ne\beta$, $\beta\subsetneq\alpha$. $\blacksquare$
+**Demostración · [Teorema 8.6](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-orden-total).** La transitividad es la de la inclusión. Que no pasen dos cosas a la vez es inmediato. Supón $\alpha\ne\beta$ y $\alpha\not\subseteq\beta$: hay $p\in\alpha$ con $p\notin\beta$. Para cualquier $q\in\beta$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) aplicado a $\beta$ da $q<p$, y por (C2) de $\alpha$, $q\in\alpha$. Entonces $\beta\subseteq\alpha$, y como $\alpha\ne\beta$, $\beta\subsetneq\alpha$.
 
 ∎
 
@@ -92,7 +92,7 @@ Ejemplo: $r^*+s^*=(r+s)^*$. Un $p+q$ con $p<r$ y $q<s$ es menor que $r+s$; y si 
 
 **Proposición 8.8** (la suma es una cortadura). Si $\alpha,\beta\in\mathcal{D}$, entonces $\alpha+\beta\in\mathcal{D}$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-suma-corte).** (C1) No es vacío. Elige $r\notin\alpha$ y $s\notin\beta$. Si fuera $r+s=p+q$ con $p\in\alpha$, $q\in\beta$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) daría $p<r$ y $q<s$, así que $p+q<r+s$: absurdo. Luego $r+s\notin\alpha+\beta$. (C2) Si $t<p+q$, entonces $t-q<p$, así que $t-q\in\alpha$ y $t=(t-q)+q\in\alpha+\beta$. (C3) Dado $p+q$, hay $p'\in\alpha$ con $p'>p$, y $p'+q>p+q$ está en $\alpha+\beta$. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-suma-corte).** (C1) No es vacío. Elige $r\notin\alpha$ y $s\notin\beta$. Si fuera $r+s=p+q$ con $p\in\alpha$, $q\in\beta$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) daría $p<r$ y $q<s$, así que $p+q<r+s$: absurdo. Luego $r+s\notin\alpha+\beta$. (C2) Si $t<p+q$, entonces $t-q<p$, así que $t-q\in\alpha$ y $t=(t-q)+q\in\alpha+\beta$. (C3) Dado $p+q$, hay $p'\in\alpha$ con $p'>p$, y $p'+q>p+q$ está en $\alpha+\beta$.
 
 ∎
 
@@ -100,7 +100,7 @@ La suma es asociativa y conmutativa porque lo son los racionales: $(\alpha+\beta
 
 **Proposición 8.9** (el neutro de la suma). $\alpha+0^*=\alpha$ para toda cortadura $\alpha$.
 
-**Demostración · [Proposición 8.9](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-neutro).** Si $p\in\alpha$ y $q<0$, entonces $p+q<p$ está en $\alpha$ por (C2): $\alpha+0^*\subseteq\alpha$. Recíprocamente, si $p\in\alpha$, por (C3) hay $r\in\alpha$ con $r>p$, y $p=r+(p-r)$ con $p-r<0$: $p\in\alpha+0^*$. $\blacksquare$
+**Demostración · [Proposición 8.9](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-neutro).** Si $p\in\alpha$ y $q<0$, entonces $p+q<p$ está en $\alpha$ por (C2): $\alpha+0^*\subseteq\alpha$. Recíprocamente, si $p\in\alpha$, por (C3) hay $r\in\alpha$ con $r>p$, y $p=r+(p-r)$ con $p-r<0$: $p\in\alpha+0^*$.
 
 ∎
 
@@ -114,7 +114,7 @@ La idea de la demostración: el opuesto es el reflejo de la «zona de afuera» d
 
 **Demostración · [Proposición 8.11](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-opuesto-corte).** *Es cortadura.* (C1) Si $s\notin\alpha$, el número $-s-1$ está en $-\alpha$ (con $r=1$). Y si $p\in\alpha$, entonces $-p\notin-\alpha$: de lo contrario habría $r>0$ con $p-r\notin\alpha$, y $p-r<p\in\alpha$ daría $p-r\in\alpha$. (C2) Si $p\in-\alpha$ con su $r$ y $q<p$, entonces $-q-r>-p-r\notin\alpha$, así que $-q-r\notin\alpha$ por el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas): $q\in-\alpha$. (C3) Si $p\in-\alpha$ con su $r$, el número $p'=p+\tfrac r2>p$ cumple $-p'-\tfrac r2=-p-r\notin\alpha$: $p'\in-\alpha$.
 
-*Suma cero.* Si $p\in\alpha$ y $q\in-\alpha$ con su $r$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) da $p<-q-r$, es decir, $p+q<-r<0$: $\alpha+(-\alpha)\subseteq0^*$. Recíprocamente, sea $v<0$ y $w=-\tfrac v2>0$. Los múltiplos enteros $kw$ salen de $\alpha$ al crecer $k$ y entran en $\alpha$ al decrecer (por la propiedad arquimediana de $\mathbb{Q}$ y por (C2)), así que hay un menor entero $m$ con $mw\notin\alpha$. Con $n=m-1$ queda $nw\in\alpha$. El número $q=-(n+2)w$ está en $-\alpha$, con $r=w$: $-q-w=(n+1)w\notin\alpha$. Entonces $v=-2w=nw+q\in\alpha+(-\alpha)$. $\blacksquare$
+*Suma cero.* Si $p\in\alpha$ y $q\in-\alpha$ con su $r$, el [Lema 8.2](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-lema-cotas) da $p<-q-r$, es decir, $p+q<-r<0$: $\alpha+(-\alpha)\subseteq0^*$. Recíprocamente, sea $v<0$ y $w=-\tfrac v2>0$. Los múltiplos enteros $kw$ salen de $\alpha$ al crecer $k$ y entran en $\alpha$ al decrecer (por la propiedad arquimediana de $\mathbb{Q}$ y por (C2)), así que hay un menor entero $m$ con $mw\notin\alpha$. Con $n=m-1$ queda $nw\in\alpha$. El número $q=-(n+2)w$ está en $-\alpha$, con $r=w$: $-q-w=(n+1)w\notin\alpha$. Entonces $v=-2w=nw+q\in\alpha+(-\alpha)$.
 
 ∎
 
@@ -136,7 +136,7 @@ Se necesita el «$p\le rs$» y no «$p=rs$» para que el conjunto contenga los r
 
 **Proposición 8.13** (el neutro del producto). Si $\alpha>0^*$, entonces $\alpha\cdot1^*=\alpha$.
 
-**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-uno).** Si $p\le rs$ con $r\in\alpha$, $0<s<1$ y $r>0$, entonces $p\le rs<r$, así que $p\in\alpha$. Recíprocamente, sea $p\in\alpha$. Si $p\le0$, es $p\le rs$ para cualesquiera positivos $r\in\alpha$, $s\in1^*$. Si $p>0$, por (C3) hay $r\in\alpha$ con $r>p$, y $s=\tfrac pr$ cumple $0<s<1$ y $p=rs$. $\blacksquare$
+**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-uno).** Si $p\le rs$ con $r\in\alpha$, $0<s<1$ y $r>0$, entonces $p\le rs<r$, así que $p\in\alpha$. Recíprocamente, sea $p\in\alpha$. Si $p\le0$, es $p\le rs$ para cualesquiera positivos $r\in\alpha$, $s\in1^*$. Si $p>0$, por (C3) hay $r\in\alpha$ con $r>p$, y $s=\tfrac pr$ cumple $0<s<1$ y $p=rs$.
 
 ∎
 
@@ -146,7 +146,7 @@ Para el inverso, si $\alpha>0^*$, $\alpha^{-1}=\{p\in\mathbb{Q} : p<\tfrac1u \te
 
 **Teorema 8.14** (las cortaduras forman un cuerpo ordenado). $(\mathcal{D},+,\cdot,<)$ es un cuerpo ordenado, con $0^*$ como cero y $1^*$ como uno, y su conjunto de positivos es $P=\{\alpha:0^*<\alpha\}$.
 
-**Demostración · [Teorema 8.14](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-cuerpo).** Los axiomas A1 a A4 están probados arriba, y M3 también para las positivas (el [Proposición 8.13](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-uno)). M1 y M2 salen para las positivas de que el producto de racionales es asociativo y conmutativo. Quedan al lector las piezas que dependen del caso positivo: el inverso (M4), que es el [Ejercicio 8.4](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ejr-4) para $\alpha>0^*$ y, para $\alpha<0^*$, sale de $\alpha\alpha^{-1}=(-\alpha)(-\alpha)^{-1}=1^*$; la distributiva (D), que es el [Ejercicio 8.7](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ejr-10) para positivas; y los casos con signo de M1, M2, M3 y D, que se reducen al positivo con $-(\alpha\beta)=(-\alpha)\beta$. Para el orden: (O1) por el [Teorema 8.6](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-orden-total) pasa $\alpha>0^*$, $\alpha=0^*$ o $\alpha<0^*$; y en el último caso, sumando $-\alpha$, $0^*<-\alpha$, así que $-\alpha\in P$. (O2) Si $\alpha,\beta>0^*$, entonces $\alpha+\beta>0^*+\beta=\beta>0^*$ porque la suma respeta el orden. (O3) Si $\alpha,\beta>0^*$, existen racionales positivos $r\in\alpha$ y $s\in\beta$, y $rs\in\alpha\beta$ es positivo: $\alpha\beta>0^*$. $\blacksquare$
+**Demostración · [Teorema 8.14](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-cuerpo).** Los axiomas A1 a A4 están probados arriba, y M3 también para las positivas (el [Proposición 8.13](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-uno)). M1 y M2 salen para las positivas de que el producto de racionales es asociativo y conmutativo. Quedan al lector las piezas que dependen del caso positivo: el inverso (M4), que es el [Ejercicio 8.4](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ejr-4) para $\alpha>0^*$ y, para $\alpha<0^*$, sale de $\alpha\alpha^{-1}=(-\alpha)(-\alpha)^{-1}=1^*$; la distributiva (D), que es el [Ejercicio 8.7](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-ejr-10) para positivas; y los casos con signo de M1, M2, M3 y D, que se reducen al positivo con $-(\alpha\beta)=(-\alpha)\beta$. Para el orden: (O1) por el [Teorema 8.6](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-orden-total) pasa $\alpha>0^*$, $\alpha=0^*$ o $\alpha<0^*$; y en el último caso, sumando $-\alpha$, $0^*<-\alpha$, así que $-\alpha\in P$. (O2) Si $\alpha,\beta>0^*$, entonces $\alpha+\beta>0^*+\beta=\beta>0^*$ porque la suma respeta el orden. (O3) Si $\alpha,\beta>0^*$, existen racionales positivos $r\in\alpha$ y $s\in\beta$, y $rs\in\alpha\beta$ es positivo: $\alpha\beta>0^*$.
 
 ∎
 
@@ -240,7 +240,7 @@ Falta lo esencial: que $\mathcal{D}$ no tiene huecos. Para los racionales, el co
 
 La idea de la demostración: la unión de conjuntos cerrados hacia abajo y sin máximo sigue siendo cerrada hacia abajo y sin máximo, y cualquier cota de la pila contiene a todos los conjuntos, así que contiene a su unión.
 
-**Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-completo).** Sea $\beta$ una cota superior de $\mathcal{A}$: $\alpha\subseteq\beta$ para todo $\alpha\in\mathcal{A}$. (C1) $\sigma\ne\varnothing$, porque contiene los elementos de cualquier $\alpha\in\mathcal{A}$; y $\sigma\subseteq\beta\ne\mathbb{Q}$. (C2) Si $p\in\sigma$, está en algún $\alpha$, y todo $q<p$ también está en $\alpha\subseteq\sigma$. (C3) Si $p\in\alpha\subseteq\sigma$, hay $p'\in\alpha$ con $p'>p$, y $p'\in\sigma$. Así $\sigma\in\mathcal{D}$. Es cota superior de $\mathcal{A}$, porque $\alpha\subseteq\sigma$ para todo $\alpha$. Y si $\gamma$ es otra cota superior, $\alpha\subseteq\gamma$ para todo $\alpha$, luego $\sigma\subseteq\gamma$: $\sigma\le\gamma$. Es la menor cota superior. $\blacksquare$
+**Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-completo).** Sea $\beta$ una cota superior de $\mathcal{A}$: $\alpha\subseteq\beta$ para todo $\alpha\in\mathcal{A}$. (C1) $\sigma\ne\varnothing$, porque contiene los elementos de cualquier $\alpha\in\mathcal{A}$; y $\sigma\subseteq\beta\ne\mathbb{Q}$. (C2) Si $p\in\sigma$, está en algún $\alpha$, y todo $q<p$ también está en $\alpha\subseteq\sigma$. (C3) Si $p\in\alpha\subseteq\sigma$, hay $p'\in\alpha$ con $p'>p$, y $p'\in\sigma$. Así $\sigma\in\mathcal{D}$. Es cota superior de $\mathcal{A}$, porque $\alpha\subseteq\sigma$ para todo $\alpha$. Y si $\gamma$ es otra cota superior, $\alpha\subseteq\gamma$ para todo $\alpha$, luego $\sigma\subseteq\gamma$: $\sigma\le\gamma$. Es la menor cota superior.
 
 ∎
 
@@ -260,7 +260,7 @@ Primera consecuencia: **cada real es el supremo de los racionales que tiene a su
 
 **Corolario 8.18** (cada real es un supremo de racionales). Para toda $\alpha\in\mathcal{D}$, $\alpha=\sup\{r^*:r\in\alpha\}$. Además, para un racional $q$, $q\in\alpha$ si y solo si $q^*<\alpha$.
 
-**Demostración · [Corolario 8.18](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-sup-racionales).** La unión de las cortaduras $r^*$ con $r\in\alpha$ es $\alpha$: cada $r\in\alpha$ cumple $r\in r'^*$ para un $r'\in\alpha$ mayor (C3), y cada $r^*\subseteq\alpha$ por (C2). Por el [Teorema 8.16](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-completo), es el supremo. Si $q\in\alpha$, entonces $q^*\subseteq\alpha$ y el elemento $q$ de $\alpha$ no está en $q^*$, así que $q^*<\alpha$. Recíprocamente, si $q^*\subsetneq\alpha$, algún $p\in\alpha$ no está en $q^*$, es decir, $p\ge q$, y $q\in\alpha$ por (C2). $\blacksquare$
+**Demostración · [Corolario 8.18](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-sup-racionales).** La unión de las cortaduras $r^*$ con $r\in\alpha$ es $\alpha$: cada $r\in\alpha$ cumple $r\in r'^*$ para un $r'\in\alpha$ mayor (C3), y cada $r^*\subseteq\alpha$ por (C2). Por el [Teorema 8.16](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-completo), es el supremo. Si $q\in\alpha$, entonces $q^*\subseteq\alpha$ y el elemento $q$ de $\alpha$ no está en $q^*$, así que $q^*<\alpha$. Recíprocamente, si $q^*\subsetneq\alpha$, algún $p\in\alpha$ no está en $q^*$, es decir, $p\ge q$, y $q\in\alpha$ por (C2).
 
 ∎
 
@@ -440,13 +440,13 @@ Lo que hace falta primero. En un cuerpo ordenado $K$, los elementos $1,1+1,1+1+1
 
 *Suma.* Si $r<x$ y $s<y$, entonces $r+s<x+y$: $\psi(x)+\psi(y)\subseteq\psi(x+y)$. Recíprocamente, sea $t<x+y$ racional y $\varepsilon=\tfrac{x+y-t}2>0$. Por la densidad hay un racional $r$ con $x-\varepsilon<r<x$, y $s=t-r<t-x+\varepsilon=y-\varepsilon<y$. Así $t=r+s\in\psi(x)+\psi(y)$.
 
-*Producto.* Si $x,y>0$: un $p\le rs$ con $0<r<x$, $0<s<y$ cumple $p<xy$, así $\psi(x)\psi(y)\subseteq\psi(xy)$. Recíprocamente, sea $t<xy$ racional. Si $t\le0$, es $t\le rs$ para cualesquiera racionales positivos $r<x$, $s<y$. Si $t>0$, entonces $\tfrac ty<x$ y hay un racional $r$ con $\tfrac ty<r<x$; entonces $\tfrac tr<y$ y hay un racional $s$ con $\tfrac tr<s<y$, y $t<rs$. Para otros signos, $\psi(0)=0^*$ y la suma dan $\psi(-x)=-\psi(x)$, y las reglas de los signos ([Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos)) reducen todo al caso positivo. $\blacksquare$
+*Producto.* Si $x,y>0$: un $p\le rs$ con $0<r<x$, $0<s<y$ cumple $p<xy$, así $\psi(x)\psi(y)\subseteq\psi(xy)$. Recíprocamente, sea $t<xy$ racional. Si $t\le0$, es $t\le rs$ para cualesquiera racionales positivos $r<x$, $s<y$. Si $t>0$, entonces $\tfrac ty<x$ y hay un racional $r$ con $\tfrac ty<r<x$; entonces $\tfrac tr<y$ y hay un racional $s$ con $\tfrac tr<s<y$, y $t<rs$. Para otros signos, $\psi(0)=0^*$ y la suma dan $\psi(-x)=-\psi(x)$, y las reglas de los signos ([Proposición 6.7](https://aaramirez.github.io/mate-numeros/06-axiomas-de-los-reales.html#c06-signos)) reducen todo al caso positivo.
 
 ∎
 
 **Demostración · [Teorema 8.23](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-unicidad).** *Existencia.* Con $\psi_K\colon K\to\mathcal{D}$ y $\psi_L\colon L\to\mathcal{D}$ de la proposición, $\varphi=\psi_L^{-1}\circ\psi_K$ es una biyección que respeta suma, producto y orden.
 
-*Unicidad.* Sea $\theta\colon K\to L$ un isomorfismo cualquiera. Cumple $\theta(1)=1$: de $\theta(1)=\theta(1\cdot1)=\theta(1)^2$ sale $\theta(1)\in\{0,1\}$, y $\theta(1)=0$ contradice que sea inyectiva. Por la suma, $\theta(n)=n$, y por el producto, $\theta(\tfrac mn)=\tfrac mn$: $\theta$ fija los racionales. Como respeta el orden, $r<x\Leftrightarrow r<\theta(x)$ para todo racional $r$, es decir, $\psi_L(\theta(x))=\psi_K(x)$ y $\theta(x)=\psi_L^{-1}(\psi_K(x))=\varphi(x)$. $\blacksquare$
+*Unicidad.* Sea $\theta\colon K\to L$ un isomorfismo cualquiera. Cumple $\theta(1)=1$: de $\theta(1)=\theta(1\cdot1)=\theta(1)^2$ sale $\theta(1)\in\{0,1\}$, y $\theta(1)=0$ contradice que sea inyectiva. Por la suma, $\theta(n)=n$, y por el producto, $\theta(\tfrac mn)=\tfrac mn$: $\theta$ fija los racionales. Como respeta el orden, $r<x\Leftrightarrow r<\theta(x)$ para todo racional $r$, es decir, $\psi_L(\theta(x))=\psi_K(x)$ y $\theta(x)=\psi_L^{-1}(\psi_K(x))=\varphi(x)$.
 
 ∎
 
@@ -468,7 +468,7 @@ Un libro de invitados con una línea por persona siempre se puede numerar: invit
 
 **Lema 8.26** (intervalos encajados). Si $[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$ son intervalos cerrados de $\mathbb{R}$, existe un real $z$ que está en todos.
 
-**Demostración · [Lema 8.26](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-encajados).** Las $a_n$ crecen y las $b_n$ decrecen, y para cualesquiera $n,m$, con $p=\max(n,m)$, $a_n\le a_p\le b_p\le b_m$. Así $\{a_n\}$ es no vacío y acotado por cada $b_m$, y por el axioma del supremo tiene supremo $z$. Entonces $a_n\le z$ para todo $n$ y $z\le b_m$ para todo $m$ (porque $b_m$ es una cota y $z$ es la menor): $z\in[a_n,b_n]$ para todo $n$. $\blacksquare$
+**Demostración · [Lema 8.26](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-encajados).** Las $a_n$ crecen y las $b_n$ decrecen, y para cualesquiera $n,m$, con $p=\max(n,m)$, $a_n\le a_p\le b_p\le b_m$. Así $\{a_n\}$ es no vacío y acotado por cada $b_m$, y por el axioma del supremo tiene supremo $z$. Entonces $a_n\le z$ para todo $n$ y $z\le b_m$ para todo $m$ (porque $b_m$ es una cota y $z$ es la menor): $z\in[a_n,b_n]$ para todo $n$.
 
 ∎
 
@@ -478,7 +478,7 @@ El lema es falso en $\mathbb{Q}$. Los intervalos $[a_n,a_n+10^{-n}]$, con $a_n$ 
 
 La idea de la demostración: se construye una cadena de intervalos cada vez más chicos, de modo que el $n$-ésimo esquive al $x_n$; el real que está en todos los intervalos no es ninguno de la lista.
 
-**Demostración · [Teorema 8.27](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-no-numerable).** Dada la sucesión, sea $I_1=[x_1+1,x_1+2]$, que no contiene a $x_1$. Si ya se tiene $I_n=[a,b]$ con $a<b$, se divide en tres intervalos cerrados iguales de largo $h=\tfrac{b-a}3$: $[a,a+h]$, $[a+h,a+2h]$ y $[a+2h,b]$. El número $x_{n+1}$ está a lo sumo en dos de ellos (en dos solo si es un extremo común), así que alguno no lo contiene: ese es $I_{n+1}$. Resulta $I_1\supseteq I_2\supseteq\cdots$ y $x_n\notin I_n$ para todo $n$. Por el [Lema 8.26](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-encajados) hay un real $z$ en todos los $I_n$; como $z\in I_n$ y $x_n\notin I_n$, $z\ne x_n$ para todo $n$: $z$ no aparece en la lista. $\blacksquare$
+**Demostración · [Teorema 8.27](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-no-numerable).** Dada la sucesión, sea $I_1=[x_1+1,x_1+2]$, que no contiene a $x_1$. Si ya se tiene $I_n=[a,b]$ con $a<b$, se divide en tres intervalos cerrados iguales de largo $h=\tfrac{b-a}3$: $[a,a+h]$, $[a+h,a+2h]$ y $[a+2h,b]$. El número $x_{n+1}$ está a lo sumo en dos de ellos (en dos solo si es un extremo común), así que alguno no lo contiene: ese es $I_{n+1}$. Resulta $I_1\supseteq I_2\supseteq\cdots$ y $x_n\notin I_n$ para todo $n$. Por el [Lema 8.26](https://aaramirez.github.io/mate-numeros/08-construccion-de-los-reales.html#c08-encajados) hay un real $z$ en todos los $I_n$; como $z\in I_n$ y $x_n\notin I_n$, $z\ne x_n$ para todo $n$: $z$ no aparece en la lista.
 
 ∎
 

@@ -47,7 +47,7 @@ $$
 
 Por inducción, $t_n = m_n/10^n$: vale para $n = 0$, y si vale para $n-1$, entonces $t_n = t_{n-1} + d_n/10^n = (10\,m_{n-1} + d_n)/10^n = m_n/10^n$. Dividiendo $m_n \le 10^n x < m_n + 1$ entre $10^n$ queda $t_n \le x < t_n + 10^{-n}$.
 
-Falta ver que $x = \sup_n t_n$. Ya sabemos que $x$ es cota superior de los $t_n$. Si $y < x$, la propiedad arquimediana da un $n$ con $1/n < x - y$, y como $10^n > n$, también $10^{-n} < x - y$. Entonces $t_n > x - 10^{-n} > y$, y $y$ no es cota superior. Luego $x$ es la menor cota superior. $\blacksquare$
+Falta ver que $x = \sup_n t_n$. Ya sabemos que $x$ es cota superior de los $t_n$. Si $y < x$, la propiedad arquimediana da un $n$ con $1/n < x - y$, y como $10^n > n$, también $10^{-n} < x - y$. Entonces $t_n > x - 10^{-n} > y$, y $y$ no es cota superior. Luego $x$ es la menor cota superior.
 
 ∎
 
@@ -57,7 +57,7 @@ Ahora el resultado que asombra a todo el que lo ve por primera vez. Todo depende
 
 **Lema 9.3** (lo que vale una cola). Para cualquier sucesión de cifras, $0 \le 0{,}d_1d_2d_3\dots \le 1$. Vale $1$ si y solo si todas las cifras son 9, y vale $0$ si y solo si todas son 0.
 
-**Demostración · [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola).** Cada truncamiento cumple $0 \le t_n \le 0{,}99\dots9 = 1 - 10^{-n} < 1$, así que el supremo está en $[0, 1]$. Si todas las cifras son 9, entonces $t_n = 1 - 10^{-n}$, y ningún $y < 1$ es cota superior: por la propiedad arquimediana hay un $n$ con $10^{-n} < 1 - y$, es decir, $t_n > y$. El supremo es 1. Si alguna cifra $d_j$ es como mucho 8, cada truncamiento con $n \ge j$ es a lo sumo $0{,}99\dots9$ con la cifra $j$ rebajada en uno, es decir, $t_n \le 1 - 10^{-n} - 10^{-j} < 1 - 10^{-j}$, y el supremo es a lo sumo $1 - 10^{-j} < 1$. Lo de los ceros es más fácil: si alguna cifra $d_j$ es positiva, $t_j \ge 10^{-j} > 0$. $\blacksquare$
+**Demostración · [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola).** Cada truncamiento cumple $0 \le t_n \le 0{,}99\dots9 = 1 - 10^{-n} < 1$, así que el supremo está en $[0, 1]$. Si todas las cifras son 9, entonces $t_n = 1 - 10^{-n}$, y ningún $y < 1$ es cota superior: por la propiedad arquimediana hay un $n$ con $10^{-n} < 1 - y$, es decir, $t_n > y$. El supremo es 1. Si alguna cifra $d_j$ es como mucho 8, cada truncamiento con $n \ge j$ es a lo sumo $0{,}99\dots9$ con la cifra $j$ rebajada en uno, es decir, $t_n \le 1 - 10^{-n} - 10^{-j} < 1 - 10^{-j}$, y el supremo es a lo sumo $1 - 10^{-j} < 1$. Lo de los ceros es más fácil: si alguna cifra $d_j$ es positiva, $t_j \ge 10^{-j} > 0$.
 
 ∎
 
@@ -83,7 +83,7 @@ con $d_n \le 8$ (o, si $n = 0$, $a_0{,}999\dots$ y $(a_0+1){,}000\dots$). En par
 
 La idea de la demostración: si dos desarrollos se separan en la cifra $n$, el de la cifra menor queda a la izquierda de la marca $t_n + 10^{-n}$ y el otro a la derecha; solo pueden coincidir justo en la marca.
 
-**Demostración · [Teorema 9.5](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-unicidad).** Un desarrollo se parte en su truncamiento y su cola: $a_0{,}d_1d_2\dots = t_n + 10^{-n}\cdot 0{,}d_{n+1}d_{n+2}\dots$, porque los truncamientos de la izquierda son $t_n$ más $10^{-n}$ por los de la cola, y el supremo respeta esa cuenta. Supón que dos desarrollos se separan por primera vez en la cifra $n$ (contando la parte entera como cifra 0), con $d_n < d'_n$, y que los dos tienen el mismo truncamiento $t_{n-1}$ antes de esa cifra (con $t_{-1} = 0$ si $n = 0$). Por el [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola), el primero vale como mucho $t_{n-1} + d_n 10^{-n} + 10^{-n}$ y el segundo vale al menos $t_{n-1} + d'_n 10^{-n} \ge t_{n-1} + (d_n + 1)10^{-n}$. Si son iguales, todas las desigualdades son igualdades: $d'_n = d_n + 1$, la cola del primero vale 1 (todo nueves) y la del segundo vale 0 (todo ceros). La recíproca es el [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola). El desarrollo del [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia) no termina en nueves: si $d_k = 9$ para todo $k > N$, se tendría $x \ge t_k = t_N + 10^{-N} - 10^{-k}$ para todo $k$, luego $x \ge t_N + 10^{-N}$, contra $x < t_N + 10^{-N}$. $\blacksquare$
+**Demostración · [Teorema 9.5](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-unicidad).** Un desarrollo se parte en su truncamiento y su cola: $a_0{,}d_1d_2\dots = t_n + 10^{-n}\cdot 0{,}d_{n+1}d_{n+2}\dots$, porque los truncamientos de la izquierda son $t_n$ más $10^{-n}$ por los de la cola, y el supremo respeta esa cuenta. Supón que dos desarrollos se separan por primera vez en la cifra $n$ (contando la parte entera como cifra 0), con $d_n < d'_n$, y que los dos tienen el mismo truncamiento $t_{n-1}$ antes de esa cifra (con $t_{-1} = 0$ si $n = 0$). Por el [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola), el primero vale como mucho $t_{n-1} + d_n 10^{-n} + 10^{-n}$ y el segundo vale al menos $t_{n-1} + d'_n 10^{-n} \ge t_{n-1} + (d_n + 1)10^{-n}$. Si son iguales, todas las desigualdades son igualdades: $d'_n = d_n + 1$, la cola del primero vale 1 (todo nueves) y la del segundo vale 0 (todo ceros). La recíproca es el [Lema 9.3](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cola). El desarrollo del [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia) no termina en nueves: si $d_k = 9$ para todo $k > N$, se tendría $x \ge t_k = t_N + 10^{-N} - 10^{-k}$ para todo $k$, luego $x \ge t_N + 10^{-N}$, contra $x < t_N + 10^{-N}$.
 
 ∎
 
@@ -101,7 +101,7 @@ Ejemplo: $0{,}00304 = 3{,}04 \times 10^{-3}$. Contraejemplo: $30{,}4 \times 10^{
 
 **Proposición 9.7** (la notación científica existe y es única). Todo real $x \ne 0$ se escribe en notación científica de una sola manera.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cientifica-unica).** Basta el caso $x > 0$. El conjunto $E = \{e \in \mathbb{Z} : 10^e \le x\}$ no es vacío: por Arquímedes hay $n$ con $10^{-n} < x$. Está acotado superiormente: hay $n$ con $10^n > x$, y entonces ningún $e \ge n$ está en $E$. Un conjunto de enteros no vacío y acotado superiormente tiene máximo (es el buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), aplicado a $\{n - e : e \in E\}$). Sea $e$ ese máximo: $10^e \le x < 10^{e+1}$, y $m = x/10^e$ cumple $1 \le m < 10$. Si también $x = m'\,10^{e'}$ con $1 \le m' < 10$, entonces $10^{e'} \le x < 10^{e'+1}$; los intervalos $[10^e, 10^{e+1})$ son disjuntos para exponentes distintos, así que $e' = e$ y $m' = m$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-cientifica-unica).** Basta el caso $x > 0$. El conjunto $E = \{e \in \mathbb{Z} : 10^e \le x\}$ no es vacío: por Arquímedes hay $n$ con $10^{-n} < x$. Está acotado superiormente: hay $n$ con $10^n > x$, y entonces ningún $e \ge n$ está en $E$. Un conjunto de enteros no vacío y acotado superiormente tiene máximo (es el buen orden del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html), aplicado a $\{n - e : e \in E\}$). Sea $e$ ese máximo: $10^e \le x < 10^{e+1}$, y $m = x/10^e$ cumple $1 \le m < 10$. Si también $x = m'\,10^{e'}$ con $1 \le m' < 10$, entonces $10^{e'} \le x < 10^{e'+1}$; los intervalos $[10^e, 10^{e+1})$ son disjuntos para exponentes distintos, así que $e' = e$ y $m' = m$.
 
 ∎
 
@@ -129,7 +129,7 @@ $$
 \frac{|x - a|}{|a|} \le 5 \times 10^{-n}.
 $$
 
-**Demostración · [Proposición 9.9](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-relativo).** Con $a = \pm\, m \times 10^e$ y $1 \le m < 10$, se tiene $|a| \ge 10^e$. Entonces $|x - a|/|a| \le \tfrac12 10^{e-n+1}/10^e = \tfrac12 10^{1-n} = 5 \times 10^{-n}$. $\blacksquare$
+**Demostración · [Proposición 9.9](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-relativo).** Con $a = \pm\, m \times 10^e$ y $1 \le m < 10$, se tiene $|a| \ge 10^e$. Entonces $|x - a|/|a| \le \tfrac12 10^{e-n+1}/10^e = \tfrac12 10^{1-n} = 5 \times 10^{-n}$.
 
 ∎
 
@@ -147,7 +147,7 @@ Las dos formas de cortar un desarrollo decimal dan dos cotas distintas.
 
 **Proposición 9.11** (truncar y redondear). Sea $x \ge 0$ con truncamientos $t_n$ como en el [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia). Entonces $t_n$ aproxima a $x$ por defecto y $t_n + 10^{-n}$ por exceso, los dos con error a lo sumo $10^{-n}$ (menor que $10^{-n}$ el de defecto). El **redondeo** (*rounding*) $r_n$, el más cercano de los dos (el de arriba si $x$ está justo en el medio), tiene un **error de redondeo** (*rounding error*) $|x - r_n| \le \tfrac12 \times 10^{-n}$.
 
-**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-truncar).** Del [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia), $0 \le x - t_n < 10^{-n}$ y $0 < (t_n + 10^{-n}) - x \le 10^{-n}$. Las dos distancias suman $10^{-n}$, así que la menor es como mucho la mitad. $\blacksquare$
+**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-truncar).** Del [Teorema 9.2](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-existencia), $0 \le x - t_n < 10^{-n}$ y $0 < (t_n + 10^{-n}) - x \le 10^{-n}$. Las dos distancias suman $10^{-n}$, así que la menor es como mucho la mitad.
 
 ∎
 
@@ -157,7 +157,7 @@ Con los truncamientos, el patrón del capítulo ya se puede demostrar en su form
 
 **Teorema 9.12** (aproximar con el error que se quiera). Para todo real $x$ y todo $\varepsilon > 0$ hay racionales $a$ y $b$, con desarrollo decimal finito, tales que $a \le x \le b$ y $b - a < \varepsilon$. En particular, $|x - a| < \varepsilon$ y $|x - b| < \varepsilon$.
 
-**Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-aproximacion).** Si $x \ge 0$, toma $n$ con $10^{-n} < \varepsilon$ (Arquímedes, como antes), $a = t_n$ y $b = t_n + 10^{-n}$, y usa la [Proposición 9.11](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-truncar). Si $x < 0$, aplica lo anterior a $-x$ y cambia los signos. $\blacksquare$
+**Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-aproximacion).** Si $x \ge 0$, toma $n$ con $10^{-n} < \varepsilon$ (Arquímedes, como antes), $a = t_n$ y $b = t_n + 10^{-n}$, y usa la [Proposición 9.11](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-truncar). Si $x < 0$, aplica lo anterior a $-x$ y cambia los signos.
 
 ∎
 
@@ -176,7 +176,7 @@ $$
 
 En términos relativos, si $a, b \ne 0$, $\delta_1 = \alpha/|a|$ y $\delta_2 = \beta/|b|$, el error del producto relativo a $|ab|$ es como mucho $\delta_1 + \delta_2 + \delta_1\delta_2$.
 
-**Demostración · [Proposición 9.13](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-propagacion).** La primera es la desigualdad triangular. Para la segunda, $xy - ab = a(y - b) + b(x - a) + (x - a)(y - b)$, que se comprueba desarrollando, y se acota cada término con la desigualdad triangular. Dividiendo entre $|ab|$ sale la versión relativa. $\blacksquare$
+**Demostración · [Proposición 9.13](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-propagacion).** La primera es la desigualdad triangular. Para la segunda, $xy - ab = a(y - b) + b(x - a) + (x - a)(y - b)$, que se comprueba desarrollando, y se acota cada término con la desigualdad triangular. Dividiendo entre $|ab|$ sale la versión relativa.
 
 ∎
 
@@ -206,7 +206,7 @@ Se escribe $n = (c_L \dots c_1 c_0)_b$.
 
 La idea de la demostración: la última cifra es el resto de dividir entre $b$; el cociente es más chico que $n$ y ya tiene su escritura, por inducción fuerte.
 
-**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-base).** Inducción fuerte sobre $n$ (del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html)). Divide: $n = qb + c_0$ con $0 \le c_0 < b$. Si $q = 0$, entonces $n = c_0$ es una escritura con $L = 0$. Si $q \ge 1$, como $q \le n/b < n$, por hipótesis inductiva $q = (c_L \dots c_1)_b$ con $c_L \ne 0$, y $n = qb + c_0 = (c_L \dots c_1 c_0)_b$. Unicidad: en cualquier escritura de $n$, $n = b\,(c_L b^{L-1} + \cdots + c_1) + c_0$ con $0 \le c_0 < b$, así que $c_0$ es el resto de dividir $n$ entre $b$, que es único, y lo que multiplica a $b$ es el cociente $q$, que por hipótesis inductiva tiene una sola escritura. $\blacksquare$
+**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-base).** Inducción fuerte sobre $n$ (del [capítulo 2](https://aaramirez.github.io/mate-numeros/02-induccion.html)). Divide: $n = qb + c_0$ con $0 \le c_0 < b$. Si $q = 0$, entonces $n = c_0$ es una escritura con $L = 0$. Si $q \ge 1$, como $q \le n/b < n$, por hipótesis inductiva $q = (c_L \dots c_1)_b$ con $c_L \ne 0$, y $n = qb + c_0 = (c_L \dots c_1 c_0)_b$. Unicidad: en cualquier escritura de $n$, $n = b\,(c_L b^{L-1} + \cdots + c_1) + c_0$ con $0 \le c_0 < b$, así que $c_0$ es el resto de dividir $n$ entre $b$, que es único, y lo que multiplica a $b$ es el cociente $q$, que por hipótesis inductiva tiene una sola escritura.
 
 ∎
 
@@ -220,7 +220,7 @@ El ejemplo de la figura es el más famoso de la computación: **un décimo no ti
 
 **Proposición 9.15** (cuándo un desarrollo es finito). Sea $p/q$ una fracción irreducible con $q \ge 1$, y sea $b \ge 2$. El desarrollo de $p/q$ en base $b$ es finito si y solo si todo primo que divide a $q$ divide a $b$.
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-finito-base).** El desarrollo es finito si y solo si $p/q = N/b^k$ para algunos $N \in \mathbb{Z}$ y $k \in \mathbb{N}$, es decir, si y solo si $q$ divide a $p\,b^k$ para algún $k$. Como $p$ y $q$ no tienen factores comunes, eso equivale a que $q$ divida a $b^k$. Por el teorema fundamental de la aritmética (en [Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html)), $q \mid b^k$ para algún $k$ si y solo si cada primo de $q$ es primo de $b$: si un primo $r$ de $q$ no divide a $b$, tampoco divide a $b^k$; y si todos los primos de $q$ dividen a $b$, basta tomar $k$ igual al mayor exponente de la factorización de $q$. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-finito-base).** El desarrollo es finito si y solo si $p/q = N/b^k$ para algunos $N \in \mathbb{Z}$ y $k \in \mathbb{N}$, es decir, si y solo si $q$ divide a $p\,b^k$ para algún $k$. Como $p$ y $q$ no tienen factores comunes, eso equivale a que $q$ divida a $b^k$. Por el teorema fundamental de la aritmética (en [Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html)), $q \mid b^k$ para algún $k$ si y solo si cada primo de $q$ es primo de $b$: si un primo $r$ de $q$ no divide a $b$, tampoco divide a $b^k$; y si todos los primos de $q$ dividen a $b$, basta tomar $k$ igual al mayor exponente de la factorización de $q$.
 
 ∎
 
@@ -262,7 +262,7 @@ Como $0 < x_k - a_k < 1$, cada $x_{k+1}$ es mayor que 1, así que todos los tér
 
 **Proposición 9.17** (fracciones continuas finitas). La fracción continua de $x$ termina si y solo si $x$ es racional.
 
-**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-fc-racional).** Si termina, $x = [a_0; \dots, a_N]$ se obtiene de enteros con sumas y recíprocos, y es racional. Si $x = u/v$ con $v \ge 1$, cada $x_k$ es una fracción $u_k/v_k$ con $u_0 = u$, $v_0 = v$, y el paso es $x_{k+1} = v_k/(u_k - a_k v_k)$: el nuevo denominador es el resto de dividir $u_k$ entre $v_k$, que es menor que $v_k$. Los denominadores son naturales que bajan estrictamente mientras $x_k$ no sea entero, así que el proceso termina. Es exactamente el algoritmo de Euclides con $u$ y $v$. $\blacksquare$
+**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-fc-racional).** Si termina, $x = [a_0; \dots, a_N]$ se obtiene de enteros con sumas y recíprocos, y es racional. Si $x = u/v$ con $v \ge 1$, cada $x_k$ es una fracción $u_k/v_k$ con $u_0 = u$, $v_0 = v$, y el paso es $x_{k+1} = v_k/(u_k - a_k v_k)$: el nuevo denominador es el resto de dividir $u_k$ entre $v_k$, que es menor que $v_k$. Los denominadores son naturales que bajan estrictamente mientras $x_k$ no sea entero, así que el proceso termina. Es exactamente el algoritmo de Euclides con $u$ y $v$.
 
 ∎
 
@@ -288,7 +288,7 @@ $$
 [a_0; \dots, a_{n-1}, a_n, t] = [a_0; \dots, a_{n-1}, a_n + \tfrac1t] = \frac{(a_n + \frac1t)\,p_{n-1} + p_{n-2}}{(a_n + \frac1t)\,q_{n-1} + q_{n-2}} = \frac{t\,p_n + p_{n-1}}{t\,q_n + q_{n-1}},
 $$
 
-usando la hipótesis con $a_n + 1/t > 0$ en lugar de $t$, y después multiplicando arriba y abajo por $t$. Con $t = a_n$ sale $p_n/q_n$ (para $n = 0$ la fórmula vale con cualquier $t$, aunque $a_0 \le 0$). $\blacksquare$
+usando la hipótesis con $a_n + 1/t > 0$ en lugar de $t$, y después multiplicando arriba y abajo por $t$. Con $t = a_n$ sale $p_n/q_n$ (para $n = 0$ la fórmula vale con cualquier $t$, aunque $a_0 \le 0$).
 
 ∎
 
@@ -302,7 +302,7 @@ $$
 p_nq_{n-1} - p_{n-1}q_n = p_{n-2}q_{n-1} - p_{n-1}q_{n-2} = -(-1)^{n-2} = (-1)^{n-1}.
 $$
 
-Un divisor común de $p_n$ y $q_n$ divide a $(-1)^{n-1}$, así que es $\pm1$. $\blacksquare$
+Un divisor común de $p_n$ y $q_n$ divide a $(-1)^{n-1}$, así que es $\pm1$.
 
 ∎
 
@@ -322,7 +322,7 @@ $$
 
 La idea de la demostración: $x$ es una fracción continua «cortada» en $x_{n+1}$, así que la recurrencia lo escribe con $p_n, q_n, p_{n-1}, q_{n-1}$, y el lema del determinante simplifica la resta.
 
-**Demostración · [Teorema 9.20](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-error-fc).** Por la construcción, $x = [a_0; \dots, a_n, x_{n+1}]$, y por el [Teorema 9.18](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-recurrencia) con $t = x_{n+1}$, $x = (x_{n+1}p_n + p_{n-1})/(x_{n+1}q_n + q_{n-1})$. Restando $p_n/q_n$ con denominador común, el numerador es $q_np_{n-1} - p_nq_{n-1} = -(-1)^{n-1} = (-1)^n$ por el [Lema 9.19](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-determinante). Eso da la fórmula y el signo. Como $x$ es irracional, $x_{n+1}$ no es entero y $a_{n+1} < x_{n+1} < a_{n+1} + 1$; multiplicando por $q_n$ y sumando $q_{n-1}$, $q_{n+1} < x_{n+1}q_n + q_{n-1} < q_{n+1} + q_n$. Eso da las dos cotas. Por último, $q_{n+1} = a_{n+1}q_n + q_{n-1} \ge q_n$, porque $a_{n+1} \ge 1$. $\blacksquare$
+**Demostración · [Teorema 9.20](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-error-fc).** Por la construcción, $x = [a_0; \dots, a_n, x_{n+1}]$, y por el [Teorema 9.18](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-recurrencia) con $t = x_{n+1}$, $x = (x_{n+1}p_n + p_{n-1})/(x_{n+1}q_n + q_{n-1})$. Restando $p_n/q_n$ con denominador común, el numerador es $q_np_{n-1} - p_nq_{n-1} = -(-1)^{n-1} = (-1)^n$ por el [Lema 9.19](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-determinante). Eso da la fórmula y el signo. Como $x$ es irracional, $x_{n+1}$ no es entero y $a_{n+1} < x_{n+1} < a_{n+1} + 1$; multiplicando por $q_n$ y sumando $q_{n-1}$, $q_{n+1} < x_{n+1}q_n + q_{n-1} < q_{n+1} + q_n$. Eso da las dos cotas. Por último, $q_{n+1} = a_{n+1}q_n + q_{n-1} \ge q_n$, porque $a_{n+1} \ge 1$.
 
 ∎
 
@@ -330,7 +330,7 @@ La fórmula explica por qué $355/113$ es tan bueno. El término siguiente de $\
 
 **Corolario 9.21** (aproximación de Dirichlet). Si $x$ es irracional, hay infinitas fracciones $p/q$ con $\left|x - p/q\right| < 1/q^2$, y los convergentes tienden a $x$.
 
-**Demostración · [Corolario 9.21](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-dirichlet).** Los convergentes son distintos entre sí (alternan de lado y se acercan) y todos cumplen la cota del [Teorema 9.20](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-error-fc). Para $n \ge 1$, $q_{n+1} = a_{n+1}q_n + q_{n-1} > q_n$, así que los $q_n$ son enteros estrictamente crecientes, $q_n \to \infty$ y $1/q_n^2 \to 0$. $\blacksquare$
+**Demostración · [Corolario 9.21](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-dirichlet).** Los convergentes son distintos entre sí (alternan de lado y se acercan) y todos cumplen la cota del [Teorema 9.20](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-error-fc). Para $n \ge 1$, $q_{n+1} = a_{n+1}q_n + q_{n-1} > q_n$, así que los $q_n$ son enteros estrictamente crecientes, $q_n \to \infty$ y $1/q_n^2 \to 0$.
 
 ∎
 
@@ -353,7 +353,7 @@ tienen el mismo signo, y $|sx - r| \ge |u|\,|q_nx - p_n| \ge |q_nx - p_n|$ (si $
 Ahora, si $0 < s \le q_n$, como $q_n < q_{n+1}$ para $n \ge 1$, lo anterior da
 
 $$
-\left|x - \frac rs\right| = \frac{|sx - r|}{s} \ge \frac{|q_nx - p_n|}{s} \ge \frac{|q_nx - p_n|}{q_n} = \left|x - \frac{p_n}{q_n}\right|. \qquad \blacksquare
+\left|x - \frac rs\right| = \frac{|sx - r|}{s} \ge \frac{|q_nx - p_n|}{s} \ge \frac{|q_nx - p_n|}{q_n} = \left|x - \frac{p_n}{q_n}\right|.
 $$
 
 ∎
@@ -461,7 +461,7 @@ La mantisa empieza siempre en 1, que por eso no hace falta guardar: es el **bit 
 
 **Proposición 9.24** (la recta de los flotantes). En cada tramo $[2^e, 2^{e+1})$ con $e_{\min} \le e \le e_{\max}$ hay exactamente $2^{p-1}$ flotantes, igualmente espaciados, a distancia $2^{e-p+1}$ uno del otro. La separación se duplica en cada potencia de 2, pero relativa al tamaño del número es siempre la misma.
 
-**Demostración · [Proposición 9.24](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-espaciado).** Los flotantes del tramo son $(1{,}f_1\dots f_{p-1})_2 \times 2^e = 2^e + k \cdot 2^{e-p+1}$, donde $k = (f_1\dots f_{p-1})_2$ recorre los enteros de 0 a $2^{p-1} - 1$. Son $2^{p-1}$ y están a distancia $2^{e-p+1}$. Dividida entre $2^e$, la separación es $2^{1-p}$, que no depende de $e$. $\blacksquare$
+**Demostración · [Proposición 9.24](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-espaciado).** Los flotantes del tramo son $(1{,}f_1\dots f_{p-1})_2 \times 2^e = 2^e + k \cdot 2^{e-p+1}$, donde $k = (f_1\dots f_{p-1})_2$ recorre los enteros de 0 a $2^{p-1} - 1$. Son $2^{p-1}$ y están a distancia $2^{e-p+1}$. Dividida entre $2^e$, la separación es $2^{1-p}$, que no depende de $e$.
 
 ∎
 
@@ -481,7 +481,7 @@ $$
 
 El número $u$ se llama **unidad de redondeo** (*unit roundoff*).
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-unidad).** Supón $x > 0$ y sea $e$ con $2^e \le x < 2^{e+1}$. Los flotantes del tramo, junto con $2^{e+1}$ si $x$ está en el último trecho, están a distancia $2^{e-p+1}$; como $x \le \max F$, siempre hay un flotante a cada lado. El más cercano está a distancia como mucho la mitad, $2^{e-p}$. Entonces $|\operatorname{fl}(x) - x| \le 2^{e-p} \le 2^{-p}\,x$, y $\delta = (\operatorname{fl}(x) - x)/x$ cumple $|\delta| \le 2^{-p}$. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html#c09-unidad).** Supón $x > 0$ y sea $e$ con $2^e \le x < 2^{e+1}$. Los flotantes del tramo, junto con $2^{e+1}$ si $x$ está en el último trecho, están a distancia $2^{e-p+1}$; como $x \le \max F$, siempre hay un flotante a cada lado. El más cercano está a distancia como mucho la mitad, $2^{e-p}$. Entonces $|\operatorname{fl}(x) - x| \le 2^{e-p} \le 2^{-p}\,x$, y $\delta = (\operatorname{fl}(x) - x)/x$ cumple $|\delta| \le 2^{-p}$.
 
 ∎
 

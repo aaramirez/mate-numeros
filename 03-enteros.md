@@ -25,7 +25,7 @@ Restar es responder una pregunta sobre la suma. «¿Cuánto es $7-4$?» quiere d
 
 La idea: que exista la solución es, literalmente, la definición de $b\le a$; que sea única es la ley de cancelación de la suma.
 
-**Demostración · [Proposición 3.1](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-diferencia-n).** Por la definición del orden de $\mathbb{N}$, existe un $c$ con $b+c=a$ si y solo si $b\le a$: eso es la existencia. Si $x$ e $y$ son dos soluciones, $b+x=a=b+y$, y la cancelación de la suma, que se demuestra por inducción en el capítulo 1, da $x=y$. $\blacksquare$
+**Demostración · [Proposición 3.1](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-diferencia-n).** Por la definición del orden de $\mathbb{N}$, existe un $c$ con $b+c=a$ si y solo si $b\le a$: eso es la existencia. Si $x$ e $y$ son dos soluciones, $b+x=a=b+y$, y la cancelación de la suma, que se demuestra por inducción en el capítulo 1, da $x=y$.
 
 ∎
 
@@ -69,7 +69,7 @@ $$
 a+d+c+f=b+c+d+e,
 $$
 
-y cancelando $c+d$ en los dos lados queda $a+f=b+e$, es decir, $(a,b)\sim(e,f)$. $\blacksquare$
+y cancelando $c+d$ en los dos lados queda $a+f=b+e$, es decir, $(a,b)\sim(e,f)$.
 
 ∎
 
@@ -95,7 +95,7 @@ La idea: de las dos columnas de la libreta se resta la más pequeña, y la que e
 
 **Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-canonica).** Sea $(a,b)$ un par. Por ser total el orden de $\mathbb{N}$ (capítulo 1), o bien $b\le a$, o bien $a<b$. Si $b\le a$, la [Proposición 3.1](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-diferencia-n) da $n=a-b$ con $b+n=a$, y entonces $(a,b)\sim(n,0)$ porque $a+0=b+n$. Si $a<b$, hay un $n\ge1$ con $a+n=b$, y $(a,b)\sim(0,n)$ porque $a+n=b+0$.
 
-Unicidad: si $(m,0)\sim(n,0)$, entonces $m+0=0+n$, así que $m=n$; lo mismo para $(0,m)\sim(0,n)$. Y si $(m,0)\sim(0,n)$, entonces $m+n=0$, lo que en $\mathbb{N}$ solo pasa con $m=n=0$. $\blacksquare$
+Unicidad: si $(m,0)\sim(n,0)$, entonces $m+0=0+n$, así que $m=n$; lo mismo para $(0,m)\sim(0,n)$. Y si $(m,0)\sim(0,n)$, entonces $m+n=0$, lo que en $\mathbb{N}$ solo pasa con $m=n=0$.
 
 ∎
 
@@ -167,7 +167,7 @@ Agrupando por $c$ y por $d$, el lado izquierdo es $c(a+b')+d(b+a')$ y el derecho
 
 *Producto, cambiando el segundo factor.* La fórmula del producto es simétrica: $(c,d)\cdot(a,b)$ da $(ca+db,\ cb+da)$, el mismo par que $(a,b)\cdot(c,d)$. Por eso el mismo cálculo, con los papeles cambiados, da $(a'c+b'd,\ a'd+b'c)\sim(a'c'+b'd',\ a'd'+b'c')$.
 
-Por la transitiva ([Proposición 3.3](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-equivalencia)), encadenando los dos cambios se obtiene lo que se quería. $\blacksquare$
+Por la transitiva ([Proposición 3.3](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-equivalencia)), encadenando los dos cambios se obtiene lo que se quería.
 
 ∎
 
@@ -193,7 +193,7 @@ Los naturales viven dentro de los enteros, y con sus mismas operaciones.
 
 **Proposición 3.9** (los naturales dentro de los enteros). La función $\iota\colon\mathbb{N}\to\mathbb{Z}$, $\iota(n)=[n,0]$, es inyectiva y cumple $\iota(m+n)=\iota(m)+\iota(n)$ e $\iota(mn)=\iota(m)\,\iota(n)$.
 
-**Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-inmersion).** Es inyectiva por la unicidad de la [Proposición 3.5](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-canonica). Además, $[m,0]+[n,0]=[m+n,\ 0]$ y $[m,0]\cdot[n,0]=[mn+0\cdot0,\ m\cdot0+0\cdot n]=[mn,\ 0]$. $\blacksquare$
+**Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-inmersion).** Es inyectiva por la unicidad de la [Proposición 3.5](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-canonica). Además, $[m,0]+[n,0]=[m+n,\ 0]$ y $[m,0]\cdot[n,0]=[mn+0\cdot0,\ m\cdot0+0\cdot n]=[mn,\ 0]$.
 
 ∎
 
@@ -227,7 +227,7 @@ $$
 \end{aligned}
 $$
 
-que es $[a,b][c,d]+[a,b][e,f]$. La asociativa del producto (M1) es una cuenta parecida, más larga, y queda como ejercicio. Por último, $1\ne0$ porque $(1,0)\not\sim(0,0)$. $\blacksquare$
+que es $[a,b][c,d]+[a,b][e,f]$. La asociativa del producto (M1) es una cuenta parecida, más larga, y queda como ejercicio. Por último, $1\ne0$ porque $(1,0)\not\sim(0,0)$.
 
 ∎
 
@@ -235,7 +235,7 @@ Ahora la resta existe siempre: es sumar el opuesto.
 
 **Corolario 3.12** (restar siempre). Para $x,y\in\mathbb{Z}$, la ecuación $y+z=x$ tiene exactamente una solución, $z=x+(-y)$, que se escribe $x-y$.
 
-**Demostración · [Corolario 3.12](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-resta).** Existe: $y+\big(x+(-y)\big)=x+\big(y+(-y)\big)=x+0=x$, por (A1), (A2), (A4) y (A3). Es única: si $y+z=x$, sumando $-y$ a los dos lados, $z=(-y)+y+z=(-y)+x$. $\blacksquare$
+**Demostración · [Corolario 3.12](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-resta).** Existe: $y+\big(x+(-y)\big)=x+\big(y+(-y)\big)=x+0=x$, por (A1), (A2), (A4) y (A3). Es única: si $y+z=x$, sumando $-y$ a los dos lados, $z=(-y)+y+z=(-y)+x$.
 
 ∎
 
@@ -260,7 +260,7 @@ La idea: todo sale de la forma canónica, que dice que cada entero es $n$, $0$ o
 
 (3) $[c,d]-[a,b]=[c,d]+[b,a]=[c+b,\ d+a]$. Por la forma canónica, un entero $[p,q]$ está en $P$ si y solo si $q<p$. Así, $[a,b]<[c,d]$ si y solo si $d+a<c+b$, y $[a,b]=[c,d]$ si y solo si $a+d=b+c$. Juntando, $[a,b]\le[c,d]$ si y solo si $a+d\le b+c$.
 
-(4) Reflexiva, por definición. Antisimétrica: si $x<y$ y $y<x$, entonces $y-x$ y $-(y-x)=x-y$ estarían los dos en $P$, contra la tricotomía. Transitiva: si $y-x$ y $z-y$ están en $P$, su suma $z-x$ también, por (2). Total: aplicando la tricotomía a $y-x$, o $x<y$, o $x=y$, o $y<x$. Compatible con la suma: $(y+z)-(x+z)=y-x$. $\blacksquare$
+(4) Reflexiva, por definición. Antisimétrica: si $x<y$ y $y<x$, entonces $y-x$ y $-(y-x)=x-y$ estarían los dos en $P$, contra la tricotomía. Transitiva: si $y-x$ y $z-y$ están en $P$, su suma $z-x$ también, por (2). Total: aplicando la tricotomía a $y-x$, o $x<y$, o $x=y$, o $y<x$. Compatible con la suma: $(y+z)-(x+z)=y-x$.
 
 ∎
 
@@ -270,7 +270,7 @@ La regla más usada del orden es la que confunde en la escuela: multiplicar una 
 
 **Proposición 3.15** (multiplicar desigualdades). Sean $x,y,z\in\mathbb{Z}$ con $x<y$. Si $z>0$, entonces $xz<yz$; si $z<0$, entonces $xz>yz$. Además, $w^2>0$ para todo $w\ne0$, y en particular $1>0$.
 
-**Demostración · [Proposición 3.15](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-desigualdades).** Como el producto es conmutativo (M2), la distributiva también vale por la derecha, y $yz-xz=(y-x)z$ (usando $(-x)z=-(xz)$, parte (3) del [Teorema 3.20](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-signos)). Si $z>0$, esto es producto de dos positivos y está en $P$. Si $z<0$, entonces $-z\in P$ y $xz-yz=(y-x)(-z)$ está en $P$; aquí se usa que $(y-x)(-z)=-\big((y-x)z\big)$, que es la parte (3) del [Teorema 3.20](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-signos) de la sección siguiente, demostrada solo con los axiomas de anillo, sin usar el orden. Si $w\ne0$, por la tricotomía $w\in P$ o $-w\in P$, y $w^2=w\cdot w=(-w)(-w)$ es producto de positivos. Como $1=1^2$ y $1\ne0$, $1>0$. $\blacksquare$
+**Demostración · [Proposición 3.15](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-desigualdades).** Como el producto es conmutativo (M2), la distributiva también vale por la derecha, y $yz-xz=(y-x)z$ (usando $(-x)z=-(xz)$, parte (3) del [Teorema 3.20](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-signos)). Si $z>0$, esto es producto de dos positivos y está en $P$. Si $z<0$, entonces $-z\in P$ y $xz-yz=(y-x)(-z)$ está en $P$; aquí se usa que $(y-x)(-z)=-\big((y-x)z\big)$, que es la parte (3) del [Teorema 3.20](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-signos) de la sección siguiente, demostrada solo con los axiomas de anillo, sin usar el orden. Si $w\ne0$, por la tricotomía $w\in P$ o $-w\in P$, y $w^2=w\cdot w=(-w)(-w)$ es producto de positivos. Como $1=1^2$ y $1\ne0$, $1>0$.
 
 ∎
 
@@ -288,7 +288,7 @@ En $\mathbb{Z}$ un producto solo es cero si lo es algún factor. Parece obvio, p
 
 **Corolario 3.16** (sin divisores de cero). Si $x,y\in\mathbb{Z}$ y $xy=0$, entonces $x=0$ o $y=0$. En consecuencia, si $xz=yz$ y $z\ne0$, entonces $x=y$.
 
-**Demostración · [Corolario 3.16](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-integridad).** Si $x\ne0$ e $y\ne0$, por la tricotomía $\pm x\in P$ y $\pm y\in P$ para alguna elección de signos, y el producto de esos dos positivos, que es $xy$ o $-xy$ por la regla de los signos, está en $P$. Entonces $xy\ne0$. Para la cancelación: $xz=yz$ da $(x-y)z=0$, y como $z\ne0$, $x-y=0$. $\blacksquare$
+**Demostración · [Corolario 3.16](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-integridad).** Si $x\ne0$ e $y\ne0$, por la tricotomía $\pm x\in P$ y $\pm y\in P$ para alguna elección de signos, y el producto de esos dos positivos, que es $xy$ o $-xy$ por la regla de los signos, está en $P$. Entonces $xy\ne0$. Para la cancelación: $xz=yz$ da $(x-y)z=0$, y como $z\ne0$, $x-y=0$.
 
 ∎
 
@@ -298,7 +298,7 @@ Por último, una diferencia con $\mathbb{N}$. Los enteros no están bien ordenad
 
 **Proposición 3.17** (buen orden de los acotados inferiormente). Todo subconjunto no vacío $S\subseteq\mathbb{Z}$ acotado inferiormente (es decir, con un $m\in\mathbb{Z}$ tal que $m\le s$ para todo $s\in S$) tiene un mínimo.
 
-**Demostración · [Proposición 3.17](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-minimo).** El conjunto $T=\{s-m:s\in S\}$ está formado por enteros $\ge0$, que por la forma canónica son los naturales $[n,0]$; así que $T$ es un subconjunto no vacío de $\mathbb{N}$ y, por el buen orden, tiene un mínimo $t_0=s_0-m$. Para todo $s\in S$, $s-m\ge s_0-m$, y sumando $m$, $s\ge s_0$. Luego $s_0$ es el mínimo de $S$. $\blacksquare$
+**Demostración · [Proposición 3.17](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-minimo).** El conjunto $T=\{s-m:s\in S\}$ está formado por enteros $\ge0$, que por la forma canónica son los naturales $[n,0]$; así que $T$ es un subconjunto no vacío de $\mathbb{N}$ y, por el buen orden, tiene un mínimo $t_0=s_0-m$. Para todo $s\in S$, $s-m\ge s_0-m$, y sumando $m$, $s\ge s_0$. Luego $s_0$ es el mínimo de $S$.
 
 ∎
 
@@ -449,7 +449,7 @@ Ejemplo: $|-7|=7$, $|7|=7$ y $|0|=0$. Con pares, $|[a,b]|$ es el natural que que
 
 La idea de la triangular: $x+y$ queda atrapado entre $-(|x|+|y|)$ y $|x|+|y|$, y eso es lo que dice (3).
 
-**Demostración · [Proposición 3.19](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-abs).** (1) Si $x\ge0$, $|x|=x\ge0$; si $x<0$, $|x|=-x>0$. Solo el 0 da 0. (2) Por casos de signo: si $x,y\ge0$, es inmediato; si $x<0\le y$, entonces $xy\le0$ y $|xy|=-(xy)=(-x)y=|x||y|$; los demás casos son iguales, usando la regla de los signos. (3) Si $x\ge0$, $-|x|\le0\le x=|x|$; si $x<0$, $-|x|=x<0<|x|$. Para la segunda parte, si $|x|\le c$, entonces $-c\le-|x|\le x\le|x|\le c$; y si $-c\le x\le c$, entonces $x\le c$ y $-x\le c$, y $|x|$ es uno de los dos. (4) Sumando $-|x|\le x\le|x|$ y $-|y|\le y\le|y|$ queda $-(|x|+|y|)\le x+y\le|x|+|y|$, y (3) con $c=|x|+|y|$ da la desigualdad. Si $x,y\ge0$ o $x,y\le0$, hay igualdad por la definición; si tienen signos opuestos y ninguno es 0, $|x+y|$ es la diferencia de $|x|$ y $|y|$, menor que su suma. $\blacksquare$
+**Demostración · [Proposición 3.19](https://aaramirez.github.io/mate-numeros/03-enteros.html#c03-abs).** (1) Si $x\ge0$, $|x|=x\ge0$; si $x<0$, $|x|=-x>0$. Solo el 0 da 0. (2) Por casos de signo: si $x,y\ge0$, es inmediato; si $x<0\le y$, entonces $xy\le0$ y $|xy|=-(xy)=(-x)y=|x||y|$; los demás casos son iguales, usando la regla de los signos. (3) Si $x\ge0$, $-|x|\le0\le x=|x|$; si $x<0$, $-|x|=x<0<|x|$. Para la segunda parte, si $|x|\le c$, entonces $-c\le-|x|\le x\le|x|\le c$; y si $-c\le x\le c$, entonces $x\le c$ y $-x\le c$, y $|x|$ es uno de los dos. (4) Sumando $-|x|\le x\le|x|$ y $-|y|\le y\le|y|$ queda $-(|x|+|y|)\le x+y\le|x|+|y|$, y (3) con $c=|x|+|y|$ da la desigualdad. Si $x,y\ge0$ o $x,y\le0$, hay igualdad por la definición; si tienen signos opuestos y ninguno es 0, $|x+y|$ es la diferencia de $|x|$ y $|y|$, menor que su suma.
 
 ∎
 
@@ -480,7 +480,7 @@ Como el producto es conmutativo (M2), la distributiva también vale por la derec
 
 (3) $(-x)\,y=\big((-1)x\big)\,y=(-1)(xy)=-(xy)$, por (2) y (M1). Por (M2), lo mismo vale para $x\,(-y)$.
 
-(4) $(-x)(-y)=-\big(x\,(-y)\big)=-\big(-(xy)\big)=xy$, por (3) dos veces y $-(-z)=z$. Con $x=y=1$ queda $(-1)(-1)=1\cdot1=1$. $\blacksquare$
+(4) $(-x)(-y)=-\big(x\,(-y)\big)=-\big(-(xy)\big)=xy$, por (3) dos veces y $-(-z)=z$. Con $x=y=1$ queda $(-1)(-1)=1\cdot1=1$.
 
 ∎
 
